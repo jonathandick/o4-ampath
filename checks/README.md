@@ -51,6 +51,10 @@ packages are installed the first time.
 | 12 "What this is" | `scenarios/12-…`       | Every fact against its source: the module lists, the engine's count, the concepts on the server, the built site                 |
 | 13 start over     | `start-over/13-…`      | A patient and a visit entered before the command are gone; the five are as they were made                                       |
 
+Three checks came from the fresh run of 23 Dec 2026 and sit beside the scenarios they touch: 1c
+(the clinics offered at login), 4e (no mark of test data on an earlier form, opened) and 11c (a
+stopped server is not said to be starting).
+
 ## The words and shapes the pages must have
 
 Where the scenarios give the words, the checks use those. Where they leave the shape open, this is

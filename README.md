@@ -169,12 +169,21 @@ Search for "Sample". The days are counted back from the day the data was loaded.
 The earlier visits' forms were filled and saved by the forms engine itself. No clinician has
 checked the answers. `test-backend/patients.json` holds every one of them.
 
+The test concepts are made up. Where the test server already holds a concept of the same name,
+the made-up one has a small "·" after its name. Only the two made-up clinics are offered at login.
+
 ## What does not work yet
 
-- The chart's forms list offers 29 forms. Four open and can be saved here: the adult return form
-  v2.1, the lab order form v1.3, the triage form v1.2 (its arm circumference is refused under 60)
-  and the newborn and infant review form v1.0. The other 25 say "This form cannot be opened yet"
-  and why: the forms engine refuses them, or the test server lacks concepts they use.
+- The chart's forms list offers 29 forms. Twelve open and can be saved here: the adult initial
+  form v1.8, the adult return form v2.1, the age-friendly tool v1.1, the lab order form v1.3, the
+  medication refill form v1.6, the newborn and infant review form v1.0, the paediatric initial and
+  return forms, the post-exposure prophylaxis form v1.0, the triage form v1.2, the youth return
+  form v2.2 and the youth AHD visit form v1.3. Two more open and could not be saved by the count
+  (the paediatric AHD visit and youth initial forms). The other 15 say "This form cannot be opened
+  yet" and why: the forms engine refuses them, or the test server lacks concepts they use.
+- The triage form's "MUAC (cm)" box refuses anything under 60. AMPATH's form file asks for
+  centimetres (0 to 80), and AMPATH's published dictionary (the 2020 export the test concepts are
+  copied from) holds that measurement in millimetres (60 to 450). The two disagree at the source.
 - That reason comes from `site/forms-here.json`, counted on this test backend
   (`test-backend/count.mjs --write`). Count again when the pin or the test concepts change, or a
   form that now opens will still say that it cannot.
@@ -182,7 +191,7 @@ checked the answers. `test-backend/patients.json` holds every one of them.
   so; no public name was found for them.
 - The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
   beside it, as laboratory results.
-- "Prescribe drug" in the adult return form is drawn and does nothing.
+- "Prescribe drug" in the adult return form is greyed out here and does nothing.
 - AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
   are not in it.
 - The clinical content has not been checked by a clinician.
