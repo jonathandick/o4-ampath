@@ -6,7 +6,8 @@
 //   o4-ampath-line.js   the demonstration line (login and home) and the "no server" words
 // and adds that script to the site's index.html. Every fact on the page is read from the files of
 // this repository and of the pinned foundation; none is typed here but the sentences. The commit
-// and the date are left as @O4_COMMIT@ and @O4_BUILT@, which site/Dockerfile fills in.
+// and the date are left as @O4_COMMIT@, @O4_FOUNDATION@ and @O4_BUILT@, which site/Dockerfile
+// fills in.
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -131,7 +132,7 @@ ${list(
 )}
 
 <h2>Built</h2>
-<p>From commit <code>@O4_COMMIT@</code> of this distribution, on @O4_BUILT@.</p>
+<p>From commit <code>@O4_COMMIT@</code> of this distribution, with O4’s foundation at <code>@O4_FOUNDATION@</code>, on @O4_BUILT@.</p>
 </main>
 </body>
 </html>
