@@ -74,9 +74,11 @@ await Promise.all(others.map(({ uuid }) => call('POST', `/form/${uuid}`, { publi
 say(`${Object.keys(forms).length} forms are in the chart's list, and no other`);
 
 // 4. The made-up clinics, offered at login, and the made-up clinicians.
-const tags = (await call('GET', '/locationtag?v=custom:(uuid,name)')).results
+const locationTags = (await call('GET', '/locationtag?v=custom:(uuid,name)')).results;
+const tags = locationTags
   .filter((tag) => tag.name === 'Login Location' || tag.name === 'Visit Location')
   .map((tag) => tag.uuid);
+const loginTag = locationTags.find((tag) => tag.name === 'Login Location').uuid;
 const clinicId = {};
 const places = await every('/location', 'custom:(uuid,name)');
 for (const [key, name] of Object.entries(clinics)) {
@@ -90,6 +92,17 @@ for (const [key, name] of Object.entries(clinics)) {
   clinicId[key] = place.uuid;
   say(`clinic "${name}" ${place.uuid}`);
 }
+// The test server's own places ("Site 1" to "Site 50", wards and so on) are no longer offered at
+// login: among some sixty of them the made-up clinics were not to be seen.
+const otherPlaces = (await every('/location', 'custom:(uuid,tags:(uuid))')).filter(
+  ({ uuid, tags: held }) =>
+    !Object.values(clinicId).includes(uuid) && held.some((tag) => tag.uuid === loginTag),
+);
+for (const { uuid, tags: held } of otherPlaces)
+  await call('POST', `/location/${uuid}`, {
+    tags: held.map((tag) => tag.uuid).filter((tag) => tag !== loginTag),
+  });
+say(`${otherPlaces.length} other places are no longer offered at login`);
 const clinicianId = {};
 for (const [key, { uuid, givenName, familyName, gender, identifier }] of Object.entries(clinicians)) {
   if (!(await find(`/provider/${uuid}`))) {
