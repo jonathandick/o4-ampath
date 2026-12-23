@@ -1,0 +1,2575 @@
+{
+  "name": "POC NCD Encounter Form v1.1",
+  "description": "A form to record NCD data",
+  "version": "1.1",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "NCDFOLLOWUP",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "04f60e38-70cd-4b8d-aa7e-9c408b349271",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider"
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            }
+          ]
+        },
+        {
+          "label": "Patient Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Has special needs/disability?",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "522cca7a-235d-43d4-837e-8a118f2d9f88",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "id": "clientDisability"
+            },
+            {
+              "label": "Please indicated the type of disability:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a89ffa64-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ef7df6d2-e2da-478a-abbe-c6273f211702",
+                    "label": "Hearing impairment"
+                  },
+                  {
+                    "concept": "bad3e303-2b74-40ad-8f90-14ca804c4ad7",
+                    "label": "Visual impairment"
+                  },
+                  {
+                    "concept": "291e1dc4-203a-4a09-aa0c-2d0a1962a719",
+                    "label": "Mentally Challenged"
+                  },
+                  {
+                    "concept": "d2c75e8e-3c80-4851-8225-050adfa96226",
+                    "label": "Physically Challenged"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others"
+                  }
+                ]
+              },
+              "id": "disabilityTypes",
+              "hide": {
+                "hideWhenExpression": "isEmpty(clientDisability) || clientDisability !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(clientDisability) || clientDisability !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete please indicated the type of disability."
+                }
+              ]
+            },
+            {
+              "label": "Visit type:",
+              "type": "obs",
+              "required": "true",
+              "id": "visitType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
+                    "label": "New"
+                  },
+                  {
+                    "concept": "a8a4812e-1350-11df-a1f1-0026b9348838",
+                    "label": "Revisit"
+                  },
+                  {
+                    "concept": "97772927-7aa2-4c30-be98-85183e4b0efe",
+                    "label": "Transfer in"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Date of enrollment:",
+              "type": "obs",
+              "id": "ncdEnrollmentDate",
+              "required": false,
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "c7ce04e7-34cf-451c-9a34-2ab024f932ee"
+              },
+              "hide": {
+                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && visitType !== '97772927-7aa2-4c30-be98-85183e4b0efe'"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && isEmpty(myValue)",
+                  "message": "Date of enrollment is required for a new patient."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || visitType === '97772927-7aa2-4c30-be98-85183e4b0efe') && !isEmpty(myValue) && !isEmpty(encDate) && (new moment(myValue)).isAfter(new moment(encDate), 'day')",
+                  "message": "Date of enrollment cannot be after the encounter date."
+                }
+              ]
+            },
+            {
+              "label": "Type of return visit:",
+              "type": "obs",
+              "required": false,
+              "id": "returnVisitType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ff5c8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89b6440-1350-11df-a1f1-0026b9348838",
+                    "label": "Scheduled"
+                  },
+                  {
+                    "concept": "339f41d6-a277-4c2c-90a3-aba05f5cccdd",
+                    "label": "Unscheduled"
+                  },
+                  {
+                    "concept": "a89de2d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Sick"
+                  },
+                  {
+                    "concept": "456d46bb-14cf-4e9b-97b1-a0e8f727f769",
+                    "label": "Referred"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(visitType !== 'a8a4812e-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete type of return visit."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "visitType !== 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "type": "obs",
+              "label": "If transfer in, specify facility transferred from:",
+              "id": "nonAmpathSpecify",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(visitType !== '97772927-7aa2-4c30-be98-85183e4b0efe') && isEmpty(myValue)",
+                  "message": "Please complete if transfer in, specify facility transferred from."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "visitType !== '97772927-7aa2-4c30-be98-85183e4b0efe'"
+              },
+              "required": false
+            },
+            {
+              "label": "Is the patient a referral?",
+              "type": "obs",
+              "required": "true",
+              "id": "referral",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "5a96fc07-cf1b-4704-8174-23380b104b0e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Referral from:",
+              "type": "obs",
+              "required": false,
+              "id": "referralSpecification",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "19ae2660-7b63-4b3f-99bc-9da80b00dd51",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "748d3e8c-b641-4ba0-af22-732142a1be28",
+                    "label": "Public facility "
+                  },
+                  {
+                    "concept": "f1c78f63-9390-43ea-83ff-5bc81854e293",
+                    "label": "Private facility"
+                  },
+                  {
+                    "concept": "47c5c8cb-e041-42e1-9a77-bea386b7e0d6",
+                    "label": "FBO"
+                  },
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": "Community unit"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "referral !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(referral !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete referral from."
+                }
+              ]
+            },
+            {
+              "label": "Specify referring facility/community unit:",
+              "type": "obs",
+              "required": false,
+              "id": "referralFacility",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "99f8ac81-cea1-43eb-88fb-29a9ea2d77cf"
+              },
+              "hide": {
+                "hideWhenExpression": "referral !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(referral !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete specify referring facility/community unit."
+                }
+              ]
+            },
+            {
+              "label": "Reason for referral:",
+              "type": "obs",
+              "required": false,
+              "id": "referralReason",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8a47396-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "4fd8e08f-2f02-4d07-82e6-3a33ad49ffdd",
+                    "label": "Hypertension management"
+                  },
+                  {
+                    "concept": "0fa18f9a-95c8-4ab3-81ed-a1bac69063fa",
+                    "label": "Diabetes management"
+                  },
+                  {
+                    "concept": "a8a8afd8-1350-11df-a1f1-0026b9348838",
+                    "label": "Nutritional support"
+                  },
+                  {
+                    "concept": "a89de2d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Other health issues"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "referral !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(referral !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete reason for referral."
+                }
+              ]
+            },
+            {
+              "label": "Referral reason details:",
+              "type": "obs",
+              "required": false,
+              "id": "referralReasonDetails",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "2c8bb721-b642-428a-b956-7902242776ab"
+              },
+              "hide": {
+                "hideWhenExpression": "referral !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "label": "Current treatment the patient is on",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "a8a37086-1350-11df-a1f1-0026b9348838"
+              },
+              "questions": [
+                {
+                  "label": "Drug:",
+                  "questionOptions": {
+                    "concept": "a89ae56a-1350-11df-a1f1-0026b9348838",
+                    "rendering": "drug"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "id": "currDrug"
+                },
+                {
+                  "label": "Frequency:",
+                  "questionOptions": {
+                    "concept": "a8a06184-1350-11df-a1f1-0026b9348838",
+                    "answers": [
+                      {
+                        "label": "Once a day",
+                        "concept": "a8a05dc4-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Twice a day",
+                        "concept": "a8a05aea-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Three times a day",
+                        "concept": "a8a05b9e-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Four times a day",
+                        "concept": "a8a05cfc-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "As needed",
+                        "concept": "9c1dcb23-dc0c-46b2-a755-875ab6d78fc2"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838"
+                      }
+                    ],
+                    "rendering": "select"
+                  },
+                  "type": "obs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(currDrug) && isEmpty(myValue)",
+                      "message": "Enter the frequency for the selected current medication."
+                    }
+                  ],
+                  "id": "frequency",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(currDrug)"
+                  }
+                },
+                {
+                  "label": "If tabs, number:",
+                  "questionOptions": {
+                    "concept": "a8a0630a-1350-11df-a1f1-0026b9348838",
+                    "rendering": "number"
+                  },
+                  "type": "obs",
+                  "id": "noTabs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && myValue <= 0",
+                      "message": "Dose quantities must be greater than zero."
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(isEmpty(currDrug)) && !isEmpty(myValue) && !isFinite(Number(myValue))",
+                      "message": "Enter a valid numeric value."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(currDrug)"
+                  }
+                },
+                {
+                  "label": "If caps, number:",
+                  "questionOptions": {
+                    "concept": "ea404923-fe2b-4812-aec5-3be7fbe712f7",
+                    "rendering": "number"
+                  },
+                  "type": "obs",
+                  "id": "noCaps",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && myValue <= 0",
+                      "message": "Dose quantities must be greater than zero."
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(isEmpty(currDrug)) && !isEmpty(myValue) && !isFinite(Number(myValue))",
+                      "message": "Enter a valid numeric value."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(currDrug)"
+                  }
+                },
+                {
+                  "label": "If mg, number:",
+                  "questionOptions": {
+                    "concept": "a8a063c8-1350-11df-a1f1-0026b9348838",
+                    "rendering": "number"
+                  },
+                  "type": "obs",
+                  "id": "noMg",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && myValue <= 0",
+                      "message": "Dose quantities must be greater than zero."
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(isEmpty(currDrug)) && !isEmpty(myValue) && !isFinite(Number(myValue))",
+                      "message": "Enter a valid numeric value."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(currDrug)"
+                  }
+                },
+                {
+                  "label": "If ml, number:",
+                  "questionOptions": {
+                    "concept": "a8a08286-1350-11df-a1f1-0026b9348838",
+                    "rendering": "number"
+                  },
+                  "type": "obs",
+                  "id": "noMl",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && myValue <= 0",
+                      "message": "Dose quantities must be greater than zero."
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(isEmpty(currDrug)) && !isEmpty(myValue) && !isFinite(Number(myValue))",
+                      "message": "Enter a valid numeric value."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(currDrug)"
+                  }
+                }
+              ],
+              "id": "currMedDetailed"
+            },
+            {
+              "label": "Other current treatment / treatment notes:",
+              "type": "obs",
+              "required": false,
+              "id": "currentTreatment",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "45198f3c-36a1-4dfe-9977-46bf1f75a1ca"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Enrollment and Treatment Supporter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Occupation:",
+              "type": "obs",
+              "required": false,
+              "id": "occupation",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a0a00e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8a09d0c-1350-11df-a1f1-0026b9348838",
+                    "label": "Teacher"
+                  },
+                  {
+                    "concept": "a8a09e92-1350-11df-a1f1-0026b9348838",
+                    "label": "Police Officer"
+                  },
+                  {
+                    "concept": "a8a09dca-1350-11df-a1f1-0026b9348838",
+                    "label": "Housewife"
+                  },
+                  {
+                    "concept": "a8a09c4e-1350-11df-a1f1-0026b9348838",
+                    "label": "Farmer"
+                  },
+                  {
+                    "concept": "a8a09f50-1350-11df-a1f1-0026b9348838",
+                    "label": "Unemployed"
+                  },
+                  {
+                    "concept": "a89ff438-1350-11df-a1f1-0026b9348838",
+                    "label": "Sex worker"
+                  },
+                  {
+                    "concept": "a8a09b90-1350-11df-a1f1-0026b9348838",
+                    "label": "Casual worker"
+                  },
+                  {
+                    "concept": "a8aaf158-1350-11df-a1f1-0026b9348838",
+                    "label": "Healthcare provider"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete occupation."
+                }
+              ]
+            },
+            {
+              "label": "Education level:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89e48ae-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "None",
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Pre primary",
+                    "concept": "a2caaf9c-2224-42a4-80b1-1482bc159680"
+                  },
+                  {
+                    "label": "Primary",
+                    "concept": "a8afe910-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Secondary or post primary, vocational",
+                    "concept": "a8afe9d8-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "College level or higher",
+                    "concept": "a8afea96-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "id": "educationHead",
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            
+            {
+              "label": "Treatment supporters name:",
+              "type": "obs",
+              "id": "tSupporterNames",
+              "questionOptions": {
+                "concept": "2b0b8aeb-d023-49cc-84cb-8415e1c4a9cd",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Treatment supporter contact number:",
+              "type": "obs",
+              "id": "treatmentSupportedNumber",
+              "questionOptions": {
+                "concept": "82f3f1dd-a5ba-4be8-9c26-44683043317f",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838' || isEmpty(tSupporterNames)"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838' || isEmpty(tSupporterNames)) && !isEmpty(myValue) && !/^[+]?[0-9][0-9 ()-]{5,19}$/.test(myValue)",
+                  "message": "Enter a valid phone number, with an optional country code."
+                }
+              ]
+            },
+            {
+              "label": "Relationship of treatment supporter:",
+              "id": "supporterRela",
+              "questionOptions": {
+                "attributeType": "1c5a58a8-fb62-48ff-ada1-1f70dcaf350a",
+                "concept": "2ec6c229-afb6-4d95-89d2-c2f5e2715e9a",
+                "answers": [
+                  {
+                    "concept": "a898c0dc-1350-11df-a1f1-0026b9348838",
+                    "label": "Mother"
+                  },
+                  {
+                    "concept": "a898c1a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Father"
+                  },
+                  {
+                    "concept": "a898c262-1350-11df-a1f1-0026b9348838",
+                    "label": "Sibling"
+                  },
+                  {
+                    "concept": "a89cd0fa-1350-11df-a1f1-0026b9348838",
+                    "label": "Husband"
+                  },
+                  {
+                    "concept": "a89cd1c2-1350-11df-a1f1-0026b9348838",
+                    "label": "Wife"
+                  },
+                  {
+                    "concept": "a8a171a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Childrens home"
+                  },
+                  {
+                    "concept": "a89c9f54-1350-11df-a1f1-0026b9348838",
+                    "label": "Grandparent"
+                  },
+                  {
+                    "concept": "a89cd280-1350-11df-a1f1-0026b9348838",
+                    "label": "Guardian"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838' || isEmpty(tSupporterNames)"
+              },
+              "type": "personAttribute",
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(visitType) || visitType === 'a8a4812e-1350-11df-a1f1-0026b9348838' || isEmpty(tSupporterNames)) && isEmpty(myValue)",
+                  "message": "Please complete relationship of treatment supporter."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient History",
+      "sections": [
+        {
+          "label": "Complaints and History of complaints",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Patient having complaint(s) today?",
+              "type": "obs",
+              "id": "complaintsToday",
+              "required": "true",
+              "questionOptions": {
+                "concept": "bfc7e39f-d87a-4a33-86ab-090bebd93888",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b5e6-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a8a4cb8e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Presenting complaints:",
+              "type": "obsGroup",
+              "id": "ComplaintLodgeByClient",
+              "questionOptions": {
+                "concept": "9014962e-3efe-46b0-a393-c8c8bddadaa7",
+                "rendering": "repeating",
+                "min": 1
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838'"
+              },
+              "questions": [
+                {
+                  "label": "Complaint:",
+                  "type": "obs",
+                  "id": "cOmplaIntField",
+                  "questionOptions": {
+                    "concept": "a8a6ddb6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a8932f00-1350-11df-a1f1-0026b9348838",
+                        "label": "Abdominal pain"
+                      },
+                      {
+                        "concept": "a0bda074-8e57-4ba7-ab9c-c008776f8d48",
+                        "label": "Abnormal uterine bleeding"
+                      },
+                      {
+                        "concept": "a89cec02-1350-11df-a1f1-0026b9348838",
+                        "label": "Anxiety"
+                      },
+                      {
+                        "concept": "a8953d90-1350-11df-a1f1-0026b9348838",
+                        "label": "Back pain"
+                      },
+                      {
+                        "concept": "a8981696-1350-11df-a1f1-0026b9348838",
+                        "label": "Bloody urine"
+                      },
+                      {
+                        "concept": "bb1637fd-dd30-4938-a7a7-30dcef155f38",
+                        "label": "Blood in stool"
+                      },
+                      {
+                        "concept": "c7356bfe-e9a8-422b-9a6a-6e42490d308e",
+                        "label": "Breast pain"
+                      },
+                      {
+                        "concept": "a892e4b4-1350-11df-a1f1-0026b9348838",
+                        "label": "Chest pain"
+                      },
+                      {
+                        "concept": "a898314e-1350-11df-a1f1-0026b9348838",
+                        "label": "Cold and chills"
+                      },
+                      {
+                        "concept": "a8ad3b02-1350-11df-a1f1-0026b9348838",
+                        "label": "Confusion"
+                      },
+                      {
+                        "concept": "a890d73c-1350-11df-a1f1-0026b9348838",
+                        "label": "Cough"
+                      },
+                      {
+                        "concept": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
+                        "label": "Convulsions"
+                      },
+                      {
+                        "concept": "894e909e-881c-4ac3-b669-4c77003831ad",
+                        "label": "Coma"
+                      },
+                      {
+                        "concept": "a890d660-1350-11df-a1f1-0026b9348838",
+                        "label": "Coryza"
+                      },
+                      {
+                        "concept": "96dafdc7-720e-4eac-85d3-ae2a0f5c1d94",
+                        "label": "Crying infant"
+                      },
+                      {
+                        "concept": "a58cfd5c-a237-46fd-b0fc-bb7f2192bb69",
+                        "label": "Delirium"
+                      },
+                      {
+                        "concept": "a8935fde-1350-11df-a1f1-0026b9348838",
+                        "label": "Depression"
+                      },
+                      {
+                        "concept": "a890861a-1350-11df-a1f1-0026b9348838",
+                        "label": "Diarrhoea"
+                      },
+                      {
+                        "concept": "a8a454d8-1350-11df-a1f1-0026b9348838",
+                        "label": "Difficult in breathing"
+                      },
+                      {
+                        "concept": "a8983cc0-1350-11df-a1f1-0026b9348838",
+                        "label": "Difficulty in swallowing"
+                      },
+                      {
+                        "concept": "abb19bab-e77d-47db-b9b6-18386868e1b3",
+                        "label": "Discharge from penis"
+                      },
+                      {
+                        "concept": "e5c11905-baf7-4747-a01d-0525153e143a",
+                        "label": "Dizziness"
+                      },
+                      {
+                        "concept": "eb12bfd6-dd52-4c41-a35e-a8048c975e7f",
+                        "label": "Ear Pain"
+                      },
+                      {
+                        "concept": "9a9cb2d4-696c-4f2b-9a7b-206333597e3c",
+                        "label": "Epigastric pain"
+                      },
+                      {
+                        "concept": "05354fc6-fd53-4c40-9379-ba2b4457635e",
+                        "label": "Eye pain"
+                      },
+                      {
+                        "concept": "d301ff85-d21c-4a61-a195-ce7948db423c",
+                        "label": "Excessive sweating"
+                      },
+                      {
+                        "concept": "4a3fa87f-0f09-4b70-bfaf-ed9cba1f9aa7",
+                        "label": "Facial pain"
+                      },
+                      {
+                        "concept": "4b92fa43-a876-4fee-886b-ce4fc2e18512",
+                        "label": "Fatigue/weakness"
+                      },
+                      {
+                        "concept": "cebb22fc-5ef8-409e-b606-51fdb7039593",
+                        "label": "Flank pain"
+                      },
+                      {
+                        "concept": "a8ad0038-1350-11df-a1f1-0026b9348838",
+                        "label": "Fever"
+                      },
+                      {
+                        "concept": "8065a17b-fbe4-4558-9ddd-0af641866c21",
+                        "label": " General body malaise"
+                      },
+                      {
+                        "concept": "4eef684c-feff-48bb-9e8e-fe5742bee979",
+                        "label": "Genital ulcer"
+                      },
+                      {
+                        "concept": "a8966d1e-1350-11df-a1f1-0026b9348838",
+                        "label": "Headache"
+                      },
+                      {
+                        "concept": "13a3c07c-e870-4cc9-b7d3-d2e5b5e60a3e",
+                        "label": "Hearing loss"
+                      },
+                      {
+                        "concept": "a89d1222-1350-11df-a1f1-0026b9348838",
+                        "label": "Hypotension"
+                      },
+                      {
+                        "concept": "a8983ae0-1350-11df-a1f1-0026b9348838",
+                        "label": "Itchiness/Pruritus"
+                      },
+                      {
+                        "concept": "a890ba5e-1350-11df-a1f1-0026b9348838",
+                        "label": "Joint pain"
+                      },
+                      {
+                        "concept": "be9da369-ba93-4a0c-afdd-616ed4b434e8",
+                        "label": "Leg pain"
+                      },
+                      {
+                        "concept": "a8ad042a-1350-11df-a1f1-0026b9348838",
+                        "label": "Lethargy"
+                      },
+                      {
+                        "concept": "a8982eba-1350-11df-a1f1-0026b9348838",
+                        "label": "Loss of appetite"
+                      },
+                      {
+                        "concept": "a893378e-1350-11df-a1f1-0026b9348838",
+                        "label": "Lymphadenopathy"
+                      },
+                      {
+                        "concept": "5d91ee3c-9ace-462f-97c1-bd0c8fcf8a5e",
+                        "label": "Memory loss"
+                      },
+                      {
+                        "concept": "6fac98a0-6d8a-4441-aeed-c447a3a12494",
+                        "label": "Mouth ulceration"
+                      },
+                      {
+                        "concept": "02dc5deb-44d1-43db-b65e-9eb0d6cedaaf",
+                        "label": "Mouth pain"
+                      },
+                      {
+                        "concept": "1fbf7fd4-ea3e-4ab1-acd9-bf215651e066",
+                        "label": "Muscle cramps"
+                      },
+                      {
+                        "concept": "a8ad5330-1350-11df-a1f1-0026b9348838",
+                        "label": "Muscle pain"
+                      },
+                      {
+                        "concept": "a890e2f4-1350-11df-a1f1-0026b9348838",
+                        "label": "Mylagia"
+                      },
+                      {
+                        "concept": "a8ad21e4-1350-11df-a1f1-0026b9348838",
+                        "label": "Nausea"
+                      },
+                      {
+                        "concept": "a8a6b476-1350-11df-a1f1-0026b9348838",
+                        "label": "Neck stiffness"
+                      },
+                      {
+                        "concept": "bb7fc04f-13d8-4630-b9d8-e364b34b7f2f",
+                        "label": "Neck pain"
+                      },
+                      {
+                        "concept": "a8ad4ed0-1350-11df-a1f1-0026b9348838",
+                        "label": "Night sweats"
+                      },
+                      {
+                        "concept": "4ef1a2d0-132d-4a02-b0e0-00890b916343",
+                        "label": "Numbness"
+                      },
+                      {
+                        "concept": "a8a498ee-1350-11df-a1f1-0026b9348838",
+                        "label": "Unexplained bleeding"
+                      },
+                      {
+                        "concept": "a8983cc0-1350-11df-a1f1-0026b9348838",
+                        "label": "Pain when swallowing"
+                      },
+                      {
+                        "concept": "d4abb20f-fde4-453b-b7e8-ac35debe83c2",
+                        "label": "Pelvic pain"
+                      },
+                      {
+                        "concept": "a8ad09ca-1350-11df-a1f1-0026b9348838",
+                        "label": "Poor vision"
+                      },
+                      {
+                        "concept": "a895776a-1350-11df-a1f1-0026b9348838",
+                        "label": "Rash"
+                      },
+                      {
+                        "concept": "0df011cb-3ff1-465e-ae84-718da974aedd",
+                        "label": "Red Eye/ conjuctivitis"
+                      },
+                      {
+                        "concept": "a8ad4476-1350-11df-a1f1-0026b9348838",
+                        "label": "Refusal to feed"
+                      },
+                      {
+                        "concept": "a8983bda-1350-11df-a1f1-0026b9348838",
+                        "label": "Running/Blocked nose"
+                      },
+                      {
+                        "concept": "773bfb25-09c8-4920-89f5-5bdafe5b5b62",
+                        "label": "Scrotal pain"
+                      },
+                      {
+                        "concept": "a8935f0c-1350-11df-a1f1-0026b9348838",
+                        "label": "Seizure"
+                      },
+                      {
+                        "concept": "4fd5f4cf-67cd-444d-8f18-a01afb4d9af0",
+                        "label": "Shoulder pain"
+                      },
+                      {
+                        "concept": "8ccbbecf-58cd-43c2-ae9a-a36a4e578b25",
+                        "label": "Shock"
+                      },
+                      {
+                        "concept": "a8932d66-1350-11df-a1f1-0026b9348838",
+                        "label": "Sore throat"
+                      },
+                      {
+                        "concept": "34c96419-d4a9-4377-8c80-3a31d0f07d13",
+                        "label": "Sleep disturbance"
+                      },
+                      {
+                        "concept": "e01c7959-551c-4c40-bcbf-52ef3087cbff",
+                        "label": "Swollen legs"
+                      },
+                      {
+                        "concept": "ae5f2fc7-3f76-4fc3-96fa-72b354323821",
+                        "label": "Tremors"
+                      },
+                      {
+                        "concept": "0ca4d1dc-34df-4ec0-bf2f-0280005ce6c9",
+                        "label": "Urinary symptoms"
+                      },
+                      {
+                        "concept": "9abe711c-5e02-4aca-8d70-8b2148a17256",
+                        "label": "Watery diarrhoea"
+                      },
+                      {
+                        "concept": "c982b4fe-8403-4c67-9650-91da17aecf5e",
+                        "label": "Weakness of limbs"
+                      },
+                      {
+                        "concept": "a89807f0-1350-11df-a1f1-0026b9348838",
+                        "label": "Weight loss"
+                      },
+                      {
+                        "concept": "a89d145c-1350-11df-a1f1-0026b9348838",
+                        "label": "Vaginal bleeding"
+                      },
+                      {
+                        "concept": "a8ad2eb4-1350-11df-a1f1-0026b9348838",
+                        "label": "Vaginal discharge"
+                      },
+                      {
+                        "concept": "a8ad239c-1350-11df-a1f1-0026b9348838",
+                        "label": "Vomiting"
+                      },
+                      {
+                        "concept": "6d140ca3-118d-48ca-9d91-7b5612987413",
+                        "label": "Vertigo"
+                      },
+                      {
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                        "label": "Other"
+                      }
+                    ]
+                  },
+                  "required": false,
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                      "message": "Please complete complaint."
+                    }
+                  ]
+                },
+                {
+                  "label": "Specify other complaints:",
+                  "type": "obs",
+                  "id": "OtherSpecificComplaints",
+                  "questionOptions": {
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "textarea"
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838') && !(complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838' || cOmplaIntField !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                      "message": "Please complete specify other complaints."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838' || cOmplaIntField !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
+                  },
+                  "required": false
+                },
+                {
+                  "label": "Duration (Days):",
+                  "type": "obs",
+                  "id": "complaintduration",
+                  "questionOptions": {
+                    "concept": "451e22a7-6d9a-41ac-8cb7-b4f3eba59ac5",
+                    "rendering": "number",
+                    "min": "0"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838'"
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && (myValue < 0 || myValue % 1 !== 0)",
+                      "message": "Duration must be a non-negative whole number of days."
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!(complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838') && !isEmpty(myValue) && !isFinite(Number(myValue))",
+                      "message": "Enter a valid numeric value."
+                    }
+                  ]
+                },
+                {
+                  "label": "Onset status:",
+                  "type": "obs",
+                  "id": "onsetStatus",
+                  "questionOptions": {
+                    "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
+                        "label": "Gradual"
+                      },
+                      {
+                        "concept": "a8a4751c-1350-11df-a1f1-0026b9348838",
+                        "label": "Sudden"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "complaintsToday !== 'a899b5e6-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "History of presenting illness:",
+              "type": "obs",
+              "id": "ClinICNotes",
+              "questionOptions": {
+                "concept": "9e903280-385f-473d-9dfb-01bdb6b661a5",
+                "rendering": "textarea",
+                "rows": 5
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Disease Type",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Type of disease:",
+              "type": "obs",
+              "required": "true",
+              "id": "diseaseType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "d425aaa0-5fa8-431f-8180-dfa88d63e161",
+                "answers": [
+                  {
+                    "concept": "a893436e-1350-11df-a1f1-0026b9348838",
+                    "label": "Diabetes"
+                  },
+                  {
+                    "concept": "a8986880-1350-11df-a1f1-0026b9348838",
+                    "label": "Hypertension"
+                  },
+                  {
+                    "concept": "0ac4af8a-1b8e-4404-b445-c0471d6f7576",
+                    "label": "Co-morbid"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Diabetes:",
+              "type": "obs",
+              "id": "dmType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a300b3e5-7a46-4a76-860b-1918bb7cb21d",
+                "answers": [
+                  {
+                    "concept": "25fe773f-b5ee-4c72-92eb-e2a7e6a34ec6",
+                    "label": "New DM patient"
+                  },
+                  {
+                    "concept": "b9f48f36-3bbc-423b-a827-83a8747d5a50",
+                    "label": "Known DM patient"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a893436e-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete diabetes."
+                }
+              ]
+            },
+            {
+              "label": "Type of diabetes:",
+              "type": "obs",
+              "id": "diaType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "2f1dd9a3-37cc-4943-b540-89b845da02c7",
+                "answers": [
+                  {
+                    "concept": "163fe47a-3736-4ab1-bb7d-6e249709247d",
+                    "label": "Type 1 diabetes mellitus"
+                  },
+                  {
+                    "concept": "266957f4-ec02-4754-a2f6-15449f1ddb03",
+                    "label": "Type 2 diabetes mellitus"
+                  },
+                  {
+                    "concept": "9c7f8f65-9e48-46de-9e77-61a40e5230fd",
+                    "label": "Gestational diabetes mellitus",
+                    "disableWhenExpression": "sex !== 'F'"
+                  },
+                  {
+                    "concept": "5553504c-f9d7-4b9e-85b6-ff3ffb7fd8f6",
+                    "label": "Diabetes secondary to other causes"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a893436e-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete type of diabetes."
+                }
+              ]
+            },
+            {
+              "label": "Date of diagnosis:",
+              "type": "obs",
+              "id": "diagnosisDate",
+              "questionOptions": {
+                "concept": "52ff51ce-3a95-4e32-b389-966c2a6b2a77",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && (new moment(myValue)).isAfter(new moment(encDate), 'day')",
+                  "message": "Diagnosis date cannot be after the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a893436e-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete date of diagnosis."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('52ff51ce-3a95-4e32-b389-966c2a6b2a77')) ? undefined : HD.getObject('prevEnc').getValue('52ff51ce-3a95-4e32-b389-966c2a6b2a77')",
+              "historicalPrepopulate": "true"
+
+            },
+            {
+              "label": "Hypertension:",
+              "type": "obs",
+              "id": "htnType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e614eb89-bbb6-4b7e-b9cd-dcecf83983ef",
+                "answers": [
+                  {
+                    "concept": "3f9c143a-07eb-45d3-8b32-229179f55b82",
+                    "label": "New HTN patient"
+                  },
+                  {
+                    "concept": "ffdcb89d-4794-43b1-8c78-1d99612f83e1",
+                    "label": "Known HTN patient"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a8986880-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete hypertension."
+                }
+              ]
+            },
+            {
+              "label": "Type of hypertension:",
+              "type": "obs",
+              "id": "typeOfHypertension",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "73b71861-b4de-44a3-a9e8-a5bf71a2696c",
+                "answers": [
+                  {
+                    "concept": "a8986880-1350-11df-a1f1-0026b9348838",
+                    "label": "Hypertension"
+                  },
+                  {
+                    "concept": "2AF816F9-F26C-4CD4-8B92-C9A05060F822",
+                    "label": "Pre eclampsia"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a8986880-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete type of hypertension."
+                }
+              ]
+            },
+            {
+              "label": "Hypertension stage:",
+              "type": "obs",
+              "id": "htnStage",
+              "questionOptions": {
+                "concept": "3604da2d-9e2f-4644-9af1-7d7936e26374",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "07872e34-30f6-4a12-b2e4-b86e4e8246bd",
+                    "label": "Stage 1"
+                  },
+                  {
+                    "concept": "0c1aec06-6259-48c9-ba84-a227ca1900d8",
+                    "label": "Stage 2"
+                  },
+                  {
+                    "concept": "c59f2776-0244-4df0-982e-6f6e94362582",
+                    "label": "Stage 3"
+                  },
+                  {
+                    "concept": "6dcbadea-ef99-4712-af1f-ceb7982e24da",
+                    "label": "Stage 4"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a8986880-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete hypertension stage."
+                }
+              ]
+            },
+            {
+              "label": "Date of diagnosis:",
+              "type": "obs",
+              "id": "dxYearhtn",
+              "questionOptions": {
+                "concept": "9ff2aae1-c03e-405e-bd11-39e06228a1a7",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && (new moment(myValue)).isAfter(new moment(encDate), 'day')",
+                  "message": "Diagnosis date cannot be after the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && (diseaseType === 'a8986880-1350-11df-a1f1-0026b9348838' || diseaseType === '0ac4af8a-1b8e-4404-b445-c0471d6f7576') && isEmpty(myValue)",
+                  "message": "Please complete date of diagnosis."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a8986880-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              },
+              "required": false,
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('9ff2aae1-c03e-405e-bd11-39e06228a1a7')) ? undefined : HD.getObject('prevEnc').getValue('9ff2aae1-c03e-405e-bd11-39e06228a1a7')",
+              "historicalPrepopulate": "true"
+            },
+            {
+              "label": "HIV status:",
+              "type": "obs",
+              "required": true,
+              "id": "hivStatus",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9e4d6436-4040-46a3-a0ae-6dbc0acfe593",
+                "answers": [
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "HIV negative"
+                  },
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "HIV positive"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  }
+                ]
+              }
+            },
+           
+            {
+              "label": "TB screening:",
+              "required": false,
+              "questionOptions": {
+                "concept": "a8afcafc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length > 0 && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8afc8b8-1350-11df-a1f1-0026b9348838",
+                    "label": "Cough of any duration",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "d7adae14-c386-49cc-8f7c-765d8ceec566",
+                    "label": "Persistent fever (Temperature > 37.5\u00b0C)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e1862fef-68ed-4df4-90dd-a00152f719aa",
+                    "label": "Drenching night sweats",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89807f0-1350-11df-a1f1-0026b9348838",
+                    "label": "Unexplained weight loss",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a892e4b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Chest pain",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "9e7baa95-f4a4-45f1-b5d9-8cccfb2bd5f6",
+                    "label": "Difficulty in breathing",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8ad042a-1350-11df-a1f1-0026b9348838",
+                    "label": "Fatigue (lethargy)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "3f57aafc-7162-41da-a51b-6a804cb6f5e8",
+                    "label": "History of contact with a person with TB or chronic cough",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89cd730-1350-11df-a1f1-0026b9348838",
+                    "label": "Body mass index (BMI) <18.5",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue) && myValue.length > 1",
+                  "message": "None/normal cannot be selected together with other findings."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue)",
+                  "message": "Select TB screening symptoms or None."
+                }
+              ],
+              "id": "tbSymptoms"
+            },
+            {
+              "label": "Status after screening:",
+              "id": "tbstatus",
+              "required": false,
+              "questionOptions": {
+                "concept": "02ad9357-b996-4530-b1a4-aff91a105383",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "Not presumed TB"
+                  },
+                  {
+                    "concept": "260e6d24-1634-4467-a070-e8359f6827f7",
+                    "label": "Presumed TB"
+                  }
+                ],
+                "rendering": "select",
+                "calculate": {
+                  "calculateExpression": "isEmpty(tbSymptoms) ? null : (tbSymptoms.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms) ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : '260e6d24-1634-4467-a070-e8359f6827f7')"
+                }
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(tbSymptoms) && isEmpty(myValue)",
+                  "message": "TB screening outcome is required when symptoms or None are selected."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(tbSymptoms)"
+              },
+              "readonly": true
+            },
+            {
+              "label": "Referred to TB clinic:",
+              "type": "obs",
+              "required": false,
+              "id": "referTbScreening",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a11755b3-3e5b-4429-a6dc-e3dbeff78a9e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(tbSymptoms) || arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms)"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(tbSymptoms) || arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms)) && isEmpty(myValue)",
+                  "message": "Indicate whether the patient was referred to the TB clinic."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Current Lifestyle",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Tobacco use:",
+              "id": "cigconsumption",
+              "questionOptions": {
+                "concept": "a8a188e8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a89ec3f6-1350-11df-a1f1-0026b9348838",
+                    "label": "Stopped"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Alcohol use:",
+              "id": "alcconsuption",
+              "questionOptions": {
+                "concept": "a89ec7ac-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Physical activity (At least 30 minutes 5 days a week):",
+              "type": "obs",
+              "id": "physicalAct",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f34f27f5-37e3-4f14-8fc5-a3b14dc9dbca",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Diet:(Consumption of fruits/vegetables 3-5 servings per day)",
+              "type": "obs",
+              "id": "dietCons",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f2dffea7-8750-4332-8162-686fc5cbd066",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Pregnancy Status",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Is the patient pregnant?",
+              "id": "pregnant",
+              "questionOptions": {
+                "concept": "6b4f1d00-0a27-41dd-a299-fb7dc730819c",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "sex === 'F' && !isEmpty(lmpDate1) && !isEmpty(encDate) && isEmpty(myValue) && moment(encDate).diff(moment(lmpDate1), 'days') >= 35",
+                  "message": "Last LMP is greater than 35 days. Please indicate patient's pregnancy status."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'"
+              }
+            },
+            {
+              "label": "LMP:",
+              "id": "lmpDate1",
+              "questionOptions": {
+                "concept": "a89ff758-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && (new moment(myValue)).isAfter(new moment(encDate), 'day')",
+                  "message": "LMP cannot be after the encounter date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Complications",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Existing complications?",
+              "required": "true",
+              "type": "obs",
+              "id": "existpecifyComplications",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8b010e8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length > 0 && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "acb3f446-541a-4d53-a1f6-dcafb2cc84b1",
+                    "label": "Visual impairment",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89cf602-1350-11df-a1f1-0026b9348838",
+                    "label": "Heart failure",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8a058ce-1350-11df-a1f1-0026b9348838",
+                    "label": "Kidney failure(CKD)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a897fe86-1350-11df-a1f1-0026b9348838",
+                    "label": "Peripheral neuropathy",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e5c8ed8b-a8e5-4eb6-849a-48fb2dd7b82d",
+                    "label": "Ischemic heart disease",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "aae6bb13-789b-4781-b719-0fe2d9132e6c",
+                    "label": "Gastropathy",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a890b2ac-1350-11df-a1f1-0026b9348838",
+                    "label": "Cataracts",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a890eb28-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental complications",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obesity",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "fa077a35-635e-464e-9caf-9187911d1570",
+                    "label": "Diabetic foot ulcer",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "48365a67-f0f9-4d31-9c6e-73d62c152776",
+                    "label": "Erectile dysfunction",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8a02b2e-1350-11df-a1f1-0026b9348838",
+                    "label": "Stroke",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e7516737-706a-4a32-8727-c5add875925f",
+                    "label": "Peripheral vascular disease",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue) && myValue.length > 1",
+                  "message": "None/normal cannot be selected together with other findings."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient Examination",
+      "sections": [
+        {
+          "label": "Examinations",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "General examination findings:",
+              "required": "true",
+              "id": "genExamFindings",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a899eb24-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length > 0 && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8965298-1350-11df-a1f1-0026b9348838",
+                    "label": "Cyanosis",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Jaundice",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89540f6-1350-11df-a1f1-0026b9348838",
+                    "label": "Oedema",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8a6f9a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Pallor",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue) && myValue.length > 1",
+                  "message": "None/normal cannot be selected together with other findings."
+                }
+              ]
+            },
+            {
+              "label": " Oral exam:",
+              "type": "obs",
+              "id": "examOral",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "aaa9328f-a20d-4a72-9e52-fd7a42437e72",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "1dbb0b77-81e9-4c56-bdf5-c597222dac84",
+                    "label": "Gum disease"
+                  },
+                  {
+                    "concept": "8bcec322-7112-4f93-adc4-7b78c258dfa2",
+                    "label": "Oral lesions"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Cardiovascular:",
+              "type": "obs",
+              "id": "cardioVascular",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a899ef84-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "1c42bafb-82fd-4e44-b897-35632b21705f",
+                    "label": "Pulses"
+                  },
+                  {
+                    "concept": "a7fbcd5d-4c07-4099-81aa-cb7b64282b49",
+                    "label": "JVP"
+                  },
+                  {
+                    "concept": "a8a6f9a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Pallor"
+                  },
+                  {
+                    "concept": "aa98d011-fc89-4681-87ef-4f4fae415578",
+                    "label": "Heart sounds"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Respiratory:",
+              "type": "obs",
+              "id": "resPiratory",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8b0f31e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a8a6f71a-1350-11df-a1f1-0026b9348838",
+                    "label": "RR"
+                  },
+                  {
+                    "concept": "a89c36a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Air entry"
+                  },
+                  {
+                    "concept": "a899e96c-1350-11df-a1f1-0026b9348838",
+                    "label": "Abnormal sounds"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Abdominal exam:",
+              "type": "obs",
+              "id": "abdominalPelvic",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a899f04c-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a8a66ca0-1350-11df-a1f1-0026b9348838",
+                    "label": "Organomegaly"
+                  },
+                  {
+                    "concept": "a896464a-1350-11df-a1f1-0026b9348838",
+                    "label": "Ascites"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Neurological examination:",
+              "type": "obs",
+              "id": "neurologicalExam",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a899f380-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a89b21a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Motor"
+                  },
+                  {
+                    "concept": "b87a6d2b-b18a-4d92-b13b-5440ed588b48",
+                    "label": "Sensory"
+                  },
+                  {
+                    "concept": "c865c7bb-f592-4421-8bc0-d232c2a9d08a",
+                    "label": "Autonomic"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Foot risk assessment:",
+              "required": false,
+              "type": "obs",
+              "id": "footDiabeticRisk",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "95eac840-0e18-45f3-8650-08a8356bb45a",
+                "answers": [
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High risk"
+                  },
+                  {
+                    "concept": "d9a3eac7-7f3f-4a00-b7ed-76400bae1cdb",
+                    "label": "Low risk"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && isEmpty(myValue)",
+                  "message": "Please complete foot risk assessment."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              }
+            },
+            {
+              "label": "High risk assessment:",
+              "required": false,
+              "type": "obs",
+              "id": "highfootRiskAccess",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "9f4cdde7-914f-48aa-ab5b-1fd3e3c5fd57",
+                "answers": [
+                  {
+                    "concept": "a89565ea-1350-11df-a1f1-0026b9348838",
+                    "label": "Loss of protective sensation"
+                  },
+                  {
+                    "concept": "372ea42b-f29d-42a9-9e72-149c67a37611",
+                    "label": "Absent pedal pulses"
+                  },
+                  {
+                    "concept": "9ec04648-0890-4d3c-a6a0-c73bb43c108f",
+                    "label": "Foot deformity"
+                  },
+                  {
+                    "concept": "98ebabfb-94fb-499c-b1ed-56420715eb53",
+                    "label": "History of foot ulcer"
+                  },
+                  {
+                    "concept": "cb5ac42a-e97a-4590-a6b8-21ec33559b62",
+                    "label": "Prior amputation"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576') || isEmpty(footDiabeticRisk) || footDiabeticRisk != '4fae298d-c3c2-4483-ad31-bea9b637ae2b') && isEmpty(myValue)",
+                  "message": "Please complete high risk assessment."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576') || isEmpty(footDiabeticRisk) || footDiabeticRisk != '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+              }
+            },
+            {
+              "label": "Low risk assessment:",
+              "required": false,
+              "type": "obs",
+              "id": "lowfootRiskAccess",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "b0a2bbb8-44e0-4a7e-9a6e-307b3d1cc01f",
+                "answers": [
+                  {
+                    "concept": "0bd7968a-7ca3-4ce5-843f-df850c9d763d",
+                    "label": "Intact protective sensation"
+                  },
+                  {
+                    "concept": "9c3bce3b-8d81-4c73-abd0-0aba53086570",
+                    "label": "Pedal Pulses Present"
+                  },
+                  {
+                    "concept": "b34b3d76-cb9b-4057-9cf7-ec055997ec14",
+                    "label": "No deformity"
+                  },
+                  {
+                    "concept": "be87ae99-9e94-4946-bee3-390a40bd8b23",
+                    "label": "No prior foot ulcer"
+                  },
+                  {
+                    "concept": "06856aae-2008-49c5-ba89-2cd89e4c5716",
+                    "label": "No amputation"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576') || isEmpty(footDiabeticRisk) || footDiabeticRisk != 'd9a3eac7-7f3f-4a00-b7ed-76400bae1cdb') && isEmpty(myValue)",
+                  "message": "Please complete low risk assessment."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576') || isEmpty(footDiabeticRisk) || footDiabeticRisk != 'd9a3eac7-7f3f-4a00-b7ed-76400bae1cdb'"
+              }
+            },
+            {
+              "label": "Diabetic foot?",
+              "required": false,
+              "type": "obs",
+              "id": "footDiabeticExisting",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a2b6018d-c8a1-4d1d-ada2-80c1466dc2f5",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && isEmpty(myValue)",
+                  "message": "Please complete diabetic foot."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')"
+              }
+            },
+            {
+              "id": "additionalExamFindings",
+              "label": "Examination comments:",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "concept": "0be0fcdf-41ac-4474-bbd3-ad19a441cb19",
+                "rendering": "textarea"
+              },
+              "questionInfo": "Describe abnormal oral, cardiovascular, respiratory, abdominal and neurological findings by system; specify other general findings, foot ulcers/deformities and the type of diabetic foot when present.",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "footDiabeticExisting === 'a899b35c-1350-11df-a1f1-0026b9348838' && !(isEmpty(diseaseType) || (diseaseType !== 'a893436e-1350-11df-a1f1-0026b9348838' && diseaseType !== '0ac4af8a-1b8e-4404-b445-c0471d6f7576')) && isEmpty(myValue)",
+                  "message": "Describe the diabetic foot findings."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(genExamFindings) && arrayContainsAny(['a8aaf3e2-1350-11df-a1f1-0026b9348838'], genExamFindings) && isEmpty(myValue)",
+                  "message": "Specify the other general examination findings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "New Complications",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "New onset complications:",
+              "required": "true",
+              "type": "obs",
+              "id": "newComplications",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8ae835e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length > 0 && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "acb3f446-541a-4d53-a1f6-dcafb2cc84b1",
+                    "label": "Visual impairment",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89cf602-1350-11df-a1f1-0026b9348838",
+                    "label": "Heart failure",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8a058ce-1350-11df-a1f1-0026b9348838",
+                    "label": "Kidney failure(CKD)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a897fe86-1350-11df-a1f1-0026b9348838",
+                    "label": "Peripheral neuropathy",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e5c8ed8b-a8e5-4eb6-849a-48fb2dd7b82d",
+                    "label": "Ischemic heart disease",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "aae6bb13-789b-4781-b719-0fe2d9132e6c",
+                    "label": "Gastropathy",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a890b2ac-1350-11df-a1f1-0026b9348838",
+                    "label": "Cataracts",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a890eb28-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental complications",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obesity",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "fa077a35-635e-464e-9caf-9187911d1570",
+                    "label": "Diabetic foot ulcer",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "48365a67-f0f9-4d31-9c6e-73d62c152776",
+                    "label": "Erectile dysfunction",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8a02b2e-1350-11df-a1f1-0026b9348838",
+                    "label": "Stroke",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e7516737-706a-4a32-8727-c5add875925f",
+                    "label": "Peripheral vascular disease",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue) && myValue.length > 1",
+                  "message": "None/normal cannot be selected together with other findings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Investigations",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Lab Order",
+              "id": "labsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Lab order",
+                "workspaceName": "add-lab-order"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient Management",
+      "sections": [
+        {
+          "label": "Diagnosis",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Diagnosis categorization:",
+              "required": false,
+              "type": "obs",
+              "id": "dxCategory",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "7d44ddef-9173-429b-ab1b-13cb675288c8",
+                "answers": [
+                  {
+                    "concept": "a8a48066-1350-11df-a1f1-0026b9348838",
+                    "label": "New case"
+                  },
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Known case"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(finalDiagnosisId)"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(isEmpty(finalDiagnosisId)) && isEmpty(myValue)",
+                  "message": "Please complete diagnosis categorization."
+                }
+              ]
+            },
+            {
+              "label": "Secondary diagnosis:",
+              "id": "secondaryDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "rank": 3,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Treatment/Management",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Lifestyle advice:",
+              "required": "true",
+              "type": "obs",
+              "id": "lifeAdvice",
+              "questionOptions": {
+                "concept": "a8b0ec2a-1350-11df-a1f1-0026b9348838",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "d7f24e71-36ce-4766-9348-239a7838ed52",
+                    "label": "Physical activities"
+                  },
+                  {
+                    "concept": "a89e2df6-1350-11df-a1f1-0026b9348838",
+                    "label": "Support group"
+                  },
+                  {
+                    "concept": "a8a8afd8-1350-11df-a1f1-0026b9348838",
+                    "label": "Nutrition"
+                  },
+                  {
+                    "concept": "a8a8b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "Mental wellbeing"
+                  },
+                  {
+                    "concept": "a89c30f0-1350-11df-a1f1-0026b9348838",
+                    "label": "Alcohol"
+                  },
+                  {
+                    "concept": "8d5ca135-1b7f-4853-99b2-9146d00b2171",
+                    "label": "Alcohol cessation"
+                  },
+                  {
+                    "concept": "b54aef95-1eaa-463b-8d8f-d99308c8b975",
+                    "label": "Tobacco cessation"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other substances"
+                  },
+                  {
+                    "concept": "fca74b3e-5eeb-43f7-b50a-6fbaff934ef3",
+                    "label": "Herbal use or alternative therapies advise remarks"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Nutrition assessment done:",
+              "type": "obs",
+              "id": "nutAssesment",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "d257e641-d9ad-49b9-9c8d-c9495b16ae81",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Nutrition assessment, meal planning and monitoring notes:",
+              "type": "obs",
+              "id": "nutritionNotes",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "e194e1cc-3975-4bb2-85e1-c71597ebcd64"
+              },
+              "hide": {
+                "hideWhenExpression": "nutAssesment !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "questionInfo": "Record anthropometric, biochemical and diet-history assessment; whether meal planning, calorie calculation and nutrient distribution were done; their comments; monitoring/evaluation and other nutrition remarks.",
+              "required": false,
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!(nutAssesment !== 'a899b35c-1350-11df-a1f1-0026b9348838') && isEmpty(myValue)",
+                  "message": "Please complete nutrition assessment, meal planning and monitoring notes."
+                }
+              ]
+            },
+            {
+              "label": "Prescribe drug:",
+              "required": false,
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe Drug",
+                "workspaceName": "add-drug-order"
+              }
+            },
+            {
+              "label": "Next review date:",
+              "required": false,
+              "id": "appointmentWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add appointments",
+                "workspaceName": "appointments-form-workspace"
+              }
+            },
+            {
+              "label": "Return to clinic date:",
+              "type": "obs",
+              "required": "true",
+              "id": "rtc",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date",
+                "weeksList": [
+                  2,
+                  4,
+                  6,
+                  10,
+                  14,
+                  20,
+                  24,
+                  30,
+                  34,
+                  40,
+                  44,
+                  50,
+                  54,
+                  60
+                ]
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "true"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(encDate) && !isEmpty(myValue) && ((new moment(encDate)).isAfter((new moment(myValue)), 'day') || (new moment(encDate)).isSame((new moment(myValue)), 'day'))",
+                  "message": "Return to clinic date should be greater than the encounter date."
+                }
+              ]
+            },
+            {
+              "id": "continuationNotes",
+              "label": "Management remarks and continuation notes:",
+              "type": "obs",
+              "required": false,
+              "questionOptions": {
+                "concept": "a89ffbf4-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "questionInfo": "Record dated continuation notes; enrollment date if different from the first visit; lifestyle/tobacco/herbal/alternative-therapy advice remarks; other existing/new complications; facility MFL code/level if needed. Identify each item explicitly.",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(arrayContainsAny(['a8aaf3e2-1350-11df-a1f1-0026b9348838'], existpecifyComplications) || arrayContainsAny(['a8aaf3e2-1350-11df-a1f1-0026b9348838'], newComplications)) && isEmpty(myValue)",
+                  "message": "Specify other complications in the management/continuation notes."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

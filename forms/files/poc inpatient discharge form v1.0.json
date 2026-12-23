@@ -1,0 +1,542 @@
+{
+  "name": "POC Inpatient Discharge Form v1.0",
+  "uuid": "xxxx",
+  "version": "1.0",
+  "description": "Form for inpatient discharge",
+  "published": true,
+  "retired": false,
+  "encounterType": "7649d97d-ac9f-444d-877c-7468ef286e7e",
+  "encounter": "GENERALDISCHARGE",
+  "processor": "EncounterFormProcessor",
+  "pages": [
+    {
+      "label": "Encounter Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "default": "",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider:",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Discharge Summary",
+      "sections": [
+        {
+          "label": "Discharge Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date of admission:",
+              "required": "true",
+              "id": "dateAdmission",
+              "questionOptions": {
+                "concept": "a8a01652-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(dischargeDate) && dayjs(myValue).isAfter(dayjs(dischargeDate), 'day')",
+                  "message": "Admission date must be on or before the discharge date."
+                }
+              ]
+            },
+            {
+              "label": "Date of discharge:",
+              "required": "true",
+              "type": "obs",
+              "id": "dischargeDate",
+              "questionOptions": {
+                "concept": "a8a01710-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && dayjs(encDate).isAfter(dayjs(myValue), 'day')",
+                  "message": "Discharge date should not be before the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(dateAdmission) && dayjs(myValue).isBefore(dayjs(dateAdmission), 'day')",
+                  "message": "Discharge date must be on or after the admission date."
+                }
+              ]
+            },
+            {
+              "id": "admitToWard",
+              "label": "Ward:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9edcf4d8-e30e-467d-99c2-b0ae4065ecab",
+                "answers": [
+                  {
+                    "concept": "a0bc3144-651d-4723-992e-4557ad34f78c",
+                    "label": "Medical"
+                  },
+                  {
+                    "concept": "3650d1b1-9d9e-442e-812a-81c200595a7d",
+                    "label": "Maternity"
+                  },
+                  {
+                    "concept": "2066e785-dcd6-4342-ac8a-1b235d82b185",
+                    "label": "Surgical"
+                  },
+                  {
+                    "concept": "a8b0f634-1350-11df-a1f1-0026b9348838",
+                    "label": "OBST/ GYN"
+                  },
+                  {
+                    "concept": "7e799394-d5aa-406c-a58f-6814da7190c8",
+                    "label": "Eye"
+                  },
+                  {
+                    "concept": "c00d6b35-ed72-4540-9079-9f5ba94e4948",
+                    "label": "Nursery / Newborn"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic"
+                  },
+                  {
+                    "concept": "3b48afa0-88df-4e18-ae13-60de2035a2a9",
+                    "label": "Isolation"
+                  },
+                  {
+                    "concept": "16b42547-6bc6-4ee5-ba2f-d3212c9074d2",
+                    "label": "Amenity"
+                  },
+                  {
+                    "concept": "db35d3e3-1a81-44c8-b144-53b06c059a4e",
+                    "label": "ICU"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Length of stay:",
+              "required": "true",
+              "type": "obs",
+              "id": "lengthOfStay",
+              "questionOptions": {
+                "concept": "0d1435f6-ddbd-49b0-a95a-4edf334a75e3",
+                "rendering": "number"
+                
+              }
+            },
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "FinAlDiagnosis",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Secondary diagnosis:",
+              "id": "secondaryDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "rank": 3,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Complications:",
+              "required": "true",
+              "type": "obs",
+              "id": "complications",
+              "questionOptions": {
+                "concept": "af601b06-f7ee-4b15-8fc8-d95a15bde6df",
+                "rendering": "textarea",
+                "rows": "5"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Clinical summary",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Clinical history and presentation:",
+              "required": "true",
+              "type": "obs",
+              "id": "clinicalNotes",
+              "questionOptions": {
+                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "textarea",
+                "rows": "10"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Examination Findings",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Examination findings:",
+              "required": "true",
+              "type": "obs",
+              "id": "examinationFindings",
+              "questionOptions": {
+                "concept": "ff10f84d-39ad-40ca-8819-e24a84c45488",
+                "rendering": "textarea",
+                "rows": "10"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Investigations",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Investigation results received:",
+              "required": "true",
+              "type": "obs",
+              "id": "investigationResultsReceived",
+              "historicalExpression": "visit.encounters && visit.encounters.length ? api.getPreviousEncounter(patient.id, '4e346fd8-d326-4399-aa4f-a0c0b489f029').then(addendum => addendum && visit.encounters.some(encounter => encounter.uuid === addendum.uuid) ? addendum.obs.find(obs => !obs.voided && obs.concept.uuid === '7b64016c-ae2d-4ec1-bdc1-e920b0e94b9d') : null) : null",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "7b64016c-ae2d-4ec1-bdc1-e920b0e94b9d"
+              },
+              "validators": []
+            }
+          ]
+        },
+
+        {
+          "label": "Patient Management and Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Course of management during hospitalization:",
+              "type": "obs",
+              "id": "courseOfManagement",
+              "questionOptions": {
+                "concept": "7c4ca0f6-cc80-4e28-8e60-6e0fda1e5545",
+                "rendering": "textarea",
+                "rows": 10
+              }
+            },
+           
+            {
+              "label": "Clinical condition at discharge:",
+              "type": "obs",
+              "id": "conditionAtDischarge",
+              "questionOptions": {
+                "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea",
+                "rows": 5
+              }
+            },
+            {
+              "label": "Discharge outcome:",
+              "type": "obs",
+              "required": true,
+              "id": "dischargeStatus",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "678bff8f-694d-42cc-9f70-b10e15daca9f",
+                "answers": [
+                  {
+                    "concept": "cc5128d7-826d-4489-86e3-a3a81b69ec36",
+                    "label": "Recovered"
+                  },
+                  {
+                    "concept": "f3dd78da-98db-4346-8c25-e7051806a38f",
+                    "label": "Absconded"
+                  },
+                  {
+                    "concept": "d583db12-e5f3-49de-b7e6-7eda0d58b831",
+                    "label": "Left against medical advice"
+                  },
+                  {
+                    "concept": "79928a07-ab17-45c2-93ba-f3c106b257b6",
+                    "label": "Referrals out of the facility"
+                  },
+                  {
+                    "concept": "9e5ddce7-ba78-47ef-a72f-007f5aa819b2",
+                    "label": "Referred to specialist"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Deceased"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Transfer to mortuary/Funeral home:",
+              "type": "obs",
+              "required": true,
+              "id": "transferToMortuary",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "7fa691cb-f153-477a-92dc-707d768aa405",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "d28e360f-085d-48ae-aa28-aff612cbaa90",
+                    "label": "Released to another funeral home"
+                  },
+                  {
+                    "concept": "59312903-dde9-4f7a-b6cf-7b41863b7e81",
+                    "label": "Facility funeral home"
+                  },
+                  {
+                    "concept": "3d920c84-8cca-4d46-a6c5-b2af7737ce60",
+                    "label": "Body released to the family"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !== 'a89335d6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Referred to?",
+              "type": "obs",
+              "id": "referredTo",
+              "questionOptions": {
+                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": "Community Unit"
+                  },
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Another Health Facility"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !== '79928a07-ab17-45c2-93ba-f3c106b257b6'"
+              }
+            },
+            {
+              "label": "Name of facility:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "OtherFacility",
+              "hide": {
+                "hideWhenExpression": "isEmpty(referredTo) || referredTo !== 'ab396b67-273c-4c97-9f90-f858d79b13b1'"
+              }
+            },
+            {
+              "label": "Follow up with (Doctor/Specialist):",
+              "type": "obs",
+              "required": false,
+              "id": "followUpWith",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89d1ed4-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "32619189-1bd9-45fc-ba1c-62ce53ebd367",
+                    "label": "Gynaecologist/Obstetric"
+                  },
+                  {
+                    "concept": "ed614306-3a96-4924-be5e-3bd05002408e",
+                    "label": "Pediatrician"
+                  },
+                  {
+                    "concept": "33ad52f9-9088-47d1-9469-4762ace5b780",
+                    "label": "Surgeon"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapist"
+                  },
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncologist"
+                  },
+                  {
+                    "concept": "385aa16d-3af8-4fc8-b490-f861bc1da684",
+                    "label": "Nutritionist"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !== '9e5ddce7-ba78-47ef-a72f-007f5aa819b2'"
+              }
+            }
+            
+            
+          ]
+        },
+         {
+          "label": "Discharge Medications and Follow-up",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Discharge medications:",
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe drugs",
+                "workspaceName": "add-drug-order"
+              },
+              "hide": {
+                "hideWhenExpression": "dischargeStatus === 'a89335d6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Discharge instructions and patient education:",
+              "type": "obs",
+              "required": false,
+              "id": "dischargeInstructions",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "e0829546-d5ae-4d79-814a-06a2d38eaf12",
+                "rows": "5"
+              },
+              "validators": []
+            },
+            {
+              "label": "Purpose of follow-up:",
+              "type": "obs",
+              "required": false,
+              "id": "followUpPlan",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rows": "5"
+              },
+              "validators": []
+            },
+            
+            {
+              "label": "Follow up appointment:",
+              "required": false,
+              "id": "appointmentWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add appointments",
+                "workspaceName": "appointments-form-workspace"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dischargeStatus) || dischargeStatus !=='cc5128d7-826d-4489-86e3-a3a81b69ec36' && dischargeStatus !=='9e5ddce7-ba78-47ef-a72f-007f5aa819b2'"
+              }
+            },
+
+            {
+              "label": "Return to clinic date:",
+              "type": "obs",
+              "id": "rtc",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "true"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !dayjs(myValue).isAfter(dayjs(isEmpty(dischargeDate) ? encDate : dischargeDate), 'day')",
+                  "message": "Return to clinic date must be after the discharge date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "dischargeStatus === 'a89335d6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Doctor:",
+              "id": "doctor",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a8c96e-1350-11df-a1f1-0026b9348838",
+                "rendering": "remote-select",
+                "datasource": {
+                  "name": "endpoint",
+                  "config": {
+                    "endpointUrl": "/openmrs/etl/providers/licensed",
+                    "labelKey": "display",
+                    "valueKey": "provider_national_id"
+                  }
+                }
+              }
+            }
+          ]
+        }
+       
+      ]
+    }
+  ]
+}

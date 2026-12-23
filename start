@@ -1,0 +1,190 @@
+#!/bin/bash
+# Start the AMPATH demonstration on this computer.
+#
+#   ./start          fetch the pinned foundation, build the site, start everything, load the
+#                    made-up data, wait until it answers, print the address and the logins
+#   ./start status   what is running, from which commit, and whether that commit has had its
+#                    fresh second run
+#
+# Everything runs inside Docker. On the computer itself this script runs only `docker` and
+# `git`, plus `sleep` and `rm`. It is written for the old bash that macOS ships (3.2).
+#
+# O4_AMPATH_BUILD_OPTIONS: extra options for `docker build`, for a network that needs them.
+# O4_AMPATH_WAIT_SECONDS: how long to wait for everything to be ready (default 1500).
+# O4_AMPATH_PORT: the port the site answers on (default 8050).
+set -u
+case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
+
+compose="docker compose -f test-backend/docker-compose.yml"
+project=o4-ampath
+port="${O4_AMPATH_PORT:-8050}"
+url="http://localhost:${port}/openmrs/spa"
+
+stop() { # message lines; always the last thing printed
+  echo >&2
+  for line in "$@"; do echo "$line" >&2; done
+  exit 1
+}
+
+need_tools() {
+  command -v docker >/dev/null 2>&1 ||
+    stop "Docker is not installed (no \`docker\` command was found). Install Docker Desktop, start it, then run ./start again."
+  docker info >/dev/null 2>&1 ||
+    stop "Docker is not running. Start Docker Desktop, wait until it says it is running, then run ./start again."
+  docker compose version >/dev/null 2>&1 ||
+    stop "This Docker has no \`docker compose\` command. Update Docker Desktop, then run ./start again."
+  command -v git >/dev/null 2>&1 ||
+    stop "git is not installed (no \`git\` command was found). Install git, then run ./start again."
+  git rev-parse HEAD >/dev/null 2>&1 ||
+    stop "This folder is not a git copy of the repository. Clone it, then run ./start from inside it."
+}
+
+port_answers() { (exec 3<>"/dev/tcp/127.0.0.1/$1") 2>/dev/null; }
+port_is_ours() {
+  [ -n "$(docker ps -q --filter "label=com.docker.compose.project=${project}" --filter "publish=$1" 2>/dev/null)" ]
+}
+need_port() {
+  if port_answers "$port" && ! port_is_ours "$port"; then
+    stop "Port ${port} is already in use on this computer, and the site needs it. Stop whatever is using it, then run ./start again. Nothing was started."
+  fi
+}
+
+# The pinned copy of the foundation. Until the forms engine has moved here it is a private
+# repository, so this step needs a GitHub sign-in that may read it.
+need_foundation() {
+  local want
+  want="$(git ls-tree HEAD foundation | awk '{print $3}')"
+  if [ "$(git -C foundation rev-parse HEAD 2>/dev/null)" != "$want" ] || [ ! -f foundation/package.json ]; then
+    echo "Fetching the pinned copy of the foundation..."
+    git submodule update --init foundation ||
+      stop "The pinned copy of the foundation could not be fetched. It is a private repository for now: git on this computer must be signed in to a GitHub account that may read it. Nothing was started."
+  fi
+  foundation="$(git -C foundation rev-parse HEAD)"
+}
+
+read_copy() {
+  local index
+  commit="$(git rev-parse HEAD)"
+  index="$(git rev-parse --git-dir)/o4-ampath-index.$$"
+  tree="$(
+    export GIT_INDEX_FILE="$index"
+    git read-tree HEAD && git add -A . >/dev/null 2>&1 && git write-tree
+  )"
+  rm -f "$index"
+  [ -n "$tree" ] || stop "Could not read the state of this copy of the repository with git."
+  if [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then uncommitted=no; else uncommitted=yes; fi
+}
+
+label_of() { docker inspect --format "{{ index .Config.Labels \"$2\" }}" "$1" 2>/dev/null; }
+
+build_site() {
+  if [ "$(label_of o4-ampath-site o4-ampath.fingerprint)" = "$tree" ] &&
+    [ "$(label_of o4-ampath-site o4-ampath.foundation)" = "$foundation" ] &&
+    docker image inspect o4-ampath-build >/dev/null 2>&1; then
+    echo "The site is already built from this copy. Nothing changed, so nothing is built."
+    return 0
+  fi
+  echo "Building the site inside Docker (the first time takes several minutes)..."
+  # shellcheck disable=SC2086 # the extra options are several words on purpose
+  docker build ${O4_AMPATH_BUILD_OPTIONS:-} -f site/Dockerfile --target build -t o4-ampath-build . &&
+    docker build ${O4_AMPATH_BUILD_OPTIONS:-} -f site/Dockerfile \
+      --build-arg "O4_AMPATH_COMMIT=$commit" --build-arg "O4_AMPATH_FOUNDATION=$foundation" \
+      --build-arg "O4_AMPATH_UNCOMMITTED=$uncommitted" --build-arg "O4_AMPATH_FINGERPRINT=$tree" \
+      -t o4-ampath-site . ||
+    stop "Building the site failed. The reason is in the lines above. If it is a failed download, check the internet connection and run ./start again. What was running before is still running."
+}
+
+need_images() {
+  local ref
+  for ref in $($compose config --images 2>/dev/null); do
+    case "$ref" in o4-ampath-*) continue ;; esac
+    docker image inspect "$ref" >/dev/null 2>&1 && continue
+    echo "Downloading ${ref%%@*} (the test server is about 3 GB in all)..."
+    docker pull "$ref" ||
+      stop "The download of ${ref%%@*} failed. Check the internet connection, then run ./start again. Nothing was started."
+  done
+}
+
+inside_site() { # path: fetch it from inside the site's container, as the test administrator
+  $compose exec -T site wget -q -T 15 -O - --header "Authorization: Basic YWRtaW46QWRtaW4xMjM=" "http://127.0.0.1$1" 2>/dev/null
+}
+
+wait_for() { # what: backend | site
+  local limit="${O4_AMPATH_WAIT_SECONDS:-1500}" began=$SECONDS failed
+  while :; do
+    case "$1" in
+      backend) case "$(inside_site /openmrs/ws/rest/v1/session)" in *'"authenticated":true'*) return 0 ;; esac ;;
+      *) inside_site /openmrs/spa/ >/dev/null && port_answers "$port" && return 0 ;;
+    esac
+    failed="$($compose ps --all --status exited --status dead --format '{{.Service}}' 2>/dev/null)"
+    [ -n "$failed" ] &&
+      stop "A part stopped by itself while starting: ${failed}. See why with: $compose logs --tail 100"
+    [ $((SECONDS - began)) -ge "$limit" ] &&
+      stop "The server did not answer in time (${limit} seconds; still waiting for the $1). See what it is doing with: $compose logs --tail 100"
+    sleep 5
+  done
+}
+
+second_run() { # prints whether the commit has had a fresh second run (checks/second-runs.txt)
+  local listed
+  for listed in $(awk '!/^#/ && NF {print $1}' checks/second-runs.txt 2>/dev/null); do
+    if git cat-file -e "${listed}^{commit}" 2>/dev/null &&
+      git diff --quiet "$listed" "$1" -- . ':!checks/second-runs.txt' 2>/dev/null; then
+      echo "This commit HAS had its fresh second run (recorded for ${listed})."
+      return 0
+    fi
+  done
+  echo "This commit has NOT had a fresh second run: only its own author has checked it."
+}
+
+up() {
+  need_tools
+  need_port
+  need_foundation
+  read_copy
+  need_images
+  build_site
+  O4_AMPATH_PORT="$port" $compose up -d --no-build backend db site ||
+    stop "Docker could not start everything. The reason is in the lines above."
+  echo "Waiting until the test server answers (about a minute; longer the first time)..."
+  wait_for backend
+  echo "Loading the made-up data (about a minute the first time)..."
+  $compose run --rm -T load ||
+    stop "Everything is running, but the made-up data could not be loaded. The reason is in the lines above. Run ./start again to try once more."
+  wait_for site
+  echo
+  echo "Ready. It took ${SECONDS} seconds."
+  echo "  The site:   ${url}"
+  echo "  Log in as:  nurse / Nurse123   or   admin / Admin123   (test passwords; made-up data)"
+  echo "  Clinic:     Mto Clinic (made up)"
+  echo "  Commit:     ${commit}$([ "$uncommitted" = yes ] && echo ' with uncommitted changes')"
+  echo "  $(second_run "$commit")"
+  echo "Demonstration. Made-up data. Not run by AMPATH. Not for patient care."
+}
+
+status() {
+  local running container
+  need_tools
+  running="$(docker ps --filter "label=com.docker.compose.project=${project}" \
+    --format '  {{ .Label "com.docker.compose.service" }}: {{ .Status }}')"
+  if [ -z "$running" ]; then
+    echo "Nothing is running. Start it with: ./start"
+    return 0
+  fi
+  echo "Running:"
+  echo "$running"
+  container="$($compose ps -q site 2>/dev/null)"
+  [ -z "$container" ] && { echo "The site is not running. Start it with: ./start"; return 0; }
+  echo
+  echo "The running site (${url}) was built from:"
+  echo "  Commit:     $(label_of "$container" o4-ampath.commit)"
+  echo "  Foundation: $(label_of "$container" o4-ampath.foundation)"
+  echo "  Uncommitted changes: $(label_of "$container" o4-ampath.uncommitted)"
+  echo "  $(second_run "$(label_of "$container" o4-ampath.commit)")"
+}
+
+case "${1:-}" in
+  "") up ;;
+  status) status ;;
+  *) echo "Usage: ./start   or   ./start status"; exit 64 ;;
+esac

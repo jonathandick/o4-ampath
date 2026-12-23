@@ -1,0 +1,8 @@
+#!/bin/bash
+# Stop the AMPATH demonstration. What you entered is kept. Start again with ./start
+set -u
+case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
+docker info >/dev/null 2>&1 || { echo "Docker is not running, so nothing of this is running."; exit 1; }
+docker compose -f test-backend/docker-compose.yml --profile tools down ||
+  { echo "Docker could not stop everything. The reason is in the lines above."; exit 1; }
+echo "Stopped. What you entered is kept. Start again with: ./start"

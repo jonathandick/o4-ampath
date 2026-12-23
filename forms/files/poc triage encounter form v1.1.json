@@ -1,0 +1,1410 @@
+{
+  "name": "POC OPD Triage Encounter Form v1.1",
+  "uuid": "",
+  "published": true,
+  "retired": false,
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "description": "OPD Triage information",
+  "version": "1.1",
+  "encounter": "OPDTRIAGE",
+  "processor": "EncounterFormProcessor",
+  "pages": [
+    {
+      "label": "Triage",
+      "sections": [
+        {
+          "label": "Visit Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "id": "encDate",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider"
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            }
+          ]
+        },
+        {
+          "label": "Complaints and History of complaints",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Presenting complaints",
+              "type": "obsGroup",
+              "id": "ComplaintLodgeByClient",
+              "questionOptions": {
+                "concept": "9014962e-3efe-46b0-a393-c8c8bddadaa7",
+                "rendering": "repeating"
+              },
+              "validators": [],
+              "questions": [
+                {
+                  "label": "Complaint:",
+                  "type": "obs",
+                  "id": "cOmplaIntField",
+                  "questionOptions": {
+                    "concept": "a8a6ddb6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a8932f00-1350-11df-a1f1-0026b9348838",
+                        "label": "Abdominal pain"
+                      },
+                      {
+                        "concept": "a0bda074-8e57-4ba7-ab9c-c008776f8d48",
+                        "label": "Abnormal Uterine Bleeding"
+                      },
+                      {
+                        "concept": "a8ad3a26-1350-11df-a1f1-0026b9348838",
+                        "label": "Acute focal neurology"
+                      },
+                      {
+                        "concept": "c89b50a6-f63f-4d42-8e9a-7231af702778",
+                        "label": "Aggression"
+                      },
+                      {
+                        "concept": "a5ff4096-7001-4f1d-8b80-e56f0b848527",
+                        "label": "Angioedema"
+                      },
+                      {
+                        "concept": "a89cec02-1350-11df-a1f1-0026b9348838",
+                        "label": "Anxiety"
+                      },
+                      {
+                        "concept": "5e3ca1ac-1019-46f7-a843-12725124ab34",
+                        "label": "Apnea"
+                      },
+                      {
+                        "concept": "a8953d90-1350-11df-a1f1-0026b9348838",
+                        "label": "Back pain"
+                      },
+                      {
+                        "concept": "a8981696-1350-11df-a1f1-0026b9348838",
+                        "label": "Bloody Urine"
+                      },
+                      {
+                        "concept": "bb1637fd-dd30-4938-a7a7-30dcef155f38",
+                        "label": "Blood in stool"
+                      },
+                      {
+                        "concept": "a892e3d8-1350-11df-a1f1-0026b9348838",
+                        "label": "Burn"
+                      },
+                      {
+                        "concept": "f092c609-b7bd-4d6c-a9b7-c6398eb690e3",
+                        "label": "Burn over 20%"
+                      },
+                      {
+                        "concept": "c7356bfe-e9a8-422b-9a6a-6e42490d308e",
+                        "label": "Breast Pain"
+                      },
+                      {
+                        "concept": "fa95702f-43d4-4aec-a7f6-9f7e23dace8d",
+                        "label": "Cachexia"
+                      },
+                      {
+                        "concept": "8a1c2308-a275-441e-90e7-6f1b10c5e4fe",
+                        "label": "Cardiac Arrest"
+                      },
+                      {
+                        "concept": "a8965298-1350-11df-a1f1-0026b9348838",
+                        "label": "Central Cyanosis"
+                      },
+                      {
+                        "concept": "a892e4b4-1350-11df-a1f1-0026b9348838",
+                        "label": "Chest Pain"
+                      },
+                      {
+                        "concept": "98449c37-014f-4915-a373-f70133ec1f14",
+                        "label": "Chemical Burn"
+                      },
+                      {
+                        "concept": "a898314e-1350-11df-a1f1-0026b9348838",
+                        "label": "Cold and Chills"
+                      },
+                      {
+                        "concept": "a8ad3b02-1350-11df-a1f1-0026b9348838",
+                        "label": "Confusion"
+                      },
+                      {
+                        "concept": "a890d73c-1350-11df-a1f1-0026b9348838",
+                        "label": "Cough"
+                      },
+                      {
+                        "concept": "a898be8e-1350-11df-a1f1-0026b9348838",
+                        "label": "Coughing blood(Hemoptysis)"
+                      },
+                      {
+                        "concept": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
+                        "label": "Convulsions"
+                      },
+                      {
+                        "concept": "894e909e-881c-4ac3-b669-4c77003831ad",
+                        "label": "Coma"
+                      },
+                      {
+                        "concept": "f558a123-c888-4e52-b40d-706916f456a9",
+                        "label": "Compound Fracture"
+                      },
+                      {
+                        "concept": "a5dc6336-b49f-4f56-9ccc-a7cda982faa7",
+                        "label": "Closed fracture"
+                      },
+                      {
+                        "concept": "057956d1-ded4-413d-8712-30c752c6d592",
+                        "label": "Colic"
+                      },
+                      {
+                        "concept": "a890d660-1350-11df-a1f1-0026b9348838",
+                        "label": "Coryza"
+                      },
+                      {
+                        "concept": "96dafdc7-720e-4eac-85d3-ae2a0f5c1d94",
+                        "label": "Crying Infant"
+                      },
+                      {
+                        "concept": "a58cfd5c-a237-46fd-b0fc-bb7f2192bb69",
+                        "label": "Delirium"
+                      },
+                      {
+                        "concept": "a8935fde-1350-11df-a1f1-0026b9348838",
+                        "label": "Depression"
+                      },
+                      {
+                        "concept": "a890861a-1350-11df-a1f1-0026b9348838",
+                        "label": "Diarrhoea"
+                      },
+                      {
+                        "concept": "a8a454d8-1350-11df-a1f1-0026b9348838",
+                        "label": "Difficult in breathing"
+                      },
+                      {
+                        "concept": "a8ad0b1e-1350-11df-a1f1-0026b9348838",
+                        "label": "Difficulty in swallowing"
+                      },
+                      {
+                        "concept": "abb19bab-e77d-47db-b9b6-18386868e1b3",
+                        "label": "Discharge from Penis"
+                      },
+                      {
+                        "concept": "e5c11905-baf7-4747-a01d-0525153e143a",
+                        "label": "Dizziness"
+                      },
+                      {
+                        "concept": "62733e8c-d427-4739-b51c-8e10aaf95940",
+                        "label": "Dry mouth"
+                      },
+                      {
+                        "concept": "eb12bfd6-dd52-4c41-a35e-a8048c975e7f",
+                        "label": "Ear Pain"
+                      },
+                      {
+                        "concept": "9a9cb2d4-696c-4f2b-9a7b-206333597e3c",
+                        "label": "Epigastric Pain"
+                      },
+                      {
+                        "concept": "e81d5026-1f40-4b20-978d-140c752e3fa9",
+                        "label": "Electrical Burn"
+                      },
+                      {
+                        "concept": "a8a06c06-1350-11df-a1f1-0026b9348838",
+                        "label": "Eye Injury"
+                      },
+                      {
+                        "concept": "05354fc6-fd53-4c40-9379-ba2b4457635e",
+                        "label": "Eye Pain"
+                      },
+                      {
+                        "concept": "d301ff85-d21c-4a61-a195-ce7948db423c",
+                        "label": "Excessive Sweating"
+                      },
+                      {
+                        "concept": "4a3fa87f-0f09-4b70-bfaf-ed9cba1f9aa7",
+                        "label": "Facial Pain"
+                      },
+                      {
+                        "concept": "4b92fa43-a876-4fee-886b-ce4fc2e18512",
+                        "label": "Fatigue/weakness"
+                      },
+                      {
+                        "concept": "cebb22fc-5ef8-409e-b606-51fdb7039593",
+                        "label": "Flank Pain"
+                      },
+                      {
+                        "concept": "a8ad0038-1350-11df-a1f1-0026b9348838",
+                        "label": "Fever"
+                      },
+                      {
+                        "concept": "8065a17b-fbe4-4558-9ddd-0af641866c21",
+                        "label": " General Body Malaise"
+                      },
+                      {
+                        "concept": "4eef684c-feff-48bb-9e8e-fe5742bee979",
+                        "label": "Genital Ulcer"
+                      },
+                      {
+                        "concept": "a8966d1e-1350-11df-a1f1-0026b9348838",
+                        "label": "Headache"
+                      },
+                      {
+                        "concept": "13a3c07c-e870-4cc9-b7d3-d2e5b5e60a3e",
+                        "label": "Hearing Loss"
+                      },
+                      {
+                        "concept": "a89d1222-1350-11df-a1f1-0026b9348838",
+                        "label": "Hypotension"
+                      },
+                      {
+                        "concept": "9613c9ba-e40c-45ea-abc4-dcc188ad5bdf",
+                        "label": "Hypoglycemia"
+                      },
+                      {
+                        "concept": "a94a5434-f8d3-4861-9cb8-bc7f30510115",
+                        "label": "Hyperglycaemia"
+                      },
+                      {
+                        "concept": "a2a29a4a-9833-4d39-9939-e98004b153ef",
+                        "label": "Hypersomnia"
+                      },
+                      {
+                        "concept": "a895600e-1350-11df-a1f1-0026b9348838",
+                        "label": "Hyperemesis"
+                      },
+                      {
+                        "concept": "a8983ae0-1350-11df-a1f1-0026b9348838",
+                        "label": "Itchiness/Pruritus"
+                      },
+                      {
+                        "concept": "a890ba5e-1350-11df-a1f1-0026b9348838",
+                        "label": "Joint Pain"
+                      },
+                      {
+                        "concept": "be9da369-ba93-4a0c-afdd-616ed4b434e8",
+                        "label": "Leg Pain"
+                      },
+                      {
+                        "concept": "a8ad042a-1350-11df-a1f1-0026b9348838",
+                        "label": "Lethargy"
+                      },
+                      {
+                        "concept": "a8982eba-1350-11df-a1f1-0026b9348838",
+                        "label": "Loss of Appetite"
+                      },
+                      {
+                        "concept": "9729e864-85e5-4544-96b7-4a460d67075f",
+                        "label": "Loss of skin turgor"
+                      },
+                      {
+                        "concept": "a893378e-1350-11df-a1f1-0026b9348838",
+                        "label": "Lymphadenopathy"
+                      },
+                      {
+                        "concept": "5d91ee3c-9ace-462f-97c1-bd0c8fcf8a5e",
+                        "label": "Memory Loss"
+                      },
+                      {
+                        "concept": "6fac98a0-6d8a-4441-aeed-c447a3a12494",
+                        "label": "Mouth Ulceration"
+                      },
+                      {
+                        "concept": "02dc5deb-44d1-43db-b65e-9eb0d6cedaaf",
+                        "label": "Mouth Pain"
+                      },
+                      {
+                        "concept": "1fbf7fd4-ea3e-4ab1-acd9-bf215651e066",
+                        "label": "Muscle cramps"
+                      },
+                      {
+                        "concept": "a8ad5330-1350-11df-a1f1-0026b9348838",
+                        "label": "Muscle Pain"
+                      },
+                      {
+                        "concept": "a890e2f4-1350-11df-a1f1-0026b9348838",
+                        "label": "Mylagia"
+                      },
+                      {
+                        "concept": "a8ad21e4-1350-11df-a1f1-0026b9348838",
+                        "label": "Nausea"
+                      },
+                      {
+                        "concept": "a8a6b476-1350-11df-a1f1-0026b9348838",
+                        "label": "Neck Stiffness"
+                      },
+                      {
+                        "concept": "bb7fc04f-13d8-4630-b9d8-e364b34b7f2f",
+                        "label": "Neck Pain"
+                      },
+                      {
+                        "concept": "a8ad4ed0-1350-11df-a1f1-0026b9348838",
+                        "label": "Night sweats"
+                      },
+                      {
+                        "concept": "4ef1a2d0-132d-4a02-b0e0-00890b916343",
+                        "label": "Numbness"
+                      },
+                      {
+                        "concept": "a89c36a4-1350-11df-a1f1-0026b9348838",
+                        "label": "Obstructed airway"
+                      },
+                      {
+                        "concept": "a8983cc0-1350-11df-a1f1-0026b9348838",
+                        "label": "Pain when Swallowing"
+                      },
+                      {
+                        "concept": "d4abb20f-fde4-453b-b7e8-ac35debe83c2",
+                        "label": "Pelvic Pain"
+                      },
+                      {
+                        "concept": "a89540f6-1350-11df-a1f1-0026b9348838",
+                        "label": "Pitting Edema"
+                      },
+                      {
+                        "concept": "a8ad09ca-1350-11df-a1f1-0026b9348838",
+                        "label": "Poor Vision"
+                      },
+                      {
+                        "concept": "447a2c47-0c46-44b3-9023-6d82be8830b3",
+                        "label": "Purpuric rash"
+                      },
+                      {
+                        "concept": "a895776a-1350-11df-a1f1-0026b9348838",
+                        "label": "Rash"
+                      },
+                      {
+                        "concept": "0df011cb-3ff1-465e-ae84-718da974aedd",
+                        "label": "Red Eye/ Conjuctivitis"
+                      },
+                      {
+                        "concept": "a8ad4476-1350-11df-a1f1-0026b9348838",
+                        "label": "Refusal to feed"
+                      },
+                      {
+                        "concept": "a8ad49a8-1350-11df-a1f1-0026b9348838",
+                        "label": "Restless /Irritable"
+                      },
+                      {
+                        "concept": "a8983bda-1350-11df-a1f1-0026b9348838",
+                        "label": "Running/Blocked nose"
+                      },
+                      {
+                        "concept": "773bfb25-09c8-4920-89f5-5bdafe5b5b62",
+                        "label": "Scrotal Pain"
+                      },
+                      {
+                        "concept": "a8935f0c-1350-11df-a1f1-0026b9348838",
+                        "label": "Seizure"
+                      },
+                      {
+                        "concept": "8917a921-3b41-41d5-9a64-08ebe470e6e5",
+                        "label": "Severe pain"
+                      },
+                      {
+                        "concept": "4fd5f4cf-67cd-444d-8f18-a01afb4d9af0",
+                        "label": "Shoulder Pain"
+                      },
+                      {
+                        "concept": "8ccbbecf-58cd-43c2-ae9a-a36a4e578b25",
+                        "label": "Shock"
+                      },
+                      {
+                        "concept": "a8ad1276-1350-11df-a1f1-0026b9348838",
+                        "label": "Shortness of breath"
+                      },
+                      {
+                        "concept": "a8932d66-1350-11df-a1f1-0026b9348838",
+                        "label": "Sore Throat"
+                      },
+                      {
+                        "concept": "34c96419-d4a9-4377-8c80-3a31d0f07d13",
+                        "label": "Sleep Disturbance"
+                      },
+                      {
+                        "concept": "dd9f4df0-ad91-4b56-9a7c-57d01d5fd175",
+                        "label": "Skin lesions"
+                      },
+                      {
+                        "concept": "a8a02b2e-1350-11df-a1f1-0026b9348838",
+                        "label": "Stroke"
+                      },
+                      {
+                        "concept": "04e13d59-692b-48fc-b06b-81e5a4ff6327",
+                        "label": "Sunken eyes"
+                      },
+                      {
+                        "concept": "e01c7959-551c-4c40-bcbf-52ef3087cbff",
+                        "label": "Swollen Legs"
+                      },
+                      {
+                        "concept": "aa98d011-fc89-4681-87ef-4f4fae415578",
+                        "label": "Tachycardia"
+                      },
+                      {
+                        "concept": "a89cff30-1350-11df-a1f1-0026b9348838",
+                        "label": "Toothache"
+                      },
+                      {
+                        "concept": "ae5f2fc7-3f76-4fc3-96fa-72b354323821",
+                        "label": "Tremors"
+                      },
+                      {
+                        "concept": "a8a4528a-1350-11df-a1f1-0026b9348838",
+                        "label": "Unable to drink/feed"
+                      },
+                      {
+                        "concept": "110ff2b8-5b8f-4f86-9f84-0a2aa7cb5fa0",
+                        "label": "Unexplained acute rash"
+                      },
+                      {
+                        "concept": "a8a498ee-1350-11df-a1f1-0026b9348838",
+                        "label": "Unexplained bleeding"
+                      },
+                      {
+                        "concept": "0ca4d1dc-34df-4ec0-bf2f-0280005ce6c9",
+                        "label": "Urinary Symptoms"
+                      },
+                      {
+                        "concept": "9abe711c-5e02-4aca-8d70-8b2148a17256",
+                        "label": "Watery Diarrhoea"
+                      },
+                      {
+                        "concept": "c982b4fe-8403-4c67-9650-91da17aecf5e",
+                        "label": "Weakness of Limbs"
+                      },
+                      {
+                        "concept": "a89807f0-1350-11df-a1f1-0026b9348838",
+                        "label": "Weight Loss"
+                      },
+                      {
+                        "concept": "a89d145c-1350-11df-a1f1-0026b9348838",
+                        "label": "Vaginal Bleeding"
+                      },
+                      {
+                        "concept": "a8ad2eb4-1350-11df-a1f1-0026b9348838",
+                        "label": "Vaginal Discharge"
+                      },
+                      {
+                        "concept": "a8ad239c-1350-11df-a1f1-0026b9348838",
+                        "label": "Vomiting"
+                      },
+                      {
+                        "concept": "51b966c9-8bc7-41c1-822c-bbeac0554e69",
+                        "label": "Vomiting Everything"
+                      },
+                      {
+                        "concept": "324beaf6-b4b7-4433-9e6b-0f94ec5076e0",
+                        "label": "Vomiting fresh blood(Haematemesis)"
+                      },
+                      {
+                        "concept": "6d140ca3-118d-48ca-9d91-7b5612987413",
+                        "label": "Vertigo"
+                      },
+                      {
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                        "label": "Other"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Specify other complaints:",
+                  "type": "obs",
+                  "id": "OtherSpecificComplaints",
+                  "questionOptions": {
+                    "concept": "e5dfbff0-fbb1-4744-bb57-e66134ebba75",
+                    "rendering": "textarea"
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "cOmplaIntField !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
+                  }
+                },
+                {
+                  "label": "Onset status:",
+                  "type": "obs",
+                  "id": "onsetStatus",
+                  "questionOptions": {
+                    "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                        "label": "Gradual"
+                      },
+                      {
+                        "concept": "a8a4751c-1350-11df-a1f1-0026b9348838",
+                        "label": "Sudden"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Physical Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Patient mobility assessment?",
+              "type": "obs",
+              "id": "mobilityAdult",
+              "questionOptions": {
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+                    "label": "Walking"
+                  },
+                  {
+                    "concept": "128c543a-717e-4697-a7d7-a1627586d4b3",
+                    "label": "With Help"
+                  },
+                  {
+                    "concept": "cc96cdb5-c62b-4d29-805d-3f48d5a285cb",
+                    "label": "Stretcher/Immobile"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 12"
+              }
+            },
+            {
+              "label": "Patient mobility assessment?",
+              "type": "obs",
+              "id": "mobilityChild",
+              "questionOptions": {
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal for age"
+                  },
+                  {
+                    "concept": "128c543a-717e-4697-a7d7-a1627586d4b3",
+                    "label": "Unable to walk as normal"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age > 12"
+              }
+            },
+            {
+              "label": "Any injury to the patient within the past 48 hours?",
+              "type": "obs",
+              "id": "traumaInjury",
+              "questionOptions": {
+                "concept": "ab427eb7-af74-44bc-b358-0fc783abc711",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Patient level of consciousness(AVPU):",
+              "type": "obs",
+              "id": "avpuLevel",
+              "questionOptions": {
+                "concept": "48921243-38b9-4569-b52b-321a26aac763",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "04f9358a-226d-4fe1-9cd7-d47eabab15db",
+                    "label": "Alert"
+                  },
+                  {
+                    "concept": "7ca3ba0c-7c11-418e-b7e0-4200c96107be",
+                    "label": "Reacts to Voice"
+                  },
+                  {
+                    "concept": "9c057035-7d44-4a40-9f47-ac3798a13a96",
+                    "label": "Reacts to Pain"
+                  },
+                  {
+                    "concept": "485a3b99-5cfa-43f6-9f3a-b1eb384385ee",
+                    "label": "Unresponsive"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age > 3"
+              }
+            },
+            {
+              "label": "Patient level of consciousness(AVPU):",
+              "type": "obs",
+              "id": "avpuLevelAdult",
+              "questionOptions": {
+                "concept": "48921243-38b9-4569-b52b-321a26aac763",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "04f9358a-226d-4fe1-9cd7-d47eabab15db",
+                    "label": "Alert"
+                  },
+                  {
+                    "concept": "7ca3ba0c-7c11-418e-b7e0-4200c96107be",
+                    "label": "Reacts to Voice"
+                  },
+                  {
+                    "concept": "9c057035-7d44-4a40-9f47-ac3798a13a96",
+                    "label": "Reacts to Pain"
+                  },
+                  {
+                    "concept": "485a3b99-5cfa-43f6-9f3a-b1eb384385ee",
+                    "label": "Unresponsive"
+                  },
+                  {
+                    "concept": "a8ad3b02-1350-11df-a1f1-0026b9348838",
+                    "label": "Confused"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 3"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Vital Signs",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Temperature (C):",
+              "type": "obs",
+              "required": "true",
+              "id": "temperature",
+              "questionOptions": {
+                "concept": "a8a65fee-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "43",
+                "min": "25"
+              },
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 37.5 || myValue < 35)",
+                "message": "Temperature is out of range (Normal range 35-37)"
+              }
+            },
+            {
+              "label": "Temperature measurement method:",
+              "type": "obs",
+              "id": "tempMode",
+              "questionOptions": {
+                "concept": "7d14cdba-ef6e-4a39-a9bd-951f177e0617",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a67a60-1350-11df-a1f1-0026b9348838",
+                    "label": "Axiliary"
+                  },
+                  {
+                    "concept": "a16d5b0d-6ffd-43e5-b47e-019f244054d3",
+                    "label": "Forehead thermometer gun"
+                  },
+                  {
+                    "concept": "db0c5937-3874-4eae-9566-9a645ad7ac65",
+                    "label": "Oral"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(temperature)"
+              }
+            },
+            {
+              "label": "Pulse rate:",
+              "type": "obs",
+              "required": "true",
+              "id": "pulseRate",
+              "questionOptions": {
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "230",
+                "min": "0"
+              },
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 100.5 || myValue < 59.5)",
+                "message": "Pulse Rate is out of range (Normal range 60-100)"
+              }
+            },
+            {
+              "label": "Systolic B.P:",
+              "type": "obs",
+              "id": "sysBP",
+              "questionOptions": {
+                "concept": "a8a65d5a-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "age > 10 && isEmpty(myValue)",
+                  "message": "Systolic blood pressure is required. Patients is older than 10 years."
+                }
+              ],
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 130.5 || myValue < 119.5)",
+                "message": "Systolic is out of range (Normal range 120-130)"
+              }
+            },
+            {
+              "label": "Diastolic B.P:",
+              "type": "obs",
+              "id": "diasBP",
+              "questionOptions": {
+                "concept": "a8a65e36-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "age > 10 && isEmpty(myValue)",
+                  "message": "Diastolic blood pressure is required. Patients is older than 10 years."
+                }
+              ],
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 85.5 || myValue < 79.5)",
+                "message": "Diastolic is out of range (Normal range 80-85)"
+              }
+            },
+            {
+              "label": "Respiratory rate:",
+              "required": "true",
+              "type": "obs",
+              "id": "respRate",
+              "questionOptions": {
+                "concept": "a8a6f71a-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 16.5 || myValue < 11.5)",
+                "message": "Respiratory Rate is out of range (Normal range 12-16)"
+              }
+            },
+            {
+              "label": "Oxygen saturation:",
+              "type": "obs",
+              "id": "oxygenSat",
+              "questionOptions": {
+                "concept": "a8a66354-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "alert": {
+                "alertWhenExpression": "myValue && (myValue >= 100.5 || myValue < 94.5)",
+                "message": "Oxygen Saturation is out of range (Normal range 95-100)"
+              }
+            },
+            {
+              "label": "Oxygen status:",
+              "type": "obs",
+              "id": "satMode",
+              "questionOptions": {
+                "concept": "cdfbd2c2-9034-4795-9968-a98fb9b0e86e",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "40f55914-ce71-40f4-b636-190efb9733b8",
+                    "label": "Room air"
+                  },
+                  {
+                    "concept": "5fd6a143-9a00-4200-a40c-eaafa4555cf3",
+                    "label": "On supplemental oxygen"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(oxygenSat)"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Anthropometrics",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Weight(kg):",
+              "type": "obs",
+              "id": "weight",
+              "questionOptions": {
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "250",
+                "min": "0"
+              },
+              "hide": {
+                "hideWhenExpression": "!(age >= 0 && age <=5)"
+              }
+            },
+            {
+              "label": "Weight(kg):",
+              "type": "obs",
+              "id": "weightForBMI",
+              "questionOptions": {
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "250",
+                "min": "0"
+              },
+              "hide": {
+                "hideWhenExpression": "(age <= 5 && isEmpty(mobilityAdult)) || mobilityAdult === 'cc96cdb5-c62b-4d29-805d-3f48d5a285cb'"
+              }
+            },
+            {
+              "label": "Height(cm):",
+              "type": "obs",
+              "id": "height",
+              "questionOptions": {
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "272",
+                "min": "10"
+              },
+              "historicalExpression": "HD.getObject('prevEnc').getValue('a8a6619c-1350-11df-a1f1-0026b9348838')",
+              "hide": {
+                "hideWhenExpression": "!(age >= 0 && age <=5)"
+              }
+            },
+            {
+              "label": "Height(cm):",
+              "type": "obs",
+              "id": "heightForBMI",
+              "questionOptions": {
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "272",
+                "min": "10"
+              },
+              "historicalExpression": "HD.getObject('prevEnc').getValue('a8a6619c-1350-11df-a1f1-0026b9348838')",
+              "hide": {
+                "hideWhenExpression": "(age <= 5 && isEmpty(mobilityAdult)) || mobilityAdult === 'cc96cdb5-c62b-4d29-805d-3f48d5a285cb'"
+              }
+            },
+            {
+              "label": "BMI: (Kg/m2)",
+              "type": "obs",
+              "id": "bmi",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c60c0-1350-11df-a1f1-0026b9348838",
+                "max": "100",
+                "min": "0",
+                "calculate": {
+                  "calculateExpression": "calcBMI(heightForBMI,weightForBMI)"
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "(age <=18 && isEmpty(mobilityAdult)) || mobilityAdult === 'cc96cdb5-c62b-4d29-805d-3f48d5a285cb'"
+              }
+            },
+            {
+              "label": "MUAC (cm):",
+              "type": "obs",
+              "id": "muac",
+              "questionOptions": {
+                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "80",
+                "min": "0"
+              }
+            },
+            {
+              "label": "Head circumference(cm):",
+              "type": "obs",
+              "id": "headCircumference",
+              "questionOptions": {
+                "concept": "a8a77686-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "60",
+                "min": "25"
+              },
+              "hide": {
+                "hideWhenExpression": "age > 2"
+              }
+            },
+            {
+              "label": "Waist circumference(cm):",
+            
+              "type": "obs",
+              "id": "waistCircumference",
+              "questionOptions": {
+                "concept": "9ed84785-76c5-4520-ad0e-5c6446c9df2c",
+                "rendering": "number",
+                "max": "150",
+                "min": "0"
+              },
+              "hide": {
+                "hideWhenExpression": "age < 18"
+              }
+            },
+            {
+              "label": "Waist circumference interpretation:",
+              "type": "obs",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "80f3d898-e9ac-4ecb-b0f0-dcf268972e07",
+                "calculate": {
+                  "calculateExpression": "age < 18 || sex !== 'F' || isEmpty(waistCircumference) ? '' : Number(waistCircumference) < 80 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(waistCircumference) <= 88 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "Increased risk"
+                  },
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High risk"
+                  }
+                ]
+              },
+              "id": "waistCicumDiagnosisFemale",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 18 || isEmpty(waistCircumference) || sex !== 'F'"
+              }
+            },
+            {
+              "label": "Waist circumference interpretation:",
+              "type": "obs",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "80f3d898-e9ac-4ecb-b0f0-dcf268972e07",
+                "calculate": {
+                  "calculateExpression": "age < 18 || sex !== 'M' || isEmpty(waistCircumference) ? '' : Number(waistCircumference) < 90 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(waistCircumference) <= 102 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "Increased risk"
+                  },
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High risk"
+                  }
+                ]
+              },
+              "id": "waistCicumDiagnosisMale",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 18 || isEmpty(waistCircumference) || sex !== 'M'"
+              }
+            },
+            {
+              "label": "Weight for height Z-score:",
+              "id": "WeightheightScore",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5099d8a8-36c1-4574-a568-9bc49c15c08c",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "calcWeightForHeightZscore(weightForHeightRef, height, weight)"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age>=5"
+              }
+            },
+            {
+              "label": "Weight for height Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9cf8b8c5-a9fb-4662-9585-97dfbfd9d245",
+                "calculate": {
+                  "calculateExpression": "isEmpty(weight) || isEmpty(height) || Number(weight) <= 0 || Number(height) <= 0 || isEmpty(WeightheightScore) || isNaN(Number(WeightheightScore)) ? '' : Number(WeightheightScore) < -3 ? '0306539c-f24f-49f5-b059-b646adbec47c' : Number(WeightheightScore) < -2 ? 'f0dd06d5-6174-447f-9a9c-f8635b4a6a6d' : Number(WeightheightScore) < -1 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(WeightheightScore) <= 1 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(WeightheightScore) < 2 ? '' : Number(WeightheightScore) < 3 ? '5308B985-7100-4239-8F7D-A2CFB764F203' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15'"
+                },
+                "answers": [
+                  {
+                    "concept": "0306539c-f24f-49f5-b059-b646adbec47c",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "At risk"
+                  },
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obese"
+                  }
+                ]
+              },
+              "id": "weightHeightDiagnosis",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age>5 || isEmpty(WeightheightScore)"
+              },
+              "readOnly": true
+            },
+            {
+              "label": "BMI for Age Z-Score:",
+              "id": "bmiScore",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "9061e5d5-8478-4d16-be44-bfec05b6705a",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "age < 5 || age >= 18 ? null : age <= 5 ? (isEmpty(height) || isEmpty(weight) || Number(height) <= 0 || Number(weight) <= 0 ? null : calcBMIForAgeZscore(bmiForAgeRef,height,weight)) : (isEmpty(heightForBMI) || isEmpty(weightForBMI) || Number(heightForBMI) <= 0 || Number(weightForBMI) <= 0 ? null : calcBMIForAgeZscore(bmiForAgeRef,heightForBMI,weightForBMI))"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 5 || age >= 18"
+              }
+            },
+            {
+              "label": "BMI for age Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "837eb9e6-28cd-486c-bb9a-d040d0878b84",
+                "calculate": {
+                  "calculateExpression": "age < 5 || age >= 18 ? '' : !isEmpty(bmiScore) ? (isNaN(Number(bmiScore)) ? '' : Number(bmiScore) < -3 ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -2 ? 'a89efdee-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -1 ? 'a89efccc-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 1 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 2 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(bmiScore) <= 3 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15') : isEmpty(muac) || isNaN(Number(muac)) || Number(muac) <= 0 ? '' : Number(muac) < (age < 10 ? 13.5 : 14.5) ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(muac) < (age < 10 ? 14.5 : 18.5) ? 'a89efdee-1350-11df-a1f1-0026b9348838' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a89efccc-1350-11df-a1f1-0026b9348838",
+                    "label": "Mild acute malnutrition"
+                  },
+                  {
+                    "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "a89eff1a-1350-11df-a1f1-0026b9348838",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "At risk"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obese"
+                  }
+                ]
+              },
+              "id": "bmiZScoreDiagnosis",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 5 || age >= 18 || (isEmpty(bmiScore) && isEmpty(muac))"
+              },
+              "readOnly": true
+            },
+            {
+              "label": " Height/length for age Z-score:",
+              "id": "heightLengthScore",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "507f48e7-26fc-490b-a521-35d7c5aa8e9f",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "age < 0 || age >= 18 ? null : age <= 5 ? (isEmpty(height) || isNaN(Number(height)) || Number(height) <= 0 ? null : calcHeightForAgeZscore(heightForAgeRef,height,weight)) : (isEmpty(heightForBMI) || isNaN(Number(heightForBMI)) || Number(heightForBMI) <= 0 ? null : calcHeightForAgeZscore(heightForAgeRef,heightForBMI,weightForBMI))"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age >=18"
+              }
+            },
+            {
+              "label": "Height/Length for age Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "21c0a36a-0841-4268-a79b-140b85c6ff53",
+                "calculate": {
+                  "calculateExpression": "age < 0 || age >= 18 || isEmpty(heightLengthScore) || isNaN(Number(heightLengthScore)) ? '' : Number(heightLengthScore) <= -3 ? '46255b12-efe6-458a-b178-0af440fec2e1' : Number(heightLengthScore) <= -2 ? 'f8b800a7-1888-4159-80b1-6c45c223a3d2' : Number(heightLengthScore) <= -1 ? '2fc2c915-9d20-4753-b226-730a8a0ffdb2' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "2fc2c915-9d20-4753-b226-730a8a0ffdb2",
+                    "label": "Mild stunting"
+                  },
+                  {
+                    "concept": "f8b800a7-1888-4159-80b1-6c45c223a3d2",
+                    "label": "Moderate stunting"
+                  },
+                  {
+                    "concept": "46255b12-efe6-458a-b178-0af440fec2e1",
+                    "label": "Severe stunting"
+                  }
+                ]
+              },
+              "id": "HeightLengthDiagnosis",
+              "readOnly": true,
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age >= 18 || isEmpty(heightLengthScore)"
+              }
+            },
+            {
+              "label": "BMI (+18) categorization:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "ac5f7974-3a71-4867-af59-0c30d68ce9d8",
+                "calculate": {
+                  "calculateExpression": "bmi && (bmi > 30 ? '2a60e784-1314-4454-91ba-7ea4cc2c3b15' : bmi > 25 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : bmi > 18.5 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : bmi > 16 ? 'f0dd06d5-6174-447f-9a9c-f8635b4a6a6d' : '0306539c-f24f-49f5-b059-b646adbec47c')"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "492da2d3-5137-4261-ba07-f961e8c27efb",
+                    "label": "Mild acute malnutrition"
+                  },
+                  {
+                    "concept": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "0306539c-f24f-49f5-b059-b646adbec47c",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obesity"
+                  }
+                ]
+              },
+              "id": "bmiCategorization",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age<18 || isEmpty(bmi)"
+              }
+            },
+            {
+              "label": "LMP:",
+              "type": "obs",
+              "id": "lmpDate",
+              "questionOptions": {
+                "concept": "a89ff758-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'  ||  (sex ==='F' && (age < 10 || age > 49))"
+              }
+            },
+            {
+              "label": "Client vaccinated against HPV?",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9806572c-0225-4b17-b21b-a0f44f9d07f0",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "id": "clientHpvVaccinated",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F' || sex === 'F' && (age < 10 || age > 15)"
+              }
+            },
+            {
+              "label": "Number of doses given:",
+              "type": "obs",
+              "id": "doseGiven",
+              "questionOptions": {
+                "concept": "a89ef54c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "3",
+                "min": "1"
+              },
+              "hide": {
+                "hideWhenExpression": "clientHpvVaccinated !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Date given:",
+              "type": "obs",
+              "id": "vaccineDate",
+              "questionOptions": {
+                "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4",
+                "rendering": "date"
+              },
+              "hide": {
+                "hideWhenExpression": "clientHpvVaccinated !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "TEWS Score",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "TEWS score",
+              "type": "obs",
+              "id": "tewsScore",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "4d62cace-4faf-4cf8-a156-4fe31bdde5b8",
+                "calculate": {
+                  "calculateExpression": "isEmpty(respRate) || isEmpty(pulseRate) || isEmpty(sysBP) || isEmpty(temperature) ? '' : ((parseFloat(respRate) < 9 ? 2 : parseFloat(respRate) <= 14 ? 0 : parseFloat(respRate) <= 20 ? 1 : parseFloat(respRate) <= 29 ? 2 : 3) + (parseFloat(pulseRate) <= 40 ? 2 : parseFloat(pulseRate) <= 50 ? 1 : parseFloat(pulseRate) <= 100 ? 0 : parseFloat(pulseRate) <= 110 ? 1 : parseFloat(pulseRate) <= 129 ? 2 : 3) + (parseFloat(sysBP) <= 70 ? 3 : parseFloat(sysBP) <= 80 ? 2 : parseFloat(sysBP) <= 100 ? 1 : parseFloat(sysBP) <= 199 ? 0 : 2) + (parseFloat(temperature) < 35 ? 2 : parseFloat(temperature) <= 38.4 ? 0 : 2) + (avpuLevelAdult === '04f9358a-226d-4fe1-9cd7-d47eabab15db' ? 0 : avpuLevelAdult === '7ca3ba0c-7c11-418e-b7e0-4200c96107be' ? 1 : avpuLevelAdult === '9c057035-7d44-4a40-9f47-ac3798a13a96' ? 2 : avpuLevelAdult === '485a3b99-5cfa-43f6-9f3a-b1eb384385ee' ? 3 : 0) + (mobilityAdult === '47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f' ? 0 : mobilityAdult === '128c543a-717e-4697-a7d7-a1627586d4b3' ? 1 : mobilityAdult === 'cc96cdb5-c62b-4d29-805d-3f48d5a285cb' ? 2 : 0) + (traumaInjury === 'a899b35c-1350-11df-a1f1-0026b9348838' ? 1 : 0))"
+                }
+              }
+            },
+            {
+              "label": "TEWS Category",
+              "type": "obs",
+              "id": "tewsCategory",
+              "disable": {
+                "disableExpression": "true"
+              },
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "57fb7e0d-61be-4315-bd42-03839bf6deb5",
+                "answers": [
+                  {
+                    "concept": "cf29c4d3-4c69-44f2-b1ac-3a4e3d8c112c",
+                    "label": "Emergency"
+                  },
+                  {
+                    "concept": "2df4bf62-52c3-46e5-9a86-86a830de1b1a",
+                    "label": "Very Urgent"
+                  },
+                  {
+                    "concept": "4bee29de-f909-4fff-af43-e498b44d2b7c",
+                    "label": "Urgent"
+                  },
+                  {
+                    "concept": "bbd99c12-67e9-4381-8b4c-1f231e86f8e2",
+                    "label": "Routine"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "isEmpty(tewsScore) ? '' : Number(tewsScore) <= 2 ? 'bbd99c12-67e9-4381-8b4c-1f231e86f8e2' : Number(tewsScore) <= 4 ? '4bee29de-f909-4fff-af43-e498b44d2b7c' : Number(tewsScore) <= 6 ? '2df4bf62-52c3-46e5-9a86-86a830de1b1a' : 'cf29c4d3-4c69-44f2-b1ac-3a4e3d8c112c'"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Triage Notes",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Triage notes:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rows": "5"
+              },
+              "id": "triageNotes"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

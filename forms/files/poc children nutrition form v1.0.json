@@ -1,0 +1,591 @@
+{
+    "name": "POC Pediatric Nutrition Form v1.0",
+    "uuid": "98e7bf40-b788-45b2-abfe-fb274e696833",
+    "published": true,
+    "retired": false,
+    "encounterType": "9ab77035-e1ac-4251-b55d-fdb5fa391272",
+    "description": "Peds nutrition information",
+    "version": "1.0",
+    "encounter": "PEDSNUTRITION",
+    "processor": "EncounterFormProcessor",
+    "pages": [
+        {
+            "label": "Nutrition",
+            "sections": [
+                {
+                    "label": "Visit Details",
+                    "isExpanded": "true",
+                    "questions": [
+                        {
+                            "label": "Date:",
+                            "type": "encounterDatetime",
+                            "required": "true",
+                            "questionOptions": {
+                                "rendering": "date"
+                            },
+                            "id": "encDate",
+                            "validators": [
+                                {
+                                    "type": "date",
+                                    "allowFutureDates": "false"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Provider:",
+                            "type": "encounterProvider",
+                            "required": "true",
+                            "questionOptions": {
+                                "rendering": "ui-select-extended"
+                            },
+                            "id": "encProvider"
+                        },
+                        {
+                            "label": "Location:",
+                            "type": "encounterLocation",
+                            "required": "true",
+                            "questionOptions": {
+                                "rendering": "ui-select-extended"
+                            },
+                            "id": "encLocation"
+                        }
+                    ]
+                },
+                {
+                    "label": "Anthropometrics",
+                    "isExpanded": "true",
+                    "questions": [
+                        {
+                            "label": "Weight(kg):",
+                            "type": "obs",
+                            "id": "weight",
+                            "required": "true",
+                            "questionOptions": {
+                                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                                "rendering": "number",
+                                "max": "250",
+                                "min": "0"
+                            }
+                        },
+                        {
+                            "label": "Height(cm):",
+                            "type": "obs",
+                            "id": "height",
+                            "questionOptions": {
+                                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                                "rendering": "number",
+                                "max": "272",
+                                "min": "10"
+                            }
+                           
+                        },
+                        {
+                            "label": "MUAC (cm):",
+                            "type": "obs",
+                            "id": "muac",
+                            "questionOptions": {
+                                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                                "rendering": "number",
+                                "max": "80",
+                                "min": "0"
+                            }
+                        },
+                        {
+                            "label": "Head circumference(cm):",
+                            "type": "obs",
+                            "id": "headCircumference",
+                            "questionOptions": {
+                                "concept": "a8a77686-1350-11df-a1f1-0026b9348838",
+                                "rendering": "number",
+                                "max": "60",
+                                "min": "25"
+                            },
+                            "hide": {
+                                "hideWhenExpression": "age > 2"
+                            }
+                        },
+                        {
+                            "label": "Weight for age Z-score:",
+                            "id": "WeightforAgeScore",
+                            "questionOptions": {
+                                "rendering": "number",
+                                "concept": "f15e19b3-6522-4dbe-92ed-552012e050a9",
+                                "max": "3",
+                                "min": "-3",
+                                "calculate": {
+                                    "calculateExpression": "calcWeightForAgeZscore(weightForAgeRef, age, weight)"
+                                }
+                            },
+                            "type": "obs",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age>=5"
+                            }
+                        },
+                        {
+                            "label": "Weight for age Z score diagnosis:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "6fb9f39e-5a56-4dd7-815e-c5f71827338b",
+                                "calculate": {
+                                    "calculateExpression": "isEmpty(weight) || isEmpty(age) || isNaN(Number(weight)) || isNaN(Number(age)) || Number(weight) <= 0 || Number(age) < 0 || Number(age) >= 5 || isEmpty(WeightforAgeScore) || isNaN(Number(WeightforAgeScore)) ? '' : Number(WeightforAgeScore) <= -3 ? '570cfc37-fb8b-4d4b-96e8-062eb8de89aa' : Number(WeightforAgeScore) <= -2 ? 'a89cfdaa-1350-11df-a1f1-0026b9348838' : Number(WeightforAgeScore) >= 3 ? '2a60e784-1314-4454-91ba-7ea4cc2c3b15' : Number(WeightforAgeScore) >= 2 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                                },
+                                "answers": [
+                                    {
+                                        "concept": "570cfc37-fb8b-4d4b-96e8-062eb8de89aa",
+                                        "label": "Severely underweight"
+                                    },
+                                    {
+                                        "concept": "a89cfdaa-1350-11df-a1f1-0026b9348838",
+                                        "label": "Underweight"
+                                    },
+                                    {
+                                        "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                                        "label": "Normal"
+                                    },
+                                    {
+                                        "concept": "1505faef-c8aa-422c-b356-da065b88ec9c",
+                                        "label": "Overweight"
+                                    },
+                                    {
+                                        "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                                        "label": "Obese"
+                                    }
+                                ]
+                            },
+                            "id": "weightAgeDiagnosis",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age>=5 || isEmpty(WeightforAgeScore)"
+                            },
+                            "readOnly": true
+                        },
+                        {
+                            "label": "Weight for height Z-score:",
+                            "id": "WeightheightScore",
+                            "questionOptions": {
+                                "rendering": "number",
+                                "concept": "5099d8a8-36c1-4574-a568-9bc49c15c08c",
+                                "max": "4",
+                                "min": "-4",
+                                "calculate": {
+                                    "calculateExpression": "calcWeightForHeightZscore(weightForHeightRef, height, weight)"
+                                }
+                            },
+                            "type": "obs",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age>=5"
+                            }
+                        },
+                        {
+                            "label": "Weight for height Z score diagnosis:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "9cf8b8c5-a9fb-4662-9585-97dfbfd9d245",
+                                "calculate": {
+                                    "calculateExpression": "isEmpty(weight) || isEmpty(height) || Number(weight) <= 0 || Number(height) <= 0 || isEmpty(WeightheightScore) || isNaN(Number(WeightheightScore)) ? '' : Number(WeightheightScore) < -3 ? '0306539c-f24f-49f5-b059-b646adbec47c' : Number(WeightheightScore) < -2 ? 'f0dd06d5-6174-447f-9a9c-f8635b4a6a6d' : Number(WeightheightScore) < -1 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(WeightheightScore) < 2 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(WeightheightScore) < 3 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15'"
+                                },
+                                "answers": [
+                                    {
+                                        "concept": "0306539c-f24f-49f5-b059-b646adbec47c",
+                                        "label": "Severe acute malnutrition"
+                                    },
+                                    {
+                                        "concept": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+                                        "label": "Moderate acute malnutrition"
+                                    },
+                                    {
+                                        "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                                        "label": "At risk"
+                                    },
+                                    {
+                                        "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                                        "label": "Normal"
+                                    },
+                                    {
+                                        "concept": "1505faef-c8aa-422c-b356-da065b88ec9c",
+                                        "label": "Overweight"
+                                    },
+                                    {
+                                        "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                                        "label": "Obese"
+                                    }
+                                ]
+                            },
+                            "id": "weightHeightDiagnosis",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age>5 || isEmpty(WeightheightScore)"
+                            },
+                            "readOnly": true
+                        },
+                        {
+                            "label": "SAM classification:",
+                            
+                            "id": "samClassification",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "3a6d13ec-0765-4de3-a538-2ffad63ab082",
+                                "answers": [
+                                    {
+                                        "concept": "77943986-8d86-4dc9-96c6-dda6cdf89c3d",
+                                        "label": "Marasmus"
+                                    },
+                                    {
+                                        "concept": "50c8c4d1-72c9-431b-8d61-de5624bf3dd2",
+                                        "label": "Kwashiorkor"
+                                    },
+                                    {
+                                        "concept": "a890b126-1350-11df-a1f1-0026b9348838",
+                                        "label": "Malnutrition"
+                                    }
+                                ]
+                            },
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age>5 || isEmpty(weightHeightDiagnosis) || weightHeightDiagnosis !== '0306539c-f24f-49f5-b059-b646adbec47c'"
+                            }
+                        },
+                        {
+                            "label": " Height/length for age Z-score:",
+                            "id": "heightLengthScore",
+                            "questionOptions": {
+                                "rendering": "number",
+                                "concept": "507f48e7-26fc-490b-a521-35d7c5aa8e9f",
+                                "max": "4",
+                                "min": "-4",
+                                "calculate": {
+                                    "calculateExpression": "calcHeightForAgeZscore(heightForAgeRef,height,weight)"
+                                }
+                            },
+                            "type": "obs",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age >17"
+                            }
+                        },
+                        {
+                            "label": "Height/Length for age Z score diagnosis:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "21c0a36a-0841-4268-a79b-140b85c6ff53",
+                                "calculate": {
+                                    "calculateExpression": "weight && height && parseInt(heightLengthScore) >= 0 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' :weight && height && parseInt(heightLengthScore) === -1 ? '2fc2c915-9d20-4753-b226-730a8a0ffdb2' :weight && height && parseInt(heightLengthScore) === -2 ? 'f8b800a7-1888-4159-80b1-6c45c223a3d2' : weight && height && (parseInt(heightLengthScore) === -3 || parseInt(heightLengthScore) === -4)? '46255b12-efe6-458a-b178-0af440fec2e1' :''"
+                                },
+                                "answers": [
+                                    {
+                                        "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                                        "label": "Normal"
+                                    },
+                                    {
+                                        "concept": "2fc2c915-9d20-4753-b226-730a8a0ffdb2",
+                                        "label": "Mild stunting"
+                                    },
+                                    {
+                                        "concept": "f8b800a7-1888-4159-80b1-6c45c223a3d2",
+                                        "label": "Moderate stunting"
+                                    },
+                                    {
+                                        "concept": "46255b12-efe6-458a-b178-0af440fec2e1",
+                                        "label": "Severe stunting"
+                                    }
+                                ]
+                            },
+                            "id": "HeightLengthDiagnosis",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age >17 || isEmpty(heightLengthScore)"
+                            }
+                        },
+                        {
+                            "label": "BMI for Age Z-Score:",
+                            "id": "bmiScore",
+                            "questionOptions": {
+                                "rendering": "number",
+                                "concept": "9061e5d5-8478-4d16-be44-bfec05b6705a",
+                                "max": "4",
+                                "min": "-4",
+                                "calculate": {
+                                    "calculateExpression": "isEmpty(height) || isEmpty(weight) || isNaN(Number(height)) || isNaN(Number(weight)) || Number(height) <= 0 || Number(weight) <= 0 ? null : calcBMIForAgeZscore(bmiForAgeRef,height,weight)"
+                                }
+                            },
+                            "type": "obs",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age < 5 || age >= 18"
+                            }
+                        },
+                        {
+                            "label": "BMI for age Z score diagnosis:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "837eb9e6-28cd-486c-bb9a-d040d0878b84",
+                                "calculate": {
+                                    "calculateExpression": "age < 5 || age >= 18 ? '' : !isEmpty(bmiScore) ? (isNaN(Number(bmiScore)) ? '' : Number(bmiScore) < -3 ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -2 ? 'a89efdee-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -1 ? 'a89efccc-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 1 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 2 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(bmiScore) <= 3 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15') : isEmpty(muac) || isNaN(Number(muac)) || Number(muac) <= 0 ? '' : Number(muac) < (age < 10 ? 13.5 : 14.5) ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(muac) < (age < 10 ? 14.5 : 18.5) ? 'a89efdee-1350-11df-a1f1-0026b9348838' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                                },
+                                "answers": [
+                                    {
+                                        "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                                        "label": "Normal"
+                                    },
+                                    {
+                                        "concept": "a89efccc-1350-11df-a1f1-0026b9348838",
+                                        "label": "Mild acute malnutrition"
+                                    },
+                                    {
+                                        "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
+                                        "label": "Moderate acute malnutrition"
+                                    },
+                                    {
+                                        "concept": "a89eff1a-1350-11df-a1f1-0026b9348838",
+                                        "label": "Severe acute malnutrition"
+                                    },
+                                    {
+                                        "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                                        "label": "At risk"
+                                    },
+                                    {
+                                        "concept": "1505faef-c8aa-422c-b356-da065b88ec9c",
+                                        "label": "Overweight"
+                                    },
+                                    {
+                                        "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                                        "label": "Obese"
+                                    }
+                                ]
+                            },
+                            "id": "bmiZScoreDiagnosis",
+                            "validators": [],
+                            "hide": {
+                                "hideWhenExpression": "age < 5 || age >= 18 || (isEmpty(bmiScore) && isEmpty(muac))"
+                            },
+                            "readOnly": true
+                        }
+                    ]
+                },
+                {
+                    "label": "Vitamin A And Other Vaccines",
+                    "isExpanded": "true",
+                    "questions": [
+                        {
+                            "label": "Vitamin A capsules:",
+                            "type": "obsGroup",
+                            "questionOptions": {
+                                "rendering": "repeating",
+                                "concept": "a8a0654e-1350-11df-a1f1-0026b9348838"
+                            },
+                            "questions": [
+                                {
+                                    "label": "Sequence no:",
+                                    "type": "obs",
+                                    "questionOptions": {
+                                        "rendering": "number",
+                                        "concept": "bb1e6b95-0d35-4065-80cc-d774d1c9b964",
+                                        "max": "",
+                                        "min": ""
+                                    },
+                                    "validators": [],
+                                    "hide": {
+                                        "hideWhenExpression": "arrayContainsAny(['a89840bc-1350-11df-a1f1-0026b9348838','a897de60-1350-11df-a1f1-0026b9348838','79c722a0-17cf-4aca-bdec-fee0810bc5ba','a8acb5f6-1350-11df-a1f1-0026b9348838','a8909844-1350-11df-a1f1-0026b9348838'], previousimmAdministered)"
+                                    },
+                                    "id": "sequenceNumber"
+                                },
+                                {
+                                    "label": "Date given:",
+                                    "type": "obs",
+                                    "questionOptions": {
+                                        "rendering": "date",
+                                        "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4"
+                                    },
+                                    "validators": [
+                                        {
+                                            "type": "date",
+                                            "allowFutureDate": "false"
+                                        },
+                                        {
+                                            "type": "js_expression",
+                                            "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                                            "message": "Date should not be greater than the encounter date."
+                                        }
+                                    ],
+                                    "id": "dateGiven"
+                                },
+                                {
+                                    "label": "Date of next visit:",
+                                    "type": "obs",
+                                    "questionOptions": {
+                                        "rendering": "date",
+                                        "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                                        "weeksList": ""
+                                    },
+                                    "id": "nextVisit",
+                                    "validators": [
+                                        {
+                                            "type": "js_expression",
+                                            "failsWhenExpression": "(new moment()).isAfter((new moment(myValue)), 'day')",
+                                            "message": "Next visit date should be a future date"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "id": "__Ez6LMCquH"
+                        },
+                        {
+                            "label": "Deworming given:",
+                            "required": "true",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "1ffee2bc-2bcd-4394-a3ac-abfd1916f775",
+                                "answers": [
+                                    {
+                                        "concept": "a8967656-1350-11df-a1f1-0026b9348838",
+                                        "label": "Yes"
+                                    },
+                                    {
+                                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                                        "label": "No"
+                                    }
+                                ]
+                            },
+                            "id": "deworm"
+                        },
+                        {
+                            "label": "Deworming date:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "date",
+                                "concept": "eb22f892-21fe-4c2a-8047-f016fd2162c1"
+                            },
+                            "id": "dewormDate",
+                            "hide": {
+                                "hideWhenExpression": "deworm !== 'a8967656-1350-11df-a1f1-0026b9348838'"
+                            }
+                        },
+                        {
+                            "label": "Exclusive breastfeeding:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "a8a8d9b8-1350-11df-a1f1-0026b9348838",
+                                "answers": [
+                                    {
+                                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                                        "label": "Yes"
+                                    },
+                                    {
+                                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                                        "label": "No"
+                                    }
+                                ]
+                            },
+                            "id": "exclusiveBreastfeeding"
+                        },
+                        {
+                            "label": "Developmental milestones:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+                                "answers": [
+                                    {
+                                        "concept": "5940589b-8d0a-4753-88e4-0b87d22c33a0",
+                                        "label": "Head control"
+                                    },
+                                    {
+                                        "concept": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
+                                        "label": "Sitting"
+                                    },
+                                    {
+                                        "concept": "415b2968-a82f-44fd-9930-bf4c2207fbd8",
+                                        "label": "Talking"
+                                    }
+                                ]
+                            },
+                            "id": "developmentalMilestones"
+                        },
+                        {
+                            "label": "Danger signs:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "select",
+                                "concept": "a8a45730-1350-11df-a1f1-0026b9348838",
+                                "answers": [
+                                    {
+                                        "concept": "a8a4528a-1350-11df-a1f1-0026b9348838",
+                                        "label": "Unable to breastfeed"
+                                    },
+                                    {
+                                        "concept": "ccbba3c9-78cc-4cb8-b8c5-4d237a8ecd70",
+                                        "label": "Unable to drink"
+                                    },
+                                    {
+                                        "concept": "51b966c9-8bc7-41c1-822c-bbeac0554e69",
+                                        "label": "Vomits everything"
+                                    },
+                                    {
+                                        "concept": "a890861a-1350-11df-a1f1-0026b9348838",
+                                        "label": "Bloody diarrhea"
+                                    },
+                                    {
+                                        "concept": "a89540f6-1350-11df-a1f1-0026b9348838",
+                                        "label": "Has oedema"
+                                    },
+                                    {
+                                        "concept": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
+                                        "label": "Has convulsions"
+                                    }
+                                ]
+                            },
+                            "id": "dangerSigns"
+                        },
+                        {
+                            "label": "Referred to?",
+                            "type": "obs",
+                            "id": "referralTo",
+                            "questionOptions": {
+                                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                                "rendering": "radio",
+                                "answers": [
+                                    {
+                                        "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                                        "label": "Other health facility"
+                                    },
+                                    {
+                                        "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                                        "label": "Community health unit (CHU)"
+                                    }
+                                ]
+                            },
+                            "hide": {
+                                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "label": "Notes",
+                    "isExpanded": "true",
+                    "questions": [
+                        {
+                            "label": "Triage notes:",
+                            "type": "obs",
+                            "questionOptions": {
+                                "rendering": "textarea",
+                                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                                "rows": "5"
+                            },
+                            "id": "triageNotes"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
