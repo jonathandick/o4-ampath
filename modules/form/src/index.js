@@ -29,10 +29,12 @@ function CannotOpen({ name, reasons, close }) {
       hideCloseButton: true,
       title: 'This form cannot be opened yet.',
     }),
-    ...reasons.map((reason) => React.createElement('p', { key: reason }, reason)),
+    ...reasons.map((reason) =>
+      React.createElement('p', { key: reason, style: { marginBlockEnd: '0.75rem' } }, reason),
+    ),
     React.createElement(
       'p',
-      null,
+      { style: { marginBlockEnd: '1rem' } },
       'Nothing has been saved. The forms that open are listed on ',
       React.createElement(
         'a',
@@ -44,7 +46,7 @@ function CannotOpen({ name, reasons, close }) {
     React.createElement(
       Button,
       { kind: 'secondary', type: 'button', 'data-o4-action': 'discard', onClick: () => void close?.() },
-      'Back to clinical forms',
+      'Close',
     ),
   );
 }
