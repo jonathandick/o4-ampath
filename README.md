@@ -40,6 +40,120 @@ The site answers at <http://localhost:8050/openmrs/spa>. Log in as `nurse` / `Nu
 `admin` / `Admin123` (well-known test passwords; every port answers on your computer only) and
 choose the clinic "Mto Clinic (made up)".
 
+## On a Mac
+
+For a physician who does not program. Do the steps in order. This has **not been tried on a Mac
+at all**, neither an Intel one nor an Apple-chip one: it was written from the scripts, and the
+times below were measured on a Linux computer in the cloud.
+
+You type the commands in the app called **Terminal** (in Applications, then Utilities). Copy one
+box at a time, paste it, and press Return.
+
+**Before you start**
+
+- Docker Desktop: download it from <https://www.docker.com/products/docker-desktop/>, choosing
+  the download for your Mac's chip (Apple menu, "About This Mac"). Install it, open it, and leave
+  it running until it says it is running.
+- A GitHub account that has been given access to the private repository `jonathandick/o4`.
+  Accept the invitation on GitHub first.
+- About 10 GB of free disk.
+
+**1. git.** Ask for Apple's command line tools. If a window appears, choose Install and wait. If
+it says they are already installed, go on.
+
+```sh
+xcode-select --install
+```
+
+**2. GitHub's command line tool.** Download the macOS installer from <https://cli.github.com>
+and open it. Then quit Terminal and open it again.
+
+**3. Sign Terminal in to GitHub, before you clone.** Answer the questions: GitHub.com, HTTPS,
+sign in with a web browser. Being signed in to the GitHub website or to GitHub Desktop is not
+enough.
+
+```sh
+gh auth login
+```
+
+Then let git use that sign-in:
+
+```sh
+gh auth setup-git
+```
+
+This should name the account that was given access:
+
+```sh
+gh auth status
+```
+
+This should show the private repository. An error here means the next step will fail:
+
+```sh
+gh repo view jonathandick/o4
+```
+
+**4. Get the demonstration.** Use exactly this. "Download ZIP" on GitHub will not work.
+
+```sh
+git clone --recurse-submodules https://github.com/jonathandick/o4-ampath
+```
+
+Go into the folder that made. Every command after this is typed there.
+
+```sh
+cd o4-ampath
+```
+
+If Terminal is not signed in, the first part works and the second does not. You will see it ask
+for `Username for 'https://github.com':` or say `Authentication failed`; if the account you signed
+in with has not been given access, `Repository not found`. It ends by saying it could not clone
+into the `foundation` folder. Do step 3 again, then, inside the folder:
+
+```sh
+git submodule update --init foundation
+```
+
+**5. Check that port 8050 is free.** This should print nothing. If it prints lines, another
+program is using the port: close it.
+
+```sh
+lsof -nP -iTCP:8050 -sTCP:LISTEN
+```
+
+**6. Start.**
+
+```sh
+./start
+```
+
+The first start downloads about 3 GB and builds the site. On the cloud computer it took about
+7 minutes from nothing, on a fast connection; a Mac may well take longer. Allow half an hour on a
+slow connection; later starts are much shorter. It is ready when it prints "Ready." and an
+address. If it stops with an error, the last lines say why.
+
+**7. Open the site** in a browser, on the same Mac:
+
+```text
+http://localhost:8050/openmrs/spa
+```
+
+Log in as `nurse` with the password `Nurse123`, or as `admin` with `Admin123`, and choose
+"Mto Clinic (made up)". These are made-up test logins.
+
+**When you are done**, stop it (what you entered is kept):
+
+```sh
+./stop
+```
+
+To throw away what you entered and begin again from the made-up patients:
+
+```sh
+./start-over
+```
+
 ## The made-up patients
 
 Search for "Sample". The days are counted back from the day the data was loaded.
