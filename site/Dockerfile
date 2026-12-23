@@ -45,7 +45,7 @@ ARG O4_AMPATH_UNCOMMITTED=unknown
 ARG O4_AMPATH_FINGERPRINT=unknown
 LABEL o4-ampath.commit=$O4_AMPATH_COMMIT o4-ampath.foundation=$O4_AMPATH_FOUNDATION o4-ampath.uncommitted=$O4_AMPATH_UNCOMMITTED o4-ampath.fingerprint=$O4_AMPATH_FINGERPRINT
 RUN built="$(cat /built-at)" && \
-    sed -i "s/@O4_COMMIT@/$O4_AMPATH_COMMIT/; s/@O4_BUILT@/$built/" /usr/share/nginx/html/openmrs/spa/what-this-is.html && { \
+    sed -i "s/@O4_COMMIT@/$O4_AMPATH_COMMIT/; s/@O4_FOUNDATION@/$O4_AMPATH_FOUNDATION/; s/@O4_BUILT@/$built/" /usr/share/nginx/html/openmrs/spa/what-this-is.html && { \
       echo "AMPATH demonstration on O4. Made-up data. Not run by AMPATH. Not for patient care."; \
       echo "Commit: $O4_AMPATH_COMMIT"; \
       echo "Foundation: $O4_AMPATH_FOUNDATION"; \
