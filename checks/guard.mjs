@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The guard of this public repository. It refuses what must never be published here.
 //
-//   node checks/guard.mjs               every file kept in git, and every commit message
-//                                       reachable from HEAD
+//   node checks/guard.mjs               every file kept in git, and every commit (message,
+//                                       author and committer) reachable from HEAD
 //   node checks/guard.mjs --text <file> one text, such as a pull request's description or a
 //                                       merge message, before it is sent
 //
@@ -16,9 +16,11 @@
 //   4. a form file in forms/files/ that differs from forms/files.sha256.json (the hashes of
 //      AMPATH's files at the commit forms/SOURCE.md names), or a file added or missing there;
 //   5. anything in engine/ that reads from site/, modules/ or test-backend/;
-//   6. a workflow file for GitHub Actions.
+//   6. a workflow file for GitHub Actions;
+//   7. a commit whose author or committer, by name or by email, is not The O4 contributors.
+//      A merge made on GitHub's own pages puts the account's name there: merge by a push.
 // What it cannot see: whether data is made up, and whether a sentence quotes somebody. Those
-// stay with the writer. It reads commit messages, not the author fields GitHub fills in.
+// stay with the writer.
 //
 // AMPATH's form files and the lockfile are other people's text, kept unchanged: they are read
 // for rule 3 and hashed for rule 4, and not for rule 1.
@@ -50,6 +52,7 @@ const rules = [
   ['a secret-looking setting of AMPATH', new RegExp(j('claims', 'Key|otp', 'Key'))],
 ];
 const secretOnly = rules.slice(-1);
+const who = ['The O4 contributors', 'o4-contributors@users.noreply.github.com'];
 const allowedEmails = /@users\.noreply\.github\.com$/;
 
 function refusalsIn(text, which = rules) {
@@ -96,15 +99,25 @@ if (args[0] === '--text') {
   }
   for (const name of Object.keys(recorded))
     if (!there.includes(name)) problems.push(`forms/files/${name}: recorded but missing`);
-  // Every commit message reachable from HEAD.
-  const log = git('log', '--format=%H%x01%B%x02');
+  // Every commit reachable from HEAD: who made it (rule 7), then its message. The name or
+  // address that is refused is not printed: this output may be copied into public places.
+  const log = git('log', '--format=%H%x01%an%x01%ae%x01%cn%x01%ce%x01%B%x02');
   for (const entry of log.split('\x02')) {
-    const [hash, message] = entry.trim().split('\x01');
+    const [hash, authorName, authorEmail, committerName, committerEmail, message] = entry
+      .trim()
+      .split('\x01');
     if (!hash) continue;
-    for (const p of refusalsIn(message ?? '')) problems.push(`commit ${hash.slice(0, 10)} message, ${p}`);
+    const commit = `commit ${hash.slice(0, 10)}`;
+    for (const [role, name, email] of [
+      ['author', authorName, authorEmail],
+      ['committer', committerName, committerEmail],
+    ])
+      if (name !== who[0] || email !== who[1])
+        problems.push(`${commit}: the ${role} is not The O4 contributors`);
+    for (const p of refusalsIn(message ?? '')) problems.push(`${commit} message, ${p}`);
   }
   if (problems.length === 0)
-    process.stdout.write(`guard: nothing refused (${String(files.length)} files, ${String(there.length)} form files, ${String(log.split('\x02').length - 1)} commit messages)\n`);
+    process.stdout.write(`guard: nothing refused (${String(files.length)} files, ${String(there.length)} form files, ${String(log.split('\x02').length - 1)} commits)\n`);
 }
 if (problems.length > 0) {
   process.stderr.write(`guard: REFUSED, ${String(problems.length)} place(s):\n`);
