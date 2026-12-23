@@ -149,7 +149,7 @@ up() {
     stop "Docker could not start everything. The reason is in the lines above."
   echo "Waiting until the test server answers (about a minute; longer the first time)..."
   wait_for backend
-  echo "Loading the made-up data (about a minute the first time)..."
+  echo "Loading the made-up data (two or three minutes the first time)..."
   $compose run --rm -T load ||
     stop "Everything is running, but the made-up data could not be loaded. The reason is in the lines above. Run ./start again to try once more."
   wait_for site
