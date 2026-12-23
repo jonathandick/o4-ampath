@@ -5,5 +5,14 @@ One line for each place where the backend made a screen or a script harder than 
 - The test backend's form records, encounter types and kinds of visit for AMPATH's forms are
   made by script under AMPATH's identifiers; the form files themselves are not stored on the
   server. The site holds each file and a map from the form record to it (`forms/forms.json`).
-- The kinds of visit that the adult return form's rules name are known to the form by
-  identifier only, so the test backend gives them test names until names are found for them.
+- AMPATH's content package does not name the kinds of visit its own forms' rules use. The names
+  came from another of its public repositories, and seven were found nowhere.
+- A form opens only when the server has every concept it names. The test server has those of eight
+  of the 125 forms, so most forms the engine can draw still say here that they cannot be opened.
+- The adult return form orders a viral load and a CD4 count and has no question for either result.
+  The made-up results are saved as a laboratory encounter on the backend's own concepts.
+- An encounter that holds a diagnosis cannot be removed for good through the REST API (the
+  database refuses); it can only be struck out. So a visit cut off while loading is emptied and
+  filled again, not made again.
+- The test server refuses an arm circumference under 60 (its limits, 60 to 450, fit millimetres), and the
+  triage form v1.2 asks for it in centimetres.
