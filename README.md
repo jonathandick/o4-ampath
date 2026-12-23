@@ -35,17 +35,34 @@ The site answers at <http://localhost:8050/openmrs/spa>. Log in as `nurse` / `Nu
 `admin` / `Admin123` (well-known test passwords; every port answers on your computer only) and
 choose the clinic "Mto Clinic (made up)".
 
+## The made-up patients
+
+Search for "Sample". The days are counted back from the day the data was loaded.
+
+| Patient | Why they are there | Earlier visits |
+| --- | --- | --- |
+| Wanjiru Sample, F, 34 | Stable on treatment | Three: 270, 180 and 90 days ago; viral load 120, then 40; CD4 488, then 612 |
+| Otieno Sample, M, 41 | A man, treatment failing | Two: 150 and 60 days ago; viral load 760, then 18,400; CD4 352, then 271 |
+| Achieng Sample, F, 27 | Pregnant | One: 28 days ago, fourteen weeks pregnant that day |
+| Kiprop Sample, M, 52 | Hypertension with HIV | Two: 120 and 30 days ago; blood pressure 158/98, then 138/86 |
+| Njeri Sample, F, 19 | An empty chart | None |
+
+The earlier visits' forms were filled and saved by the forms engine itself. No clinician has
+checked the answers. `test-backend/patients.json` holds every one of them.
+
 ## What does not work yet
 
-- Only one made-up patient exists ("Wanjiru Sample"), with no history. The five patients with
-  their histories are still to be written.
 - The line above is not yet shown on the login page and the home page, and the "What this is"
   page does not exist yet. AMPATH's logo is kept in `site/assets/` and is not shown until
   they do.
-- The chart's forms list also offers the test backend's own sample forms. Four of AMPATH's
-  forms are mapped to O4's forms engine: adult return v2.1, triage v1.2, lab order v1.3 and
-  newborn and infant review v1.0. Only the adult return form has been opened and saved here.
-- The kinds of visit carry test names, not AMPATH's.
+- The chart's forms list offers 27 of AMPATH's HIV forms. Two of them open and can be saved here:
+  the adult return form v2.1 and the lab order form v1.3. The others say why they cannot be opened
+  yet: 13 because the forms engine does not open them yet, 12 because the test server lacks
+  concepts they need. `site/forms-here.json` lists all 125 forms.
+- Seven of the nineteen kinds of visit that the adult return form names have made-up names, marked
+  so; no public name was found for them.
+- The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
+  beside it, as laboratory results.
 - "Prescribe drug" in the adult return form is drawn and does nothing.
 - AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
   are not in it.
@@ -61,7 +78,7 @@ choose the clinic "Mto Clinic (made up)".
 | `site/` | The module list at exact versions, the settings, the image recipe, what is left out |
 | `forms/` | AMPATH's form files, unchanged; the map from a form record to its file; `SOURCE.md` |
 | `forms/extensions/` | A distribution's own additions to the engine. Empty |
-| `test-backend/` | The test backend's pin, and the scripts that load the made-up data |
+| `test-backend/` | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved |
 | `modules/` | O4 modules written for this distribution: `form/` |
 | `engine/` | The forms engine's home after its move. Empty until then |
 | `checks/` | The guard, and the distribution's checks |

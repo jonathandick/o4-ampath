@@ -25,7 +25,21 @@ cmp "amrs/configuration/backend_configuration/ampathforms/poc triage encounter f
 ## The map (`forms/forms.json`) and the corrections (`forms/corrections.json`)
 
 Written for this distribution. The map names, for each form record on the test backend, the
-file O4's forms engine draws for it. The corrections list is empty: no form file is corrected.
+file O4's forms engine draws for it, and is the list of forms the chart offers: the 27 HIV forms.
+An HIV form here is a published form that AMPATH's public files show in use, whose encounter type
+AMPATH's public programme settings allow at a visit of one of its HIV programmes. Where two files
+carry one name and version (mental health screening), the later file is taken. The corrections list
+is empty: no form file is corrected.
+
+## The names of the kinds of visit and the encounter types (`test-backend/names.json`)
+
+- **Source:** the public repository `AMPATH/etl-rest-server` on GitHub, commit
+  `0321a07876a5978afeef4e42d95e174595140e2d`, file `programs/patient-program-config.json`. Only
+  names and identifiers were taken. Where it gives one identifier two names, the first is used.
+- The content package named above has a file of kinds of visit too; none of its four is one that
+  the adult return form names.
+- Seven kinds of visit are named nowhere public that was read. Their names are made up and end in
+  "(made up)".
 
 ## The logo (`site/assets/ampath-logo.svg`)
 
@@ -40,4 +54,4 @@ file O4's forms engine draws for it. The corrections list is empty: no form file
 - **Source:** the same repository and commit, file `frontend/spa-assemble-config.json`,
   unchanged. `site/modules.json` is this distribution's own list, made from it.
 
-No AMPATH server was contacted for any of this; both sources are public repositories on GitHub.
+No AMPATH server was contacted for any of this; every source is a public repository on GitHub.
