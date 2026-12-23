@@ -801,6 +801,7 @@
   },
   "librariesAsOf": "2026-10-20T18:38:44Z",
   "o4Packages": {
-    "@o4-ampath/form": "../modules/form"
+    "@o4-ampath/form": "../modules/form",
+    "@o4-ampath/what-this-is": "../modules/what-this-is"
   }
 }

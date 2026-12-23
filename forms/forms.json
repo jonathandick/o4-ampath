@@ -108,6 +108,14 @@
     "5a3b1e00-0000-4000-8000-000000000227": {
       "file": "poc youth return encounter form v2.2.json",
       "name": "POC Youth Return Encounter Form v2.2"
+    },
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a01": {
+      "file": "poc triage encounter form v1.2.json",
+      "name": "POC OPD Triage Encounter Form v1.2"
+    },
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a16": {
+      "file": "poc newborn and infant review form v1.0.json",
+      "name": "POC Newborn and Infant Review Form v1.0"
     }
   }
 }

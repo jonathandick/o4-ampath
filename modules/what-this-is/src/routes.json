@@ -1,0 +1,11 @@
+{
+  "extensions": [
+    {
+      "name": "what-this-is-app-menu-link",
+      "slot": "app-menu-slot",
+      "component": "whatThisIsLink",
+      "online": true,
+      "offline": true
+    }
+  ]
+}

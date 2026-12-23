@@ -1,0 +1,38 @@
+.o4-ampath-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fcf4d6;
+  color: #161616;
+  border-block-end: 1px solid #f1c21b;
+  font-size: 0.875rem;
+  text-align: center;
+}
+.o4-ampath-line img { height: 1.5rem; }
+.o4-ampath-line a { text-decoration: underline; }
+/* The app lays out <body> itself, so the line is pinned: across the top of the login page, and on
+   the home page under the top bar and beside the left menu, with the page moved down to make room. */
+.o4-ampath-line { position: fixed; inset-inline: 0; z-index: 6000; box-sizing: border-box; min-height: 2.5rem; }
+.o4-ampath-line-login { inset-block-start: 0; }
+.o4-ampath-line-home { inset-block-start: 3rem; }
+@media (min-width: 66rem) {
+  .o4-ampath-line-home { inset-inline-start: 16rem; }
+}
+.o4-ampath-home #omrs-apps-container { padding-block-start: 2.5rem; }
+#o4-ampath-no-server {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  overflow: auto;
+  padding: 2rem;
+  background: #fff;
+  color: #161616;
+  max-width: none;
+  line-height: 1.6;
+}
+#o4-ampath-no-server > * { max-width: 36rem; margin-block-end: 1rem; }
+/* What would still be turning behind it is taken away. */
+.o4-ampath-gone body > :not(#o4-ampath-no-server):not(script) { display: none !important; }
