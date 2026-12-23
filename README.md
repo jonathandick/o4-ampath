@@ -19,6 +19,9 @@ cannot build it yet.
 - O4's forms engine in the place of AMPATH's form app, drawing AMPATH's own form files
   (`forms/`, unchanged; `forms/SOURCE.md` says where each came from).
 - A test backend with made-up data (`test-backend/`).
+- The line "Demonstration. Made-up data. Not run by AMPATH. Not for patient care." on the login
+  and home pages, a "What this is" page (all of AMPATH's modules and forms, one by one), its link
+  in the app menu, and words for when the server does not answer.
 
 ## Run it
 
@@ -54,14 +57,13 @@ checked the answers. `test-backend/patients.json` holds every one of them.
 
 ## What does not work yet
 
-- The line above is not yet shown on the login page and the home page, and the "What this is"
-  page does not exist yet. AMPATH's logo is kept in `site/assets/` and is not shown until
-  they do.
-- The chart's forms list offers 27 of AMPATH's HIV forms. Two of them open and can be saved here:
-  the adult return form v2.1 and the lab order form v1.3. The others do not open: 13 because the
-  forms engine does not open them yet, 12 because the test server lacks concepts they need.
-  `site/forms-here.json` lists all 125 forms. Of these 25, 18 give the wrong reason on the screen
-  ("Could not be read: Reference ranges for this patient"); that is a fault to be mended.
+- The chart's forms list offers 29 forms. Four open and can be saved here: the adult return form
+  v2.1, the lab order form v1.3, the triage form v1.2 (its arm circumference is refused under 60)
+  and the newborn and infant review form v1.0. The other 25 say "This form cannot be opened yet"
+  and why: the forms engine refuses them, or the test server lacks concepts they use.
+- That reason comes from `site/forms-here.json`, counted on this test backend
+  (`test-backend/count.mjs --write`). Count again when the pin or the test concepts change, or a
+  form that now opens will still say that it cannot.
 - Seven of the nineteen kinds of visit that the adult return form names have made-up names, marked
   so; no public name was found for them.
 - The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
@@ -69,8 +71,6 @@ checked the answers. `test-backend/patients.json` holds every one of them.
 - "Prescribe drug" in the adult return form is drawn and does nothing.
 - AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
   are not in it.
-- `./check` is written before the parts it checks: until they are built, some of it is red, and
-  it says which by name (`checks/README.md`).
 - The clinical content has not been checked by a clinician.
 
 ## The layout
@@ -79,11 +79,11 @@ checked the answers. `test-backend/patients.json` holds every one of them.
 | --- | --- |
 | `start`, `stop`, `start-over`, `check` | The four commands |
 | `foundation/` | The pinned copy of the foundation (a git submodule). Never edited here |
-| `site/` | The module list at exact versions, the settings, the image recipe, what is left out |
+| `site/` | The module list at exact versions, the settings, the image recipe, what is left out. `site/pages/`: the line and the "What this is" page, plain files of the site, because a module can draw neither on the login screen nor before login |
 | `forms/` | AMPATH's form files, unchanged; the map from a form record to its file; `SOURCE.md` |
 | `forms/extensions/` | A distribution's own additions to the engine. Empty |
 | `test-backend/` | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved |
-| `modules/` | O4 modules written for this distribution: `form/` |
+| `modules/` | O4 modules written for this distribution: `form/`, `what-this-is/` (the app menu's link) |
 | `engine/` | The forms engine's home after its move. Empty until then |
 | `checks/` | The guard, and the distribution's checks (`checks/README.md`) |
 | `docs/` | Notes on the backend, and what production would need |
