@@ -1,0 +1,730 @@
+{
+  "name": "POC Maternity Labour And Delivery Form v1.0",
+  "description": "POC MOH 333 Maternity Register v1.0- Labour and delivery.",
+  "version": "1.0",
+  "published": true,
+  "uuid": "854e9b76-72f8-4a92-b9f4-3bb63eaefc7e",
+  "retired": false,
+  "encounter": "LABORANDDELIVERY",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "2b928d9b-84ce-4777-9658-3fba6248b3bc",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Encounter Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Encounter Date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider:",
+              "id": "provider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Delivery",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "First stage, duration of labour (Hours):",
+              "id": "durLabourFirst",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "e612e85d-9e9a-4cea-ab6d-f7e14e259648",
+                "max": "96",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "First stage, duration of labour (Minutes):",
+              "id": "durLabourMinsFirst",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "45f87cb9-3c41-47b0-b219-8abaaa913a91",
+                "max": "59",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Second stage, duration of labour (Hours):",
+              "id": "durLabourSecond",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "89b44f2a-81a3-4eb5-9649-06bb7ccbcbcd",
+                "max": "96",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Second stage, duration of labour (Minutes):",
+              "id": "durLabourMinsSecond",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "d0318d59-54e7-4e01-9d45-5894b424c204",
+                "max": "59",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Third stage, duration of labour (Minutes):",
+              "id": "durLabourMinsThird",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "65811483-d2cb-422e-b152-d43d4196f65f",
+                "max": "59",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Duration of labour (Total hours):",
+              "required": "true",
+              "id": "durLabour",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8aff9b4-1350-11df-a1f1-0026b9348838",
+                "max": "96",
+                "min": "0",
+                "calculate": {
+                  "calculateExpression": "((Number(durLabourFirst || 0) * 60) + Number(durLabourMinsFirst || 0) + (Number(durLabourSecond || 0) * 60) + Number(durLabourMinsSecond || 0) + Number(durLabourMinsThird || 0)) / 60"
+                }
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Date of delivery:",
+              "id": "dateDelivery",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8aae050-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(myValue)).isAfter(new moment(encDate), 'day')",
+                  "message": "Date of delivery cannot be after the encounter date."
+                }
+              ]
+            },
+            {
+              "label": "Time of delivery:",
+              "id": "timeDelivery",
+              "required": "true",
+             
+              "questionOptions": {
+                "concept": "4bf0bdd2-4351-4f6f-bba2-581a087a955f",
+                "rendering": "time"
+              },
+              "type": "obs",
+              "validators": [
+                
+              ]
+            },
+            {
+              "label": "Gestation at birth (Weeks):",
+              "id": "gestation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "0670d3d9-950c-4836-b147-0dc8e6b013aa",
+                "max": "44",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Gestation in days:",
+              "type": "obs",
+              "id": "maturityDays",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              }
+            },
+            {
+              "label": "Mode of delivery:",
+              "id": "modeDelivery",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8aafab8-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a89acf58-1350-11df-a1f1-0026b9348838",
+                    "label": "Spontaneous vertex delivery (SVD)"
+                  },
+                  {
+                    "concept": "a89ad034-1350-11df-a1f1-0026b9348838",
+                    "label": "CS"
+                  },
+                  {
+                    "concept": "8063928a-7f2f-405c-89d1-7f5dc9e30bce",
+                    "label": "Breech"
+                  },
+                  {
+                    "concept": "79ce4eda-9ddb-4721-a02c-fd4162fb8827",
+                    "label": "Assisted vaginal delivery"
+                  },
+                  {
+                    "concept": "a8a350ec-1350-11df-a1f1-0026b9348838",
+                    "label": "Assisted vacuum/forceps delivery"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "No. of babies delivered:",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "654c50da-d82a-4932-91a5-9b54e4bc7799",
+                "answers": [
+                  {
+                    "concept": "cb07a7b3-1808-4086-b7d7-d80734181c32",
+                    "label": "1"
+                  },
+                  {
+                    "concept": "6de75823-d1c6-48a6-9b0b-f219692eeef6",
+                    "label": "2"
+                  },
+                  {
+                    "concept": "98cda56b-893c-4ed8-9cc2-8faa2d82902b",
+                    "label": "3"
+                  }
+                ]
+              },
+              "id": "deliveryOutcome"
+            },
+
+            {
+              "label": "Placenta complete?",
+              "id": "placeComplete",
+              "required": "true",
+              "questionOptions": {
+                "concept": "0e617e22-1363-4b96-849d-03c21b594e3f",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Uterotonic given?",
+              "id": "uterotonicgiven",
+              "required": "true",
+              "questionOptions": {
+                "concept": "407e3411-9670-4e43-89ed-27622fe4e9e3",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "86544975-997c-43ea-9a41-71f19701e292",
+                    "label": "Oxytocin"
+                  },
+                  {
+                    "concept": "8fc531ed-0526-413d-89e4-9d18906db6e3",
+                    "label": "Carbetocin"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Other specify:",
+              "type": "obs",
+              "id": "otherUterotonic",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "uterotonicgiven !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Vaginal examination:",
+              "id": "viginaExam",
+              "required": "true",
+              "questionOptions": {
+                "concept": "17572011-42ee-4a3d-a7bf-85faa52be41a",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a8aacd7c-1350-11df-a1f1-0026b9348838",
+                    "label": "Episiotomy"
+                  },
+                  {
+                    "concept": "52430e73-de00-4a67-b708-8f75004924bf",
+                    "label": "Vaginal tear"
+                  },
+                  {
+                    "concept": "a8b0f18e-1350-11df-a1f1-0026b9348838",
+                    "label": "FGM"
+                  },
+                  {
+                    "concept": "a89cef0e-1350-11df-a1f1-0026b9348838",
+                    "label": "Vaginal warts"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Blood loss(mls):",
+              "id": "bloodLoss",
+              "required": "true",
+              "questionOptions": {
+                "concept": "0976ee49-400e-46bf-b032-335c7a8c0602",
+                "rendering": "number"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Mother's status after delivery:",
+              "id": "deliveryCondition",
+              "required": "true",
+              "questionOptions": {
+                "concept": "47032e8f-6e2f-41d8-8afc-01cb87a9342a",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Alive"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Dead"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Date maternal death notified:",
+              "id": "maternalDeathDate",
+              "questionOptions": {
+                "concept": "a89df3d6-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "deliveryCondition !== 'a89335d6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Delivery complications:",
+              "id": "deliveryComplication",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "ef2d7b84-5c2a-4380-a2fd-cabac6cfb14d",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a8937762-1350-11df-a1f1-0026b9348838",
+                    "label": "A.P.H. (Ante Partum Haemorrhage)"
+                  },
+                  {
+                    "concept": "a890a276-1350-11df-a1f1-0026b9348838",
+                    "label": "P.P.H. (Post Partum Haemorrhage)"
+                  },
+                  {
+                    "concept": "cd26e944-7a35-457f-bfd2-e855d0ee406f",
+                    "label": "Eclampsia"
+                  },
+                  {
+                    "concept": "b99106f0-8680-40cc-8de6-994d36e63670",
+                    "label": "Ruptured Uterus"
+                  },
+                  {
+                    "concept": "62376546-e8aa-4a36-b67a-76f560c438b4",
+                    "label": "Obstructed labour"
+                  },
+                  {
+                    "concept": "a89d030e-1350-11df-a1f1-0026b9348838",
+                    "label": "Sepsis"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "HBV infected?",
+              "id": "hbv",
+              "questionOptions": {
+                "concept": "d606e28a-1d2b-472e-8009-be9020177d7b",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Baby Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "label": "Baby details",
+              "id": "babyDetails",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "e2fed582-5107-4080-8488-b1618a7b26d7"
+              },
+              "questions": [
+                {
+                  "label": "APGAR score at 1 min:",
+                  "id": "apgarOne",
+                  "required": "true",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "4b98ce38-77d9-488b-8b59-251811e244a4",
+                    "max": "10",
+                    "min": "0"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "APGAR score at 5 mins:",
+                  "id": "apgarFive",
+                  "required": "true",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "a752b53e-bb83-4c76-9237-d2d85919101c",
+                    "max": "10",
+                    "min": "0"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "APGAR score at 10 mins:",
+                  "id": "apgarTen",
+                  "required": "true",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "3349c58b-8938-4162-ae6c-e64b67f392c4",
+                    "max": "10",
+                    "min": "0"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Birth outcome:",
+                  "id": "birthState",
+                  "required": "true",
+                  "type": "obs",
+                  "questionOptions": {
+                    "concept": "a8aff7e8-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a89ffcb2-1350-11df-a1f1-0026b9348838",
+                        "label": "Live birth"
+                      },
+                      {
+                        "concept": "dcfda2f8-d466-43d7-bcdf-a37f19ef6436",
+                        "label": "Fresh still birth"
+                      },
+                      {
+                        "concept": "1d5986e2-f858-4f0f-9887-2b19c5a76d32",
+                        "label": "Macerated still birth"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Birth weight in grams:",
+                  "id": "birthWeight",
+                  "required": "true",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "750f15ba-a202-4d7e-8da7-917bc4e24fce",
+                    "max": "6000",
+                    "min": "300"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Sex:",
+                  "id": "gender",
+                  "required": "true",
+                  "type": "obs",
+                  "questionOptions": {
+                    "concept": "a8affd38-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
+                        "label": "Male"
+                      },
+                      {
+                        "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
+                        "label": "Female"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Initiated on B/F in < 1hr:",
+                  "id": "breastFeeding",
+                  "required": "true",
+                  "questionOptions": {
+                    "concept": "4ef4150f-a8e3-4ec7-bafe-8e56af7f763e",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Kangaroo mother care:",
+                  "id": "kangaroo",
+                  
+                  "questionOptions": {
+                    "concept": "8bb313e9-ff98-4126-93e3-dd741572c309",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Tetracycline given at birth:",
+                  "id": "birthTeo",
+                  "required": "true",
+                  "questionOptions": {
+                    "concept": "c58a7f0b-1397-4533-abc1-d9a53de95805",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Chlorhexidine applied on cord stump:",
+                  "id": "cordStump",
+                  "required": "true",
+                  "questionOptions": {
+                    "concept": "385f1782-6198-4592-9ad3-1bdf3d0e3134",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Birth with deformity:",
+                  "id": "birthDeformity",
+                  "required": "true",
+                  "questionOptions": {
+                    "concept": "8c2dd314-41fc-402f-a5db-a8d2c371342d",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Indicate type of deformity:",
+                  "id": "deformityType",
+                  "questionOptions": {
+                    "concept": "839a0824-647f-49d0-b137-c35dfe0720af",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "45dee9b9-e87a-4f2b-a96e-2e8eba39174c",
+                        "label": "Congenital syphillis"
+                      },
+                      {
+                        "concept": "9b9f7f28-cda7-4780-9c86-4e03d3d3f0d1",
+                        "label": "Spina bifida"
+                      },
+                      {
+                        "concept": "c3e72f0d-ab42-421b-82d8-0aa4adb4cedf",
+                        "label": "Hydrocephalus"
+                      },
+                      {
+                        "concept": "354011e7-0e7f-41cb-8e09-4c444c712351",
+                        "label": "Talipes"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "birthDeformity !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                  }
+                },
+                {
+                  "label": "Vitamin K given:",
+                  "id": "vitaminK",
+                  "required": "true",
+                  "questionOptions": {
+                    "concept": "8b66aefb-23c5-4c46-8ef0-65a59fc0217a",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

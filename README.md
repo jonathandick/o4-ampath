@@ -1,1 +1,80 @@
 # o4-ampath
+
+**Demonstration. Made-up data. Not run by AMPATH. Not for patient care.**
+
+This is a demonstration of an OpenMRS distribution built with O4, modelled on AMPATH's public
+distribution. It is built from AMPATH's public module list and public form files. AMPATH does
+not run it and has not reviewed it. Every patient, clinic and clinician in it is made up.
+
+**For now it builds only for people who may read the private repository it pins.** The
+`foundation/` folder is a pinned copy of `jonathandick/o4`, which is private until the forms
+engine has moved into this repository. A stranger who clones this repository can read it but
+cannot build it yet.
+
+## What is in it
+
+- OpenMRS's home and chart pages, from the 33 OpenMRS modules of AMPATH's module list that O4
+  builds, with OpenMRS's standard login in the place of AMPATH's (34 modules in all).
+  `site/LEFT-OUT.md` lists what is left out and why.
+- O4's forms engine in the place of AMPATH's form app, drawing AMPATH's own form files
+  (`forms/`, unchanged; `forms/SOURCE.md` says where each came from).
+- A test backend with made-up data (`test-backend/`).
+
+## Run it
+
+You need Docker Desktop, and git signed in to a GitHub account that may read the foundation.
+
+```sh
+./start          # fetch the foundation, build, start, load the made-up data, print the address
+./start status   # what is running and from which commit
+./stop           # stop; what you entered is kept
+./start-over     # throw away what you entered and start from the made-up data again
+```
+
+The site answers at <http://localhost:8050/openmrs/spa>. Log in as `nurse` / `Nurse123` or
+`admin` / `Admin123` (well-known test passwords; every port answers on your computer only) and
+choose the clinic "Mto Clinic (made up)".
+
+## What does not work yet
+
+- Only one made-up patient exists ("Wanjiru Sample"), with no history. The five patients with
+  their histories are still to be written.
+- The line above is not yet shown on the login page and the home page, and the "What this is"
+  page does not exist yet. AMPATH's logo is kept in `site/assets/` and is not shown until
+  they do.
+- The chart's forms list also offers the test backend's own sample forms. Four of AMPATH's
+  forms are mapped to O4's forms engine: adult return v2.1, triage v1.2, lab order v1.3 and
+  newborn and infant review v1.0. Only the adult return form has been opened and saved here.
+- The kinds of visit carry test names, not AMPATH's.
+- "Prescribe drug" in the adult return form is drawn and does nothing.
+- AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
+  are not in it.
+- `./check` runs only the guard so far.
+- The clinical content has not been checked by a clinician.
+
+## The layout
+
+| Folder | What is in it |
+| --- | --- |
+| `start`, `stop`, `start-over`, `check` | The four commands |
+| `foundation/` | The pinned copy of the foundation (a git submodule). Never edited here |
+| `site/` | The module list at exact versions, the settings, the image recipe, what is left out |
+| `forms/` | AMPATH's form files, unchanged; the map from a form record to its file; `SOURCE.md` |
+| `forms/extensions/` | A distribution's own additions to the engine. Empty |
+| `test-backend/` | The test backend's pin, and the scripts that load the made-up data |
+| `modules/` | O4 modules written for this distribution: `form/` |
+| `engine/` | The forms engine's home after its move. Empty until then |
+| `checks/` | The guard, and the distribution's checks |
+| `docs/` | Notes on the backend, and what production would need |
+
+## Rules of this repository
+
+Synthetic data only. Nothing here names a person. The foundation and the modules taken from
+npm are never edited here. `./check guard` enforces what a machine can enforce and is run on
+every commit before it is pushed. No workflow runs on GitHub; checks are run by the session
+that makes a change, and written in its pull request.
+
+## Licence
+
+MPL 2.0 with the OpenMRS disclaimer (`LICENSE`), copyright The O4 contributors. AMPATH's form
+files and logo are AMPATH's; no licence file was found with them (`forms/SOURCE.md`).

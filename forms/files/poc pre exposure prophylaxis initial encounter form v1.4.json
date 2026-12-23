@@ -1,0 +1,2133 @@
+{
+  "name": "POC Pre Exposure Prophylaxis Initial Form v1.4",
+  "uuid": "xxxx",
+  "processor": "EncounterFormProcessor",
+  "version": "1.4",
+  "published": true,
+  "retired": false,
+  "description": "POC Pre Exposure Prophylaxis Initial Form v1.4",
+  "encounterType": "00ee2fd6-9c95-4ffc-ab31-6b1ce2dede4d",
+  "encounter": "PREPINITIAL",
+  "pages": [
+    {
+      "label": "Encounter Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "default": "",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "obs",
+              "label": "Service delivery point:",
+              "id": "sdp",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a17e48-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                    "label": "OPD:Out-patient department"
+                  },
+                  {
+                    "concept": "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+                    "label": "IPD:In-patient department"
+                  },
+                  {
+                    "concept": "9f696a25-3a42-41af-bbad-e73241d7ad98",
+                    "label": "Emergency"
+                  },
+                  {
+                    "concept": "a89fbedc-1350-11df-a1f1-0026b9348838",
+                    "label": "VTP"
+                  },
+                  {
+                    "concept": "a8a17b3c-1350-11df-a1f1-0026b9348838",
+                    "label": "VCT"
+                  },
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": "Community"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "obs",
+              "label": "Tier:",
+              "required": "true",
+              "id": "tier",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "6335d36f-0d9e-4936-a3ce-7181af1bcc50",
+                "answers": [
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": " Tier 1: Community"
+                  },
+                  {
+                    "concept": "a89c25d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Tier 2: Primary care level"
+                  },
+                  {
+                    "concept": "35d25c3e-27e6-4fb2-b70d-fb9c69ce7cea",
+                    "label": "Tier 3: County level"
+                  },
+                  {
+                    "concept": "0243bc07-5727-4ce3-b8fa-a1aaddf3f284",
+                    "label": " Tier 4: National level"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Client Profile",
+      "sections": [
+        {
+          "label": "Client Profile",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "In school:",
+              "id": "schoolAttend",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8aaf9dc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Marital status:",
+              "type": "obs",
+              "historicalExpression": "HD.getObject('prevEnc').getValue('a899a9f2-1350-11df-a1f1-0026b9348838')",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a899a9f2-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8aa76b0-1350-11df-a1f1-0026b9348838",
+                    "label": "Married"
+                  },
+                  {
+                    "concept": "a899ae34-1350-11df-a1f1-0026b9348838",
+                    "label": "Widowed"
+                  },
+                  {
+                    "concept": "a899ac7c-1350-11df-a1f1-0026b9348838",
+                    "label": "Single"
+                  },
+                  {
+                    "concept": "a899ad58-1350-11df-a1f1-0026b9348838",
+                    "label": "Divorced"
+                  },
+                  {
+                    "concept": "a899aba0-1350-11df-a1f1-0026b9348838",
+                    "label": "Separated"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "maritalStatus"
+            },
+            {
+              "label": "Population type:",
+              "required": "true",
+              "id": "popType",
+              "questionOptions": {
+                "concept": "bbc2e048-0db6-4c22-a951-dab66b1243f9",
+                "answers": [
+                  {
+                    "concept": "a8af49d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Discordant couple"
+                  },
+                  {
+                    "concept": "0bd518b7-bfb7-4d80-85e9-7a7636369037",
+                    "label": "MSM"
+                  },
+                  {
+                    "concept": "0bd518b7-bfb7-4d80-85e9-7a7636369037",
+                    "label": "MSW"
+                  },
+                  {
+                    "concept": "8e31a288-1a91-438b-8c88-768a61ba29ab",
+                    "label": "FSW"
+                  },
+                  {
+                    "concept": "a890d57a-1350-11df-a1f1-0026b9348838",
+                    "label": "People who inject drugs (PWID)"
+                  },
+                  {
+                    "concept": "5ebb18d6-8fab-43bc-898f-6428dcc24c1e",
+                    "label": "Truck driver"
+                  },
+                  {
+                    "concept": "a4d337b6-4029-467f-9b16-629e24d05e15",
+                    "label": "Transgender"
+                  },
+                  {
+                    "concept": "a5e87a67-2f2f-43b5-9acd-0132d796d901",
+                    "label": "Fisher folk"
+                  },
+                  {
+                    "concept": "95d14f8c-87dc-4f53-acbe-525086c65a1d",
+                    "label": "Adolescent girls and young women(15-24YRS)"
+                  },
+                  {
+                    "concept": "bbd42058-b40b-4583-a5ab-3178554a11f2",
+                    "label": "Men at high risk"
+                  },
+                  {
+                    "concept": "95845475-c298-4e86-9560-736634965427",
+                    "label": "Other Women"
+                  },
+                  {
+                    "concept": "501731a2-f8ca-4bfe-b86b-3bce455e2e52",
+                    "label": "Pregnant women"
+                  },
+                  {
+                    "concept": "9b58ed9a-e4a1-4de4-81d9-1b319fd15eca",
+                    "label": "Breastfeeding women"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Transfer Status",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Transferred in?",
+              "required": "true",
+              "id": "transferInControl",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "f5e96501-deed-4c0a-9dce-116107b4d0d9",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "validators": []
+              }
+            },
+            {
+              "label": "PrEP start date:",
+              "type": "obs",
+              "id": "prepStartDate",
+              "questionOptions": {
+                "concept": "a89ae092-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day') || (new moment(encDate)).isSame((new moment(myValue)), 'day')",
+                  "message": "Prep start date should be before the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(transferInControl) && transferInControl === 'a899b35c-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
+                  "message": "Patient is a transfer in. Kindly provide start date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "transferInControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            
+            {
+              "label": "Method:",
+              "id": "prepMethodMale",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9e8732ce-fcd3-404b-bbb7-01f78cc1135e",
+                "answers": [
+                  {
+                    "concept": "fa8e484e-3f90-4a35-b64f-c60f256c3faf",
+                    "label": "Daily oral prep"
+                  },
+                  {
+                    "concept": "97600bd1-cd35-4b77-a4c6-6d3dd842ebc6",
+                    "label": "Event driven oral prep"
+                  },
+                  {
+                    "concept": "05188221-3e4e-43b2-b9ec-afb924d95da1",
+                    "label": "CAB-LA"
+                  },
+                  {
+                    "concept": "5b4b4a6c-7975-4544-af7f-7f60dacd933f",
+                    "label": "Lenacapavir"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "sex !== 'M' || transferInControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Method:",
+              "id": "prepMethodFem",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9e8732ce-fcd3-404b-bbb7-01f78cc1135e",
+                "answers": [
+                  {
+                    "concept": "fa8e484e-3f90-4a35-b64f-c60f256c3faf",
+                    "label": "Daily oral prep"
+                  },
+                  {
+                    "concept": "05188221-3e4e-43b2-b9ec-afb924d95da1",
+                    "label": "CAB-LA"
+                  },
+                  {
+                    "concept": "5b4b4a6c-7975-4544-af7f-7f60dacd933f",
+                    "label": "Lenacapavir"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F' || transferInControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Current oral regimen:",
+              "id": "currentPrepRegimen",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "b42438be-5010-4416-8869-4255f6ee7ae0",
+                "answers": [
+                  {
+                    "concept": "a8afcf84-1350-11df-a1f1-0026b9348838",
+                    "label": "TDF 300mg/FTC 200mg"
+                  },
+                  {
+                    "concept": "a89cc876-1350-11df-a1f1-0026b9348838",
+                    "label": "TDF 300mg/3TC 300mg"
+                  },
+                  {
+                    "concept": "8b4b0df3-7923-4371-b573-e7994002e3f9",
+                    "label": "TAF 25mg/FTC 200mg"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "prepMethodFem !== 'fa8e484e-3f90-4a35-b64f-c60f256c3faf' && prepMethodMale !== 'fa8e484e-3f90-4a35-b64f-c60f256c3faf'"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "label": "Transfer in from other centre, detailed",
+              "questionOptions": {
+                "concept": "0f8b7f4e-1656-46b7-bc93-d1fe4f193f5d",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Facility transferred from:",
+                  "id": "transferIn",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+                    "answers": [
+                      {
+                        "concept": "7e381b07-81d5-4425-be84-f188b61b4bd1",
+                        "label": "AMPATH NON-AMRS"
+                      },
+                      {
+                        "concept": "a89c301e-1350-11df-a1f1-0026b9348838",
+                        "label": "Non-AMPATH"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "transferInControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                  }
+                },
+                {
+                  "type": "personAttribute",
+                  "label": "If transfer in from other AMPATH non-AMRS clinic (specify):",
+                  "id": "transfered_in_to_ampath",
+                  "required": "false",
+                  "default": "",
+                  "questionOptions": {
+                    "rendering": "ui-select-extended",
+                    "attributeType": "7ef225db-94db-4e40-9dd8-fb121d9dc370"
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "transferIn !== '7e381b07-81d5-4425-be84-f188b61b4bd1'"
+                  }
+                },
+                {
+                  "type": "obs",
+                  "label": "If non-AMPATH, specify:",
+                  "id": "nonAmpathSpecify",
+                  "questionOptions": {
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "text"
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "transferIn !== 'a89c301e-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              ],
+              "id": "__nvpJFLto6"
+            },
+            {
+              "label": "Transfer in county:",
+              "id": "transfer",
+              "questionOptions": {
+                "concept": "10bca44a-930f-46ae-b686-63ddb36a713f",
+                "rendering": "text"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "transferInControl !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Baseline Assessment",
+      "sections": [
+        {
+          "label": "Behaviour risk assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Client at risk:",
+              "required": "true",
+              "id": "atRisk",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "c0caf3ff-f5a6-4d0f-a0e6-86207723ede4",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "type": "obsGroup",
+              "label": "Behaviour Risk Assessment, Detailed",
+              "questionOptions": {
+                "concept": "faaa5ce4-c888-4d7d-9ee5-137f64f431cf",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Mark all that apply:",
+                  "required": "true",
+                  "id": "baselineAss",
+                  "questionOptions": {
+                    "rendering": "multiCheckbox",
+                    "concept": "4069aec8-c591-4fc9-8a16-29b90f3f9046",
+                    "answers": [
+                      {
+                        "label": "Sex partner(s) is HIV positive",
+                        "concept": "a8aaa054-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Sex partner(s) at high risk for HIV and HIV status is unknown",
+                        "concept": "f725d92e-575e-435e-ba8c-befe95fbd662"
+                      },
+                      {
+                        "label": "Has sex with more than 1 partner",
+                        "concept": "c245b312-3527-4bcb-84ec-5a04dc7c3563"
+                      },
+                      {
+                        "label": "Ongoing intimate partner violence",
+                        "concept": "a54ea51a-08be-4d89-a7eb-d0b235764a1e"
+                      },
+                      {
+                        "label": "Ongoing gender based violence",
+                        "concept": "20e383a3-7eee-4bc1-b6dc-d536676c4fae"
+                      },
+                      {
+                        "label": "Transactional sex",
+                        "concept": "7ff5752c-4ccb-45bb-a001-c194316ba35b"
+                      },
+                      {
+                        "label": "Recent STI",
+                        "concept": "a8934292-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Recurrent use of post-exposure prophylaxis",
+                        "concept": "492d008e-de2e-4efc-ace6-04bbd31bee05"
+                      },
+                      {
+                        "label": "Recurrent sex under influence of alcohol/recreational drugs",
+                        "concept": "9506b97f-c8bc-48a8-a439-72bb65276785"
+                      },
+                      {
+                        "label": "No condom use",
+                        "concept": "c07a5032-a218-4ae8-bcb4-4788b753262e"
+                      },
+                      {
+                        "label": "IDU with shared needles/syringes",
+                        "concept": "a890d57a-1350-11df-a1f1-0026b9348838"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "isEmpty(myValue) && !isEmpty(atRisk) && atRisk === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                      "message": "Required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "atRisk !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                  }
+                },
+                {
+                  "label": "Other specify:",
+                  "id": "otherSpecify",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(baselineAss) || arrayContains(['f725d92e-575e-435e-ba8c-befe95fbd662', 'a8aaa054-1350-11df-a1f1-0026b9348838','c245b312-3527-4bcb-84ec-5a04dc7c3563', 'a54ea51a-08be-4d89-a7eb-d0b235764a1e', '7ff5752c-4ccb-45bb-a001-c194316ba35b', 'a8934292-1350-11df-a1f1-0026b9348838', '492d008e-de2e-4efc-ace6-04bbd31bee05', '9506b97f-c8bc-48a8-a439-72bb65276785', 'c07a5032-a218-4ae8-bcb4-4788b753262e', 'a890d57a-1350-11df-a1f1-0026b9348838'],baselineAss)"
+                  }
+                }
+              ],
+              "id": "__FpCFprLrp"
+            },
+            {
+              "label": "If sex partner(s) is HIV positive, mark all that apply:",
+              "id": "partnersBehaviour",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "80791f77-60b4-4991-830a-fc3ac063b701",
+                "answers": [
+                  {
+                    "label": "Not on ART",
+                    "concept": "a89ee46c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "On ART less than 6 months",
+                    "concept": "aaeb465a-32a4-405f-9454-2ad9004c099f"
+                  },
+                  {
+                    "label": "Suspected poor adherence to ART",
+                    "concept": "a89ce50e-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Detectable HIV viral load",
+                    "concept": "8c0d56b4-9136-413f-b547-f1ec367ee23e"
+                  },
+                  {
+                    "label": "Couple is trying to conceive",
+                    "concept": "2e78504f-1946-479b-8cd1-d9ded0a68bd5"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(baselineAss) || arrayContains(['f725d92e-575e-435e-ba8c-befe95fbd662', 'a8aaf3e2-1350-11df-a1f1-0026b9348838','c245b312-3527-4bcb-84ec-5a04dc7c3563', 'a54ea51a-08be-4d89-a7eb-d0b235764a1e', '7ff5752c-4ccb-45bb-a001-c194316ba35b', 'a8934292-1350-11df-a1f1-0026b9348838', '492d008e-de2e-4efc-ace6-04bbd31bee05', '9506b97f-c8bc-48a8-a439-72bb65276785', 'c07a5032-a218-4ae8-bcb4-4788b753262e', 'a890d57a-1350-11df-a1f1-0026b9348838'],baselineAss)"
+              }
+            },
+            {
+              "label": "HIV positive partner enrolled in CCC?",
+              "id": "partnerEnrolled",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8afba58-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(baselineAss) || arrayContains(['f725d92e-575e-435e-ba8c-befe95fbd662', 'a8aaf3e2-1350-11df-a1f1-0026b9348838','c245b312-3527-4bcb-84ec-5a04dc7c3563', 'a54ea51a-08be-4d89-a7eb-d0b235764a1e', '7ff5752c-4ccb-45bb-a001-c194316ba35b', 'a8934292-1350-11df-a1f1-0026b9348838', '492d008e-de2e-4efc-ace6-04bbd31bee05', '9506b97f-c8bc-48a8-a439-72bb65276785', 'c07a5032-a218-4ae8-bcb4-4788b753262e', 'a890d57a-1350-11df-a1f1-0026b9348838'],baselineAss)"
+              }
+            },
+            {
+              "label": "HIV positive partner CCC number?",
+              "id": "partnerCcc",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "45821d60-95fb-45f5-a267-c7e04cb25480"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(partnerEnrolled) || partnerEnrolled !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Medical Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "BP systolic:",
+              "id": "syst",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65d5a-1350-11df-a1f1-0026b9348838",
+                "max": "250",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "BP diastolic:",
+              "id": "dias",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65e36-1350-11df-a1f1-0026b9348838",
+                "max": "200",
+                "min": "0"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Temp (C):",
+              "id": "temp",
+              "questionOptions": {
+                "rendering": "decimal",
+                "concept": "a8a65fee-1350-11df-a1f1-0026b9348838",
+                "max": "43.00",
+                "min": "25.00"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "decimal",
+                  "decimalPlace": 1
+                }
+              ]
+            },
+            {
+              "label": "Weight (Kg):",
+              "id": "weight",
+              "questionOptions": {
+                "rendering": "decimal",
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "max": "250.00",
+                "min": "0.00"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "decimal",
+                  "decimalPlace": 1
+                }
+              ]
+            },
+            {
+              "label": "Height (cm):",
+              "id": "height",
+              "questionOptions": {
+                "rendering": "decimal",
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "max": "228.00",
+                "min": "0.00"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "decimal",
+                  "decimalPlace": 1
+                }
+              ]
+            },
+            {
+              "label": "BMI:Kg/M2",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c60c0-1350-11df-a1f1-0026b9348838",
+                "max": "100",
+                "min": "0",
+                "calculate": {
+                  "calculateExpression": "calcBMI(height,weight)"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age<18"
+              },
+              "id": "bmi"
+            },
+            {
+              "label": "MUAC:MM",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                "max": "450",
+                "min": "60"
+              },
+              "type": "obs",
+              "validators": [],
+              "id": "muac"
+            },
+            {
+              "label": "LMP:",
+              "id": "lmpDate1",
+              "questionOptions": {
+                "concept": "a89ff758-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'"
+              }
+            },
+            {
+              "label": "On contraceptives:",
+              "id": "familyPlan",
+              "questionOptions": {
+                "concept": "a8a70fde-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Chronic Illness and Comorbidities",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "label": "Liver Disease, Detailed",
+              "questionOptions": {
+                "concept": "032a3332-2795-4922-b51f-90bc54c0732c",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Liver disease:",
+                  "id": "liver",
+                  "questionOptions": {
+                    "concept": "a8ad516e-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Treatment:",
+                  "id": "liverTreatment",
+                  "questionOptions": {
+                    "concept": "45198f3c-36a1-4dfe-9977-46bf1f75a1ca",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "liver !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              ],
+              "id": "liverDetailed"
+            },
+            {
+              "type": "obsGroup",
+              "label": "Kidney Disease, Detailed",
+              "questionOptions": {
+                "concept": "acf48483-cfa4-4ab9-b793-0079153b8778",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Kidney disease:",
+                  "id": "kidney",
+                  "questionOptions": {
+                    "concept": "a8ad5254-1350-11df-a1f1-0026b9348838",
+                    "rendering": "select",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Treatment:",
+                  "id": "kidneyTreatment",
+                  "questionOptions": {
+                    "concept": "45198f3c-36a1-4dfe-9977-46bf1f75a1ca",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "kidney !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              ],
+              "id": "kidneyDetailed"
+            },
+            {
+              "type": "obsGroup",
+              "label": "Other Illnesses",
+              "questionOptions": {
+                "concept": "e6aafb67-3e12-439a-9132-c62569e76ab0",
+                "rendering": "repeating"
+              },
+              "questions": [
+                {
+                  "label": "Other description:",
+                  "id": "probAdded",
+                  "questionOptions": {
+                    "concept": "a8ae835e-1350-11df-a1f1-0026b9348838",
+                    "rendering": "problem"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Treatment:",
+                  "id": "probAddedTreatment",
+                  "questionOptions": {
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": []
+                }
+              ],
+              "id": "otherIllness"
+            },
+            {
+              "label": "Clinical notes:",
+              "type": "obs",
+              "id": "hpiText",
+              "questionOptions": {
+                "concept": "a89ffbf4-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Lab Results",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "HIV test:",
+              "type": "obs",
+              "id": "hivRapid",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8999dfe-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ],
+                "showDate": "true",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hivRapid) && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hivRapid)"
+                  }
+                }
+              },
+              "validators": [],
+              "alert": {
+                "alertWhenExpression": "!isEmpty(myValue) && hivRapid === 'a896f3a6-1350-11df-a1f1-0026b9348838'",
+                "message": "Prep clients should be HIV negative, If Positive please refer to HIV clinic."
+              }
+            },
+            {
+              "label": "HIV test kit:",
+              "type": "obs",
+              "id": "hivTestKit",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a47fa8-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "3f827a28-d738-4dc0-93a8-f1439d93fe12",
+                    "label": "Trinscreen"
+                  },
+                  {
+                    "concept": "f652d638-caac-49ce-a0ed-11b2e136301a",
+                    "label": "Dual Kit"
+                  },
+                  {
+                    "concept": "ab996835-26e8-45f6-b51d-fe2110954eac",
+                    "label": "Standard Q"
+                  },
+                  {
+                    "concept": "3e69faed-e56f-4ff1-8831-922224d6ae6b",
+                    "label": "Self test"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Self test kit:",
+              "type": "obs",
+              "id": "selfKit",
+              "questionOptions": {
+                "concept": "3e43c71c-682d-4109-a739-e02c67ddf0f2",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "c7be8a4a-0ad3-442e-9355-eb481a23c0a6",
+                    "label": "Blood"
+                  },
+                  {
+                    "concept": "b788f6e0-f99f-45d9-8004-844609aacaae",
+                    "label": "Saliva"
+                  }
+                ]
+              },
+              "validators": [],
+               "hide": {
+                "hideWhenExpression": "hivTestKit !== '3e69faed-e56f-4ff1-8831-922224d6ae6b'"
+              }
+               
+            },
+
+            {
+              "label": "Names of HTS provider that tested the patient? (Record at least 2 names, If the provider's name is unknown, indicate facility)",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "29f94c52-6159-4e26-805c-beb915c9fa21"
+              },
+              "id": "htsname",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(hivRapid)"
+              }
+            },
+            {
+              "label": "Hepatitis B surface antigen (HBsAg)",
+              "type": "obs",
+              "id": "hepB",
+              "questionOptions": {
+                "concept": "a89c7a4c-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a899ea48-1350-11df-a1f1-0026b9348838",
+                    "label": "Not done"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hepB) && hepB !== 'a899ea48-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hepB) || hepB === 'a899ea48-1350-11df-a1f1-0026b9348838' "
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "If negative,vaccine series initiated?",
+              "type": "obs",
+              "id": "vaccineInitiated",
+              "questionOptions": {
+                "concept": "3e062bd6-e681-46d1-a1d1-e593f983b436",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": " hepB !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Hepatitis C",
+              "type": "obs",
+              "id": "hepC",
+              "questionOptions": {
+                "concept": "a89c4e46-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a899ea48-1350-11df-a1f1-0026b9348838",
+                    "label": "Not done"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hepC) && hepC !== 'a899ea48-1350-11df-a1f1-0026b9348838' && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hepC) || hepC === 'a899ea48-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": " hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "If negative,vaccine series initiated?",
+              "type": "obs",
+              "id": "vaccineInitiatedC",
+              "questionOptions": {
+                "concept": "3e062bd6-e681-46d1-a1d1-e593f983b436",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": " hepC !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Serum creatinine test done?",
+              "type": "obs",
+              "id": "creatinineDone",
+              "questionOptions": {
+                "concept": "e7e33089-5b66-4d14-9e8a-0e763291efa4",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "type": "obs",
+              "label": "If done, CrCl (mL/min):",
+              "questionInfo": "If creatinine is out of range, or CrCl<50 mL/min, refer for assessment.",
+              "id": "creatinineTest",
+              "questionOptions": {
+                "concept": "a897e450-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "showDate": "true",
+                "max": "11050",
+                "min": "0",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(creatinineTest) && isEmpty(myValue)",
+                      "message": "Date of result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(creatinineTest)"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "creatinineDone !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "alert": {
+                "alertWhenExpression": "!isEmpty(myValue) && creatinineTest <50",
+                "message": "Creatinine is out of range, refer for assessment"
+              }
+            },
+            {
+              "label": "Labs results, notes:",
+              "type": "obs",
+              "id": "labresultsText",
+              "questionOptions": {
+                "concept": "6f5207f4-6785-433b-943e-c2d03e7d3ea7",
+                "rendering": "textarea",
+                "rows": 15
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Medically eligible to start PrEP:",
+              "required": "true",
+              "id": "medicalEligible",
+              "questionOptions": {
+                "concept": "70d8f5b1-8a10-453a-a1e2-1de96a87f31f",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(hivRapid) && hivRapid === 'a896f3a6-1350-11df-a1f1-0026b9348838' && !isEmpty(myValue)",
+                  "message": "Patient's HIV test marked as positive, therefore should not be enrolled to PrEP."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Violence Screening",
+      "sections": [
+        {
+          "label": "Violence Screening",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "In the last 3 months, has your partner(s) hit, kicked, slapped, or otherwise physically hurt you?",
+              "id": "physical",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "8fca5b8a-0674-49e5-8111-003db067ee22",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "In the last 3 months, has your partner threatened to hurt you or abused you verbally or emotionally? E.g abusing or talking down to you?",
+              "id": "emmotional",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "374a34e2-71a0-4221-b59e-8d50721330ee",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "In the last 3 months, has your partner(s) forced you to do something sexually that made you feel uncomfortable?",
+              "id": "sexual",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "920709bc-dde6-4d21-863e-851e63c084e4",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "In the last 3 months, has your partner (s) deliberately withdrawn any form of support, including financial support?",
+              "id": "financial",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "c900913e-1fcc-48c5-a39e-fb106c3645dc",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Assessment notes:",
+              "type": "obs",
+              "id": "gbvText",
+              "questionOptions": {
+                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "textarea",
+                "rows": 7
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "PrEP Intiation",
+      "sections": [
+        {
+          "label": "PrEP Use",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Adherence counselling done:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a181ff5e-6707-46a3-8872-579524f92380",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "adherenceDone",
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Signs/symptoms of acute HIV:",
+              "required": "true",
+              "type": "obs",
+              "id": "acuteHiv",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "39220cda-f62a-4514-8d73-013585e59770",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "alert": {
+                "alertWhenExpression": "!isEmpty(myValue) && acuteHiv === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                "message": "Suspected HIV infection, please delay prep initiation upto 4 weeks and guide client on other prevention measures."
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Contraindications for any drug used for PrEP:",
+              "required": "true",
+              "id": "contraindications",
+              "questionOptions": {
+                "concept": "a3263d60-c35c-4a8f-b6a4-7ae68b9e5b19",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838' || acuteHiv !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Prescribed PrEP at initial visit:",
+              "id": "prescribedPrepInitial",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "8a9dd5c3-e731-434b-9759-c3047173046d",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "contraindications !== 'a899b42e-1350-11df-a1f1-0026b9348838' && acuteHiv !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Types:",
+              "id": "prepTypeF",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "25345dff-45f6-481b-87ca-08bebe1d6bc6",
+                "answers": [
+                  {
+                    "concept": "db0c5937-3874-4eae-9566-9a645ad7ac65",
+                    "label": "Oral"
+                  },
+                  {
+                    "concept": "05188221-3e4e-43b2-b9ec-afb924d95da1",
+                    "label": "CAB-LA"
+                  },
+                  {
+                    "concept": "5b4b4a6c-7975-4544-af7f-7f60dacd933f",
+                    "label": "Lenacapavir"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && sex === 'F' && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate type of PrEP."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'|| prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Types:",
+              "id": "prepTypeM",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "25345dff-45f6-481b-87ca-08bebe1d6bc6",
+                "answers": [
+                  {
+                    "concept": "db0c5937-3874-4eae-9566-9a645ad7ac65",
+                    "label": "Oral"
+                  },
+                  {
+                    "concept": "05188221-3e4e-43b2-b9ec-afb924d95da1",
+                    "label": "CAB-LA"
+                  },
+                  {
+                    "concept": "5b4b4a6c-7975-4544-af7f-7f60dacd933f",
+                    "label": "Lenacapavir"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && sex === 'M' && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate type of PrEP."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'M'|| prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Dosing strategy:",
+              "id": "doseStrategy",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "dc254d4b-b6ab-44a3-93a7-98e6faa9cec7",
+                "answers": [
+                  {
+                    "concept": "97600bd1-cd35-4b77-a4c6-6d3dd842ebc6",
+                    "label": "Event driven"
+                  },
+                  {
+                    "concept": "fa8e484e-3f90-4a35-b64f-c60f256c3faf",
+                    "label": "Daily oral prep"
+                  },
+                  {
+                    "concept": "64d28f8e-ccd7-4ada-97ff-9e6820ba4fe2",
+                    "label": "Long acting prep"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(prepTypeM) && prepTypeM === 'db0c5937-3874-4eae-9566-9a645ad7ac65' && !isEmpty(myValue) && arrayContains(['64d28f8e-ccd7-4ada-97ff-9e6820ba4fe2'], myValue)",
+                  "message": "Patient marked as on oral prep. Therefore the strategy can only be event driven or daily oral prep."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(prepTypeM) && arrayContains(['05188221-3e4e-43b2-b9ec-afb924d95da1','5b4b4a6c-7975-4544-af7f-7f60dacd933f'],prepTypeM) && !isEmpty(myValue) && arrayContains(['97600bd1-cd35-4b77-a4c6-6d3dd842ebc6','fa8e484e-3f90-4a35-b64f-c60f256c3faf'], myValue)",
+                  "message": "Patient not on oral prep. Therefore the strategy can only be long acting."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && sex === 'M' && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838' && visitTypeUuid === 'a0ee8015-3558-4ac8-9886-285f9b687c2f'",
+                  "message": "Please indicate the dosing strategy."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'M'|| prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838' || visitTypeUuid !== 'a0ee8015-3558-4ac8-9886-285f9b687c2f'"
+              }
+            },
+            {
+              "label": "Dosing strategy:",
+              "id": "doseStrategyStudy",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "dc254d4b-b6ab-44a3-93a7-98e6faa9cec7",
+                "answers": [
+                  {
+                    "concept": "97600bd1-cd35-4b77-a4c6-6d3dd842ebc6",
+                    "label": "Event driven"
+                  },
+                  {
+                    "concept": "fa8e484e-3f90-4a35-b64f-c60f256c3faf",
+                    "label": "Daily oral prep"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && sex === 'M' && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838' && visitTypeUuid !== 'a0ee8015-3558-4ac8-9886-285f9b687c2f'",
+                  "message": "Please indicate the dosing strategy."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'M'|| prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838' || visitTypeUuid === 'a0ee8015-3558-4ac8-9886-285f9b687c2f'"
+              }
+            },
+            {
+              "label": "Dosing strategy:",
+              "id": "doseStrategyF",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "dc254d4b-b6ab-44a3-93a7-98e6faa9cec7",
+                "answers": [
+                  {
+                    "concept": "fa8e484e-3f90-4a35-b64f-c60f256c3faf",
+                    "label": "Daily oral prep"
+                  },
+                  {
+                    "concept": "64d28f8e-ccd7-4ada-97ff-9e6820ba4fe2",
+                    "label": "Long acting prep"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(prepTypeF) && prepTypeF === 'db0c5937-3874-4eae-9566-9a645ad7ac65' && !isEmpty(myValue) && arrayContains(['64d28f8e-ccd7-4ada-97ff-9e6820ba4fe2'], myValue)",
+                  "message": "Patient marked as on oral prep. Therefore the strategy can only be daily oral prep."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(prepTypeF) && arrayContains(['05188221-3e4e-43b2-b9ec-afb924d95da1','5b4b4a6c-7975-4544-af7f-7f60dacd933f','bfc3cecf-9959-4c93-8cbe-7d6a4870a6cd'],prepTypeF) && !isEmpty(myValue) && arrayContains(['97600bd1-cd35-4b77-a4c6-6d3dd842ebc6','fa8e484e-3f90-4a35-b64f-c60f256c3faf'], myValue)",
+                  "message": "Patient not on oral prep. Therefore the strategy can only be long acting."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && sex === 'F' && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate the dosing strategy."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F'|| prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "PrEP regimen plan:",
+              "id": "initialPrepDrugsPlan",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "980b94ab-f64d-4730-b602-c127375014b9",
+                "answers": [
+                  {
+                    "concept": "a8afcf84-1350-11df-a1f1-0026b9348838",
+                    "label": "TDF 300mg/FTC 200mg"
+                  },
+                  {
+                    "concept": "a89cc876-1350-11df-a1f1-0026b9348838",
+                    "label": "TDF 300mg/3TC 300mg"
+                  },
+                  {
+                    "concept": "8b4b0df3-7923-4371-b573-e7994002e3f9",
+                    "label": "TAF 25mg/FTC 200mg"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && (doseStrategyF === 'fa8e484e-3f90-4a35-b64f-c60f256c3faf' || doseStrategy ==='fa8e484e-3f90-4a35-b64f-c60f256c3f')",
+                  "message": "Patient on PrEP.Kindly provide regimen"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "doseStrategyF !== 'fa8e484e-3f90-4a35-b64f-c60f256c3faf' && doseStrategy !== 'fa8e484e-3f90-4a35-b64f-c60f256c3faf'"
+              }
+            },
+            {
+              "label": "Date of initiation:",
+              "id": "initDate",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "90ee880d-4aba-4f43-8b8e-88bfade1dbf0"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day') ",
+                  "message": "Initiation date should be before the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && prescribedPrepInitial === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate initiation date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Number of months:",
+              "id": "months",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "3560e1f8-f3c1-4468-969c-25f7467c41e2"
+              },
+              "hide": {
+                "hideWhenExpression": "doseStrategy !== 'fa8e484e-3f90-4a35-b64f-c60f256c3faf'"
+              }
+            },
+            {
+              "label": "Number of days:",
+              "id": "noDays",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89fca44-1350-11df-a1f1-0026b9348838"
+              },
+              "hide": {
+                "hideWhenExpression": "doseStrategy !== '97600bd1-cd35-4b77-a4c6-6d3dd842ebc6'"
+              }
+            },
+            {
+              "label": "Next medication pick up location:",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "62c90e60-ced5-4183-a1b0-092339384d02",
+                "answers": [
+                  {
+                    "concept": "744b2cb1-0849-486c-a9cb-1ebe4b03c4bf",
+                    "label": "Facility"
+                  },
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": "Community"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "pickupLoc",
+              "hide": {
+                "hideWhenExpression": "visitTypeUuid !== 'a0ee8015-3558-4ac8-9886-285f9b687c2f' || prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Next medication pick up location:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "62c90e60-ced5-4183-a1b0-092339384d02",
+                "answers": [
+                  {
+                    "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                    "label": "Community"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "pickupLocStudy",
+              "hide": {
+                "hideWhenExpression": "visitTypeUuid !== '9ea74334-1e1c-4071-81ef-70a919aafa50' || prescribedPrepInitial !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Condom issued:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8b034d8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "condomIssue",
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838' || acuteHiv !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Client issued with HIV self test kit:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "6d567c69-c910-4aaa-8723-4b735d83d52e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "selfTestKit",
+              "hide": {
+                "hideWhenExpression": "visitTypeUuid !== '9ea74334-1e1c-4071-81ef-70a919aafa50' || hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838' || acuteHiv !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Number of kits issued:",
+              "id": "kitsIssued",
+              "questionOptions": {
+                "concept": "f4a33a46-4e2d-42a4-963a-076c478c69df",
+                "rendering": "number"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "selfTestKit !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Reasons not issued with self test kits:",
+              "id": "reasonNotIssued",
+              "questionOptions": {
+                "concept": "e7540a23-f788-4992-a9e6-e8036c4ce7ed",
+                "answers": [
+                  {
+                    "concept": "c0c9eab3-46f6-453c-b29d-dc1c242317c5",
+                    "label": "Out of stock"
+                  },
+                  {
+                    "concept": "a89d25fa-1350-11df-a1f1-0026b9348838",
+                    "label": "Client declined"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "selfTestKit !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Circumcised?",
+              "id": "circumcised",
+              "questionOptions": {
+                "concept": "a8a18690-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "sex !== 'M' || hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Violence Screening Plan",
+      "sections": [
+        {
+          "label": "Violence Screening Services",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Violence screening services:",
+              "questionOptions": {
+                "concept": "e7819751-a5b0-485d-a2bc-9d4aa69aa1e4",
+                "answers": [
+                  {
+                    "concept": "b76021d2-38c7-42ff-b2eb-0bd558396ef7",
+                    "label": "STI screening"
+                  },
+                  {
+                    "concept": "a89adc46-1350-11df-a1f1-0026b9348838",
+                    "label": "Treatment of injuries"
+                  },
+                  {
+                    "concept": "717c50e1-48da-4148-aeee-c49fdd957b64",
+                    "label": "First line support (LIVES)"
+                  },
+                  {
+                    "concept": "b75702a6-908d-491b-9399-6495712c81cc",
+                    "label": "Emergency contraceptives"
+                  },
+                  {
+                    "concept": "a89ad3a4-1350-11df-a1f1-0026b9348838",
+                    "label": "N/A"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && (physical === 'a899b35c-1350-11df-a1f1-0026b9348838' || emmotional === 'a899b35c-1350-11df-a1f1-0026b9348838' || sexual === 'a899b35c-1350-11df-a1f1-0026b9348838' || financial === 'a899b35c-1350-11df-a1f1-0026b9348838')",
+                  "message": "Patient screened positive for GBV/IPV. Please indicate service provided."
+                }
+              ],
+              "id": "gbvServices",
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Violence screening referrals",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "label": "Referrals",
+              "questionOptions": {
+                "concept": "a8a07c8c-1350-11df-a1f1-0026b9348838",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Patient referred to:",
+                  "id": "patientReferrals",
+                  "questionOptions": {
+                    "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                    "answers": [
+                      {
+                        "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                        "label": "None"
+                      },
+                      {
+                        "concept": "355b199f-c9c7-4e91-831f-2be17d2c67bd",
+                        "label": "Legal counsel"
+                      },
+                      {
+                        "concept": "5fc2555b-cae1-4bb8-9cd8-e19c2c04fc37",
+                        "label": "Police department"
+                      },
+                      {
+                        "concept": "5a089407-22df-4242-99d8-0b4d4da56b75",
+                        "label": "Child protection services"
+                      },
+                      {
+                        "concept": "a8b02e16-1350-11df-a1f1-0026b9348838",
+                        "label": "Emergency shelter"
+                      },
+                      {
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                        "label": "Other"
+                      }
+                    ],
+                    "rendering": "multiCheckbox"
+                  },
+                  "type": "obs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "isEmpty(myValue) && (physical === 'a899b35c-1350-11df-a1f1-0026b9348838' || emmotional === 'a899b35c-1350-11df-a1f1-0026b9348838' || sexual === 'a899b35c-1350-11df-a1f1-0026b9348838' || financial === 'a899b35c-1350-11df-a1f1-0026b9348838')",
+                      "message": "Patient screened positive for GBV/IPV. Please indicate referral ordered."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+                  }
+                },
+                {
+                  "label": "Patient referred to other, (specify):",
+                  "questionOptions": {
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "!arrayContains(['a8aaf3e2-1350-11df-a1f1-0026b9348838'],patientReferrals)"
+                  },
+                  "id": "otherReferral"
+                }
+              ],
+              "id": "referralsDetailed"
+            }
+          ]
+        },
+        {
+          "label": "Clinical Notes",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Please enter the clinical notes below:",
+              "type": "obs",
+              "id": "assNote",
+              "default": "",
+              "questionOptions": {
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rendering": "textarea",
+                "rows": 5
+              },
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Next Appointment",
+      "sections": [
+        {
+          "label": "Next Appointment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Return to clinic date:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date",
+                "weeksList": [15, 30, 45, 60, 90, 120, 180]
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "true"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isAfter((new moment(myValue)), 'day') || (new moment(encDate)).isSame((new moment(myValue)), 'day')",
+                  "message": "Return to clinic date should be greater than the encounter date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "hivRapid !== 'a896d2cc-1350-11df-a1f1-0026b9348838' || prepStatus === 'a8af50f4-1350-11df-a1f1-0026b9348838'"
+              },
+              "id": "tca"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

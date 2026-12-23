@@ -1,0 +1,1370 @@
+{
+  "name": "POC Nutrition Assessment Form v1.1",
+  "description": "Nutrition Form",
+  "version": "1.1",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "NUTRITIONENCOUNTER",
+  "encounterType": "3cd9dd0a-a5d1-4482-9f45-a0fea4f5e556",
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider "
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            },
+            {
+              "label": "Visit type:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
+                    "label": "New visit"
+                  },
+                  {
+                    "concept": "244b67bf-da2d-4009-9bc9-91a52a92defe",
+                    "label": "Revisit"
+                  },
+                  {
+                    "concept": "97772927-7aa2-4c30-be98-85183e4b0efe",
+                    "label": "Referred from other facilites"
+                  }
+                ]
+              },
+              "id": "visitScheduled",
+              "required": "true"
+            },
+            {
+              "label": "Facility name:",
+              "type": "obs",
+              "id": "otheRfaCility",
+              "questionOptions": {
+                "concept": "99f8ac81-cea1-43eb-88fb-29a9ea2d77cf",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "visitScheduled !== '97772927-7aa2-4c30-be98-85183e4b0efe'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nutritional Assessment",
+      "sections": [
+        {
+          "label": "Anthropometrics",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Weight(kg):",
+              "type": "obs",
+              "id": "weight",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "250",
+                "min": "0"
+              }
+            },
+            {
+              "label": "Height(cm):",
+              "type": "obs",
+              "required": "true",
+              "id": "height",
+              "questionOptions": {
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "272",
+                "min": "10"
+              },
+              "historicalExpression": "HD.getObject('prevEnc').getValue('a8a6619c-1350-11df-a1f1-0026b9348838')"
+            },
+            {
+              "label": "BMI: (Kg/m2)",
+              "type": "obs",
+              "id": "bmi",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c60c0-1350-11df-a1f1-0026b9348838",
+                "max": "100",
+                "min": "0",
+                "calculate": {
+                  "calculateExpression": "calcBMI(height,weight)"
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "age <= 17"
+              }
+            },
+            {
+              "label": "MUAC (cm):",
+              "type": "obs",
+              "id": "muac",
+              "questionOptions": {
+                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "80",
+                "min": "0"
+              }
+            },
+            {
+              "label": "Head circumference(cm):",
+              "type": "obs",
+              "id": "headCircumference",
+              "questionOptions": {
+                "concept": "a8a77686-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "60",
+                "min": "25"
+              },
+              "hide": {
+                "hideWhenExpression": "age > 2"
+              }
+            },
+            {
+              "label": "Waist circumference(cm):",
+              "type": "obs",
+              "id": "waistCircumference",
+              "questionOptions": {
+                "concept": "9ed84785-76c5-4520-ad0e-5c6446c9df2c",
+                "rendering": "number",
+                "max": "150",
+                "min": "0"
+              },
+              "hide": {
+                "hideWhenExpression": "age < 18"
+              }
+            },
+            {
+              "label": "Waist circumference interpretation:",
+              "type": "obs",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "80f3d898-e9ac-4ecb-b0f0-dcf268972e07",
+                "calculate": {
+                  "calculateExpression": "age < 18 || sex !== 'F' || isEmpty(waistCircumference) ? '' : Number(waistCircumference) < 80 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(waistCircumference) <= 88 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "Increased risk"
+                  },
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High risk"
+                  }
+                ]
+              },
+              "id": "waistCicumDiagnosisFemale",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 18 || isEmpty(waistCircumference) || sex !== 'F'"
+              }
+            },
+            {
+              "label": "Waist circumference interpretation:",
+              "type": "obs",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "80f3d898-e9ac-4ecb-b0f0-dcf268972e07",
+                "calculate": {
+                  "calculateExpression": "age < 18 || sex !== 'M' || isEmpty(waistCircumference) ? '' : Number(waistCircumference) < 90 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(waistCircumference) <= 102 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : '4fae298d-c3c2-4483-ad31-bea9b637ae2b'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "Increased risk"
+                  },
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High risk"
+                  }
+                ]
+              },
+              "id": "waistCicumDiagnosisMale",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 18 || isEmpty(waistCircumference) || sex !== 'M'"
+              }
+            },
+            {
+              "label": "Weight for height Z-score:",
+              "id": "WeightheightScore",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5099d8a8-36c1-4574-a568-9bc49c15c08c",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "calcWeightForHeightZscore(weightForHeightRef,height,weight)"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age>=5"
+              }
+            },
+            {
+              "label": "Weight for height Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9cf8b8c5-a9fb-4662-9585-97dfbfd9d245",
+                "calculate": {
+                  "calculateExpression": "isEmpty(weight) || isEmpty(height) || Number(weight) <= 0 || Number(height) <= 0 || isEmpty(WeightheightScore) || isNaN(Number(WeightheightScore)) ? '' : Number(WeightheightScore) < -3 ? '0306539c-f24f-49f5-b059-b646adbec47c' : Number(WeightheightScore) < -2 ? 'f0dd06d5-6174-447f-9a9c-f8635b4a6a6d' : Number(WeightheightScore) < -1 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(WeightheightScore) < 2 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(WeightheightScore) < 3 ? '5308B985-7100-4239-8F7D-A2CFB764F203' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15'"
+                },
+                "answers": [
+                  {
+                    "concept": "0306539c-f24f-49f5-b059-b646adbec47c",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "At risk"
+                  },
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obese"
+                  }
+                ]
+              },
+              "id": "weightHeightDiagnosis",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age >= 5 || isEmpty(WeightheightScore)"
+              },
+              "readOnly": true
+            },
+            {
+              "label": "BMI for Age Z-Score:",
+              "id": "bmiScore",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "9061e5d5-8478-4d16-be44-bfec05b6705a",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "calcBMIForAgeZscore(bmiForAgeRef,height,weight)"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 5 || age >= 18"
+              }
+            },
+            {
+              "label": "BMI for age Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "837eb9e6-28cd-486c-bb9a-d040d0878b84",
+                "calculate": {
+                  "calculateExpression": "age < 5 || age >= 18 ? '' : !isEmpty(bmiScore) ? (isNaN(Number(bmiScore)) ? '' : Number(bmiScore) < -3 ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -2 ? 'a89efdee-1350-11df-a1f1-0026b9348838' : Number(bmiScore) < -1 ? 'a89efccc-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 1 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : Number(bmiScore) <= 2 ? '83b589e1-ea64-4ed5-8c73-de78f674dda2' : Number(bmiScore) <= 3 ? '5308B985-7100-4239-8F7D-A2CFB764F203' : '2a60e784-1314-4454-91ba-7ea4cc2c3b15') : isEmpty(muac) || isNaN(Number(muac)) || Number(muac) <= 0 ? '' : Number(muac) < (age < 10 ? 13.5 : 14.5) ? 'a89eff1a-1350-11df-a1f1-0026b9348838' : Number(muac) < (age < 10 ? 14.5 : 18.5) ? 'a89efdee-1350-11df-a1f1-0026b9348838' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a89efccc-1350-11df-a1f1-0026b9348838",
+                    "label": "Mild acute malnutrition"
+                  },
+                  {
+                    "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "a89eff1a-1350-11df-a1f1-0026b9348838",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+                    "label": "At risk"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obese"
+                  }
+                ]
+              },
+              "id": "bmiZScoreDiagnosis",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age < 5 || age >= 18 || (isEmpty(bmiScore) && isEmpty(muac))"
+              },
+              "readOnly": true
+            },
+            {
+              "label": " Height/length for age Z-score:",
+              "id": "heightLengthScore",
+              "readOnly": true,
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "507f48e7-26fc-490b-a521-35d7c5aa8e9f",
+                "max": "4",
+                "min": "-4",
+                "calculate": {
+                  "calculateExpression": "calcHeightForAgeZscore(heightForAgeRef,height,weight)"
+                }
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age >=18"
+              }
+            },
+            {
+              "label": "Height/Length for age Z score diagnosis:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "21c0a36a-0841-4268-a79b-140b85c6ff53",
+                "calculate": {
+                  "calculateExpression": "age >= 18 || isEmpty(height) || Number(height) <= 0 || isEmpty(heightLengthScore) || isNaN(Number(heightLengthScore)) ? '' : Number(heightLengthScore) <= -3 ? '46255b12-efe6-458a-b178-0af440fec2e1' : Number(heightLengthScore) <= -2 ? 'f8b800a7-1888-4159-80b1-6c45c223a3d2' : Number(heightLengthScore) <= -1 ? '2fc2c915-9d20-4753-b226-730a8a0ffdb2' : 'a899e7b4-1350-11df-a1f1-0026b9348838'"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "2fc2c915-9d20-4753-b226-730a8a0ffdb2",
+                    "label": "Mild stunting"
+                  },
+                  {
+                    "concept": "f8b800a7-1888-4159-80b1-6c45c223a3d2",
+                    "label": "Moderate stunting"
+                  },
+                  {
+                    "concept": "46255b12-efe6-458a-b178-0af440fec2e1",
+                    "label": "Severe stunting"
+                  }
+                ]
+              },
+              "id": "HeightLengthDiagnosis",
+              "readOnly": true,
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age >= 18 || isEmpty(heightLengthScore)"
+              }
+            },
+            {
+              "label": "BMI (+18) categorization:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "ac5f7974-3a71-4867-af59-0c30d68ce9d8",
+                "calculate": {
+                  "calculateExpression": "bmi && (bmi > 30 ? '2a60e784-1314-4454-91ba-7ea4cc2c3b15' : bmi > 25 ? '1505faef-c8aa-422c-b356-da065b88ec9c' : bmi > 18.5 ? 'a899e7b4-1350-11df-a1f1-0026b9348838' : bmi > 16 ? 'f0dd06d5-6174-447f-9a9c-f8635b4a6a6d' : '0306539c-f24f-49f5-b059-b646adbec47c')"
+                },
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "492da2d3-5137-4261-ba07-f961e8c27efb",
+                    "label": "Mild acute malnutrition"
+                  },
+                  {
+                    "concept": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+                    "label": "Moderate acute malnutrition"
+                  },
+                  {
+                    "concept": "0306539c-f24f-49f5-b059-b646adbec47c",
+                    "label": "Severe acute malnutrition"
+                  },
+                  {
+                    "concept": "5308B985-7100-4239-8F7D-A2CFB764F203",
+                    "label": "Overweight"
+                  },
+                  {
+                    "concept": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+                    "label": "Obesity"
+                  }
+                ]
+              },
+              "id": "bmiCategorization",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "age<18 || isEmpty(bmi)"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nutrition Health Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Patient Pregnant/Lactating:",
+              "type": "obs",
+              "id": "peGsTaTus",
+              "required": "true",
+              "questionOptions": {
+                "concept": "6b4f1d00-0a27-41dd-a299-fb7dc730819c",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a89d109c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "aa9895bc-1971-4926-b7a3-67b5fba1b2d5",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a89ad3a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Not Applicable"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 15 || sex !== 'F'"
+              }
+            },
+            {
+              "label": "Serostatus:",
+              "type": "obs",
+              "id": "sErOsTaTus",
+              "required": "true",
+              "questionOptions": {
+                "concept": "9e4d6436-4040-46a3-a0ae-6dbc0acfe593",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Patient on ARVs:",
+              "type": "obs",
+              "id": "paTonARVs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a89ae254-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(sErOsTaTus) || sErOsTaTus !== 'a896f3a6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Coexisiting medical condition:",
+              "type": "obs",
+              "required": "true",
+              "id": "exMedsCond",
+              "historicalExpression": "HD.getObject('prevEnc').getValue('0ac4af8a-1b8e-4404-b445-c0471d6f7576')",
+              "questionOptions": {
+                "concept": "0ac4af8a-1b8e-4404-b445-c0471d6f7576",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a890a96a-1350-11df-a1f1-0026b9348838",
+                    "label": "TB",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a893436e-1350-11df-a1f1-0026b9348838",
+                    "label": "Diabetes",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8986880-1350-11df-a1f1-0026b9348838",
+                    "label": "Hypertension",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others (Specify)",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other: (Specify)",
+              "type": "obs",
+              "id": "SpecifYexMedsCond",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(exMedsCond) || arrayContains(exMedsCond, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Patient has edema:",
+              "type": "obs",
+              "id": "pEdeMa",
+              "questionOptions": {
+                "concept": "8a0a32df-754e-41a0-b5ae-82f260e37ea1",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Anaemia levels:",
+              "type": "obs",
+              "id": "anEamiAleV",
+              "questionOptions": {
+                "concept": "c4d011c3-c7d3-4d76-afb9-138fd71acac3",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899ea48-1350-11df-a1f1-0026b9348838",
+                    "label": "Not done"
+                  },
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "a89efccc-1350-11df-a1f1-0026b9348838",
+                    "label": "Mild"
+                  },
+                  {
+                    "concept": "a89efdee-1350-11df-a1f1-0026b9348838",
+                    "label": "Moderate"
+                  },
+                  {
+                    "concept": "a89eff1a-1350-11df-a1f1-0026b9348838",
+                    "label": "Severe"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Metabolic disorders:",
+              "type": "obs",
+              "id": "meTDisorderS",
+              "questionOptions": {
+                "concept": "2572925d-520c-4480-81dd-f268e8e94284",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a89cee50-1350-11df-a1f1-0026b9348838",
+                    "label": "Lypodystrophy",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "4b42e125-bfe0-45d2-9175-bf1c7b3e11b7",
+                    "label": "Dyslipidemia",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "266957f4-ec02-4754-a2f6-15449f1ddb03",
+                    "label": "Type II Diabetes",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+              
+            },
+            {
+              "label": "Patient category:",
+              "type": "obs",
+              "id": "pSAmAM",
+              "questionOptions": {
+                "concept": "a89eea66-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "5c1e610c-36f4-456c-be9b-11c106591f7f",
+                    "label": "1st Time Diagnosis"
+                  },
+                  {
+                    "concept": "672fb9c6-e457-475b-aa92-b345cf2bf3f5",
+                    "label": "Relapse"
+                  },
+                  {
+                    "concept": "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+                    "label": "Re-admission"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nutrition Intervention",
+      "sections": [
+        {
+          "label": "Nutrition Intervention Details",
+          "isExpanded": "true",
+          "questions": [
+            
+            {
+              "label": "First 0 - 6 months:",
+              "type": "obs",
+              "id": "fiRstSix",
+              "questionOptions": {
+                "concept": "a898d16c-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a8d9b8-1350-11df-a1f1-0026b9348838",
+                    "label": "Exclusive breastfeeding"
+                  },
+                  {
+                    "concept": "a89ad1ec-1350-11df-a1f1-0026b9348838",
+                    "label": "Exclusive replacement feeding"
+                  },
+                  {
+                    "concept": "a8ae86e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Mixed feeding"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age > 2"
+              }
+            },
+            {
+              "label": "6 - 12 months:",
+              "type": "obs",
+              "id": "fiRsttWelVe",
+              "questionOptions": {
+                "concept": "a89abee6-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a89cca10-1350-11df-a1f1-0026b9348838",
+                    "label": "Breastfeeding"
+                  },
+                  {
+                    "concept": "0509988e-c7ef-4ecd-9bf5-2f84e941a82f",
+                    "label": "Not Breastfeeding"
+                  },
+                  {
+                    "concept": "11fe7789-9dd6-44ab-903a-e6a9a99feaf8",
+                    "label": "Not Known"
+                  },
+                  {
+                    "concept": "39213beb-4d3d-493a-ad5d-40db847a07c3",
+                    "label": "Began complimentary feeding"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age > 2"
+              }
+            },
+            {
+              "label": "Infant and Young child feeding (post natal):",
+              "type": "obs",
+              "id": "poStNatal",
+              "questionOptions": {
+                "concept": "a5479325-25be-425a-8ddc-1b80f9bd2a10",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8aafc70-1350-11df-a1f1-0026b9348838",
+                    "label": "Breastfeeding"
+                  },
+                  {
+                    "concept": "afe7e86e-28c0-4496-89f4-661fc5f0d0ca",
+                    "label": "Replacement feeding"
+                  },
+                  {
+                    "concept": "39213beb-4d3d-493a-ad5d-40db847a07c3",
+                    "label": "Complimentary feeding"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age > 2"
+              }
+            },
+            {
+              "label": "Maternal nutrition:",
+              "type": "obs",
+              "id": "mateRnaLnUt",
+              "questionOptions": {
+                "concept": "1362a7cc-1d54-4881-9b33-cf622c07e698",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "de932209-ed00-4191-855f-2d3ca4f819fb",
+                    "label": "Pre-natal"
+                  },
+                  {
+                    "concept": "ab8f6fc4-7762-403e-8b2a-98cba34054d5",
+                    "label": "Post Natal"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 10 || sex !== 'F'"
+              }
+            },
+            {
+              "label": "Critical nutrition practices:",
+              "type": "obs",
+              "id": "critiQalNutrion",
+              "questionOptions": {
+                "concept": "8e77cd98-ea1f-42ca-861b-fff968a9ad32",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "42c0032e-e404-4e64-9564-06cc1473d5d0",
+                    "label": "Nutrition counselling",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8a8afd8-1350-11df-a1f1-0026b9348838",
+                    "label": "Dietary/Energy needs",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "5089194e-2c8a-4f28-baf6-72d10f0a98a5",
+                    "label": "Sanitation",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "f7b861c9-33cb-40d0-9495-7ec6113d988f",
+                    "label": "Positive living behaviour",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "d7f24e71-36ce-4766-9348-239a7838ed52",
+                    "label": "Exercise",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "06124c37-007d-4b94-a24d-ae04cc06ee44",
+                    "label": "Safe drinking water",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "587ac48b-2837-40d6-83b4-d75476eae9c4",
+                    "label": "Prompt treatment for opportunistic infections",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "c6f38251-5b52-489c-854e-ec2d3994a6cd",
+                    "label": "Drug food interactions side effects",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "consentGiven !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Therapeutic foods:",
+              "type": "obs",
+              "id": "prActNutrion",
+              "required": "true",
+              "questionOptions": {
+                "concept": "3854c254-89d8-46c9-b671-5226613223d4",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "297391f9-a070-4268-9379-a4ca2f8c1721",
+                    "label": "RUTF",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "6d58c121-6176-4107-b3ce-cdbff7361c24",
+                    "label": "F-75",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "e9b84640-615b-4f3d-bc4c-6603b69c52cc",
+                    "label": "F-100",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "f342fab8-23d9-4fb7-8187-a67449cd4813",
+                    "label": "Resomal",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "consentGiven !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "id": "specifyNutFoods",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!arrayAnyContains(prActNutrion, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Supplemental foods:",
+              "required": "true",
+              "type": "obs",
+              "id": "suppFooDs",
+              "questionOptions": {
+                "concept": "47c21d71-1ba8-4d50-8898-fc31c4b162a4",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "092412d7-15f7-4f0a-b52f-e16e391f8ba2",
+                    "label": "FBF",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "96f88d61-0a7c-4026-8720-fee91b1b4f35",
+                    "label": "CSB",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "297391f9-a070-4268-9379-a4ca2f8c1721",
+                    "label": "RUSF",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a4cf50d6-4947-486e-9c0e-870dd12e1b5a",
+                    "label": "Liquid nutrition supplements",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "consentGiven !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "id": "specifySuppFoods",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!arrayAnyContains(suppFooDs, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Micronutrients:",
+              "required": "true",
+              "type": "obs",
+              "id": "micRoFooDs",
+              "questionOptions": {
+                "concept": "54f50b94-6cbe-45df-b9cb-b529eaf1f1b1",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a8f53762-bc6f-4385-bbc8-41aba4294b2d",
+                    "label": "Vitamin A",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a897cfd8-1350-11df-a1f1-0026b9348838",
+                    "label": "B6",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a89541d2-1350-11df-a1f1-0026b9348838",
+                    "label": "Multi-vitamins",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "c36c2ec2-3f71-40ea-b568-7b19dc9dde1e",
+                    "label": "Iron-folate",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "abd5fbcd-2dd2-41d4-92b1-266ec1a1869d",
+                    "label": "Zinc",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "062c84df-f131-40f7-87da-0e8f8fcc7900",
+                    "label": "Multiple micronutrients",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "consentGiven !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "id": "specifymiCroFoods",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!arrayAnyContains(micRoFooDs, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Nutritional Outcome",
+      "sections": [
+        {
+          "label": "Nutrition Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Follow up review:",
+              "type": "obs",
+              "id": "caRdStatUs",
+              "questionOptions": {
+                "concept": "f3a13593-416b-405f-89e0-9152bd7cce95",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a8ea5c-1350-11df-a1f1-0026b9348838",
+                    "label": "Gaining weight"
+                  },
+                  {
+                    "concept": "a89807f0-1350-11df-a1f1-0026b9348838",
+                    "label": "Losing weight"
+                  },
+                  {
+                    "concept": "5c76568b-e999-4663-8668-e1b4f7996e0d",
+                    "label": "Static weight"
+                  },
+                  {
+                    "concept": "a8afe014-1350-11df-a1f1-0026b9348838",
+                    "label": "Cured"
+                  },
+                  {
+                    "concept": "48155468-0e21-401a-87f5-d037ae0e8db0",
+                    "label": "Discharged"
+                  },
+                  {
+                    "concept": "a89e3274-1350-11df-a1f1-0026b9348838",
+                    "label": "Refused Nutrition Support"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || pSAmAM === '5c1e610c-36f4-456c-be9b-11c106591f7f'"
+              }
+            },
+            {
+              "label": "Referral and transfers:",
+              "type": "obs",
+              "id": "referStatUs",
+              "questionOptions": {
+                "concept": "a8a47396-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Refer for admission"
+                  },
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Referral for other clinics"
+                  },
+                  {
+                    "concept": "e9750b60-f3c3-4bf4-a1df-81558fbb47d0",
+                    "label": "Referral for livelihood support"
+                  },
+                  {
+                    "concept": "5520f234-258e-49f0-97ab-701b98fab608",
+                    "label": "Transferred out"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Criteria for admission:",
+              "type": "obs",
+              "id": "criticAds",
+              "questionOptions": {
+                "concept": "a8a07a48-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a45ab4-1350-11df-a1f1-0026b9348838",
+                    "label": "Edema +"
+                  },
+                  {
+                    "concept": "a8a45bd6-1350-11df-a1f1-0026b9348838",
+                    "label": "Edema ++"
+                  },
+                  {
+                    "concept": "a8a45ca8-1350-11df-a1f1-0026b9348838",
+                    "label": "Edema +++"
+                  },
+                  {
+                    "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                    "label": "MUAC"
+                  },
+                  {
+                    "concept": "a89c60c0-1350-11df-a1f1-0026b9348838",
+                    "label": "BMI (+18)"
+                  },
+                  {
+                    "concept": "f15e19b3-6522-4dbe-92ed-552012e050a9",
+                    "label": "WHZ"
+                  },
+                  {
+                    "concept": "a89c60c0-1350-11df-a1f1-0026b9348838",
+                    "label": "BMI for Age"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "referStatUs !== 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Type of admission:",
+              "type": "obs",
+              "id": "typEAddi",
+              "questionOptions": {
+                "concept": "a89eea66-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "5c1e610c-36f4-456c-be9b-11c106591f7f",
+                    "label": "New"
+                  },
+                  {
+                    "concept": "4e704740-b85b-4edb-a5bf-6707878688b8",
+                    "label": "Re-Admission"
+                  },
+                  {
+                    "concept": "672fb9c6-e457-475b-aa92-b345cf2bf3f5",
+                    "label": "Relapse"
+                  },
+                  {
+                    "concept": "a89e3bf2-1350-11df-a1f1-0026b9348838",
+                    "label": "Returned Defaulter"
+                  },
+                  {
+                    "concept": "97772927-7aa2-4c30-be98-85183e4b0efe",
+                    "label": "Transfer in"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "referStatUs !== 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Length of stay:",
+              "type": "obs",
+              "id": "lenghtOfStay",
+              "questionOptions": {
+                "concept": "0d1435f6-ddbd-49b0-a95a-4edf334a75e3",
+                "rendering": "number"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "referStatUs !== 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Exit outcome:",
+              "type": "obs",
+              "id": "exitOutcome",
+              "questionOptions": {
+                "concept": "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8afe014-1350-11df-a1f1-0026b9348838",
+                    "label": "Cured"
+                  },
+                  {
+                    "concept": "a89e3bf2-1350-11df-a1f1-0026b9348838",
+                    "label": "Defaulter"
+                  },
+                  {
+                    "concept": "e59a1ea1-79ed-4d2e-9420-3cbcb83a03c3",
+                    "label": "Non recovered"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Death"
+                  },
+                  {
+                    "concept": "5520f234-258e-49f0-97ab-701b98fab608",
+                    "label": "Transfer out"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled !== '244b67bf-da2d-4009-9bc9-91a52a92defe' || pSAmAM === '5c1e610c-36f4-456c-be9b-11c106591f7f'"
+              }
+            },
+            {
+              "label": "Nutrition assessment:",
+              "type": "obs",
+              "id": "nutritionAssessmentNotes",
+              "questionOptions": {
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rendering": "textarea",
+                "rows": 5
+              },
+              "hide": {
+                "hideWhenExpression": "visitScheduled !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Next appointment date:",
+              "required": false,
+              "id": "appointmentWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add appointments",
+                "workspaceName": "appointments-form-workspace"
+              }
+            },
+            {
+              "label": "Cadre:",
+              "type": "obs",
+              "id": "DesGniTionCadre",
+              "questionOptions": {
+                "concept": "5f4b48df-bacc-4c04-8988-10fa2a572d8e",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "385aa16d-3af8-4fc8-b490-f861bc1da684",
+                    "label": "Nutritionist"
+                  },
+                  {
+                    "concept": "a8b02f92-1350-11df-a1f1-0026b9348838",
+                    "label": "Nurse"
+                  },
+                  {
+                    "concept": "a8a8c96e-1350-11df-a1f1-0026b9348838",
+                    "label": "Doctor"
+                  },
+                  {
+                    "concept": "bc640b5f-43a7-4a9d-afac-1a5cdfd5ba45",
+                    "label": "Clinical Officer"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": ""
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "id": "specifyDesGate",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "DesGniTionCadre !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Provider's name:",
+              "type": "encounterProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "ProviderSnAme",
+              "hide": {
+                "hideWhenExpression": "isEmpty(DesGniTionCadre)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

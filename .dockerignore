@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.git
+.start
+foundation/harness/**/.work
+foundation/e2e
+foundation/docs
+foundation/specs
+modules/form/src/generated

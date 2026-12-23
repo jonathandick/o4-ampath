@@ -1,0 +1,331 @@
+{
+  "name": "POC Surgical Safety Checklist (Sign In) Form v1.0",
+  "description": "A form used to capture Surgical Safety Checklist Sign In",
+  "version": "1.0",
+  "published": true,
+  "uuid": "570e576f-b2ba-3099-84c3-6d805430e78a",
+  "retired": false,
+  "encounter": "SURGICALSAFETYSIGNIN",
+  "encounterType": "83d8d046-9130-4c03-87a3-fc6283908c25",
+  "pages": [
+    {
+      "label": "Surgical Safety Checklist Details",
+      "sections": [
+        {
+          "label": "Visit Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date of surgery:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "id": "encDate",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider:",
+              "id": "provider",
+              "required": true,
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+
+            {
+              "label": "Diagnosis:",
+              "id": "finalDiagnosis",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Procedure:",
+              "type": "obs",
+              "id": "procedure",
+              "questionOptions": {
+                "concept": "2d94ad90-6b6f-474d-8f2e-8b245235059c",
+                "rendering": "text"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Before Anesthesia Procedure ",
+      "sections": [
+        {
+          "label": "Sign In",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Sign in time:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "time",
+                "concept": "a89ece64-1350-11df-a1f1-0026b9348838"
+              },
+              "id": "anesthesiaDateTime",
+              "validators": [],
+              "required": true
+            },
+            {
+              "label": "Has the following been Verified?",
+              "type": "obs",
+              "id": "verificationDetails",
+              "questionOptions": {
+                "concept": "2717eead-7411-4df6-ae2d-db8d798c1b76",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "c8f2c084-47e3-4ef4-8c8b-184015b85e77",
+                    "label": "All operating team members have been mobilized"
+                  },
+                  {
+                    "concept": "1b73920c-5c9e-42f6-81fe-c8b587f40d5a",
+                    "label": "For C-S, includes newborn provider"
+                  },
+                  {
+                    "concept": "059db04a-9f5f-408a-afd8-bf4518c70ee0",
+                    "label": "Level of urgency for surgery"
+                  },
+                  {
+                    "concept": "b8eae89b-170a-4afa-8a8b-0cce64008698",
+                    "label": "Patient has confirmed her identity, procedure(s), and consent."
+                  },
+                  {
+                    "concept": "2cd11dab-c5ae-4fcd-8e1b-c558f87061d8",
+                    "label": "Sterility of equipment and instruments"
+                  },
+                  {
+                    "concept": "2c3df4ff-e402-41c3-af54-21a69c3ea093",
+                    "label": "Anesthesia machine and medication check complete"
+                  },
+                  {
+                    "concept": "0e557a74-7d2b-40d1-b76a-b9974a864b54",
+                    "label": "Pulse oximeter on the patient and functioning"
+                  },
+                  {
+                    "concept": "a899c59a-1350-11df-a1f1-0026b9348838",
+                    "label": "Patient has known allergy"
+                  },
+                  {
+                    "concept": "4a1ee37c-0701-4563-bc62-6237497de495",
+                    "label": "Antibiotic prophylaxis given 15-60 minutes before expected skin incision"
+                  },
+                  {
+                    "concept": "a6ad4aa5-a93f-4a32-82c4-dbc6493ac5a3",
+                    "label": "Antacid prophylaxis has been given"
+                  },
+                  {
+                    "concept": "f70608dd-c9ed-424a-8b34-79e1b4d19534",
+                    "label": "Patient has a difficulty airway or aspiration risk"
+                  },
+                  {
+                    "concept": "a877b1bc-1350-11df-a1f1-0026b9348838",
+                    "label": "Risk of >500 ml blood loss (7 ml/kg in children)"
+                  },
+                  {
+                    "concept": "a8908a16-1350-11df-a1f1-0026b9348838",
+                    "label": "Haemoglobin results"
+                  },
+                  {
+                    "concept": "a8970954-1350-11df-a1f1-0026b9348838",
+                    "label": "Platelets Results"
+                  },
+                  {
+                    "concept": "0cb778e1-aa83-456f-8099-6b241dbfd647",
+                    "label": "Other critical lab results"
+                  },
+                  {
+                    "concept": "a8945754-1350-11df-a1f1-0026b9348838",
+                    "label": "Blood group/Rh"
+                  },
+                  {
+                    "concept": "5552a230-dc0e-4d5f-895e-ab775be72680",
+                    "label": "For C.S, newborn resuscitation equipment and asssistance available"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Level of urgency",
+              "type": "obs",
+              "id": "urgencyLevel",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "9de0b024-73ff-4c17-b5ac-8c781d80785a",
+                "answers": [
+                  {
+                    "concept": "cf29c4d3-4c69-44f2-b1ac-3a4e3d8c112c",
+                    "label": "Emergency"
+                  },
+                  {
+                    "concept": "a08fb3c7-d31e-42e5-a515-71d8f4f6989d",
+                    "label": "Elective"
+                  },
+                  {
+                    "concept": "4bee29de-f909-4fff-af43-e498b44d2b7c",
+                    "label": "Urgent"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, '059db04a-9f5f-408a-afd8-bf4518c70ee0')"
+              }
+            },
+            {
+              "label": "Known allergy?",
+              "type": "obs",
+              "id": "knownAllergy",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a899c59a-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'a899c59a-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Difficulty airway or aspiration risk?",
+              "type": "obs",
+              "id": "difficultAirwayAspirationRisk",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "93724e78-0acd-4cd1-9b3e-7f210433c3e1",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes, and equipment/Assistance available"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'f70608dd-c9ed-424a-8b34-79e1b4d19534')"
+              }
+            },
+            {
+              "label": "Risk for Blood Loss",
+              "type": "obs",
+              "id": "bloodLossRisk",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "77caee68-1353-48b1-9590-f293a0bb5a47",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes, and adequate IV access & fluids plannned"
+                  },
+                  {
+                    "concept": "b9347ab4-bf5b-42d9-8027-1053356734c2",
+                    "label": "Blood is available"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a89ad3a4-1350-11df-a1f1-0026b9348838",
+                    "label": "N/A"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'a877b1bc-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Hemoglobin Value (g/dL)",
+              "type": "obs",
+              "id": "hbValue",
+              "questionOptions": {
+                "concept": "a8908a16-1350-11df-a1f1-0026b9348838",
+                "rendering": "numeric"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'a8908a16-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Platelets Value (10^3/mL)",
+              "type": "obs",
+              "id": "plateletValue",
+              "questionOptions": {
+                "concept": "a8970954-1350-11df-a1f1-0026b9348838",
+                "rendering": "numeric"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'a8970954-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Other critical lab",
+              "type": "obs",
+              "id": "criticalValue",
+              "questionOptions": {
+                "concept": "6f5207f4-6785-433b-943e-c2d03e7d3ea7",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, '0cb778e1-aa83-456f-8099-6b241dbfd647')"
+              }
+            },
+            {
+              "label": "Blood group/Rh",
+              "type": "obs",
+              "id": "bloodGroup",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(verificationDetails) || !arrayContains(verificationDetails, 'a8945754-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

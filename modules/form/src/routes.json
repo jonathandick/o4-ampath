@@ -1,0 +1,11 @@
+{
+  "extensions": [
+    {
+      "name": "o4-form",
+      "slot": "form-widget-slot",
+      "component": "o4Form",
+      "online": true,
+      "offline": true
+    }
+  ]
+}

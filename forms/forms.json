@@ -1,0 +1,21 @@
+{
+  "providerRole": "240b26f9-dd88-4172-823d-4a8bfeb7841f",
+  "forms": {
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07": {
+      "file": "poc adult return encounter form v2.1.json",
+      "name": "POC Adult Return Visit Form v2.1"
+    },
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a01": {
+      "file": "poc triage encounter form v1.2.json",
+      "name": "POC Triage Encounter Form v1.2"
+    },
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a06": {
+      "file": "poc lab order encounter form v1.3.json",
+      "name": "POC Lab Order Form v1.3"
+    },
+    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a16": {
+      "file": "poc newborn and infant review form v1.0.json",
+      "name": "POC Newborn and Infant Review Form v1.0"
+    }
+  }
+}

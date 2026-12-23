@@ -1,0 +1,15 @@
+{
+  "name": "@o4-ampath/form",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The thin piece that puts O4's form into the chart: it fills O3's form-widget-slot with the forms engine's screen, and hands it the backend calls and this distribution's form files (forms/). src/dist/, src/data/dist/ and src/generated/ are written when the site is built and are not kept in git.",
+  "browser": "dist/o4-ampath-form.js",
+  "main": "src/index.js",
+  "source": true,
+  "o4Contract": 1,
+  "peerDependencies": {
+    "@carbon/react": "1.x",
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x"
+  }
+}

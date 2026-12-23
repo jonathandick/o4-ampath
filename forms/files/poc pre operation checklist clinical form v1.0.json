@@ -1,0 +1,833 @@
+{
+  "name": "PreOperative Checklist Form v1.0",
+  "description": "PreOperative Checklist  Form",
+  "version": "1",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "PREOPERATIVECHECKLIST",
+  "encounterType": "874d41be-07e2-4f82-91c5-0e995544bde1",
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "id": "encDate",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encounterProvider"
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encounterLocation"
+            },
+            {
+              "label": "Doctor Dept",
+              "type": "obs",
+              "id": "doctorDept",
+              "questionOptions": {
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a06788-1350-11df-a1f1-0026b9348838",
+                    "label": "Ophthalmology (Eye)Clinic"
+                  },
+                  {
+                    "concept": "a8a066ca-1350-11df-a1f1-0026b9348838",
+                    "label": "Ear, Nose, and Throat(ENT)Clinic"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapy clinic"
+                  },
+                  
+                  {
+                    "concept": "a8a37996-1350-11df-a1f1-0026b9348838",
+                    "label": "Paediatrics clinics"
+                  },
+                  {
+                    "concept": "1d7d7c76-d807-4f33-8c7e-2531e28126ed",
+                    "label": "Maxillofacial clinic"
+                  },
+                  
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncology clinic"
+                  },
+                  {
+                    "concept": "a8a0660c-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental clinic"
+                  },
+                  {
+                    "concept": "597896cd-2841-42e9-8fb0-4292f82ac7b6",
+                    "label": "Renal clinic"
+                  },
+                  {
+                    "concept": "36cec0b9-8a27-49f9-ae73-08b25f4605d0",
+                    "label": "Mental health"
+                  },
+                  {
+                    "concept": "0d516ea7-218f-43d4-b5c0-58d126529271",
+                    "label": "Dermatology clinic"
+                  },
+                  {
+                    "concept": "832081a7-80b4-49d7-a649-7a30dc10c6fb",
+                    "label": "Diabetic clinic"
+                  },
+                  {
+                    "concept": "a8a0690e-1350-11df-a1f1-0026b9348838",
+                    "label": "Occupational therapy clinic"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic clinic"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others specify"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Specify other",
+              "type": "obs",
+              "id": "otherDepartment",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(doctorDept) || !arrayContains(doctorDept, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Anaesthetist name:",
+              "type": "obs",
+              "id": "anaesthetist",
+              "questionOptions": {
+                "concept": "29f94c52-6159-4e26-805c-beb915c9fa21",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Procedure",
+              "type": "obs",
+              "id": "procedure",
+              "questionOptions": {
+                "concept": "2d94ad90-6b6f-474d-8f2e-8b245235059c",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Ward Checklist/Pre-operative procedures",
+              "type": "obs",
+              "id": "wardChecklistPreOperativeProcedures",
+              "required": true,
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "2717eead-7411-4df6-ae2d-db8d798c1b76",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "7c441996-2b90-4f08-aafc-e2e2f3aed677",
+                    "label": "Complete Anaesthetic Documentation",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "9d9ccb6b-73ae-48dd-83f9-12c782ce6685",
+                    "label": "Complete Consent Form",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "bf400aa8-76d4-47cc-875a-0c99deea2373",
+                    "label": "Complete Pre-Anaesthesia Assessment",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "46c913a3-91a8-4429-a41d-d4e9e7a9bed2",
+                    "label": "Intravenous Line Satisfactory",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "14b11201-faf3-4ee8-913b-638f7c07c12a",
+                    "label": "Booked on Health soft for theatre",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "b0763039-0477-4b07-be56-6c217ef3e02a",
+                    "label": "Urinary Catheter and bag",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Nil Per Mouth",
+              "type": "obs",
+              "id": "nilPerMouth",
+              "required": true,
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "3cf394e3-959a-47d6-905d-8099fa141b57",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Fasted From?(In hours)",
+              "type": "obs",
+              "id": "fastedFrom",
+              "questionOptions": {
+                "concept": "76ab1844-fac1-4a26-b366-5046fd124233",
+                "rendering": "number"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "nilPerMouth !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Allergies",
+              "type": "obs",
+              "id": "allergies",
+              "required": true,
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a899c59a-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Dont Know"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Specify allergy",
+              "type": "obs",
+              "id": "specifyAllergy",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "allergies !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Blood Results",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "UECs",
+              "type": "obs",
+              "id": "uecs",
+              "questionOptions": {
+                "concept": "f0fc62fa-d105-43b2-b15b-30675071fbf3",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "HB",
+              "type": "obs",
+              "id": "hb",
+              "questionOptions": {
+                "concept": "a8908a16-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Blood Sugar",
+              "type": "obs",
+              "id": "bloodSugar",
+              "questionOptions": {
+                "concept": "d0d107f7-9452-4129-a209-b9a4d1b46d4a",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "PCV",
+              "type": "obs",
+              "id": "pcv",
+              "questionOptions": {
+                "concept": "a898f052-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "X-Match status",
+              "type": "obs",
+              "id": "xmatchStatus",
+              "questionOptions": {
+                "concept": "1e403ae5-2a58-4509-acbf-9fbab75bba81",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Blood Group",
+              "type": "obs",
+              "id": "bloodGroup",
+              "questionOptions": {
+                "concept": "a8945754-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896e8c0-1350-11df-a1f1-0026b9348838",
+                    "label": "A+"
+                  },
+                  {
+                    "concept": "a896ea6e-1350-11df-a1f1-0026b9348838",
+                    "label": "A-"
+                  },
+                  {
+                    "concept": "a896ec1c-1350-11df-a1f1-0026b9348838",
+                    "label": "B+"
+                  },
+                  {
+                    "concept": "a896edca-1350-11df-a1f1-0026b9348838",
+                    "label": "B-"
+                  },
+                  {
+                    "concept": "a896f04a-1350-11df-a1f1-0026b9348838",
+                    "label": "O+"
+                  },
+                  {
+                    "concept": "a896f1f8-1350-11df-a1f1-0026b9348838",
+                    "label": "O-"
+                  },
+                  {
+                    "concept": "a89b47a8-1350-11df-a1f1-0026b9348838",
+                    "label": "AB+"
+                  },
+                  {
+                    "concept": "a89b48de-1350-11df-a1f1-0026b9348838",
+                    "label": "AB-"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "xmatchStatus !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Units available:",
+              "type": "obs",
+              "id": "unitsAvailable",
+              "questionOptions": {
+                "concept": "430db2b5-b2f2-4adb-86d5-405ec39d9c7d",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "xmatchStatus !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Medication",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Pre medication",
+              "type": "obs",
+              "id": "preMedication",
+              "questionOptions": {
+                "concept": "a89c26b4-1350-11df-a1f1-0026b9348838",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Time given:",
+              "type": "obs",
+              "id": "timeGiven",
+              "questionOptions": {
+                "concept": "bb3724c9-fbcc-49c5-9702-6cde0be325ca",
+                "rendering": "datetime"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "preMedication !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Regular Medication",
+              "type": "obs",
+              "id": "regularMedication",
+              "questionOptions": {
+                "concept": "7b6a9ea0-0193-4036-a56b-63295241f086",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Name:",
+              "type": "obs",
+              "id": "regularMedicationName",
+              "questionOptions": {
+                "concept": "a89fc120-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "regularMedication !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Time given:",
+              "type": "obs",
+              "id": "regularMedicationTimeGiven",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "concept": "9c4c7722-ba3e-4bdf-ab97-c04170100037",
+                "rendering": "datetime"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "regularMedication !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Items check/Surgical safety checklist:",
+              "type": "obs",
+              "id": "itemsCheck",
+              "questionOptions": {
+                "concept": "d898ff91-4c91-4aab-9ea6-ef094039922a",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "500a464c-9208-4922-bc66-41c852ed91ed",
+                    "label": "Contact Lense removed",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "35706fef-7778-414d-b2d7-2b1128796e76",
+                    "label": "Hearing Aid/Limb Removed",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "67e436e8-1ef5-42a4-9ac0-e235b0e18e17",
+                    "label": "Implant/Prosthetics",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "fd74aa19-bf32-4e9d-ac84-eacc9f8f6579",
+                    "label": "Dental caps/Crowns/bridge work present",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "34cb40b4-2ecc-4517-910e-6de7360ba2c8",
+                    "label": "Denture removed/Loose teeth",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "ed49db3d-eceb-4939-9627-d8b402a6b45b",
+                    "label": "Jewellery/Valuables removed",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "794d4e31-f6cc-4f9e-9c86-1e12ab99be6c",
+                    "label": "Makeup/nail vanish removed",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "d1a2d364-c1a7-4ab1-a540-4f6fb9f10bda",
+                    "label": "Bath/shower/gown On",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "51bbed28-7012-4799-9aed-9950ac9ae103",
+                    "label": "Shave/Skin in preparation",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "0d0711d7-f26a-47d9-8e7f-55a03a07bc14",
+                    "label": "Surgical Site marked",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "b365afbb-78bf-4831-b10c-7be71433f0ee",
+                    "label": "ID Band",
+                    "disableWhenExpression": "myValue === 'a899e0ac-1350-11df-a1f1-0026b9348838'"
+                  }
+                ]
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Immediate Pre-Operation Observation",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Time Done",
+              "type": "obs",
+              "id": "timeDone",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "concept": "a89ece64-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": []
+            },
+            {
+              "label": "Temperature",
+              "type": "obs",
+              "id": "temperature",
+              "questionOptions": {
+                "concept": "a8a65fee-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "43",
+                "min": "25"
+              },
+              "validators": []
+            },
+            {
+              "label": "Pulse",
+              "type": "obs",
+              "id": "pulse",
+              "questionOptions": {
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Respiratory",
+              "type": "obs",
+              "id": "respiratory",
+              "questionOptions": {
+                "concept": "a8a6f71a-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Systolic Bp",
+              "type": "obs",
+              "id": "systolicBp",
+              "questionOptions": {
+                "concept": "a8a65d5a-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Diastolic Bp",
+              "type": "obs",
+              "id": "diastolicBp",
+              "questionOptions": {
+                "concept": "a8a65e36-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Fetal Heart Rate",
+              "type": "obs",
+              "id": "fetalHeartRate",
+              "questionOptions": {
+                "concept": "a8a007a2-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "CVP(Central Venous Pressure)",
+              "type": "obs",
+              "id": "cvp",
+              "questionOptions": {
+                "concept": "4663eea7-e5c7-4905-b06c-b613f69ee89c",
+                "rendering": "number",
+                "max": "50",
+                "min": "0"
+              },
+              "validators": []
+            },
+            {
+              "label": "Height",
+              "type": "obs",
+              "id": "height",
+              "questionOptions": {
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "272",
+                "min": "10"
+              },
+              "validators": []
+            },
+            {
+              "label": "Weight in KGs",
+              "type": "obs",
+              "id": "weightInKgs",
+              "questionOptions": {
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "number",
+                "max": "250",
+                "min": "0"
+              },
+              "validators": []
+            },
+            {
+              "label": "X-ray & Scans present/ECG Other form as required",
+              "type": "obs",
+              "id": "xrayScans",
+              "questionOptions": {
+                "concept": "b872476a-e85c-4ad6-a038-5e5077895b6e",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Bladder emptied:",
+              "type": "obs",
+              "id": "bladderEmptied",
+              "questionOptions": {
+                "concept": "c19eebbb-9f83-4d0c-863b-1ffac785c502",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Time emptied:",
+              "type": "obs",
+              "id": "timeEmptied",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "concept": "a89ecf22-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "bladderEmptied !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Urinalysis",
+              "type": "obs",
+              "id": "urinalysis",
+              "questionOptions": {
+                "concept": "943dd63b-441e-4b2a-915a-c471d06882ed",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Pre-op visit done",
+              "type": "obs",
+              "id": "preopVisitDone",
+              "questionOptions": {
+                "concept": "a3591444-b7b3-4d7b-9f65-d93176a21878",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Comments",
+              "type": "obs",
+              "id": "commentsPreop",
+              "questionOptions": {
+                "concept": "26080ade-d566-4e06-a21b-17d0091f4924",
+                "rendering": "text"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Handover",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "O.R Nurse Name",
+              "type": "obs",
+              "id": "orNurseName",
+              "questionOptions": {
+                "concept": "29f94c52-6159-4e26-805c-beb915c9fa21",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Prepared by",
+              "type": "obs",
+              "id": "preparedBy",
+              "questionOptions": {
+                "concept": "96bfe964-f54d-4a9a-978d-5d7d916d4097",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Handed Over By",
+              "type": "obs",
+              "id": "handedOverBy",
+              "questionOptions": {
+                "concept": "badc74ee-120d-4f4d-9b6f-98fd3acc6865",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Time Arrived Reception",
+              "type": "obs",
+              "id": "timeArrivedReception",
+              "questionOptions": {
+                "concept": "18156183-80d5-46dc-8d30-040ac520ea2d",
+                "rendering": "datetime"
+              },
+              "validators": []
+            },
+            {
+              "label": "Received By",
+              "type": "obs",
+              "id": "receivedBy",
+              "questionOptions": {
+                "concept": "2b537713-298c-4b60-83c3-8006ea622d70",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Comments",
+              "type": "obs",
+              "id": "comments",
+              "questionOptions": {
+                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "text"
+              },
+              "validators": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  
+}

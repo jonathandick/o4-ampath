@@ -1,0 +1,1152 @@
+{
+  "name": "POC Physical Wellness Check Form v1.0",
+  "description": "Physical Wellness Check",
+  "version": "1.0",
+  "uuid": "",
+  "processor": "EncounterFormProcessor",
+  "published": true,
+  "retired": false,
+  "encounterType": "5c27f9b9-b37b-46af-8e1d-fe42fba073a8",
+  "encounter": "PHYSICALCHECK",
+  "pages": [
+    {
+      "label": "Visit details",
+      "sections": [
+        {
+          "label": "Visit details",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Date:",
+              "type": "encounterDatetime",
+              "id": "encDate",
+              "required": true,
+              "datePickerFormat": "calendar",
+              "questionOptions": {
+                "rendering": "date"
+              }
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "id": "encProvider",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "id": "encLocation",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Reason for this visit:",
+              "type": "obs",
+              "id": "checkReason",
+              "required": true,
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "9e903280-385f-473d-9dfb-01bdb6b661a5",
+                "rows": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient History",
+      "sections": [
+        {
+          "label": "Past Medical & Surgical history",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Past medical/Surgical history:",
+              "type": "obs",
+              "id": "pastSurg",
+              "questionOptions": {
+                "concept": "60be4af0-1aa0-4508-8e15-2eb7bf91d08f",
+                "rendering": "textarea",
+                "rows": 5
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Family Social history",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Family and social history:",
+              "type": "obs",
+              "required": false,
+              "id": "peopleinprison",
+              "questionOptions": {
+                "rendering": "textarea",
+                "rows": 5,
+                "concept": "0e316db3-2a2c-4762-b011-928c5ce438f5"
+              },
+              "validators": []
+            },
+            {
+              "label": "TB screening:",
+              "required": false,
+              "questionOptions": {
+                "concept": "a8afcafc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length > 0 && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8afc8b8-1350-11df-a1f1-0026b9348838",
+                    "label": "Cough of any duration",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "d7adae14-c386-49cc-8f7c-765d8ceec566",
+                    "label": "Persistent fever (Temperature > 37.5°C)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "e1862fef-68ed-4df4-90dd-a00152f719aa",
+                    "label": "Drenching night sweats",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89807f0-1350-11df-a1f1-0026b9348838",
+                    "label": "Unexplained weight loss",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a892e4b4-1350-11df-a1f1-0026b9348838",
+                    "label": "Chest pain",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "9e7baa95-f4a4-45f1-b5d9-8cccfb2bd5f6",
+                    "label": "Difficulty in breathing",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a8ad042a-1350-11df-a1f1-0026b9348838",
+                    "label": "Fatigue (lethargy)",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "3f57aafc-7162-41da-a51b-6a804cb6f5e8",
+                    "label": "History of contact with a person with TB or chronic cough",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "concept": "a89cd730-1350-11df-a1f1-0026b9348838",
+                    "label": "Body mass index (BMI) <18.5",
+                    "disableWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue) && myValue.length > 1",
+                  "message": "None/normal cannot be selected together with other findings."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue)",
+                  "message": "Select TB screening symptoms or None."
+                }
+              ],
+              "id": "tbSymptoms"
+            },
+            {
+              "label": "Status after screening:",
+              "id": "tbstatus",
+              "required": false,
+              "questionOptions": {
+                "concept": "02ad9357-b996-4530-b1a4-aff91a105383",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "Not presumed TB"
+                  },
+                  {
+                    "concept": "260e6d24-1634-4467-a070-e8359f6827f7",
+                    "label": "Presumed TB"
+                  }
+                ],
+                "rendering": "select",
+                "calculate": {
+                  "calculateExpression": "isEmpty(tbSymptoms) ? null : (tbSymptoms.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], tbSymptoms) ? 'a899e0ac-1350-11df-a1f1-0026b9348838' : '260e6d24-1634-4467-a070-e8359f6827f7')"
+                }
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(tbSymptoms) && isEmpty(myValue)",
+                  "message": "TB screening outcome is required when symptoms or None are selected."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(tbSymptoms)"
+              },
+              "readonly": true
+            }
+          ]
+        },
+        {
+          "label": "Family Planning Status",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Family planning status:",
+              "type": "obs",
+              "id": "fPlanning",
+              "questionOptions": {
+                "concept": "774961c6-232f-4332-8a9f-f5c55ebe86d0",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a898bcfe-1350-11df-a1f1-0026b9348838",
+                    "label": "On family planning"
+                  },
+                  {
+                    "concept": "380674c9-a2ef-425f-8c49-db939631613b",
+                    "label": "Not using family planning"
+                  },
+                  {
+                    "concept": "0037707e-421b-44f5-88f5-e8a032169c3b",
+                    "label": "Wants family planning"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 15 || sex !== 'F'"
+              }
+            },
+            {
+              "label": "If currently using family planning, or wants family planning, specify which method(s):",
+              "type": "obs",
+              "id": "fpMethod",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a894b1cc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "b75702a6-908d-491b-9399-6495712c81cc",
+                    "label": "Emergency contraceptive pills"
+                  },
+                  {
+                    "concept": "a897dbd6-1350-11df-a1f1-0026b9348838",
+                    "label": "Oral contraceptives pills"
+                  },
+                  {
+                    "concept": "a8a71650-1350-11df-a1f1-0026b9348838",
+                    "label": "Injectible"
+                  },
+                  {
+                    "concept": "4d0783cd-b99a-4340-a38a-4afce8db0c01",
+                    "label": "Implant"
+                  },
+                  {
+                    "concept": "236dba53-1062-46b4-8067-ec8711897dbf",
+                    "label": "Intrauterine device"
+                  },
+                  {
+                    "concept": "4a740e33-fee5-4a2b-b679-1904722e3d9e",
+                    "label": "Lactational amenorhea method"
+                  },
+                  {
+                    "concept": "a8a71588-1350-11df-a1f1-0026b9348838",
+                    "label": "Diaphram/Cervical Cap"
+                  },
+                  {
+                    "concept": "a8a714c0-1350-11df-a1f1-0026b9348838",
+                    "label": "Fertility awareness"
+                  },
+                  {
+                    "concept": "81aad3d5-0535-416a-a833-9079af068e3f",
+                    "label": "Tubal ligation"
+                  },
+                  {
+                    "concept": "a893516a-1350-11df-a1f1-0026b9348838",
+                    "label": "Condoms"
+                  },
+                  {
+                    "concept": "eaa5796d-0b1c-478b-8c9d-d23cf4c3bddc",
+                    "label": "Vasectomy(Partner)"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "sex !== 'F' || age < 15 || (fPlanning !== 'a898bcfe-1350-11df-a1f1-0026b9348838' && fPlanning !== '0037707e-421b-44f5-88f5-e8a032169c3b')"
+              }
+            },
+            {
+              "label": "Reason for not using family planning methods:",
+              "type": "obs",
+              "id": "FnotOnFp",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "88ad5975-4762-4108-a967-072f12f91b0b",
+                "answers": [
+                  {
+                    "concept": "a8aff284-1350-11df-a1f1-0026b9348838",
+                    "label": "Not sexually active"
+                  },
+                  {
+                    "concept": "37b27c86-cabb-4c82-9166-d67d2271a8a3",
+                    "label": "Thinks can't get pregnant"
+                  },
+                  {
+                    "concept": "9c1066e2-74f6-47ec-8873-0507434c4d25",
+                    "label": "Wants to get pregnant"
+                  },
+                  {
+                    "concept": "c2ced4af-cb17-4138-b824-e59abeb8171d",
+                    "label": "Health concerns"
+                  },
+                  {
+                    "concept": "a8b03352-1350-11df-a1f1-0026b9348838",
+                    "label": "Religious prohibition"
+                  },
+                  {
+                    "concept": "2ae62639-4703-41dc-be8e-afe50640238b",
+                    "label": "Fear of side effects"
+                  },
+                  {
+                    "concept": "a8ad2c20-1350-11df-a1f1-0026b9348838",
+                    "label": "Menopause"
+                  },
+                  {
+                    "concept": "a8a713f8-1350-11df-a1f1-0026b9348838",
+                    "label": "Total abdominal hysterectomy"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 15 || sex !== 'F' || fPlanning !== '380674c9-a2ef-425f-8c49-db939631613b'"
+              }
+            },
+            {
+              "label": "Other (Specify)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838"
+              },
+              "id": "otherFeMale",
+              "hide": {
+                "hideWhenExpression": "isEmpty(FnotOnFp) || !arrayContains(FnotOnFp, 'a8aaf3e2-1350-11df-a1f1-0026b9348838') || age < 15 || sex !== 'F'"
+              }
+            },
+            {
+              "label": "Family planning status:",
+              "type": "obs",
+              "id": "MalefPlanning",
+              "questionOptions": {
+                "concept": "774961c6-232f-4332-8a9f-f5c55ebe86d0",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a898bcfe-1350-11df-a1f1-0026b9348838",
+                    "label": "On family planning"
+                  },
+                  {
+                    "concept": "380674c9-a2ef-425f-8c49-db939631613b",
+                    "label": "Not using family planning"
+                  },
+                  {
+                    "concept": "0037707e-421b-44f5-88f5-e8a032169c3b",
+                    "label": "Wants family planning"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "age < 15 || sex !== 'M'"
+              }
+            },
+            {
+              "label": "If currently using family planning, or wants family planning, specify which method(s):",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a894b1cc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a893516a-1350-11df-a1f1-0026b9348838",
+                    "label": "Condoms"
+                  },
+                  {
+                    "concept": "eaa5796d-0b1c-478b-8c9d-d23cf4c3bddc",
+                    "label": "Vasectomy"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(MalefPlanning) || MalefPlanning === '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !== 'M'"
+              },
+              "id": "MalefpMethod"
+            },
+            {
+              "label": "Reason for not using Family planning methods:",
+              "type": "obs",
+              "id": "notOnFpMale",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "88ad5975-4762-4108-a967-072f12f91b0b",
+                "answers": [
+                  {
+                    "concept": "a8aff284-1350-11df-a1f1-0026b9348838",
+                    "label": "Not sexually active"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "MalefPlanning !== '380674c9-a2ef-425f-8c49-db939631613b' || age < 15 || sex !== 'M'"
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838"
+              },
+              "id": "otheRmaLe",
+              "hide": {
+                "hideWhenExpression": "isEmpty(notOnFpMale) || notOnFpMale !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838' || age < 15 || sex !== 'M'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Current Lifestyle",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Tobacco use:",
+              "id": "cigconsumption",
+              "questionOptions": {
+                "concept": "a8a188e8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a89ec3f6-1350-11df-a1f1-0026b9348838",
+                    "label": "Stopped"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Alcohol use:",
+              "id": "alcconsuption",
+              "questionOptions": {
+                "concept": "a89ec7ac-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Physical activity (At least 30 minutes 5 days a week):",
+              "type": "obs",
+              "id": "physicalAct",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f34f27f5-37e3-4f14-8fc5-a3b14dc9dbca",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Diet:(Consumption of fruits/vegetables 3-5 servings per day)",
+              "type": "obs",
+              "id": "dietCons",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f2dffea7-8750-4332-8162-686fc5cbd066",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "Medicines taken regularly:",
+              "type": "obs",
+              "id": "currentMeds",
+              "required": false,
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "a89fc120-1350-11df-a1f1-0026b9348838",
+                "rows": 2
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient Examination",
+      "sections": [
+        {
+          "label": "General Examination Findings",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "General examination notes:",
+              "type": "obs",
+              "id": "generalExamNotes",
+              "questionOptions": {
+                "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea",
+                "rows": 3
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "System Examination",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Finding(s) on systems review?",
+              "type": "obs",
+              "id": "syStemsRevieW",
+              "questionOptions": {
+                "concept": "974c87d1-8100-4c96-be2a-8d107c185f41",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838",
+                    "label": "All systems normal"
+                  },
+                  {
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838",
+                    "label": "Abnormal"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "System reviews:",
+              "type": "obs",
+              "id": "allsystemReview",
+              "questionOptions": {
+                "concept": "a899b6c2-1350-11df-a1f1-0026b9348838",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a899c13a-1350-11df-a1f1-0026b9348838",
+                    "label": "GIT"
+                  },
+                  {
+                    "concept": "a899c4be-1350-11df-a1f1-0026b9348838",
+                    "label": "CNS"
+                  },
+                  {
+                    "concept": "a899ef84-1350-11df-a1f1-0026b9348838",
+                    "label": "CVS"
+                  },
+                  {
+                    "concept": "a899b79e-1350-11df-a1f1-0026b9348838",
+                    "label": "ENT"
+                  },
+                  {
+                    "concept": "a899c2fc-1350-11df-a1f1-0026b9348838",
+                    "label": "Genitourinary"
+                  },
+                  {
+                    "concept": "a899c3d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Musculoskeletal"
+                  },
+                  {
+                    "concept": "a8b0f31e-1350-11df-a1f1-0026b9348838",
+                    "label": "Respiratory"
+                  },
+                  {
+                    "concept": "a899ec00-1350-11df-a1f1-0026b9348838",
+                    "label": "Skin"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "syStemsRevieW !== 'a899e890-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "CNS findings notes:",
+              "type": "obs",
+              "id": "CnSNotES",
+              "questionOptions": {
+                "concept": "c86932f7-e8a0-4c69-9d04-a56181e11695",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899c4be-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "CVS findings notes:",
+              "type": "obs",
+              "id": "cVsNoTes",
+              "questionOptions": {
+                "concept": "208e9633-17a5-48e9-a696-50144fcc1d49",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899ef84-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "ENT findings notes:",
+              "type": "obs",
+              "id": "EntfinDingsNotes",
+              "questionOptions": {
+                "concept": "0ce83cde-cc03-4f4c-bf4e-7e84a5fad26e",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899b79e-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Gastrointestinal findings notes:",
+              "type": "obs",
+              "id": "abdoMenFindNoteS",
+              "questionOptions": {
+                "concept": "90d4640d-5da3-4a5e-913f-8501467250ad",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899c13a-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Genitourinary findings notes:",
+              "type": "obs",
+              "id": "GenItouriNaryFinoTeS",
+              "questionOptions": {
+                "concept": "ca6ca060-d00c-4269-90fe-66b357e798b2",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899c2fc-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Musculoskeletal findings notes:",
+              "type": "obs",
+              "id": "musculoskeletalFindingNotes",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899c3d8-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Respiratory findings notes:",
+              "type": "obs",
+              "id": "ChestfiNdinGsNotes",
+              "questionOptions": {
+                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a8b0f31e-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Skin finding notes:",
+              "type": "obs",
+              "id": "SkInNotes",
+              "questionOptions": {
+                "concept": "7325eb90-7806-48e7-b94f-8524fa7d1bf8",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(allsystemReview) || !arrayContains(allsystemReview, 'a899ec00-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Impression",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Impression",
+              "required": true,
+              "id": "clinicalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": 1,
+                "dataSource": "diagnoses",
+                "rank": 1,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Investigations",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Lab Order",
+              "id": "labsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Lab order",
+                "workspaceName": "add-lab-order"
+              }
+            },
+            {
+              "label": "Radiology & Imaging Order",
+              "id": "imagingWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add imaging Order",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "8caa332c-efe4-4025-8b18-3398328e1323"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient Management",
+      "sections": [
+        {
+          "label": "Diagnosis",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Primary diagnosis:",
+              "required": true,
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": 1,
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Treatment/Management Plan",
+          "isExpanded": true,
+          "questions": [
+            {
+              "label": "Prescribe Drug(s):",
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe drugs",
+                "workspaceName": "add-drug-order"
+              }
+            },
+            {
+              "label": "Procedures Order",
+              "id": "proceduresWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Order Procedures",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "2315ab24-9a4e-4b36-b189-8e74d2c77394"
+                }
+              }
+            },
+            {
+              "label": "Patient outcome:",
+              "type": "obs",
+              "id": "outcomePatient",
+              "questionOptions": {
+                "concept": "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Discharge home"
+                  },
+                  {
+                    "concept": "48155468-0e21-401a-87f5-d037ae0e8db0",
+                    "label": "Transfer"
+                  },
+                  {
+                    "concept": "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+                    "label": "Admit"
+                  },
+                  {
+                    "concept": "e609e8e7-12e0-45d0-a92b-ed044de21a3d",
+                    "label": "Refer"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "obsGroup",
+              "id": "inpatientDispositionConstruct",
+              "questionOptions": {
+                "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
+                "rendering": "group"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              },
+              "questions": [
+                {
+                  "id": "disposition",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "ce085d74-323c-4c9a-9fdf-051de81dd020",
+                    "answers": [
+                      {
+                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3",
+                        "label": "Admit"
+                      }
+                    ]
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
+                },
+                {
+                  "id": "admitToLocation",
+                  "label": "Admit to location",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "remote-select",
+                    "concept": "b9cd9e47-da43-4a46-8f3c-e30ec9209cc7",
+                    "datasource": {
+                      "name": "endpoint",
+                      "config": {
+                        "endpointUrl": "https://kibana.ampath.or.ke/openmrs/etl/admission-locations",
+                        "labelKey": "display",
+                        "valueKey": "location_uuid",
+                        "tag": "Admission Location"
+                      }
+                    }
+                  },
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "admitToWard",
+              "label": "Admission ward:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9edcf4d8-e30e-467d-99c2-b0ae4065ecab",
+                "answers": [
+                  {
+                    "concept": "a0bc3144-651d-4723-992e-4557ad34f78c",
+                    "label": "Medical"
+                  },
+                  {
+                    "concept": "3650d1b1-9d9e-442e-812a-81c200595a7d",
+                    "label": "Maternity"
+                  },
+                  {
+                    "concept": "2066e785-dcd6-4342-ac8a-1b235d82b185",
+                    "label": "Surgical"
+                  },
+                  {
+                    "concept": "a8b0f634-1350-11df-a1f1-0026b9348838",
+                    "label": "OBST/ GYN"
+                  },
+                  {
+                    "concept": "7e799394-d5aa-406c-a58f-6814da7190c8",
+                    "label": "Eye"
+                  },
+                  {
+                    "concept": "c00d6b35-ed72-4540-9079-9f5ba94e4948",
+                    "label": "Nursery / newborn"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic"
+                  },
+                  {
+                    "concept": "3b48afa0-88df-4e18-ae13-60de2035a2a9",
+                    "label": "Isolation"
+                  },
+                  {
+                    "concept": "16b42547-6bc6-4ee5-ba2f-d3212c9074d2",
+                    "label": "Amenity"
+                  },
+                  {
+                    "concept": "db35d3e3-1a81-44c8-b144-53b06c059a4e",
+                    "label": "ICU"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "id": "admitCategory",
+              "label": "Admission category:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89eea66-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
+                    "label": "Male"
+                  },
+                  {
+                    "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
+                    "label": "Female"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Pediatric"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "label": "Admission instructions:",
+              "type": "obs",
+              "id": "admissionInstructions",
+              "questionOptions": {
+                "concept": "492965a6-7351-44a4-acb1-62d597f8089c",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "label": "Referred to?",
+              "type": "obs",
+              "id": "referralTo",
+              "questionOptions": {
+                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Other health facility"
+                  },
+                  {
+                    "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                    "label": "Community health unit (CHU)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !== 'e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Reason for referral?",
+              "type": "obs",
+              "id": "refferalsOrderd",
+              "questionOptions": {
+                "concept": "2c8bb721-b642-428a-b956-7902242776ab",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !== 'e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Facility referred to:",
+              "type": "obs",
+              "id": "transferToFacility",
+              "questionOptions": {
+                "concept": "2722deae-f4e6-42f4-8259-f7e47d425d61",
+                "rendering": "encounterLocation"
+              },
+              "hide": {
+                "hideWhenExpression": "referralTo !== 'ab396b67-273c-4c97-9f90-f858d79b13b1'"
+              }
+            },
+            {
+              "label": "Department transferred to:",
+              "type": "obs",
+              "id": "departmentSpecify",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "a8a06788-1350-11df-a1f1-0026b9348838",
+                    "label": "Ophthalmology (Eye)Clinic"
+                  },
+                  {
+                    "concept": "a8a066ca-1350-11df-a1f1-0026b9348838",
+                    "label": "Ear, Nose, and Throat(ENT)Clinic"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapy clinic"
+                  },
+                  {
+                    "concept": "27ac429d-8a42-476e-b2f6-65bde0b8c935",
+                    "label": "Pre Exposure prophylaxis"
+                  },
+                  {
+                    "concept": "a8a19c20-1350-11df-a1f1-0026b9348838",
+                    "label": "Post exposure prophylaxis"
+                  },
+                  {
+                    "concept": "3cfb070d-70ac-4d20-bb60-88ea08e36178",
+                    "label": "Surgical Outpatient Clinic"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Paediatrics clinics"
+                  },
+                  {
+                    "concept": "1d7d7c76-d807-4f33-8c7e-2531e28126ed",
+                    "label": "Maxillofacial Clinic"
+                  },
+                  {
+                    "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                    "label": "Medical Outpatient clinic"
+                  },
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncology Clinic"
+                  },
+                  {
+                    "concept": "a8a0660c-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental clinic"
+                  },
+                  {
+                    "concept": "597896cd-2841-42e9-8fb0-4292f82ac7b6",
+                    "label": "Renal Clinic"
+                  },
+                  {
+                    "concept": "a8a8b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "Mental Health"
+                  },
+                  {
+                    "concept": "0d516ea7-218f-43d4-b5c0-58d126529271",
+                    "label": "Dermatology Clinic"
+                  },
+                  {
+                    "concept": "832081a7-80b4-49d7-a649-7a30dc10c6fb",
+                    "label": "Diabetic Clinic"
+                  },
+                  {
+                    "concept": "a8a0690e-1350-11df-a1f1-0026b9348838",
+                    "label": "Occupational Therapy Clinic"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic Clinic"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others specify"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !== '48155468-0e21-401a-87f5-d037ae0e8db0'"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "name": "POC Clinical Addendum Form v1.0",
+  "description": "Clinical Addendum",
+  "version": "1.0",
+  "uuid": "5ea17410-70c2-4859-80eb-2b4c84e52ae8",
+  "processor": "EncounterFormProcessor",
+  "published": true,
+  "retired": false,
+  "encounterType": "4e346fd8-d326-4399-aa4f-a0c0b489f029",
+  "encounter": "CLINICALADDENDUM",
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Encounter date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider"
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            }
+          ]
+        },
+        {
+          "label": "Addendum Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Original note being supplemented:",
+              "type": "obs",
+              "id": "originalNoteType",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "4b4f8a57-8a98-427b-9c60-a1bf8bd847cc",
+                "answers": [
+                  {
+                    "concept": "2b066296-ae3d-4f60-a3f4-7560a9ebe808",
+                    "label": "Admission note"
+                  },
+                  {
+                    "concept": "83dddfa1-91e6-420b-8ddf-2a9fee2a6ce5",
+                    "label": "Consultant review"
+                  },
+                  {
+                    "concept": "f9645577-78d5-4d73-afc6-dd1ed4a0ecb9",
+                    "label": "Ward round"
+                  },
+                  {
+                    "concept": "666c3b18-c788-40f2-9c29-2a99adb89c14",
+                    "label": "Nursing note"
+                  },
+                  {
+                    "concept": "8eebe664-a39e-4ada-a764-4e4dfecdad4c",
+                    "label": "Operative note"
+                  },
+                  {
+                    "concept": "09be66d5-5388-4082-90eb-990dd7ee5dc6",
+                    "label": "Procedure note"
+                  },
+                  {
+                    "concept": "4ba44851-7d06-44d0-8d9b-f26a9de38328",
+                    "label": "Discharge summary"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other (Specify):",
+              "type": "obs",
+              "id": "originalNoteTypeOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(originalNoteType) || !arrayContains(originalNoteType, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Clinical Addendum",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Additional history:",
+              "type": "obs",
+              "id": "additionalHistory",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "0d3eea0d-0410-4c75-93d3-115abc961b73"
+              },
+              "validators": []
+            },
+            {
+              "label": "Additional examination findings:",
+              "type": "obs",
+              "id": "additionalExamFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "0be0fcdf-41ac-4474-bbd3-ad19a441cb19"
+              },
+              "validators": []
+            },
+            {
+              "label": "Investigation results received:",
+              "type": "obs",
+              "id": "investigationResultsReceived",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "7b64016c-ae2d-4ec1-bdc1-e920b0e94b9d"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Impact on Diagnosis",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Did this new information change the diagnosis?",
+              "type": "obs",
+              "id": "diagnosisChanged",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "8fd328b8-92e6-4412-87dc-f64b013d10e3",
+                "answers": [
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  },
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Additional diagnosis:",
+              "required": "true",
+              "id": "addDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "diagnosisChanged !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Revised diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "diagnosisChanged !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Follow-up Plan",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Lab Order",
+              "id": "labsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Lab order",
+                "workspaceName": "add-lab-order"
+              }
+            },
+            {
+              "label": "Radiology & Imaging Order",
+              "id": "imagingWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add imaging Order",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "ff4485a4-f071-4423-aeb2-db6efce52b83"
+                }
+              }
+            },
+            {
+              "label": "Prescribe Drugs",
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe Drugs",
+                "workspaceName": "order-basket"
+              }
+              
+            },
+            {
+              "label": "Procedures Order",
+              "id": "proceduresWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Order Procedures",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "2315ab24-9a4e-4b36-b189-8e74d2c77394"
+                }
+              }
+              
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

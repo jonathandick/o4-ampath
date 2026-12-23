@@ -1,0 +1,10 @@
+#!/bin/bash
+# Return the made-up data to its starting state: everything entered since is thrown away, the
+# test server starts from its image again, and ./start loads the made-up data afresh.
+set -u
+case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
+docker info >/dev/null 2>&1 || { echo "Docker is not running. Start Docker Desktop, then run ./start-over again."; exit 1; }
+echo "Returning the data to its starting state. Everything entered since is thrown away..."
+docker compose -f test-backend/docker-compose.yml --profile tools down --volumes ||
+  { echo "Docker could not remove the old data. The reason is in the lines above."; exit 1; }
+exec ./start

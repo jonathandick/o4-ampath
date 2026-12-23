@@ -1,0 +1,593 @@
+{
+  "name": "POC SGBV Encounter Form v1.0",
+  "description": "SGBV form",
+  "version": "1.0",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "",
+  "encounterType": "",
+  "processor": "EncounterFormProcessor",
+  "pages": [
+    {
+      "label": "SGBV",
+      "sections": [
+       
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date",
+              "type": "encounterDatetime",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "required": "true"
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider",
+              "id": "provider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Client and incident details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Serial number",
+              "type": "obs",
+              "id": "serialNumber",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "number"
+              }
+            },
+            {
+              "label": "Client number",
+              "type": "obs",
+              "id": "clientNumber",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "text"
+              }
+            },
+            {
+              "label": "Arrival date",
+              "type": "obs",
+              "id": "arrivalDate",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "label": "Arrival time (HH:MM)",
+              "type": "obs",
+              "id": "arrivalTime",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "time"
+              }
+            },
+            {
+              "label": "Incident date",
+              "type": "obs",
+              "id": "incidentDate",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "label": "Time of incident",
+              "type": "obs",
+              "id": "incidentTime",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "time"
+              }
+            },
+            {
+              "label": "Calculated hours (1 = within 72 hours; 2 = after 72 hours)",
+              "type": "obs",
+              "id": "within72Hours",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "number"
+              }
+            },
+           
+            {
+              "label": "Marital status",
+              "type": "obs",
+              "id": "maritalStatus",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Single",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Married",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Divorced",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Separated",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Widow/Widower",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+           
+            {
+              "label": "Name of perpetrator",
+              "type": "obs",
+              "id": "perpetratorName",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "text"
+              }
+            },
+            {
+              "label": "Type of client",
+              "type": "obs",
+              "id": "clientType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Survivor",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Perpetrator",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Type of incidence",
+              "type": "obs",
+              "id": "incidenceType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "New",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Repeat",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Referred from",
+              "type": "obs",
+              "id": "referredFrom",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Health facility",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Police",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "School",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Community unit",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Others",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Residence type",
+              "type": "obs",
+              "id": "residenceType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Urban",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Rural",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Disability / impairment",
+              "type": "obs",
+              "id": "disability",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Hearing impairment",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Visual impairment",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Physical impairment",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Mental impairment",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "None",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "OPV given?",
+              "type": "obs",
+              "id": "opvGiven",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Types of GBV",
+              "type": "obs",
+              "id": "gbvType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "FGM",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "IPV",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Rape",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Attempted rape",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Sexual assault",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Defilement",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Physical violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Emotional/psychological violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Economic violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Type of sexual assault",
+              "type": "obs",
+              "id": "sexualAssaultType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Rape",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Attempted rape",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Defilement",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Sexual assault",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Relationship of perpetrator to survivor",
+              "type": "obs",
+              "id": "perpetratorRelationship",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Relative",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Partner",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Friend",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Acquaintance",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Known person",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Stranger",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Forms of IPV",
+              "type": "obs",
+              "id": "ipvType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Physical violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Sexual violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Emotional violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Economic violence",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Type of physical violence",
+              "type": "obs",
+              "id": "physicalViolenceType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Physical violence",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Attempted murder",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Perpetrator status",
+              "type": "obs",
+              "id": "perpetratorStatus",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Previous partner",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Current boyfriend",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Current husband",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Type of FGM",
+              "type": "obs",
+              "id": "fgmType",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Type 1",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Type 2",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Type 3",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Type 4",
+                    "concept": "concept needed"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "concept needed"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Person was defiled?",
+              "type": "obs",
+              "id": "defiled",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Post rape care (PRC) form filled?",
+              "type": "obs",
+              "id": "prcFormFilled",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Date PRC form filled",
+              "type": "obs",
+              "id": "prcFormDate",
+              "questionOptions": {
+                "concept": "concept needed",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+   
+  ]
+}

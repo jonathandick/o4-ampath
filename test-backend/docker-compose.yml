@@ -1,0 +1,52 @@
+# The demonstration on your own computer: the test backend, its database and the site.
+# Started by ./start, stopped by ./stop. Every port answers on this computer only (127.0.0.1),
+# because the logins are well-known test passwords. Synthetic data only.
+#
+#   http://localhost:8050/openmrs/spa   the site
+#   http://localhost:8050/o4-version    which build is running
+#   http://localhost:8050/openmrs/ws/   the backend's own API, through the site's web server
+name: o4-ampath
+
+services:
+  backend:
+    # THE BACKEND'S IMAGE: this one line is the pin. To try another backend, change this line
+    # (and the database's line below if that backend brings its own data).
+    image: ghcr.io/jonathandick/o4-prefilled-backend@sha256:672b50b28655f591e95eb1d87cf38c090fd1568b9dff7c898c274a1a3f1f805f
+    restart: unless-stopped
+    depends_on: [db]
+    environment:
+      OMRS_CONFIG_MODULE_WEB_ADMIN: 'true'
+      OMRS_CONFIG_AUTO_UPDATE_DATABASE: 'true'
+      OMRS_CONFIG_CREATE_TABLES: 'true'
+      OMRS_CONFIG_CONNECTION_SERVER: db
+      OMRS_CONFIG_CONNECTION_DATABASE: openmrs
+      OMRS_CONFIG_CONNECTION_USERNAME: openmrs
+      OMRS_CONFIG_CONNECTION_PASSWORD: openmrs
+    volumes: [openmrs-data:/openmrs/data]
+  db:
+    image: ghcr.io/jonathandick/o4-prefilled-db@sha256:a4480378f35cde5901ae4ece980d55bc89c6485f75b61d642f7d3ff07a5ea4e0
+    restart: unless-stopped
+    command: 'mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci'
+    environment:
+      MYSQL_DATABASE: openmrs
+      MYSQL_USER: openmrs
+      MYSQL_PASSWORD: openmrs
+      MYSQL_ROOT_PASSWORD: openmrs
+    volumes: [db-data:/var/lib/mysql]
+  site:
+    image: o4-ampath-site
+    restart: unless-stopped
+    depends_on: [backend]
+    ports: ['127.0.0.1:${O4_AMPATH_PORT:-8050}:80']
+  # Loads the made-up data. Run by ./start once the backend answers; not a running part.
+  load:
+    image: o4-ampath-build
+    profiles: [tools]
+    depends_on: [backend]
+    working_dir: /src
+    environment:
+      OPENMRS_URL: http://backend:8080/openmrs
+    command: ['node', 'test-backend/load.mjs']
+volumes:
+  openmrs-data:
+  db-data:
