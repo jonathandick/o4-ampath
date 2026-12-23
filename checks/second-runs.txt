@@ -1,2 +1,3 @@
 # Fresh second runs: one line for each commit that a session other than its author checked
 # whole. ./start reads this file. Format: <commit> <date> <what was run and its result>
+ceb5d633b5ba90412d31acf9159742913227ac64 2026-12-23 new clone; ./start from no images or volumes Ready (exit 0); ./check 53 of 53 green (exit 0); clean-start and guard exit 0; foundation check:quick RED (exit 1: forms, s5-4f alone); used by hand with faults found; not tried on a Mac: docs/second-run-ceb5d63.md
