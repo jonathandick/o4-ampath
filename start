@@ -79,6 +79,7 @@ label_of() { docker inspect --format "{{ index .Config.Labels \"$2\" }}" "$1" 2>
 
 build_site() {
   if [ "$(label_of o4-ampath-site o4-ampath.fingerprint)" = "$tree" ] &&
+    [ "$(label_of o4-ampath-site o4-ampath.commit)" = "$commit" ] &&
     [ "$(label_of o4-ampath-site o4-ampath.foundation)" = "$foundation" ] &&
     docker image inspect o4-ampath-build >/dev/null 2>&1; then
     echo "The site is already built from this copy. Nothing changed, so nothing is built."
