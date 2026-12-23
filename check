@@ -1,0 +1,22 @@
+#!/bin/bash
+# The distribution's checks. Run in a coding session, against the test backend; never on
+# GitHub Actions.
+#
+#   ./check guard   the guard of this public repository (checks/guard.mjs). Needs `node`.
+#   ./check quick   not built yet: the guard, then the type check, the rules, the unit tests,
+#                   the site built and a smoke test in a browser
+#   ./check         not built yet: quick, then the browser scenarios
+#
+# Exit code 0: everything it ran passed. 1: something failed. 3: the part asked for is not
+# built yet, and nothing was run for it.
+set -u
+case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
+case "${1:-}" in
+  guard) exec node checks/guard.mjs ;;
+  quick | "")
+    node checks/guard.mjs || exit 1
+    echo "check: only the guard is built so far. The rest of \`./check ${1:-}\` was NOT run."
+    exit 3
+    ;;
+  *) echo "Usage: ./check guard | ./check quick | ./check"; exit 64 ;;
+esac

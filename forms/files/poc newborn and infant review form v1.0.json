@@ -1,0 +1,1282 @@
+{
+  "name": "POC Newborn and Infant Review Form v1.0",
+  "description": "Postnatal newborn and infant reviews at 3-14 days, 4-6 weeks, and 4-6 months.",
+  "version": "1.0",
+  "uuid": "396c2884-e2c7-3625-9630-d2e476342e13",
+  "published": true,
+  "retired": false,
+  "encounter": "CHILDWELFAREVISIT",
+  "encounterType": "ef31b666-1886-4ad5-b953-c2b4a41c3c31",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Encounter details",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "encDate",
+              "label": "Date of review",
+              "type": "encounterDatetime",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "id": "encProvider",
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "id": "encLocation",
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "id": "postpartumTiming",
+              "label": "Postpartum timing:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "6db3be5f-ad58-4d87-a66e-e7adaba3654d",
+                "answers": [
+                  {
+                    "concept": "a4a4f118-b4f6-48cf-ad91-271d375b6230",
+                    "label": "3-14 days"
+                  },
+                  {
+                    "concept": "fbb01e3b-7e6b-4569-ad36-c0602e818228",
+                    "label": "4-6 weeks"
+                  },
+                  {
+                    "concept": "2f8f4fda-4d58-427a-939a-0180f1346146",
+                    "label": "4-6 months"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient history and examination",
+      "sections": [
+        {
+          "label": "Danger signs",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "neonateDangerSigns",
+              "label": "Select all danger signs present",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a45730-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a8ad0038-1350-11df-a1f1-0026b9348838",
+                    "label": "Fever"
+                  },
+                  {
+                    "concept": "a8a454d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Difficulty breathing"
+                  },
+                  {
+                    "concept": "a897eda6-1350-11df-a1f1-0026b9348838",
+                    "label": "Fast breathing"
+                  },
+                  {
+                    "concept": "a8ad49a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Irritability"
+                  },
+                  {
+                    "concept": "a8a4528a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unable to drink or breastfeed"
+                  },
+                  {
+                    "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Jaundice"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Head and face",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "headSymmetry",
+              "label": "Symmetry:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "5e7a9a4f-0f22-45a3-ac1f-bbe005edde1e",
+                "rendering": "text"
+              }
+            },
+            {
+              "id": "anteriorFontanelle",
+              "label": "Anterior fontanelle:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "8f68cdc1-63b1-43af-84d8-a5915d3f1a7f",
+                "rendering": "text"
+              }
+            },
+            {
+              "id": "headCircumference",
+              "label": "Head circumference (cm):",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a77686-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              }
+            },
+            {
+              "id": "ears",
+              "label": "Ears:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "f313783c-8491-47f6-9c0a-73540d6e4ae7",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "label": "Normal",
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Abnormal",
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "earsAbnormalFindings",
+              "label": "Describe abnormal ear findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "ears !== 'a899e890-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "id": "eyes",
+              "label": "Eyes:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "27a6a455-b2d9-4cf0-b513-73d9f76410cc",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "label": "Normal",
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Abnormal",
+                    "concept": "a899e890-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "eyesAbnormalFindings",
+              "label": "Describe abnormal eye findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "eyes !== 'a899e890-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Mouth and nose",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "mouthAndNoseExamination",
+              "label": "Mouth and nose examination findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "1db594cd-a4fc-40d1-8d28-a7750801e032",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "1325b1ae-f5ee-4d01-8543-3d08b2378355",
+                    "label": "Nasal flaring"
+                  },
+                  {
+                    "concept": "a8965298-1350-11df-a1f1-0026b9348838",
+                    "label": "Cyanosis"
+                  },
+                  {
+                    "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Jaundice of oral mucosa"
+                  },
+                  {
+                    "concept": "568a495d-4c0e-40f9-9260-3fdb0e4c0379",
+                    "label": "Cleft palate"
+                  },
+                  {
+                    "concept": "a8a8209a-1350-11df-a1f1-0026b9348838",
+                    "label": "Oral thrush"
+                  },
+                  {
+                    "concept": "a8a6f9a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Pallor"
+                  },
+                  {
+                    "concept": "54ab93ba-14a6-43bd-942e-c549c13fea87",
+                    "label": "Neonatal teeth"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Chest",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "chestExaminationFindings",
+              "label": "Chest examination findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a899eeb2-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "label": "None",
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "disableWhenExpression": "!isEmpty(myValue) && !arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "label": "Asymmetry",
+                    "concept": "5d1206ad-c9b0-44fb-acc3-46f06fd589e5",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "label": "Chest indrawing",
+                    "concept": "79ecbbf4-b2e0-4bf9-a125-66b4ea9b7216",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  },
+                  {
+                    "label": "Difficulty breathing",
+                    "concept": "a8a454d8-1350-11df-a1f1-0026b9348838",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && myValue.length > 1 && arrayContainsAny(['a899e0ac-1350-11df-a1f1-0026b9348838'], myValue)",
+                  "message": "'None' cannot be selected together with other chest findings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Abdomen and back",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "abdominalDistension",
+              "label": "Abdominal distension:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "25cf67bc-40d4-4b07-bb2c-fdcb76229c21",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "abdominalDistensionFindings",
+              "label": "Describe abdominal distension findings:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "abdominalDistension !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "id": "umbilicus",
+              "label": "Umbilicus:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "c95f075d-34eb-407a-be23-066ed5996cee",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "label": "Clean",
+                    "concept": "25136dd1-625e-458a-9574-c5c82bdf5f62"
+                  },
+                  {
+                    "label": "Bleeding",
+                    "concept": "a8a498ee-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Signs of infection",
+                    "concept": "a8a49830-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "abdomenBackDeformities",
+              "label": "Deformities present?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "36f35398-5beb-4d62-86bf-07ec2bf000d7",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' || postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
+              }
+            },
+            {
+              "id": "abdomenBackDeformitiesDetails",
+              "label": "Describe the deformities:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "ea77019f-b5d5-4bce-80f0-5942a74b4de9",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "!((postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' || postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228') && abdomenBackDeformities === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Genitalia and anus",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "imperforateAnus",
+              "label": "Genitalia and anus examination:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "918546ce-51e1-4fbc-a7d2-ccb1c39dd94b",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "3fa2a7ec-5eeb-47b7-8d8c-0e6e526ddf81",
+                    "label": "External genitalia"
+                  },
+                  {
+                    "concept": "AC4AF56F-4EDD-4AFB-85BF-8BC15B60D085",
+                    "label": "Testes descended"
+                  },
+                  {
+                    "concept": "b2f54ff4-3456-4065-939f-2f48fe668c1c",
+                    "label": "Imperforate anus"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "genitaliaFindings",
+              "label": "Genitalia findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "b1bd0334-3699-4ea3-8ca9-a4458ff452a2",
+                "rendering": "text"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Limbs",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "abnormalLimbPosition",
+              "label": "Abnormal limb position",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "5a846d12-c61b-4683-bfaf-c2632de9c9a6",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "abnormalLimbMovements",
+              "label": "Abnormal limb movements:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "17945299-8c6f-4610-bc8b-04bdff46f93f",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "limbAbnormalityDetails",
+              "label": "Describe limb abnormalities:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "73b4c140-6ef2-4723-bb15-d7eef405dea7",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "abnormalLimbPosition !== 'a899b35c-1350-11df-a1f1-0026b9348838' && abnormalLimbMovements !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Skin",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "skinExamination",
+              "label": "Skin examination:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a899ec00-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89cf224-1350-11df-a1f1-0026b9348838",
+                    "label": "Pustules"
+                  },
+                  {
+                    "concept": "47710a12-d5e9-4715-b30a-c8bbe2be4971",
+                    "label": "Blisters"
+                  },
+                  {
+                    "concept": "a89366a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Jaundice"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "skinFindings",
+              "label": "Skin examination findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "7325eb90-7806-48e7-b94f-8524fa7d1bf8",
+                "rendering": "text"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Birth injuries",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "birthInjuries",
+              "label": "Birth injuries:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "c4dff9ff-49b0-432f-9c24-188afa9e01ec",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "ABF7A29B-C0FD-4A5A-B01E-85A29F767310",
+                    "label": "Injuries to skin"
+                  },
+                  {
+                    "concept": "9751D93D-366D-4147-83C9-96639D6A65CB",
+                    "label": "Muscle trauma"
+                  },
+                  {
+                    "concept": "a893465c-1350-11df-a1f1-0026b9348838",
+                    "label": "Fractures"
+                  },
+                  {
+                    "concept": "a8965b30-1350-11df-a1f1-0026b9348838",
+                    "label": "Nerve trauma"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "birthInjuryFindings",
+              "label": "Describe birth injury findings:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(birthInjuries)"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230')"
+          }
+        },
+        {
+          "label": "Examination remarks",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "examinationRemarks",
+              "label": "General examination notes",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea",
+                "rows": 3
+              }
+            }
+          ]
+        },
+        {
+          "label": "Developmental milestones",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "developmentalMilestonesWeeks",
+              "label": "Developmental milestones achieved:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "00b04679-1365-455a-b080-0d9e8c50edb1",
+                    "label": "Lifts head"
+                  },
+                  {
+                    "concept": "5940589b-8d0a-4753-88e4-0b87d22c33a0",
+                    "label": "Controls head"
+                  },
+                  {
+                    "concept": "3a924d30-4221-4a20-9b62-90079749e633",
+                    "label": "Moves hand towards mouth"
+                  },
+                  {
+                    "concept": "7563357b-4792-41e4-a361-79e38011c6c5",
+                    "label": "Fixates on bright objects"
+                  },
+                  {
+                    "concept": "9723bab4-7946-4b62-95a4-b57da4313e92",
+                    "label": "Follows objects with eyes"
+                  },
+                  {
+                    "concept": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+                    "label": "Turns head or eyes towards sound"
+                  },
+                  {
+                    "concept": "8302d983-adb1-4d98-942d-766c7af7ca3f",
+                    "label": "Startles at loud sounds"
+                  },
+                  {
+                    "concept": "75f5c540-158d-4d3c-9bd4-550a955f2d8e",
+                    "label": "Smiles socially"
+                  },
+                  {
+                    "concept": "d100b4b0-1745-48ca-ba3a-dae9f30a488b",
+                    "label": "Varies cry tone to express needs"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')"
+              }
+            },
+            {
+              "id": "developmentalMilestonesMonths",
+              "label": "Developmental milestones achieved:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "7d7191a0-f5ca-4763-872b-37adc07ea1b4",
+                    "label": "Rolls over"
+                  },
+                  {
+                    "concept": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
+                    "label": "Sits with support"
+                  },
+                  {
+                    "concept": "cc27e978-3765-49bc-a282-649e19beeedb",
+                    "label": "Bears weight on legs when held standing"
+                  },
+                  {
+                    "concept": "818a2fbd-07b6-406b-8026-1546f02c94f3",
+                    "label": "Reaches for and grasps objects"
+                  },
+                  {
+                    "concept": "7c146bdb-701f-40bd-8a29-d877a4946f6d",
+                    "label": "Brings objects to mouth"
+                  },
+                  {
+                    "concept": "7d6767b3-0322-44f0-98de-41a53048607c",
+                    "label": "Tracks objects smoothly"
+                  },
+                  {
+                    "concept": "087d0cf1-4ad6-4244-8a1f-8ed985140f45",
+                    "label": "Visually recognises familiar faces"
+                  },
+                  {
+                    "concept": "f0ec5aea-6841-46eb-9259-2fd36b9e08d4",
+                    "label": "Responds to own name"
+                  },
+                  {
+                    "concept": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+                    "label": "Turns head towards sound"
+                  },
+                  {
+                    "concept": "784518c1-2040-4cc7-bd61-089a3ad90ba3",
+                    "label": "Responds to tone of voice"
+                  },
+                  {
+                    "concept": "11d32792-458e-4482-acc9-ce54fc72c0a2",
+                    "label": "Shows stranger anxiety"
+                  },
+                  {
+                    "concept": "88638991-b958-45cd-8f28-7e94ba5384fa",
+                    "label": "Responds to happy emotions"
+                  },
+                  {
+                    "concept": "7ef6f674-5411-44a1-b48e-6f6aa729cbd6",
+                    "label": "Shows recognition of familiar people"
+                  },
+                  {
+                    "concept": "32bed787-351f-4bf6-a0c8-0dcfe125ad3a",
+                    "label": "Babbles with consonant sounds"
+                  },
+                  {
+                    "concept": "84ce2589-6374-4764-a6b8-02f9d4c63667",
+                    "label": "Expresses joy and displeasure"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "(!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228')) && (!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146'))"
+          }
+        }
+      ],
+      "hide": {
+        "hideWhenExpression": "isEmpty(postpartumTiming)"
+      }
+    },
+    {
+      "label": "Patient management",
+      "sections": [
+        {
+          "label": "Immunization administered",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "immunizationsAdministeredDays",
+              "label": "Immunizations administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                    "label": "BCG"
+                  },
+                  {
+                    "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                    "label": "OPV 0"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other vaccines"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'a4a4f118-b4f6-48cf-ad91-271d375b6230'"
+              }
+            },
+            {
+              "id": "otherVaccinesAdministeredDays",
+              "label": "Specify other vaccines administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'a4a4f118-b4f6-48cf-ad91-271d375b6230' || isEmpty(immunizationsAdministeredDays) || !arrayContains(immunizationsAdministeredDays, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "immunizationsAdministeredWeeks",
+              "label": "Immunizations administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                    "label": "BCG at birth"
+                  },
+                  {
+                    "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                    "label": "OPV (birth and 6 weeks)"
+                  },
+                  {
+                    "concept": "f60456b4-2797-4f98-8fb5-41830f205427",
+                    "label": "PCV at 6 weeks"
+                  },
+                  {
+                    "concept": "96ecae74-0704-475e-ade3-17cd6b080926",
+                    "label": "DPT-HepB-Hib at 6 weeks"
+                  },
+                  {
+                    "concept": "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+                    "label": "Rotavirus at 6 weeks"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other vaccines"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'fbb01e3b-7e6b-4569-ad36-c0602e818228'"
+              }
+            },
+            {
+              "id": "otherVaccinesAdministeredWeeks",
+              "label": "Specify other vaccines administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || isEmpty(immunizationsAdministeredWeeks) || !arrayContains(immunizationsAdministeredWeeks, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "immunizationsAdministeredMonths",
+              "label": "Immunizations administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a89b20ca-1350-11df-a1f1-0026b9348838",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                    "label": "BCG at birth"
+                  },
+                  {
+                    "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                    "label": "OPV (birth, 6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "f60456b4-2797-4f98-8fb5-41830f205427",
+                    "label": "PCV (6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "96ecae74-0704-475e-ade3-17cd6b080926",
+                    "label": "DPT-HepB-Hib (6, 10 and 14 weeks)"
+                  },
+                  {
+                    "concept": "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+                    "label": "Rotavirus (6 and 10 weeks)"
+                  },
+                  {
+                    "concept": "79c722a0-17cf-4aca-bdec-fee0810bc5ba",
+                    "label": "IPV at 14 weeks"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other vaccines"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== '2f8f4fda-4d58-427a-939a-0180f1346146'"
+              }
+            },
+            {
+              "id": "otherVaccinesAdministeredMonths",
+              "label": "Specify other vaccines administered",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "postpartumTiming !== '2f8f4fda-4d58-427a-939a-0180f1346146' || isEmpty(immunizationsAdministeredMonths) || !arrayContains(immunizationsAdministeredMonths, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Vitamin A supplementation",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "vitaminA",
+              "label": "Was vitamin A supplementation given at 6 months?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "7f4915e0-87c0-4f9f-8c81-0ad45fd42b23",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
+          }
+        },
+        {
+          "label": "Early Infant Diagnosis of HIV",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "infantHivExposed",
+              "label": "Is the infant exposed to HIV?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a76cae-1350-11df-a1f1-0026b9348838",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "infantHivExposureRisk",
+              "label": "If yes, indicate the risk categorization:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "03019f05-7e81-4bbe-a24c-bf6e8188e566",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+                    "label": "High Risk"
+                  },
+                  {
+                    "concept": "d9a3eac7-7f3f-4a00-b7ed-76400bae1cdb",
+                    "label": "Low Risk"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            
+            {
+              "id": "infantHivBirthTestingDone",
+              "label": "Infant birth HIV DNA PCR test performed?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "481827a4-6ba5-4e60-a6c3-d238baa0d6b6",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "infantHivBirthTestingReason",
+              "label": "If no, give reason(s):",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "cec78ed4-f7b3-4e1c-84fe-692589c8e6c8",
+                "rendering": "textarea"
+              },
+              "validators": [
+                {
+                  "type": "conditionalRequired",
+                  "message": "Enter the reason infant birth HIV DNA PCR testing was not done.",
+                  "referenceQuestionId": "infantHivBirthTestingDone",
+                  "referenceQuestionAnswers": [
+                    "a899b42e-1350-11df-a1f1-0026b9348838"
+                  ]
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "!((postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHivExposed === 'a899b35c-1350-11df-a1f1-0026b9348838') && infantHivBirthTestingDone === 'a899b42e-1350-11df-a1f1-0026b9348838')"
+              }
+            } 
+          ]
+        },
+        {
+          "label": "Hepatitis B exposure",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "infantHepatitisBExposed",
+              "label": "Is the infant exposed to hepatitis B?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "018401ea-2e97-4437-8232-162af88d3683",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "hepatitisBBirthDoseAdministered",
+              "label": "Hepatitis B vaccine birth dose administered?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "26b17c09-47bc-44c4-9a60-6614c63f2b30",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHepatitisBExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "hepatitisBImmunoglobulinAdministered",
+              "label": "Hepatitis B immunoglobulin administered within 24 hours of birth?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "bcccd07c-44f4-48b1-a853-7adca1710a3f",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantHepatitisBExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "hepatitisBProphylaxisReason",
+              "label": "If no, give reasons:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "e0173d12-5215-4a35-bba5-14107d039008",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "infantHepatitisBExposed !== 'a899b35c-1350-11df-a1f1-0026b9348838' || (hepatitisBBirthDoseAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838' && hepatitisBImmunoglobulinAdministered !== 'a899b42e-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+            
+          ],
+          "hide": {
+            "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230')"
+          }
+        },
+        {
+          "label": "Syphilis exposure",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "infantSyphilisExposed",
+              "label": "Is the infant exposed to syphilis?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "7cd55988-e414-4978-a6f8-6b78abbacb39",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "syphilisTreatment",
+              "label": "If yes, give the congenital syphilis scenario and treatment:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "aa26ba9d-efba-4ad9-9f45-ab8390a6d175",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230' && infantSyphilisExposed === 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(postpartumTiming === 'a4a4f118-b4f6-48cf-ad91-271d375b6230')"
+          }
+        },
+        {
+          "label": "Infant feeding",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "infantBreastfeeding",
+              "label": "Is the infant breastfeeding?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8aafc70-1350-11df-a1f1-0026b9348838",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "infantNotBreastfeedingReason",
+              "label": "Reason the infant is not breastfeeding:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "16b4c2f3-4518-4489-a9da-78184d9cc048",
+                "rendering": "text"
+              },
+              "validators": [
+                {
+                  "type": "conditionalRequired",
+                  "message": "Enter the reason the infant is not breastfeeding.",
+                  "referenceQuestionId": "infantBreastfeeding",
+                  "referenceQuestionAnswers": [
+                    "a899b42e-1350-11df-a1f1-0026b9348838"
+                  ]
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "!((postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146') && infantBreastfeeding === 'a899b42e-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "id": "infantBreastMilkSubstitute",
+              "label": "Is the infant receiving a breast milk substitute?",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "56cad188-4fcb-4330-a954-e374ac51ac32",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "infantBreastMilkSubstituteType",
+              "label": "Specify the type of breast milk substitute:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "301c1918-c6d8-4ec9-8d7c-8d3c61cb638a",
+                "rendering": "text"
+              },
+              "hide": {
+                "hideWhenExpression": "infantBreastMilkSubstitute !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "validators": [
+                {
+                  "type": "conditionalRequired",
+                  "message": "Enter the type of breast milk substitute.",
+                  "referenceQuestionId": "infantBreastMilkSubstitute",
+                  "referenceQuestionAnswers": [
+                    "a899b35c-1350-11df-a1f1-0026b9348838"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "breastMilkSubstituteReason",
+              "label": "Reason the infant is not receiving a breast milk substitute:",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "!((postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146') && infantBreastMilkSubstitute === 'a899b42e-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(postpartumTiming === 'fbb01e3b-7e6b-4569-ad36-c0602e818228' || postpartumTiming === '2f8f4fda-4d58-427a-939a-0180f1346146')"
+          }
+        },
+        
+        {
+          "label": "Clinical Notes and Next Visit",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "postnatalClinicalNotes",
+              "label": "Clinical notes:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rendering": "textarea"
+              }
+            },
+            {
+              "id": "nextVisitDate",
+              "label": "Next visit date:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(encDate) && moment(myValue).isBefore(moment(encDate), 'day')",
+                  "message": "Next visit date must be on or after the review date."
+                }
+              ]
+            }
+            
+          ]
+        }
+      ],
+      "hide": {
+        "hideWhenExpression": "isEmpty(postpartumTiming)"
+      }
+    }
+  ]
+}

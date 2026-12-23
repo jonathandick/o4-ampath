@@ -1,0 +1,836 @@
+{
+  "name": "POC Physiotherapy Clinic Form v1.0",
+  "description": "A form used to capture Physiotherapy  Cases",
+  "version": "1.0",
+  "published": true,
+  "uuid": "29407ecd-126b-48d5-9dfb-4cce62397730",
+  "retired": false,
+  "encounter": "PHYSIOTHERAPY",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "e6ece6aa-cea4-47b6-801e-94406bdc9048",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider "
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            }
+          ]
+        },
+        {
+          "label": "Patient Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit type?",
+              "type": "obs",
+              "required": "true",
+              "id": "visitType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
+                    "label": "New visit"
+                  },
+                  {
+                    "concept": "a8a4812e-1350-11df-a1f1-0026b9348838",
+                    "label": "Revisit"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Is this visit a referral?",
+              "required": "true",
+              "type": "obs",
+              "id": "visitReferral",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "5a96fc07-cf1b-4704-8174-23380b104b0e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
+              }
+            },
+            {
+              "label": "Referral from:",
+              "type": "obs",
+              "id": "referralSpecification",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "19ae2660-7b63-4b3f-99bc-9da80b00dd51",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "From other facilities"
+                  },
+                  {
+                    "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                    "label": "Referred from CHU"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "((typeOfService === 'a89c2cae-1350-11df-a1f1-0026b9348838' || typeOfService === '5771e408-a5e5-402b-9f29-b76106dfc71a' || typeOfService === 'e8ec4f6b-ed6c-4d5f-8228-7e52b109ca12') || typeOfService === 'eb111184-414f-40ae-b8f0-8d52116de72a') || ((isEmpty(visitReferral) || visitReferral !== 'a899b35c-1350-11df-a1f1-0026b9348838') || (((hasChronicIllness === 'a899b35c-1350-11df-a1f1-0026b9348838' && (!isEmpty(chronicIllnesses) && chronicIllnesses.indexOf('a8983f22-1350-11df-a1f1-0026b9348838') !== -1) && hivServiceType === 'b412ae76-4ab4-4d00-800e-bd8d167769e1') ? hivVisitType : '') === \"20838ff5-7a28-4877-889c-300155627a6f\"))"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient History",
+      "sections": [
+        {
+          "label": "Physical Therapy Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Number of sessions:",
+              "type": "obs",
+              "id": "sessionNumber",
+              "questionOptions": {
+                "concept": "dbc267c9-5f02-426b-9b74-3fce4054aed7",
+                "rendering": "number",
+                "min": "0"
+              },
+              "validators": []
+            },
+            {
+              "label": "Referring physician:",
+              "type": "obs",
+              "id": "referringPhyscian",
+              "questionOptions": {
+                "concept": "2b537713-298c-4b60-83c3-8006ea622d70",
+                "rendering": "text"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Reason for referral:",
+              "type": "obs",
+              "id": "reasonReferral",
+              "questionOptions": {
+                "concept": "2c8bb721-b642-428a-b956-7902242776ab",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitType) || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Disorder category:",
+              "type": "obs",
+              "required": true,
+              "id": "disorserCategory",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "74c3c2f6-34c7-4dc9-9c33-ce538c936c63",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "138ecb0a-0ae2-47c6-971c-0bc16429646d",
+                    "label": "Neurological disorders"
+                  },
+                  {
+                    "concept": "11FD9002-E707-4636-A2FA-B607D77ED544",
+                    "label": "Peripheral nerve disorders"
+                  },
+                  {
+                    "concept": "87bf2cf7-5640-4247-8801-280fef21c04c",
+                    "label": "Post traumatic injuries"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Degenerative orthopedic disorders"
+                  },
+                  {
+                    "concept": "9C6EAFAF-238F-494E-9C78-8BC2F573DEDB",
+                    "label": "Cardio-respiratory disorders"
+                  },
+                  {
+                    "concept": "074b585e-7b6d-4c96-9420-d2b622ce19af",
+                    "label": "Prenatal physiotherapy"
+                  },
+                  {
+                    "concept": "1cd48062-008b-428e-88cc-42a04326c802",
+                    "label": "Postnatal physiotherapy"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Specify other disorder category:",
+              "type": "obs",
+              "id": "OtherCategories",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(disorserCategory) || !arrayContains(disorserCategory, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Clinical notes:",
+              "type": "obs",
+              "id": "clinicalNotes",
+              "questionOptions": {
+                "concept": "5e4dc798-2cce-4a1a-97e9-bcf22d64b07c",
+                "rendering": "textarea",
+                "rows": "5"
+              },
+              "validators": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient Examination",
+      "sections": [
+        {
+          "label": "Physical Examination",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Pain Scale (0-10):",
+              "type": "obs",
+              "id": "painScale",
+              "questionOptions": {
+                "concept": "5c304041-d45d-4be4-804b-c1724521ef00",
+                "rendering": "number",
+                "min": "0",
+                "max": "10"
+              },
+              "validators": []
+            },
+            {
+              "label": "Affected region:",
+              "type": "obs",
+              "id": "affectedRegion",
+              "questionOptions": {
+                "concept": "f5175b2c-324b-41c2-a018-860ac1fcd9f8",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Range of motion(ROM):",
+              "type": "obs",
+              "id": "rangeMotion",
+              "questionOptions": {
+                "concept": "f5fd678d-57b0-4398-9127-ae970db0b40d",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "387063ae-09a2-4c65-8dec-b39d2f04da5f",
+                    "label": "Passive Range of Motion (PROM)"
+                  },
+                  {
+                    "concept": "e10b5e9a-57d2-4295-a9e9-72d380281b38",
+                    "label": "Active Range of Motion (AROM)"
+                  },
+                  {
+                    "concept": "505bcb1d-b5cb-4e33-b3c1-1de5dc5064d0",
+                    "label": "Active-Assisted Range of Motion (AAROM)"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Strength testing:",
+              "type": "obs",
+              "id": "strenthTest",
+              "questionOptions": {
+                "concept": "cd397eb8-fbb4-4adc-97da-03d23587cd52",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "5cb2fc34-d5c1-46ef-9a37-1fc4e7dae278",
+                    "label": "Grade 1"
+                  },
+                  {
+                    "concept": "14f3a25a-36da-40fa-b26d-b2860ec5bf47",
+                    "label": "Grade 2"
+                  },
+                  {
+                    "concept": "29d46a33-ef23-4b71-afc5-3ff52810a874",
+                    "label": "Grade 3"
+                  },
+                  {
+                    "concept": "fa15ebd2-6692-49ea-a44d-04818fa2e913",
+                    "label": "Grade 4"
+                  },
+                  {
+                    "concept": "63D3CC65-D305-4DEC-95D1-D60DE19B50CB",
+                    "label": "Grade 5"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Functional Assessment",
+              "type": "obs",
+              "id": "functionalAssement",
+              "questionOptions": {
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "rendering": "checkbox",
+                "answers": [
+                  {
+                    "concept": "31b95466-7a6d-4a38-a7e7-678d91dbfa9c",
+                    "label": "Walking"
+                  },
+                  {
+                    "concept": "f3a321bc-c494-4b2a-8901-443b1677b0c6",
+                    "label": "Climbing stairs"
+                  },
+                  {
+                    "concept": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
+                    "label": "Sitting to stand"
+                  }
+                ]
+              }
+            },
+            {
+              "label": " Assessment findings:",
+              "type": "obs",
+              "id": "assessFinding",
+              "questionOptions": {
+                "concept": "bf48af84-e16a-4757-81da-582511e88b35",
+                "rendering": "textarea"
+              },
+              "validators": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient's Management",
+      "sections": [
+        {
+          "label": "Treatment/Management Plan",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+              
+            },
+            {
+              "label": "Diagnosis categorization:",
+              "required": "true",
+              "type": "obs",
+              "id": "dxCategory",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "7d44ddef-9173-429b-ab1b-13cb675288c8",
+                "answers": [
+                  {
+                    "concept": "a8a48066-1350-11df-a1f1-0026b9348838",
+                    "label": "New case"
+                  },
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Known case"
+                  }
+                ]
+              }
+            
+            },
+            {
+              "label": "Planned interventions:",
+              "type": "obs",
+              "id": "plannedInterventions",
+              "questionOptions": {
+                "concept": "0bb1e169-03b8-4086-8b22-7c97fcc851b3",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "d7f24e71-36ce-4766-9348-239a7838ed52",
+                    "label": "Therapeutic exercise"
+                  },
+                  {
+                    "concept": "dcb72b0b-c1cb-4f32-aa82-e8f7b74cc16e",
+                    "label": "Cryotherapy"
+                  },
+                  {
+                    "concept": "7701f2a4-98a7-4a3a-bca9-f447f386ad71",
+                    "label": "Assistive devices (e.g., canes, crutches, walkers, orthoses)"
+                  },
+                  {
+                    "concept": "cceba2d0-eba2-4c97-9517-3035d5f6dd5e",
+                    "label": "Education and counseling"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Specify other interventions:",
+              "type": "obs",
+              "id": "OtherInterventions",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(plannedInterventions) || !arrayContains(plannedInterventions, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Frequency of sessions/weeks:",
+              "type": "obs",
+              "id": "frequenctWeeks",
+              "questionOptions": {
+                "concept": "5735c291-0bbc-4461-911e-6258b9e4e3c7",
+                "rendering": "number"
+              }
+            },
+            {
+              "label": "Therapist notes:",
+              "type": "obs",
+              "id": "therapistNote",
+              "questionOptions": {
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rendering": "textarea"
+              }
+            },
+            {
+              "label": "Prescribe Drug(s):",
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe drugs",
+                "workspaceName": "add-drug-order"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Patient Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Patient outcome:",
+              "type": "obs",
+              "id": "outcomePatient",
+              "questionOptions": {
+                "concept": "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Discharge home"
+                  },
+                  {
+                    "concept": "48155468-0e21-401a-87f5-d037ae0e8db0",
+                    "label": "Transfer"
+                  },
+                  {
+                    "concept": "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+                    "label": "Admit"
+                  },
+                  {
+                    "concept": "e609e8e7-12e0-45d0-a92b-ed044de21a3d",
+                    "label": "Refer"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Deceased"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "obsGroup",
+              "id": "inpatientDispositionConstruct",
+              "questionOptions": {
+                "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
+                "rendering": "group"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              },
+              "questions": [
+                {
+                  "id": "disposition",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "required": true,
+                    "concept": "ce085d74-323c-4c9a-9fdf-051de81dd020",
+                    "answers": [
+                      {
+                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3"
+                      }
+                    ]
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
+                },
+                {
+                  "id": "admitToLocation",
+                  "label": "Admit to location:",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "remote-select",
+                    "concept": "b9cd9e47-da43-4a46-8f3c-e30ec9209cc7",
+                    "datasource": {
+                      "name": "endpoint",
+                      "config": {
+                        "endpointUrl": "/openmrs/etl/admission-locations",
+                        "labelKey": "display",
+                        "valueKey": "location_uuid",
+                        "tag": "Admission Location"
+                      }
+                    }
+                  },
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "admitToWard",
+              "label": "Admission ward:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9edcf4d8-e30e-467d-99c2-b0ae4065ecab",
+                "answers": [
+                  {
+                    "concept": "a0bc3144-651d-4723-992e-4557ad34f78c",
+                    "label": "Medical"
+                  },
+                  {
+                    "concept": "3650d1b1-9d9e-442e-812a-81c200595a7d",
+                    "label": "Maternity"
+                  },
+                  {
+                    "concept": "2066e785-dcd6-4342-ac8a-1b235d82b185",
+                    "label": "Surgical"
+                  },
+                  {
+                    "concept": "a8b0f634-1350-11df-a1f1-0026b9348838",
+                    "label": "OBST/ GYN"
+                  },
+                  {
+                    "concept": "7e799394-d5aa-406c-a58f-6814da7190c8",
+                    "label": "Eye"
+                  },
+                  {
+                    "concept": "c00d6b35-ed72-4540-9079-9f5ba94e4948",
+                    "label": "Nursery / newborn"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic"
+                  },
+                  {
+                    "concept": "3b48afa0-88df-4e18-ae13-60de2035a2a9",
+                    "label": "Isolation"
+                  },
+                  {
+                    "concept": "16b42547-6bc6-4ee5-ba2f-d3212c9074d2",
+                    "label": "Amenity"
+                  },
+                  {
+                    "concept": "db35d3e3-1a81-44c8-b144-53b06c059a4e",
+                    "label": "ICU"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "id": "admitCategory",
+              "label": "Admission category:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89eea66-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
+                    "label": "Male"
+                  },
+                  {
+                    "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
+                    "label": "Female"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Pediatric"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "label": "Admission instructions:",
+              "type": "obs",
+              "id": "admissionInstructions",
+              "questionOptions": {
+                "concept": "492965a6-7351-44a4-acb1-62d597f8089c",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== '057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+              }
+            },
+            {
+              "label": "Transfer to mortuary/funeral home:",
+              "type": "obs",
+              "required": true,
+              "id": "transferToMortuary",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "7fa691cb-f153-477a-92dc-707d768aa405",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "d28e360f-085d-48ae-aa28-aff612cbaa90",
+                    "label": "Released to another funeral home"
+                  },
+                  {
+                    "concept": "59312903-dde9-4f7a-b6cf-7b41863b7e81",
+                    "label": "Facility funeral home"
+                  },
+                  {
+                    "concept": "3d920c84-8cca-4d46-a6c5-b2af7737ce60",
+                    "label": "Body released to the family"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(outcomePatient) || outcomePatient !== 'a89335d6-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Referred to?",
+              "type": "obs",
+              "id": "referralTo",
+              "questionOptions": {
+                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Other health facility"
+                  },
+                  {
+                    "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                    "label": "Community health unit (CHU)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Reason for referral?",
+              "type": "obs",
+              "id": "refferalsOrderd",
+              "questionOptions": {
+                "concept": "2c8bb721-b642-428a-b956-7902242776ab",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Facility referred to:",
+              "type": "obs",
+              "id": "transferToFacility",
+              "questionOptions": {
+                "concept": "2722deae-f4e6-42f4-8259-f7e47d425d61",
+                "rendering": "encounterLocation"
+              },
+              "hide": {
+                "hideWhenExpression": "referralTo !=='ab396b67-273c-4c97-9f90-f858d79b13b1'"
+              }
+            },
+            {
+              "label": "Department transferred to:",
+              "type": "obs",
+              "id": "departmentSpecify",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "a8a06788-1350-11df-a1f1-0026b9348838",
+                    "label": "Ophthalmology (Eye)Clinic"
+                  },
+                  {
+                    "concept": "a8a066ca-1350-11df-a1f1-0026b9348838",
+                    "label": "Ear, Nose, and Throat(ENT)Clinic"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapy clinic"
+                  },
+                  {
+                    "concept": "27ac429d-8a42-476e-b2f6-65bde0b8c935",
+                    "label": "Pre Exposure prophylaxis"
+                  },
+                  {
+                    "concept": "a8a19c20-1350-11df-a1f1-0026b9348838",
+                    "label": "Post exposure prophylaxis"
+                  },
+                  {
+                    "concept": "3cfb070d-70ac-4d20-bb60-88ea08e36178",
+                    "label": "Surgical Outpatient Clinic"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Paediatrics clinics"
+                  },
+                  {
+                    "concept": "1d7d7c76-d807-4f33-8c7e-2531e28126ed",
+                    "label": "Maxillofacial Clinic"
+                  },
+                  {
+                    "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                    "label": "Medical Outpatient clinic"
+                  },
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncology Clinic"
+                  },
+                  {
+                    "concept": "a8a0660c-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental clinic"
+                  },
+                  {
+                    "concept": "597896cd-2841-42e9-8fb0-4292f82ac7b6",
+                    "label": "Renal Clinic"
+                  },
+                  {
+                    "concept": "a8a8b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "Mental Health"
+                  },
+                  {
+                    "concept": "0d516ea7-218f-43d4-b5c0-58d126529271",
+                    "label": "Dermatology Clinic"
+                  },
+                  {
+                    "concept": "832081a7-80b4-49d7-a649-7a30dc10c6fb",
+                    "label": "Diabetic Clinic"
+                  },
+                  {
+                    "concept": "a8a0690e-1350-11df-a1f1-0026b9348838",
+                    "label": "Occupational Therapy Clinic"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic Clinic"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others specify"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='48155468-0e21-401a-87f5-d037ae0e8db0'"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

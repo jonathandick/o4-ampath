@@ -1,0 +1,480 @@
+{
+  "name": "POC Post-Mortem Form v1.0",
+  "description": "A form for used to in the examination of a body after death.",
+  "version": "1.0",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "POSTMOTERM",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "5e47af18-6ae2-47fa-9fcb-de602c9797ca",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Post-Mortem Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encProvider "
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "id": "encLocation"
+            }
+          ]
+        },
+        {
+          "label": "Death Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Location of death / Where the body was found:",
+              "type": "obs",
+              "id": "deathLocation",
+              "questionOptions": {
+                "concept": "349aa0bf-9f63-4290-a06b-f1822b1e7448",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Date & time of death:",
+              "type": "obs",
+              "id": "deathDateTime",
+              "datePickerFormat": "both",
+              "questionOptions": {
+                "concept": "a89df3d6-1350-11df-a1f1-0026b9348838",
+                "rendering": "date"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Patient Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Reference number:",
+              "type": "obs",
+              "id": "referenceNO",
+              "questionOptions": {
+                "concept": "445e3555-f017-4784-8edf-0556258cc918",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Address:",
+              "type": "obs",
+              "id": "addRess",
+              "questionOptions": {
+                "concept": "1ca8cf4c-9740-458e-8f95-dc9fb1352094",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "To:Officer in charge:",
+              "type": "obs",
+              "id": "officerIncharge",
+              "questionOptions": {
+                "concept": "d4a529fd-09cf-428f-90de-57f25b1fe58a",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Police station:",
+              "type": "obs",
+              "id": "policeStation",
+              "questionOptions": {
+                "concept": "079ac46d-b5f7-49aa-ab29-a303a62723a4",
+                "rendering": "text"
+              },
+              "validators": []
+            }
+            
+          ]
+        },
+        {
+          "label": "Postmortem Examination Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Place of post-Mortem:",
+              "type": "obs",
+              "id": "placeOfPostmortem",
+              "questionOptions": {
+                "concept": "27c8495c-4bb3-4b85-9fdd-e87bcb1f45ba",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Date and time of post-mortem:",
+              "type": "obs",
+              "id": "dateTimeOfPostmortem",
+              "datePickerFormat": "both",
+              "questionOptions": {
+                "concept": "27c8495c-4bb3-4b85-9fdd-e87bcb1f45ba",
+                "rendering": "date"
+              },
+              "validators": []
+            },
+            
+            {
+              "label": "Sex:",
+              "type": "obs",
+              "id": "sex",
+              "questionOptions": {
+                "concept": "a0d2e0f8-5109-497a-9313-fcc3576d1185",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8affaea-1350-11df-a1f1-0026b9348838",
+                    "label": "Male"
+                  },
+                  {
+                    "concept": "a8affc16-1350-11df-a1f1-0026b9348838",
+                    "label": "Female"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            
+            {
+              "label": "Apparent age:",
+              "type": "obs",
+              "id": "apparentAge",
+              "questionOptions": {
+                "concept": "63d1539f-d190-4d37-9863-ed148f0e34c0",
+                "rendering": "number"
+              },
+              "validators": []
+            },
+            {
+              "label": "Nutrition:",
+              "type": "obs",
+              "id": "nutrition",
+              "questionOptions": {
+                "concept": "a8bbaafb-ce87-49bb-a7d5-64e0f5f5a59a",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Physique:",
+              "type": "obs",
+              "id": "physique",
+              "questionOptions": {
+                "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Height:",
+              "type": "obs",
+              "id": "height",
+              "questionOptions": {
+                "concept": "a8a6619c-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "External Appearance of Body (Give details of condition, presence or absence of petechiae, cyanosis, etc and position, nature and dimensions of all external injuries).",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Findings:",
+              "type": "obs",
+              "id": "findings",
+              "questionOptions": {
+                "concept": "ff10f84d-39ad-40ca-8819-e24a84c45488",
+                "rendering": "textarea",
+                "rows": "4"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Internal Appearance of the body",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Respiratory system:",
+              "type": "obs",
+              "id": "respiratorySystem",
+              "questionOptions": {
+                "concept": "cf05a97a-858e-4a4e-8c4d-dd4b423d258c",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Cardio-vascular system:",
+              "type": "obs",
+              "id": "cardioVascularSystem",
+              "questionOptions": {
+                "concept": "45be57cf-aa2f-4518-8ff8-20cdc6011256",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Digestive system:",
+              "type": "obs",
+              "id": "digestiveSystem",
+              "questionOptions": {
+                "concept": "d83019f8-af26-4c23-9b67-8d9e4af7d8c3",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Genito-urinary system:",
+              "type": "obs",
+              "id": "genitoUrinarySystem",
+              "questionOptions": {
+                "concept": "2ff39563-0428-4a3f-a5c6-8f6719781c7d",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Head:",
+              "type": "obs",
+              "id": "head",
+              "questionOptions": {
+                "concept": "083c0ac2-ca9c-4363-9f43-da457e1be519",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Nervous system:",
+              "type": "obs",
+              "id": "nervousSystem",
+              "questionOptions": {
+                "concept": "47340ecb-6ab1-4637-9b5f-f802de89c634",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Spinal column:",
+              "type": "obs",
+              "id": "spinalColumn",
+              "questionOptions": {
+                "concept": "e5694295-26b0-4707-8427-6f2a11daa9d4",
+                "rendering": "textarea"
+              },
+              "validators": []
+            },
+            {
+              "label": "Spinal cord:",
+              "type": "obs",
+              "id": "spinalCord",
+              "questionOptions": {
+                "concept": "7e530da1-61fe-4e6f-a2b3-33cb3c3e3f07",
+                "rendering": "textarea"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Cause Of Death",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "As a result of my examination, I formed the opinion that the cause of death was:",
+              "type": "diagnosis",
+              "id": "causeOfDeath",
+              "questionOptions": {
+                "rendering": "remote-select",
+                "rank": 1,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Specimen Chemical Analysis",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "The following specimens have been removed for further examination:",
+              "type": "obs",
+              "id": "specimenRemoved",
+              "questionOptions": {
+                "concept": "fa4c4198-b3b2-41fc-b97f-924964c81d87",
+                "rendering": "textarea",
+                "rows": "4"
+              },
+              "validators": []
+            },
+            {
+              "label": "Complete stomach and contents:",
+              "type": "obs",
+              "id": "stomachContents",
+              "questionOptions": {
+                "concept": "90d4640d-5da3-4a5e-913f-8501467250ad",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Upper portion of intestine and contents:",
+              "type": "obs",
+              "id": "intestineContents",
+              "questionOptions": {
+                "concept": "95a61efd-c803-4b05-bc0d-3dd3cbfdcc56",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Liver:",
+              "type": "obs",
+              "id": "liverAnalysis",
+              "questionOptions": {
+                "concept": "009787d1-b841-4352-b76b-6f52b6a552ed",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Kidney:",
+              "type": "obs",
+              "id": "KidNeyAnalysis",
+              "questionOptions": {
+                "concept": "ce85c387-963e-481d-b265-43462dd2c624",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Blood:",
+              "type": "obs",
+              "id": "BlooDAnalysis",
+              "questionOptions": {
+                "concept": "01c75d60-e93b-44e8-93ea-18bcd9417214",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Vomit:",
+              "type": "obs",
+              "id": "vOmitAnalysis",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "text"
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Supporting Documentation",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Attachments:",
+              "id": "suPPortDocs",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add An Attachment",
+                "workspaceName": "patient-attachments"
+              }
+            },
+            {
+              "label": "Death certificate No.",
+              "type": "obs",
+              "id": "deathCertificateNo",
+              "questionOptions": {
+                "concept": "4334ec8d-ab06-44d5-a311-5a215f3c5ab3",
+                "rendering": "text"
+              },
+              "validators": []
+            },
+            {
+              "label": "Signed by:",
+              "type": "encounterProvider",
+              "id": "signedBy",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Designation:",
+              "type": "obs",
+              "id": "designation",
+              "questionOptions": {
+                "concept": "5f4b48df-bacc-4c04-8988-10fa2a572d8e",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a8a8c96e-1350-11df-a1f1-0026b9348838",
+                    "label": "Pathologist"
+                  },
+                  {
+                    "concept": "e5d0a5a5-392b-4522-a811-ffb6fa3aba54",
+                    "label": "Medical officer"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  
+}

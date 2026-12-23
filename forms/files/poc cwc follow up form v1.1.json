@@ -1,0 +1,2210 @@
+{
+  "name": "POC Child Welfare Clinic (CWC) Follow-up Card v1.0",
+  "description": "Revised CWC form for Exposed infants - (HIV, Syphyllis & Hepatitis B) and Immunization",
+  "version": "1.0",
+  "published": false,
+  "uuid": "b86f3ca1-aad2-4d6c-b70e-470691a2ae51",
+  "retired": false,
+  "encounter": "CHILDWELFAREVISIT",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "ef31b666-1886-4ad5-b953-c2b4a41c3c31",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "questions": [
+            {
+              "label": "Visit date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "default": "",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [ 
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Follow-up Type",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Select follow-up type(s):",
+              "type": "obs",
+              "required": "true",
+              "id": "followupType",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "a8a47760-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Immunization visit",
+                    "concept": "80002a37-d099-4348-94d7-d4ffbca24da7"
+                  },
+                  {
+                    "label": "HEI visit",
+                    "concept": "9c64af03-f712-411e-8880-16e98dcdb4a6"
+                  },
+                  {
+                    "label": "Hepatitis B visit",
+                    "concept": "ede685df-b7a1-45b3-841f-ebcfef047421"
+                  },
+                  {
+                    "label": "Syphilis visit",
+                    "concept": "6a22a095-4c3a-49f0-9d5b-5610ce19dbab"
+                  }
+                ]
+              },
+              "validators": []
+            },
+            {
+              "label": "What is the patient's HEI visit type?",
+              "type": "obs",
+              "id": "visitType",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Initial",
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1"
+                  },
+                  {
+                    "label": "Revisit",
+                    "concept": "a8a4812e-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Patient History",
+      "sections": [
+        {
+          "label": "Infant Profile",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": " Birth weight (kg):",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8ace206-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8ace206-1350-11df-a1f1-0026b9348838')",
+              "id": "birthWeight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8ace206-1350-11df-a1f1-0026b9348838",
+                "max": "5.0",
+                "min": "0.5"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                },
+                {
+                  "type": "decimal",
+                  "decimalPlace": 1
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Date enrolled:",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('edda0fe9-73ba-4dbe-8739-dd8d0a8f1700')) ? undefined : HD.getObject('prevEnc').getValue('edda0fe9-73ba-4dbe-8739-dd8d0a8f1700')",
+              "id": "enlDate",
+              "questionOptions": {
+                "concept": "edda0fe9-73ba-4dbe-8739-dd8d0a8f1700",
+                "rendering": "date"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "label": "Source of referral",
+              "questionOptions": {
+                "concept": "8eaee17d-ee1d-45c6-b291-be99767ef3f5",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Source of referral:",
+                  "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('8eaee17d-ee1d-45c6-b291-be99767ef3f5.aad34924-d6e7-4138-a841-0fea9ee4b41f')) ? undefined : HD.getObject('prevEnc').getValue('8eaee17d-ee1d-45c6-b291-be99767ef3f5.aad34924-d6e7-4138-a841-0fea9ee4b41f')",
+                  "id": "referralSource",
+                  "questionOptions": {
+                    "concept": "aad34924-d6e7-4138-a841-0fea9ee4b41f",
+                    "answers": [
+                      {
+                        "concept": "3e5ad07b-2ced-4925-8264-cc4d8d1438d4",
+                        "label": "IPD"
+                      },
+                      {
+                        "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                        "label": "OPD"
+                      },
+                      {
+                        "concept": "50d22d55-e6af-4a77-9283-2e901c3060ad",
+                        "label": "Maternity"
+                      },
+                      {
+                        "concept": "a8a3899a-1350-11df-a1f1-0026b9348838",
+                        "label": "CCC"
+                      },
+                      {
+                        "concept": "a8a17d80-1350-11df-a1f1-0026b9348838",
+                        "label": "MCH"
+                      },
+                      {
+                        "concept": "9bc09285-7a04-4c81-a313-3a1c67f5c84a",
+                        "label": "Community"
+                      },
+                      {
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                        "label": "Other"
+                      }
+                    ],
+                    "rendering": "select"
+                  },
+                  "type": "obs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                      "message": "Required!"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+                  }
+                }
+              ],
+              "id": "__rrwsH8JqD"
+            },
+            {
+              "label": "Infant ART prophylaxis at enrollment?:",
+              "id": "arvProphy",
+              "questionOptions": {
+                "concept": "a89addfe-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "25dc9ae0-02ad-41f5-a458-c592f5d0f584",
+                    "label": "AZT"
+                  },
+                  {
+                    "concept": "b8ebbdaf-986f-4c14-a5e7-ad3d3ba2bba2",
+                    "label": "NVP"
+                  },
+                  {
+                    "concept": "ed267d22-f1a0-4bd0-8c28-d466b04d17c0",
+                    "label": "ABC60mg/3TC30mg/DTG5mg"
+                  },
+                  {
+                    "concept": "20185c04-9334-11df-8193-000d6014b64c",
+                    "label": "3TC30mg/NVP50mg/ZDV60mg"
+                  },
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ],
+                "rendering": "multiCheckbox"
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "History of TB contact in household:",
+              "questionOptions": {
+                "concept": "f66ad7cb-c9fa-42b2-8f7b-863eddb7eb98",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select",
+                "type": "obs"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              },
+              "id": "__qu2G7MnML"
+            },
+            {
+              "label": "Initiated on TPT?:",
+              "questionOptions": {
+                "concept": "163784d2-6c55-4ceb-abf0-df8cebb385f1",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ],
+                "rendering": "select",
+                "type": "obs"
+              },
+              "id": "__MFzzrMDHG",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType)"
+          }
+        },
+        {
+          "label": "Parent Profile",
+          "questions": [
+            {
+              "label": "Mother alive:",
+              "id": "moAlive",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "0128e6ce-4a1b-4267-a56b-c53f81944d8e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ]
+            },
+            {
+              "label": "If mother not alive, person bringing the child:",
+              "id": "personBringing",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a898c01e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a898c1a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Father"
+                  },
+                  {
+                    "concept": "a89cd280-1350-11df-a1f1-0026b9348838",
+                    "label": "Guardian"
+                  },
+                  {
+                    "concept": "a898c262-1350-11df-a1f1-0026b9348838",
+                    "label": "Sibling"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(moAlive) && moAlive === 'a899b42e-1350-11df-a1f1-0026b9348838'",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "moAlive !== 'a899b42e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Did the mother receive HAART:",
+              "required": "true",
+              "id": "receivePmtct",
+              "historicalExpression": "HD.getObject('prevEnc').getValue('a8a0af22-1350-11df-a1f1-0026b9348838')",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a0af22-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(moAlive) && moAlive === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || moAlive !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "If yes, (select regimen):",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a89ad480-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "18e86e1f-92b8-40cd-8266-0df0ab0a4a50",
+                    "label": "DTG50mg/3TC300mg/TDF300mg"
+                  },
+                  {
+                    "concept": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+                    "label": "TDF300mg/3TC300mg/EFV600mg"
+                  },
+                  {
+                    "concept": "ea501f4e-cbc5-4942-b9c8-0ac415929f08",
+                    "label": "TDF300mg/3TC300mg/EFV400mg"
+                  },
+                  {
+                    "concept": "6a73f32d-1870-4527-af6e-74443251ded2",
+                    "label": "NVP200/ZDV300/3TC150"
+                  },
+                  {
+                    "concept": "a89cc876-1350-11df-a1f1-0026b9348838",
+                    "label": "3TC300mg/TDF300mg"
+                  },
+                  {
+                    "concept": "a896758e-1350-11df-a1f1-0026b9348838",
+                    "label": "3TC150mg/ZDV300mg"
+                  },
+                  {
+                    "concept": "a8afcf84-1350-11df-a1f1-0026b9348838",
+                    "label": "Emtri200mg/TDF300(Truvada)"
+                  },
+                  {
+                    "concept": "a897e7c0-1350-11df-a1f1-0026b9348838",
+                    "label": "Aluvia (Kaletra)200mg/LPV50mg"
+                  },
+                  {
+                    "concept": "a8afc066-1350-11df-a1f1-0026b9348838",
+                    "label": "Atazanavir300/Ritonavir100"
+                  },
+                  {
+                    "concept": "dabf36cb-dd9a-4542-a8ef-874c1ee5be4a",
+                    "label": "FTC200mg/RPV25mg/TDF245mg(Eviplera)"
+                  },
+                  {
+                    "concept": "98b0baf6-0b73-4429-9264-6233684b0969",
+                    "label": "Dolutegravir 50mg"
+                  },
+                  {
+                    "concept": "a897f8a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Abacavir 300mg"
+                  },
+                  {
+                    "concept": "db3c194b-3e1b-4001-9a1c-a5df1728fc28",
+                    "label": "Efavirenz 200mg"
+                  },
+                  {
+                    "concept": "a89677e6-1350-11df-a1f1-0026b9348838",
+                    "label": "Efavirenz 600mg"
+                  },
+                  {
+                    "concept": "a89673f4-1350-11df-a1f1-0026b9348838",
+                    "label": "Lamivudine 150mg"
+                  },
+                  {
+                    "concept": "a8967656-1350-11df-a1f1-0026b9348838",
+                    "label": "Nevirapine 200mg"
+                  },
+                  {
+                    "concept": "a8afbd64-1350-11df-a1f1-0026b9348838",
+                    "label": "Raltegravir 400mg"
+                  },
+                  {
+                    "concept": "a897ea4a-1350-11df-a1f1-0026b9348838",
+                    "label": "Zidovudine 300mg"
+                  },
+                  {
+                    "concept": "68a0a5dd-1e91-43a2-8dce-c6e84a14de04",
+                    "label": "Darunavir 600mg"
+                  },
+                  {
+                    "concept": "1baf254e-1429-4fd9-8db1-edf6523cea13",
+                    "label": "Ritonavir 100mg"
+                  },
+                  {
+                    "concept": "42ef7c4d-d6fb-49c0-a46e-019c42dea203",
+                    "label": "Ritonavir 80mg"
+                  },
+                  {
+                    "concept": "38fbba9c-4b26-412d-9659-8dd649514d66",
+                    "label": "Etravirine 100mg"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && receivePmtct === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": " moAlive !== 'a899b35c-1350-11df-a1f1-0026b9348838' || receivePmtct !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "id": "__HHyGHGwDt"
+            },
+            {
+              "label": "Mother on HAART at enrollment of infant?",
+              "id": "artEnrollment",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a369b0-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || moAlive !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "If yes, enter regimen:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8a36a78-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "18e86e1f-92b8-40cd-8266-0df0ab0a4a50",
+                    "label": "DTG50mg/3TC300mg/TDF300mg"
+                  },
+                  {
+                    "concept": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+                    "label": "TDF300mg/3TC300mg/EFV600mg"
+                  },
+                  {
+                    "concept": "ea501f4e-cbc5-4942-b9c8-0ac415929f08",
+                    "label": "TDF300mg/3TC300mg/EFV400mg"
+                  },
+                  {
+                    "concept": "6a73f32d-1870-4527-af6e-74443251ded2",
+                    "label": "NVP200/ZDV300/3TC150"
+                  },
+                  {
+                    "concept": "a89cc876-1350-11df-a1f1-0026b9348838",
+                    "label": "3TC300mg/TDF300mg"
+                  },
+                  {
+                    "concept": "a896758e-1350-11df-a1f1-0026b9348838",
+                    "label": "3TC150mg/ZDV300mg"
+                  },
+                  {
+                    "concept": "a8afcf84-1350-11df-a1f1-0026b9348838",
+                    "label": "Emtri200mg/TDF300(Truvada)"
+                  },
+                  {
+                    "concept": "a897e7c0-1350-11df-a1f1-0026b9348838",
+                    "label": "Aluvia (Kaletra)200mg/LPV50mg"
+                  },
+                  {
+                    "concept": "a8afc066-1350-11df-a1f1-0026b9348838",
+                    "label": "Atazanavir300/Ritonavir100"
+                  },
+                  {
+                    "concept": "dabf36cb-dd9a-4542-a8ef-874c1ee5be4a",
+                    "label": "FTC200mg/RPV25mg/TDF245mg(Eviplera)"
+                  },
+                  {
+                    "concept": "98b0baf6-0b73-4429-9264-6233684b0969",
+                    "label": "Dolutegravir 50mg"
+                  },
+                  {
+                    "concept": "a897f8a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Abacavir 300mg"
+                  },
+                  {
+                    "concept": "db3c194b-3e1b-4001-9a1c-a5df1728fc28",
+                    "label": "Efavirenz 200mg"
+                  },
+                  {
+                    "concept": "a89677e6-1350-11df-a1f1-0026b9348838",
+                    "label": "Efavirenz 600mg"
+                  },
+                  {
+                    "concept": "a89673f4-1350-11df-a1f1-0026b9348838",
+                    "label": "Lamivudine 150mg"
+                  },
+                  {
+                    "concept": "a8967656-1350-11df-a1f1-0026b9348838",
+                    "label": "Nevirapine 200mg"
+                  },
+                  {
+                    "concept": "a8afbd64-1350-11df-a1f1-0026b9348838",
+                    "label": "Raltegravir 400mg"
+                  },
+                  {
+                    "concept": "a897ea4a-1350-11df-a1f1-0026b9348838",
+                    "label": "Zidovudine 300mg"
+                  },
+                  {
+                    "concept": "68a0a5dd-1e91-43a2-8dce-c6e84a14de04",
+                    "label": "Darunavir 600mg"
+                  },
+                  {
+                    "concept": "1baf254e-1429-4fd9-8db1-edf6523cea13",
+                    "label": "Ritonavir 100mg"
+                  },
+                  {
+                    "concept": "42ef7c4d-d6fb-49c0-a46e-019c42dea203",
+                    "label": "Ritonavir 80mg"
+                  },
+                  {
+                    "concept": "38fbba9c-4b26-412d-9659-8dd649514d66",
+                    "label": "Etravirine 100mg"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && artEnrollment === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Required!"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": " moAlive !== 'a899b35c-1350-11df-a1f1-0026b9348838' || artEnrollment !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              },
+              "id": "__DrtEJyF6x"
+            },
+            {
+              "label": "Mode of delivery:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8aafab8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89acf58-1350-11df-a1f1-0026b9348838",
+                    "label": "SVD"
+                  },
+                  {
+                    "concept": "a89ad034-1350-11df-a1f1-0026b9348838",
+                    "label": "C-Section"
+                  },
+                  {
+                    "concept": "a89ad11a-1350-11df-a1f1-0026b9348838",
+                    "label": "Breech"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "id": "__DDMwFFwGs"
+            },
+            {
+              "label": "Place of delivery:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a492d6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "744b2cb1-0849-486c-a9cb-1ebe4b03c4bf",
+                    "label": "Facility"
+                  },
+                  {
+                    "concept": "a89df17e-1350-11df-a1f1-0026b9348838",
+                    "label": "Home (Non-facility)"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && !isEmpty(visitType) && visitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' && !isEmpty(followupType) && arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')",
+                  "message": "Required!"
+                }
+              ],
+              "id": "__xpFvFvyop"
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType)"
+          }
+        },
+        {
+          "label": "Maternal ANC status",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Mother's syphilis ANC status:",
+              "id": "math_syphilis_status",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9903ecba-84ac-4728-a6de-a68842da580b",
+                "answers": [
+                  {
+                    "concept": "a89b3ab0-1350-11df-a1f1-0026b9348838",
+                    "label": "Reactive (R)"
+                  },
+                  {
+                    "concept": "a89b3b8c-1350-11df-a1f1-0026b9348838",
+                    "label": "Non-Reactive (NR)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '6a22a095-4c3a-49f0-9d5b-5610ce19dbab')"
+              }
+            },
+            {
+              "label": "Mother's Hep B (HBsAg) ANC status:",
+              "id": "math_hepb_status",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89c4bee-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89b3ab0-1350-11df-a1f1-0026b9348838",
+                    "label": "Reactive (R)"
+                  },
+                  {
+                    "concept": "a89b3b8c-1350-11df-a1f1-0026b9348838",
+                    "label": "Non-Reactive (NR)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, 'ede685df-b7a1-45b3-841f-ebcfef047421')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContainsAny(followupType, ['ede685df-b7a1-45b3-841f-ebcfef047421', '6a22a095-4c3a-49f0-9d5b-5610ce19dbab'])"
+          }
+        },
+        {
+          "label": "Syphilis Exposure Follow-up",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Was the mother treated for syphilis?:",
+              "id": "math_syphilis_tx",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f555d446-93e1-49ef-ba85-05962ee5ef48",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Date of final Benzathine Penicillin dose",
+              "id": "math_syphilis_tx_date",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838' || math_syphilis_tx !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Was infant treated for Congenital Syphilis risk?",
+              "id": "infant_syphilis_tx",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f555d446-93e1-49ef-ba85-05962ee5ef48",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Which penicillin was given to the infant?",
+              "id": "infant_syphilis_tx_type",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f9d39602-d38d-4cca-81d7-8f152b9d8922",
+                "answers": [
+                  {
+                    "concept": "74123b61-c7f2-4349-90bc-cac63ee5bad1",
+                    "label": "Benzathine Penicillin"
+                  },
+                  {
+                    "concept": "3d013247-752c-41d4-a63f-140a67a66c92",
+                    "label": "Procaine Penicillin"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838' || infant_syphilis_tx !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Infant Syphilis Test Result",
+              "id": "infant_syph_result",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "2cf9b5b8-3fbc-4ddb-8d38-863ddc5bb9e5",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "true"
+          }
+        },
+        {
+          "label": "Hepatitis B Exposure Follow-up",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Was mother given Hepatitis B prophylaxis during pregnancy?",
+              "id": "mother_hepb_prophylaxis",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "099fc1a5-8e91-4a69-86bc-9365ac0f356a",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Was the infant given Hepatitis B Birth Dose vaccine?",
+              "id": "infant_hepb_birthdose",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "4bfa03d0-4d36-4f29-9fba-45f5fddf9c95",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes (within 24hrs)"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Was Hepatitis B Immunoglobulin (HBIG) given to infant?",
+              "id": "infant_hbig_given",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "099fc1a5-8e91-4a69-86bc-9365ac0f356a",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Date & Time of Hep B birth dose",
+              "id": "hepb_birthdose_datetime",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "datetime",
+                "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4"
+              },
+              "hide": {
+                "hideWhenExpression": "math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838' || (infant_hepb_birthdose !== 'a899b35c-1350-11df-a1f1-0026b9348838')"
+              }
+            },
+            {
+              "label": "Infant Hepatitis B (HBsAg) Test Result",
+              "id": "infant_hepb_result",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "<INFANT_HEPB_HBSAG_TEST_RESULT_CONCEPT_UUID>",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "true"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Patient Examination",
+      "sections": [
+        {
+          "label": "Test Results",
+          "questions": [
+            {
+              "label": "HIV DNA PCR results:",
+              "type": "obs",
+              "id": "hivPcr",
+              "questionOptions": {
+                "concept": "a898fe80-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a89a7ae4-1350-11df-a1f1-0026b9348838",
+                    "label": "Indeterminate"
+                  },
+                  {
+                    "concept": "a89c3d8e-1350-11df-a1f1-0026b9348838",
+                    "label": "Sample rejected"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hivPcr) && isEmpty(myValue) && hivPcr !== 'a899ea48-1350-11df-a1f1-0026b9348838'",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hivPcr) || hivPcr === 'a899ea48-1350-11df-a1f1-0026b9348838'"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            },
+            {
+              "label": "Hepatitis B surface antigen (HBsAg)",
+              "type": "obs",
+              "id": "hbvAntigen",
+              "questionOptions": {
+                "concept": "a89c7a4c-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hbvAntigen) && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hbvAntigen)"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+          }
+        },
+        {
+          "label": "Antibody Test",
+          "questions": [
+            {
+              "label": "HIV Antibody test:",
+              "type": "obs",
+              "id": "antibodyTest",
+              "questionOptions": {
+                "concept": "a8b0f7c4-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(antibodyTest) && isEmpty(myValue) && antibodyTest !== 'a899ea48-1350-11df-a1f1-0026b9348838'",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(antibodyTest)"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            },
+            {
+              "label": "Hepatitis B surface antibody (HBsAb):",
+              "type": "obs",
+              "id": "hbvAntibody",
+              "questionOptions": {
+                "concept": "a89c4bee-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  }
+                ],
+                "showDate": "true",
+                "rendering": "select",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(hbvAntibody) && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(hbvAntibody)"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+          }
+        }
+      ],
+      "hide": {
+        "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+      }
+    },
+    {
+      "label": "Patient Management",
+      "sections": [
+        {
+          "label": "ART prophylaxis:",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "ART prophylaxis?",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "25dc9ae0-02ad-41f5-a458-c592f5d0f584",
+                    "label": "AZT"
+                  },
+                  {
+                    "concept": "b8ebbdaf-986f-4c14-a5e7-ad3d3ba2bba2",
+                    "label": "NVP"
+                  },
+                  {
+                    "concept": "ed267d22-f1a0-4bd0-8c28-d466b04d17c0",
+                    "label": "ABC60mg/3TC30mg/DTG5mg (pALD)"
+                  },
+                  {
+                    "concept": "20185c04-9334-11df-8193-000d6014b64c",
+                    "label": "3TC30mg/NVP50mg/ZDV60mg"
+                  },
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "id": "pedProphylaxis",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            },
+            {
+              "label": "PCP prophylaxis:",
+              "required": "true",
+              "questionOptions": {
+                "concept": "a89b82cc-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                    "label": "None"
+                  },
+                  {
+                    "concept": "a8989396-1350-11df-a1f1-0026b9348838",
+                    "label": "Septrin"
+                  },
+                  {
+                    "concept": "a890c9e0-1350-11df-a1f1-0026b9348838",
+                    "label": "Dapsone"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "obs",
+              "validators": [],
+              "id": "__Fvur0vFKv",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+          }
+        },
+        {
+          "label": "HEI Outcomes",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": " Final HEI outcomes at exit:",
+              "id": "HEIOutcomes",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "28d3c89d-e029-483a-a861-36719ffe4af1",
+                "answers": [
+                  {
+                    "concept": "a89ace7c-1350-11df-a1f1-0026b9348838",
+                    "label": "HIV Infected"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "HIV Uninfected"
+                  },
+                  {
+                    "concept": "a8a6f56c-1350-11df-a1f1-0026b9348838",
+                    "label": "Lost to follow-up"
+                  },
+                  {
+                    "concept": "5520f234-258e-49f0-97ab-701b98fab608",
+                    "label": "Transfer out"
+                  },
+                  {
+                    "concept": "a89e39f4-1350-11df-a1f1-0026b9348838",
+                    "label": "Dead"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+              }
+            },
+            {
+              "label": "If dead, cause of death:",
+              "id": "causeDeath",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89df750-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89de2d8-1350-11df-a1f1-0026b9348838",
+                    "label": "Health issues"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "HEIOutcomes !== 'a89e39f4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "label": "Transfer care to other centre",
+              "questionOptions": {
+                "concept": "a8a170e2-1350-11df-a1f1-0026b9348838",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Specify name of clinic to which patient is being transferred:",
+                  "id": "transfered_out",
+                  "questionOptions": {
+                    "concept": "2722deae-f4e6-42f4-8259-f7e47d425d61",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "HEIOutcomes !== '5520f234-258e-49f0-97ab-701b98fab608'"
+                  }
+                }
+              ],
+              "id": "__EK9zCELEv"
+            },
+            {
+              "label": "Outcome date:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "bb85532e-8f7e-476f-81d7-5580e0385852",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6') || isEmpty(HEIOutcomes) || (arrayContainsAny(['a8aaf3e2-1350-11df-a1f1-0026b9348838', 'e2cc4ec7-442e-4498-b92f-edd4ab988174','a8a3899a-1350-11df-a1f1-0026b9348838', 'e2cc4ec7-442e-4498-b92f-edd4ab988174'],HEIOutcomes))"
+              },
+              "id": "__GrrHpMzrC"
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+          }
+        },
+        {
+          "label": "Syphilis and Hepatitis B followup outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Infant Feeding Option:",
+              "required": true,
+              "id": "feeding_status",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89abee6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8a8d9b8-1350-11df-a1f1-0026b9348838",
+                    "label": "EBF (Exclusive Breastfeeding)"
+                  },
+                  {
+                    "concept": "afe7e86e-28c0-4496-89f4-661fc5f0d0ca",
+                    "label": "RF (Replacement Feeding)"
+                  },
+                  {
+                    "concept": "a8ae86e2-1350-11df-a1f1-0026b9348838",
+                    "label": "MF (Mixed Feeding)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838' && math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Final syphilis and Hepatitis B cohort outcome:",
+              "id": "final_outcome",
+              "required": true,
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "23bf65a6-4e8c-4d83-878d-19aec93efa2f",
+                "answers": [
+                  {
+                    "concept": "48155468-0e21-401a-87f5-d037ae0e8db0",
+                    "label": "Discharged Negative"
+                  },
+                  {
+                    "concept": "0c5565c5-45cf-40ab-aa6d-5694aeabae18",
+                    "label": "Confirmed Positive (Linked to Care)"
+                  },
+                  {
+                    "concept": "7fc6731c-6ba7-4895-b645-c52e616718b7",
+                    "label": "Lost to Follow Up (LTFU)"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Dead"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "math_syphilis_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838' && math_hepb_status !== 'a89b3ab0-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Date of final outcome:",
+              "id": "final_outcome_date",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "bb85532e-8f7e-476f-81d7-5580e0385852"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": false
+                }
+              ],
+              "required": true,
+              "hide": {
+                "hideWhenExpression": "isEmpty(final_outcome)"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "true"
+          }
+        },
+        {
+          "label": "Next Appointment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Return to clinic date:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date",
+                "weeksList": [
+                  15,
+                  30,
+                  45,
+                  60,
+                  90,
+                  120,
+                  180
+                ]
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "true"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isAfter((new moment(myValue)), 'day') || (new moment(encDate)).isSame((new moment(myValue)), 'day')",
+                  "message": "Return to clinic date should be greater than the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(HEIOutcomes) && HEIOutcomes === 'a8a3899a-1350-11df-a1f1-0026b9348838' && isEmpty(myValue) && !(!isEmpty(followupType) && arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7'))",
+                  "message": "Patient referred to CCC. Indicate RTC date."
+                }
+              ],
+              "id": "__LsGJuvHJM",
+              "hide": {
+                "hideWhenExpression": "!isEmpty(followupType) && arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '9c64af03-f712-411e-8880-16e98dcdb4a6')"
+          }
+        },
+        {
+          "label": "Immunization",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Vaccine:",
+              "type": "obsGroup",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "a89c9658-1350-11df-a1f1-0026b9348838"
+              },
+              "id": "immunizations",
+              "questions": [
+                {
+                  "label": "Immunization:",
+                  "id": "previousimmAdministered",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "a898d0a4-1350-11df-a1f1-0026b9348838",
+                    "answers": [
+                      {
+                        "concept": "a89840bc-1350-11df-a1f1-0026b9348838",
+                        "label": "BCG vaccine"
+                      },
+                      {
+                        "concept": "a897de60-1350-11df-a1f1-0026b9348838",
+                        "label": "Oral polio vaccine (OPV)"
+                      },
+                      {
+                        "concept": "79c722a0-17cf-4aca-bdec-fee0810bc5ba",
+                        "label": "Inactivated polio vaccine (IPV)"
+                      },
+                      {
+                        "concept": "96ecae74-0704-475e-ade3-17cd6b080926",
+                        "label": "DPT/Hep B/Hib"
+                      },
+                      {
+                        "concept": "f60456b4-2797-4f98-8fb5-41830f205427",
+                        "label": "Pneumococcal conjugate vaccine (PCV 10)"
+                      },
+                      {
+                        "concept": "b3a3a3da-48bb-48f9-b9d5-154f08c4fad3",
+                        "label": "Rotavirus "
+                      },
+                      {
+                        "concept": "8ce0c11b-26d8-4341-b381-5ec8ce1c4719",
+                        "label": "Measles/Rubella"
+                      },
+                      {
+                        "concept": "a8acb5f6-1350-11df-a1f1-0026b9348838",
+                        "label": "Yellow fever"
+                      },
+                      {
+                        "concept": "a8909844-1350-11df-a1f1-0026b9348838",
+                        "label": "Measles at 6 months"
+                      },
+                      {
+                        "concept": "48e6cfb0-e122-4eb6-a08e-989f0a028ff2",
+                        "label": "Typhoid conjuvate vaccine"
+                      },
+                      {
+                        "concept": "a8a48430-1350-11df-a1f1-0026b9348838",
+                        "label": "Vitamin A"
+                      },
+                      {
+                        "concept": "ac915c6a-aae9-4fda-b189-e3297e64ba90",
+                        "label": "Hepatitis B Immunoglobulins"
+                      },
+                      {
+                        "concept": "a897dd84-1350-11df-a1f1-0026b9348838",
+                        "label": "Hepatitis B vaccine"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Sequence no:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "bb1e6b95-0d35-4065-80cc-d774d1c9b964",
+                    "max": "",
+                    "min": ""
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "(arrayContainsAny(['a89840bc-1350-11df-a1f1-0026b9348838','a897de60-1350-11df-a1f1-0026b9348838','79c722a0-17cf-4aca-bdec-fee0810bc5ba','a8acb5f6-1350-11df-a1f1-0026b9348838','a8909844-1350-11df-a1f1-0026b9348838'], previousimmAdministered)) || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  },
+                  "id": "immSequenceNumber"
+                },
+                {
+                  "label": "Batch no:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "e6c14692-638d-4c20-93e1-ca0b94174714",
+                    "max": "",
+                    "min": ""
+                  },
+                  "id": "lotNumber",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Expiry date:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "date",
+                    "concept": "2550a5ec-d404-49a0-ae75-e2f82ee277a8",
+                    "weeksList": ""
+                  },
+                  "id": "expiryDate",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Dose:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "db4a2478-1a3b-4c46-9769-a500c64ae5ba",
+                    "max": "",
+                    "min": ""
+                  },
+                  "id": "medicationDispensed",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Unit:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "8e140ec8-bee9-49ae-9bc4-76d3d743896c"
+                  },
+                  "id": "medDose",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Date given:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "date",
+                    "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4",
+                    "weeksList": "",
+                    "conceptMappings": [
+                      {
+                        "type": "MCL/CIEL",
+                        "value": "1410"
+                      }
+                    ]
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                      "message": "Date given should not be greater than the encounter date."
+                    }
+                  ],
+                  "id": "dateGiven",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Date of next visit:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "date",
+                    "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                    "weeksList": ""
+                  },
+                  "id": "nextVisit",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "(new moment()).isAfter((new moment(myValue)), 'day')",
+                      "message": "Next visit date should be a future date"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "BCG scar checked?",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "52b124ab-e402-47cc-992b-890d4303f0c0",
+                "conceptMappings": [
+                  {
+                    "type": "MCL/CIEL",
+                    "value": "160265"
+                  }
+                ],
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "id": "bcgScar",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Date BCG repeated:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "bb85532e-8f7e-476f-81d7-5580e0385852"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDate": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                  "message": "Date should not be greater than the encounter date."
+                }
+              ],
+              "id": "dateRepeated",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+          }
+        },
+        {
+          "label": "Vitamin A And Other Vaccines",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Vitamin A capsules:",
+              "type": "obsGroup",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "a8a0654e-1350-11df-a1f1-0026b9348838"
+              },
+              "questions": [
+                {
+                  "label": "Drug:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "drug",
+                    "concept": "a8a060c6-1350-11df-a1f1-0026b9348838",
+                    "conceptMappings": [
+                      {
+                        "type": "MCL/CIEL",
+                        "value": "1282"
+                      },
+                      {
+                        "type": "local",
+                        "value": "1895"
+                      }
+                    ]
+                  },
+                  "id": "drug",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Sequence no:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "bb1e6b95-0d35-4065-80cc-d774d1c9b964",
+                    "max": "",
+                    "min": ""
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  },
+                  "id": "vitASequenceNumber"
+                },
+                {
+                  "label": "Vitamin A given:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "7f4915e0-87c0-4f9f-8c81-0ad45fd42b23",
+                    "conceptMappings": [
+                      {
+                        "type": "MCL/CIEL",
+                        "value": "161534"
+                      }
+                    ],
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ]
+                  },
+                  "id": "vitA",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Date given:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "date",
+                    "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4"
+                  },
+                  "validators": [
+                    {
+                      "type": "date",
+                      "allowFutureDate": "false"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                      "message": "Date should not be greater than the encounter date."
+                    }
+                  ],
+                  "id": "vitADateGiven",
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                },
+                {
+                  "label": "Date of next visit:",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "date",
+                    "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                    "weeksList": ""
+                  },
+                  "id": "vitANextVisit",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "(new moment()).isAfter((new moment(myValue)), 'day')",
+                      "message": "Next visit date should be a future date"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                }
+              ],
+              "id": "__Ez6LMCquH",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Fully immunized child:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a45988-1350-11df-a1f1-0026b9348838",
+                "conceptMappings": [
+                  {
+                    "type": "local",
+                    "value": "2300"
+                  },
+                  {
+                    "type": "MCL/CIEL",
+                    "value": "164134"
+                  }
+                ],
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "id": "immunizedChild",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Date given last vaccine:",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "f539fe70-d892-4fad-9d56-968e1ef1796d",
+                "weeksList": "",
+                "conceptMappings": [
+                  {
+                    "type": "MCL/CIEL",
+                    "value": "162585"
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDate": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                  "message": "Date should not be greater than the encounter date."
+                }
+              ],
+              "id": "lastVaccine",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+          }
+        },
+        {
+          "label": "HPV Vaccination",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Have you been vaccinated for HPV?",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('9806572c-0225-4b17-b21b-a0f44f9d07f0')) ? undefined : HD.getObject('prevEnc').getValue('9806572c-0225-4b17-b21b-a0f44f9d07f0')",
+              "required": "true",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "9806572c-0225-4b17-b21b-a0f44f9d07f0",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "hpvVaccine",
+              "hide": {
+                "hideWhenExpression": "(typeof sex === 'undefined' || typeof age === 'undefined' || sex!== 'F' || age <9 || age >14) || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Dose received:",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('bb1e6b95-0d35-4065-80cc-d774d1c9b964')) ? undefined : HD.getObject('prevEnc').getValue('bb1e6b95-0d35-4065-80cc-d774d1c9b964')",
+              "id": "dose",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "bb1e6b95-0d35-4065-80cc-d774d1c9b964",
+                "answers": [
+                  {
+                    "label": "First dose",
+                    "concept": 1
+                  },
+                  {
+                    "label": "Second dose",
+                    "concept": 2
+                  },
+                  {
+                    "label": "Third dose",
+                    "concept": 3
+                  }
+                ]
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && hpvVaccine === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate dose"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "(hpvVaccine!== 'a899b35c-1350-11df-a1f1-0026b9348838') || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Vaccination date:",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('0a35a6e4-eb93-448e-a3b0-cae66a57beb4')) ? undefined : HD.getObject('prevEnc').getValue('0a35a6e4-eb93-448e-a3b0-cae66a57beb4')",
+              "id": "doseDate",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "isEmpty(myValue) && hpvVaccine === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                  "message": "Please indicate dose"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(encDate)).isBefore((new moment(myValue)), 'day')",
+                  "message": "Vaccination date should be less than the encounter date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "(hpvVaccine!== 'a899b35c-1350-11df-a1f1-0026b9348838') || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+          }
+        },
+        {
+          "label": "Adverse Events",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "label": "Adverse events",
+              "id": "sideEff",
+              "questionOptions": {
+                "concept": "a8a072c8-1350-11df-a1f1-0026b9348838",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Any adverse events following immunization?",
+                  "id": "currSideEffect",
+                  "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('30fc0cea-b6c7-48cc-bbfb-4eb53170ce41')) ? undefined : HD.getObject('prevEnc').getValue('30fc0cea-b6c7-48cc-bbfb-4eb53170ce41')",
+                  "questionOptions": {
+                    "concept": "30fc0cea-b6c7-48cc-bbfb-4eb53170ce41",
+                    "answers": [
+                      {
+                        "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                        "label": "Yes"
+                      },
+                      {
+                        "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                        "label": "No"
+                      }
+                    ],
+                    "rendering": "select"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "a8a072c8-1350-11df-a1f1-0026b9348838"
+              },
+              "label": "If yes drugs suspected to be causing side effects",
+              "questions": [
+                {
+                  "label": "Drug:",
+                  "id": "sideEffectDrug",
+                  "questionOptions": {
+                    "concept": "1682a920-c93d-4aad-b9cb-4a2b2c41ff1a",
+                    "rendering": "drug"
+                  },
+                  "type": "obs",
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "isEmpty(myValue) && !isEmpty(currSideEffect) && currSideEffect === 'a899b35c-1350-11df-a1f1-0026b9348838'",
+                      "message": "Patient  marked as having side effects. Please provide list."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "(currSideEffect !== 'a899b35c-1350-11df-a1f1-0026b9348838') || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+                  }
+                }
+              ],
+              "id": "__ovK20spEs",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Squint/White eye reflection (Under one year)",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "f8c7404f-762a-4015-af72-b69a97817c52",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "validators": [],
+              "id": "squintEyes",
+              "hide": {
+                "hideWhenExpression": "(typeof age !== 'undefined' && age >1) || isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            },
+            {
+              "label": "Has the client been issued with a treated insecticide net?",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a4515e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "id": "itnIssued",
+              "hide": {
+                "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "isEmpty(followupType) || !arrayContains(followupType, '80002a37-d099-4348-94d7-d4ffbca24da7')"
+          }
+        }
+      ],
+      "hide": {
+        "hideWhenExpression": "isEmpty(followupType) || !arrayContainsAny(followupType, ['9c64af03-f712-411e-8880-16e98dcdb4a6', '80002a37-d099-4348-94d7-d4ffbca24da7'])"
+      }
+    }
+  ]
+}

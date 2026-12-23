@@ -1,0 +1,2 @@
+# Fresh second runs: one line for each commit that a session other than its author checked
+# whole. ./start reads this file. Format: <commit> <date> <what was run and its result>

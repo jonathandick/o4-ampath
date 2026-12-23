@@ -1,0 +1,938 @@
+{
+  "name": "POC Haemodialysis Flow Chart v1.0",
+  "description": "A data collection tool used to document haemodialysis session details, infection screening status, vascular access, dialysis prescription, machine checks, dialysis process, connection details, post-dialysis monitoring, nursing care and post-dialysis remarks.",
+  "version": "1.0",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounterType": "0cf5d9c8-954b-4b72-9284-2eaf6d7a57eb",
+  "encounter": "HEMODIALYSIS",
+  "processor": "EncounterFormProcessor",
+  "pages": [
+    {
+      "label": "Haemodialysis Flow Chart",
+      "sections": [
+        {
+          "label": "Encounter and Session Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider:",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Treatment number:",
+              "type": "obs",
+              "required": "false",
+              "id": "treatmentNumber",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "fef5711d-e22f-428c-a7f7-2fd7e2cf5e85"
+              }
+            },
+            {
+              "label": "Session number:",
+              "type": "obs",
+              "required": "false",
+              "id": "sessionNumber",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "86f4e2e2-c2e8-4d0b-9ed7-34900d55ae09"
+              }
+            },
+            {
+              "label": "Blood group:",
+              "type": "obs",
+              "required": "false",
+              "id": "bloodGroup",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a8945754-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "A positive",
+                    "concept": "a896e8c0-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "A Negative",
+                    "concept": "a896ea6e-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "B positive",
+                    "concept": "a896ec1c-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "B Negative",
+                    "concept": "a896edca-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "AB positive",
+                    "concept": "a89b47a8-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "AB Negative",
+                    "concept": "a89b48de-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "O positive",
+                    "concept": "a896f04a-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "O Negative",
+                    "concept": "a896f1f8-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Screening Status",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "HIV status:",
+              "type": "obs",
+              "required": "false",
+              "id": "hivStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "9e4d6436-4040-46a3-a0ae-6dbc0acfe593",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Hepatitis C status:",
+              "type": "obs",
+              "required": "false",
+              "id": "hepatitisCStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a89c4e46-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Hepatitis B status:",
+              "type": "obs",
+              "required": "false",
+              "id": "hepatitisBStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a89c4bee-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Syphilis status:",
+              "type": "obs",
+              "required": "false",
+              "id": "syphilisStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a8945678-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dialysis Access",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Types of access:",
+              "type": "obs",
+              "required": "false",
+              "id": "typesOfAccess",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "bcd17180-9081-42d3-baf1-3ca67ef87a38",
+                "answers": [
+                  {
+                    "label": "Arteriovenous (AV) fistula",
+                    "concept": "f333b529-a251-4efa-a775-447546f0f352"
+                  },
+                  {
+                    "label": "AV (Arteriovenous) Graft",
+                    "concept": "44476ff6-c630-4f3e-88c4-0bb2131e1028"
+                  },
+                  {
+                    "label": "Tunneled central venous catheter",
+                    "concept": "17e63da8-b17e-4c45-91c6-361a7add8913"
+                  },
+                  {
+                    "label": "Non-tunneled central venous catheter",
+                    "concept": "46ecb402-8c26-483b-b495-e0af9d717bad"
+                  },
+                  {
+                    "label": "Peritoneal catheter",
+                    "concept": "891b3e19-a520-4b39-982d-e5f2845d6802"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Dialysis Prescription",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Dialysis solution:",
+              "type": "obs",
+              "required": "false",
+              "id": "dialysisSolution",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "5f721302-e1d2-4ba2-9b23-e64bc7bfa216",
+                "answers": [
+                  {
+                    "label": "Acid Concentrate",
+                    "concept": "902f0398-1b22-45df-8a88-bd75475da697"
+                  },
+                  {
+                    "label": "Bicarbonate solution",
+                    "concept": "0901591e-3429-414d-a25b-93ac59fac63c"
+                  },
+                  {
+                    "label": "Others",
+                    "concept": "02916fd5-4d5f-4081-a328-2799158e9894"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Potassium concentration (K+ Bath):",
+              "type": "obs",
+              "required": "false",
+              "id": "potassiumConcentrationBath",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f7572a5a-5e88-40ec-8bff-91d967f488f0",
+                "units": "mEq/L"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Specify other dialysis solution:",
+              "type": "obs",
+              "required": "false",
+              "id": "specifyOtherDialysisSolution",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "d7f01f09-1e8b-4129-bdf6-dbae6e9aa69c"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dialysisSolution) || !arrayContains(dialysisSolution, '02916fd5-4d5f-4081-a328-2799158e9894')"
+              }
+            },
+            {
+              "label": "Membrane type:",
+              "type": "obs",
+              "required": "false",
+              "id": "membraneType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "fe901d83-a2d1-4845-b5ca-0b0810b76c1b",
+                "answers": [
+                  {
+                    "label": "Cellulose-based",
+                    "concept": "70abb1c2-2266-4736-b029-a311dba39cbb"
+                  },
+                  {
+                    "label": "Synthetic",
+                    "concept": "782cdf23-b58b-429c-9a08-952ee8dc7825"
+                  },
+                  {
+                    "label": "Others",
+                    "concept": "02916fd5-4d5f-4081-a328-2799158e9894"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Specify other membrane type:",
+              "type": "obs",
+              "required": "false",
+              "id": "specifyOtherMembraneType",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "981ff3f7-cfdc-42fe-97cb-e98dca8b3827"
+              },
+              "hide": {
+                "hideWhenExpression": "membraneType !== '02916fd5-4d5f-4081-a328-2799158e9894'"
+              }
+            },
+            {
+              "label": "Flux type:",
+              "type": "obs",
+              "required": "false",
+              "id": "fluxType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "c1befdd0-7821-46e4-b178-9366a9508765",
+                "answers": [
+                  {
+                    "label": "High flux membrane",
+                    "concept": "02485c94-503c-4b96-95ac-72b28eb75e18"
+                  },
+                  {
+                    "label": "Low-flux membrane",
+                    "concept": "64cc59f5-71fd-4eba-aacf-1d0f2dbf7861"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Dialyzer:",
+              "type": "obs",
+              "required": "false",
+              "id": "dialyzer",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "31d46c3f-7846-4fa5-9923-ffa1db15388e",
+                "answers": [
+                  {
+                    "label": "Standard",
+                    "concept": "53ae87fd-c697-4a62-a93e-cfddd9f1b0db"
+                  },
+                  {
+                    "label": "High-performance",
+                    "concept": "7b00ddbe-f159-4892-8745-bb67b0c07975"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Dialyzer size:",
+              "type": "obs",
+              "required": "false",
+              "id": "dialyzerSize",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "c7c848bf-8220-4c91-b16b-930a07a36695",
+                "units": "m2"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dialysis Machine Checks",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Machine check date and time:",
+              "type": "obs",
+              "datePickerFormat": "both",
+              "required": "false",
+              "id": "machineCheckDate",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "ade394a7-402f-48ff-8f8d-0e6b818ba9a3"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Blood leaks:",
+              "type": "obs",
+              "required": "false",
+              "id": "bloodLeaks",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "6123f967-0f40-48a2-a6a9-dd5b399df71c",
+                "answers": [
+                  {
+                    "label": "No leaks detected",
+                    "concept": "750ab08d-d120-43cf-8d0d-a14910dc4807"
+                  },
+                  {
+                    "label": "Leaks detected",
+                    "concept": "4147ebd2-0135-48fe-8407-d36337f5373b"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Blood leak date and time:",
+              "type": "obs",
+              "datePickerFormat": "both",
+              "required": "false",
+              "id": "bloodLeakDateTime",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "fccbed61-831e-4e17-a650-413e0e542891"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "bloodLeaks !== '4147ebd2-0135-48fe-8407-d36337f5373b'"
+              }
+            },
+            {
+              "label": "Air detector:",
+              "type": "obs",
+              "required": "false",
+              "id": "airDetector",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "7f754fb4-8ed0-4a72-9f99-559e139f3da7",
+                "answers": [
+                  {
+                    "label": "Normal",
+                    "concept": "a899e7b4-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Air detected",
+                    "concept": "da8dc364-6865-4885-b460-5a18ae0d495a"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Air detector date and time:",
+              "type": "obs",
+              "datePickerFormat": "both",
+              "required": "false",
+              "id": "airDetectorDateTime",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "c3ba172e-df53-4387-9ede-9c05ec21010c"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "airDetector !== 'da8dc364-6865-4885-b460-5a18ae0d495a'"
+              }
+            },
+            {
+              "label": "Temperature (C) of dialysis fluid:",
+              "type": "obs",
+              "id": "temperature",
+              "questionOptions": {
+                "concept": "36c0253a-ec3f-4ed4-8f09-af531803f083",
+                "rendering": "number",
+                "max": "43",
+                "min": "25"
+              }
+            },
+            {
+              "label": "Conductivity:",
+              "type": "obs",
+              "required": "false",
+              "id": "conductivity",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "bc9ba25b-d4c7-419f-9823-62122709c8c9",
+                "units": "mS/cm"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Transmembrane pressure (TMP):",
+              "type": "obs",
+              "required": "false",
+              "id": "transmembranePressureTmp",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b82c6ff6-6009-4194-bfab-95d6922ac51c",
+                "units": "mmHg"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Dialysis Process",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Dialysis start time:",
+              "type": "obs",
+              "required": "false",
+              "id": "dialysisStartTime",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "3f5f89fd-cb78-4548-9d41-0946399a5ba7"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Systolic blood pressure before dialysis:",
+              "type": "obs",
+              "required": "false",
+              "id": "preDialysisSystolicBloodPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "4142ea1d-aa4e-42e7-9dca-28f9f5408a52",
+                "units": "mmHg"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Diastolic blood pressure before dialysis:",
+              "type": "obs",
+              "required": "false",
+              "id": "preDialysisDiastolicBloodPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "513f9b55-5809-4ce3-a253-df384373ad47",
+                "units": "mmHg"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Pulse rate before dialysis:",
+              "type": "obs",
+              "required": "false",
+              "id": "pulseRateBeforeDialysis",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Arterial pressure:",
+              "type": "obs",
+              "required": "false",
+              "id": "arterialPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1f1cd3c6-545e-40ae-b39f-cbf928306b9f",
+                "units": "mmHg"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Venous pressure:",
+              "type": "obs",
+              "required": "false",
+              "id": "venousPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "c821dbc9-d4ad-4b49-afe2-ba8df0472095",
+                "units": "mmHg"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "UF (ultrafiltration) rate:",
+              "type": "obs",
+              "required": "false",
+              "id": "ultrafiltrationRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "ba03004f-6cbd-4325-a313-c949bd352205"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "UF (ultrafiltration) volume:",
+              "type": "obs",
+              "required": "false",
+              "id": "ultrafiltrationVolume",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "ee950b31-7f1f-49fd-914a-b297d89144b9"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Fluid:",
+              "type": "obs",
+              "required": "false",
+              "id": "fluid",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "de1de630-9ef4-42a4-9adf-a800441d8502"
+              }
+            },
+            {
+              "label": "Remarks:",
+              "type": "obs",
+              "required": "false",
+              "id": "remarks",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "1111fedc-77e3-4220-994f-3267b0651446",
+                "rows": 3
+              }
+            }
+          ]
+        },
+        {
+          "label": "Connection Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Connected by:",
+              "type": "obs",
+              "required": "false",
+              "id": "connectedBy",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "e31d1a7c-f4c8-4827-a9df-96ee6176277c"
+              }
+            },
+            {
+              "label": "Connection time:",
+              "type": "obs",
+              "required": "true",
+              "id": "connectionTime",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "9fdee776-981d-496f-891d-9752a3916058"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Disconnected by:",
+              "type": "obs",
+              "required": "false",
+              "id": "disconnectedBy",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "838251f8-dbaf-43fc-8f96-7a0f89eed11e"
+              }
+            },
+            {
+              "label": "Disconnection time:",
+              "type": "obs",
+              "required": "true",
+              "id": "disconnectionTime",
+              "datePickerFormat": "timer",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "f1c4341a-3239-4b73-bde7-75e07627748f"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Post-Dialysis Monitoring",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Systolic B.P after dialysis:",
+              "type": "obs",
+              "id": "sysBP",
+              "questionOptions": {
+                "concept": "a8a65d5a-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              }
+            },
+            {
+              "label": "Diastolic B.P after dialysis:",
+              "type": "obs",
+              "id": "diasBP",
+              "questionOptions": {
+                "concept": "a8a65e36-1350-11df-a1f1-0026b9348838",
+                "rendering": "number"
+              }
+            },
+            {
+              "label": "Total UF volume:",
+              "type": "obs",
+              "required": "false",
+              "id": "totalUfVolume",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "9de84592-716e-4b3b-8f29-e14d8ceba964"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Fluid balance:",
+              "type": "obs",
+              "required": "false",
+              "id": "fluidBalance",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b8734463-8a64-4e43-abc9-c8617c6f0b42"
+              },
+              "validators": [
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            {
+              "label": "Extraction system:",
+              "type": "obs",
+              "required": "false",
+              "id": "extractionSystem",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "750a018d-9c79-445a-a026-4cc9540751b5",
+                "answers": [
+                  {
+                    "label": "Poor",
+                    "concept": "379c538a-6060-4693-b54b-3c612fcac96b"
+                  },
+                  {
+                    "label": "Clean",
+                    "concept": "2b20f2b7-3df4-4e90-ae7c-1171e8a3c7ab"
+                  },
+                  {
+                    "label": "Dirty",
+                    "concept": "872f97ea-4654-43f0-a480-2a058afed780"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Assessment data prior to dialysis:",
+              "type": "obs",
+              "required": "false",
+              "id": "assessmentDataPriorToDialysis",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "4802a063-38e8-4b20-87dd-46a92dc91656",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Nursing diagnosis:",
+              "type": "obs",
+              "required": "false",
+              "id": "nursingDiagnosis",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d44492fd-1b0f-4ec1-9ac8-0e1eb2ebe10b",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Expected outcome:",
+              "type": "obs",
+              "required": "false",
+              "id": "expectedOutcome",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "ebe0537c-0894-4eb0-90b4-7699de963329",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Intervention:",
+              "type": "obs",
+              "required": "false",
+              "id": "intervention",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "7a2aeb44-09d4-4a92-836c-62466e4d30db",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Medication prescribed:",
+              "type": "obs",
+              "required": "false",
+              "id": "medicationPrescribedLoadingDose",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "4eca8666-3b07-48ba-a9a2-7416e2426efb"
+              }
+            },
+            {
+              "label": "Additional orders:",
+              "type": "obs",
+              "required": "false",
+              "id": "additionalOrders",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "7ac21433-3498-4f87-9c1f-54214acaf302",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Lab results:",
+              "type": "obs",
+              "required": "false",
+              "id": "labResults",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "86338cc6-da1b-451b-a1f6-6e6d37bbe383",
+                "rows": 3
+              }
+            },
+            {
+              "label": "Post dialysis remarks:",
+              "type": "obs",
+              "required": "false",
+              "id": "postDialysisRemarks",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "4a03abf0-d111-48ba-965a-5f62cbd1fdc9",
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

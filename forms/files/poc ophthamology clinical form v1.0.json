@@ -1,0 +1,1045 @@
+{
+  "name": "POC Ophthalmology Clinical Form v1.0",
+  "description": "A form used to capture ophthalmology clinical cases",
+  "version": "1.0",
+  "published": true,
+  "uuid": "41cbf93d-c851-4d47-8817-198fabf1786b",
+  "retired": false,
+  "encounter": "OPHTHALMOLOGYCONSULTATION",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "f4a3689f-74f3-4934-8f42-8aee45557b29",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Patient Details",
+      "sections": [
+        {
+          "label": "Visit Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date:",
+              "type": "encounterDatetime",
+              "required": true,
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date",
+                "readOnly": "true"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": false
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "id": "encProvider",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "hide": {
+                "hideWhenExpression": "!isEmpty(encDate)"
+              }
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "id": "encLocation",
+              "required": true,
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "hide": {
+                "hideWhenExpression": "!isEmpty(encDate)"
+              }
+            },
+            {
+              "label": "Visit type?",
+              "type": "obs",
+              "required": true,
+              "id": "visitType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
+                    "label": "New visit"
+                  },
+                  {
+                    "concept": "244b67bf-da2d-4009-9bc9-91a52a92defe",
+                    "label": "Revisit"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Is this visit a referral?",
+              "type": "obs",
+              "id": "visitReferral",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "5a96fc07-cf1b-4704-8174-23380b104b0e",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Referral from:",
+              "type": "obs",
+              "required": true,
+              "id": "referralSpecification",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "19ae2660-7b63-4b3f-99bc-9da80b00dd51",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "From other facilities"
+                  },
+                  {
+                    "concept": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+                    "label": "Referred from CHU "
+                  },
+                  {
+                    "concept": "a8afd40c-1350-11df-a1f1-0026b9348838",
+                    "label": "Internal(Department)"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(visitReferral) || visitReferral !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Reason for visit:",
+              "type": "obs",
+              "id": "reasonVisit",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a89ff5c8-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8a4812e-1350-11df-a1f1-0026b9348838",
+                    "label": "Routine follow-up"
+                  },
+                  {
+                    "concept": "aca0983b-a678-4ffa-bad6-7def9727b7d3",
+                    "label": "Review of results"
+                  },
+                  {
+                    "concept": "e2d5a776-6af8-440a-b899-9909f9ff4545",
+                    "label": "Post-procedure review"
+                  },
+                  {
+                    "concept": "7b6a9ea0-0193-4036-a56b-63295241f086",
+                    "label": "Treatment continuation"
+                  },
+                  {
+                    "concept": "a89ac184-1350-11df-a1f1-0026b9348838",
+                    "label": "Complication/new symptoms"
+                  },
+                  {
+                    "concept": "a8a48066-1350-11df-a1f1-0026b9348838",
+                    "label": "New disease"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Specify other reasons:",
+              "type": "obs",
+              "required": true,
+              "id": "otherReasons",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "reasonVisit !== 'a8aaf3e2-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Clinical Assessment",
+          "isExpanded": "true",
+          "questions": [
+            
+            {
+              "label": "Symptoms since last visit:",
+              "type": "obs",
+              "id": "symptomsLastVisit",
+              "required": true,
+              "questionOptions": {
+                "concept": "ba076236-5614-4b40-bb9f-cac7a35c8ec1",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+              
+            },
+            {
+              "label": "Presenting complaints (HPI):",
+              "type": "obs",
+              "id": "presentingComplaints",
+              "questionOptions": {
+                "concept": "9e903280-385f-473d-9dfb-01bdb6b661a5",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "symptomsLastVisit !== 'a899b35c-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Past medical/Surgical history:",
+              "type": "obs",
+              "id": "pastSurg",
+              "questionOptions": {
+                "concept": "60be4af0-1aa0-4508-8e15-2eb7bf91d08f",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Social history:",
+              "type": "obs",
+              "id": "socialHis",
+              "questionOptions": {
+                "concept": "0e316db3-2a2c-4762-b011-928c5ce438f5",
+                "rendering": "textarea"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "visitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1'"
+              }
+            },
+            {
+              "label": "Physical findings:",
+              "type": "obs",
+              "required": true,
+              "id": "genExamFindings",
+              "questionOptions": {
+                "concept": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              }
+            },
+            {
+              "label": "Eye assessed:",
+              "type": "obs",
+              "id": "eyeAssessed",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "e41272a6-43ab-45a6-82e8-2974bef005a8",
+                "answers": [
+                  {
+                    "concept": "a8a69554-1350-11df-a1f1-0026b9348838",
+                    "label": "Right"
+                  },
+                  {
+                    "concept": "a8a69234-1350-11df-a1f1-0026b9348838",
+                    "label": "Left"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Visual acuity findings (right eye):",
+              "type": "obs",
+              "id": "visualAcuityEye",
+              "questionOptions": {
+                "concept": "d4fdff35-8bfa-4c18-a974-85e33098190f",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a0192d55-270a-457c-809f-b7b31c0c5966",
+                    "label": "6/5"
+                  },
+                  {
+                    "concept": "3fdb5a7e-8c4b-47a2-b1e0-66b1458175d1",
+                    "label": "6/6"
+                  },
+                  {
+                    "concept": "d0ae40c9-82ec-4fd4-a970-a306473ace4f",
+                    "label": "6/9"
+                  },
+                  {
+                    "concept": "3a5ac7a5-89bb-48c7-af9d-2c6e77ed8fa2",
+                    "label": "6/12"
+                  },
+                  {
+                    "concept": "c49d463d-7272-4f07-bb6f-d19c3573eb09",
+                    "label": "6/18"
+                  },
+                  {
+                    "concept": "3b71f65c-3a2b-46cb-bb4b-b5719aa7b156",
+                    "label": "6/24"
+                  },
+                  {
+                    "concept": "b5f4358e-d6ba-4ad1-b9df-44dd80b27294",
+                    "label": "6/36"
+                  },
+                  {
+                    "concept": "abf0119a-e1ff-4731-8bc5-ab08675fc7cd",
+                    "label": "6/60"
+                  },
+                  {
+                    "concept": "173de803-f93e-48c6-ba97-8b8eb16e8bd8",
+                    "label": "3/60"
+                  },
+                  {
+                    "concept": "d76f0668-c7c5-4017-8099-eee2fb529f6d",
+                    "label": "1/60"
+                  },
+                  {
+                    "concept": "45feda00-fa62-4109-9760-a9157b840153",
+                    "label": "CF 5m"
+                  },
+                  {
+                    "concept": "2ffbed2b-954a-47b5-a68b-0fc75bdf5b40",
+                    "label": "CF 4m"
+                  },
+                  {
+                    "concept": "8df8ea56-e896-40fd-a958-abb2e8686d6d",
+                    "label": "CF 3m"
+                  },
+                  {
+                    "concept": "59860220-5062-42f0-9100-a251c99c4ce8",
+                    "label": "CF 2m"
+                  },
+                  {
+                    "concept": "5f31b70b-3c3b-42eb-a6dd-16a801776387",
+                    "label": "CF 1m"
+                  },
+                  {
+                    "concept": "8c1dbaf5-1974-4844-a5cf-f3e71067c9a7",
+                    "label": "CF 0.5m"
+                  },
+                  {
+                    "concept": "940d7bc2-09d4-41a1-bd81-19db8d457dfa",
+                    "label": "CF Near"
+                  },
+                  {
+                    "concept": "4e1b070e-285f-4a16-9cb0-10ffe5fc83ad",
+                    "label": "HM (Hand motion)"
+                  },
+                  {
+                    "concept": "23ff68b7-3129-4f0c-8568-8c068d1202fb",
+                    "label": "PL+(Positive Light perception)"
+                  },
+                  {
+                    "concept": "6106258a-f7a0-46bd-83f8-e6738bfc5f1d",
+                    "label": "NPL(No Light perception)"
+                  },
+                  {
+                    "concept": "ebe5a09b-0890-4403-869e-e2369bf226e9",
+                    "label": "CHILD-Cannot take VA"
+                  },
+                  {
+                    "concept": "9a584dfa-dca3-4af7-93de-95d532552b75",
+                    "label": "Believed >6/60- cannot examine"
+                  },
+                  {
+                    "concept": "e5efa616-1e4f-4297-be65-3780246b31bf",
+                    "label": "Believed <6/60- cannot examine"
+                  },
+                  {
+                    "concept": "3b38a72b-f206-4e03-a3b5-93680277d7ef",
+                    "label": "6/9.5"
+                  },
+                  {
+                    "concept": "097aac14-a024-4c02-b4ab-ef57d0f1f03e",
+                    "label": "6/15"
+                  },
+                  {
+                    "concept": "a9322317-8a94-47ee-8d53-018c74aac402",
+                    "label": "6/19"
+                  },
+                  {
+                    "concept": "3e800584-eef3-4cd9-b903-43dc66f25b07",
+                    "label": "6/30"
+                  },
+                  {
+                    "concept": "7bd2bfab-586a-4794-8d6f-6c851a29f698",
+                    "label": "6/38"
+                  },
+                  {
+                    "concept": "62893ce2-ead7-4422-9777-424320b2d301",
+                    "label": "6/48"
+                  },
+                  {
+                    "concept": "9456b508-2574-4fa6-b2f6-bdcc870f2e17",
+                    "label": "6/75"
+                  },
+                  {
+                    "concept": "b9cdd1c3-9f44-4e62-bc26-e0416f4b18d5",
+                    "label": "6/95"
+                  },
+                  {
+                    "concept": "8786d2aa-17b0-4f71-91a8-89f62a258b1e",
+                    "label": "6/120"
+                  },
+                  {
+                    "concept": "d6f86b35-1e63-40fc-98b6-fb8b98fe6002",
+                    "label": "6/150"
+                  },
+                  {
+                    "concept": "395bc49c-9103-4c97-8e3a-5583ba86d3a0",
+                    "label": "6/190"
+                  },
+                  {
+                    "concept": "08baebdc-5257-46bb-8028-d5cfe46d9c5f",
+                    "label": "6/240"
+                  },
+                  {
+                    "concept": "d5ceaa5e-3389-476d-868e-83ef6425d6bd",
+                    "label": "6/300"
+                  },
+                  {
+                    "concept": "f00e717e-68b3-45d5-9f3b-e33350d251fb",
+                    "label": "6/380"
+                  },
+                  {
+                    "concept": "9b85ecbf-de3a-4f02-a471-5b5f29b2bd8d",
+                    "label": "6/600"
+                  },
+                  {
+                    "concept": "6c3ed7a8-df3d-4757-a62f-9062514cdbfd",
+                    "label": "6/3"
+                  },
+                  {
+                    "concept": "7cb6c7ce-0b33-4d8f-8b5d-89eed9c626dc",
+                    "label": "6/480"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(eyeAssessed) || !arrayContains(eyeAssessed, ['d2e3d499-c907-4084-b6b2-2824fac80fb3'])"
+              }
+            },
+            {
+              "label": "Visual acuity findings (left eye):",
+              "type": "obs",
+              "id": "visualAcuityLeftEye",
+              "questionOptions": {
+                "concept": "45925d53-2dbb-45af-b09e-0193838319b0",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a0192d55-270a-457c-809f-b7b31c0c5966",
+                    "label": "6/5"
+                  },
+                  {
+                    "concept": "3fdb5a7e-8c4b-47a2-b1e0-66b1458175d1",
+                    "label": "6/6"
+                  },
+                  {
+                    "concept": "d0ae40c9-82ec-4fd4-a970-a306473ace4f",
+                    "label": "6/9"
+                  },
+                  {
+                    "concept": "3a5ac7a5-89bb-48c7-af9d-2c6e77ed8fa2",
+                    "label": "6/12"
+                  },
+                  {
+                    "concept": "c49d463d-7272-4f07-bb6f-d19c3573eb09",
+                    "label": "6/18"
+                  },
+                  {
+                    "concept": "3b71f65c-3a2b-46cb-bb4b-b5719aa7b156",
+                    "label": "6/24"
+                  },
+                  {
+                    "concept": "b5f4358e-d6ba-4ad1-b9df-44dd80b27294",
+                    "label": "6/36"
+                  },
+                  {
+                    "concept": "abf0119a-e1ff-4731-8bc5-ab08675fc7cd",
+                    "label": "6/60"
+                  },
+                  {
+                    "concept": "173de803-f93e-48c6-ba97-8b8eb16e8bd8",
+                    "label": "3/60"
+                  },
+                  {
+                    "concept": "d76f0668-c7c5-4017-8099-eee2fb529f6d",
+                    "label": "1/60"
+                  },
+                  {
+                    "concept": "45feda00-fa62-4109-9760-a9157b840153",
+                    "label": "CF 5m"
+                  },
+                  {
+                    "concept": "2ffbed2b-954a-47b5-a68b-0fc75bdf5b40",
+                    "label": "CF 4m"
+                  },
+                  {
+                    "concept": "8df8ea56-e896-40fd-a958-abb2e8686d6d",
+                    "label": "CF 3m"
+                  },
+                  {
+                    "concept": "59860220-5062-42f0-9100-a251c99c4ce8",
+                    "label": "CF 2m"
+                  },
+                  {
+                    "concept": "5f31b70b-3c3b-42eb-a6dd-16a801776387",
+                    "label": "CF 1m"
+                  },
+                  {
+                    "concept": "8c1dbaf5-1974-4844-a5cf-f3e71067c9a7",
+                    "label": "CF 0.5m"
+                  },
+                  {
+                    "concept": "940d7bc2-09d4-41a1-bd81-19db8d457dfa",
+                    "label": "CF Near"
+                  },
+                  {
+                    "concept": "4e1b070e-285f-4a16-9cb0-10ffe5fc83ad",
+                    "label": "HM (Hand motion)"
+                  },
+                  {
+                    "concept": "23ff68b7-3129-4f0c-8568-8c068d1202fb",
+                    "label": "PL+(Positive Light perception)"
+                  },
+                  {
+                    "concept": "6106258a-f7a0-46bd-83f8-e6738bfc5f1d",
+                    "label": "NPL(No Light perception)"
+                  },
+                  {
+                    "concept": "ebe5a09b-0890-4403-869e-e2369bf226e9",
+                    "label": "CHILD-Cannot take VA"
+                  },
+                  {
+                    "concept": "9a584dfa-dca3-4af7-93de-95d532552b75",
+                    "label": "Believed >6/60- cannot examine"
+                  },
+                  {
+                    "concept": "e5efa616-1e4f-4297-be65-3780246b31bf",
+                    "label": "Believed <6/60- cannot examine"
+                  },
+                  {
+                    "concept": "3b38a72b-f206-4e03-a3b5-93680277d7ef",
+                    "label": "6/9.5"
+                  },
+                  {
+                    "concept": "097aac14-a024-4c02-b4ab-ef57d0f1f03e",
+                    "label": "6/15"
+                  },
+                  {
+                    "concept": "a9322317-8a94-47ee-8d53-018c74aac402",
+                    "label": "6/19"
+                  },
+                  {
+                    "concept": "3e800584-eef3-4cd9-b903-43dc66f25b07",
+                    "label": "6/30"
+                  },
+                  {
+                    "concept": "7bd2bfab-586a-4794-8d6f-6c851a29f698",
+                    "label": "6/38"
+                  },
+                  {
+                    "concept": "62893ce2-ead7-4422-9777-424320b2d301",
+                    "label": "6/48"
+                  },
+                  {
+                    "concept": "9456b508-2574-4fa6-b2f6-bdcc870f2e17",
+                    "label": "6/75"
+                  },
+                  {
+                    "concept": "b9cdd1c3-9f44-4e62-bc26-e0416f4b18d5",
+                    "label": "6/95"
+                  },
+                  {
+                    "concept": "8786d2aa-17b0-4f71-91a8-89f62a258b1e",
+                    "label": "6/120"
+                  },
+                  {
+                    "concept": "d6f86b35-1e63-40fc-98b6-fb8b98fe6002",
+                    "label": "6/150"
+                  },
+                  {
+                    "concept": "395bc49c-9103-4c97-8e3a-5583ba86d3a0",
+                    "label": "6/190"
+                  },
+                  {
+                    "concept": "08baebdc-5257-46bb-8028-d5cfe46d9c5f",
+                    "label": "6/240"
+                  },
+                  {
+                    "concept": "d5ceaa5e-3389-476d-868e-83ef6425d6bd",
+                    "label": "6/300"
+                  },
+                  {
+                    "concept": "f00e717e-68b3-45d5-9f3b-e33350d251fb",
+                    "label": "6/380"
+                  },
+                  {
+                    "concept": "9b85ecbf-de3a-4f02-a471-5b5f29b2bd8d",
+                    "label": "6/600"
+                  },
+                  {
+                    "concept": "6c3ed7a8-df3d-4757-a62f-9062514cdbfd",
+                    "label": "6/3"
+                  },
+                  {
+                    "concept": "7cb6c7ce-0b33-4d8f-8b5d-89eed9c626dc",
+                    "label": "6/480"
+                  }
+                ]
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(eyeAssessed) || !arrayContains(eyeAssessed, ['75839949-bb67-4e9d-8bb1-ce9ea868b802'])"
+              }
+            },
+             {
+              "label": "Impression:",
+              "required": "true",
+              "id": "clinicalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "dataSource": "diagnoses",
+                "rank": 1,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Order any investigation?",
+              "type": "obs",
+              "id": "investigationOrderd",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e2486ac1-cac8-4755-ac21-9fa362017c44",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+             {
+              "label": "Lab Order:",
+              "id": "labsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Lab order",
+                "workspaceName": "add-lab-order",
+                "additionalProps": {
+                  "orderTypeUuid": "a8af9046-1350-11df-a1f1-0026b9348838"
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Radiology & Imaging Order:",
+              "id": "imagingWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add imaging Order",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "8caa332c-efe4-4025-8b18-3398328e1323"
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "visitTo === 'a8a8b0b4-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Clinical status:",
+              "type": "obs",
+              "id": "clinicalStatus",
+              "required": true,
+              "questionOptions": {
+                "concept": "c2ced4af-cb17-4138-b824-e59abeb8171d",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "19cd1e34-ebc1-44a1-b193-679bb7daf999",
+                    "label": "Stable"
+                  },
+                  {
+                    "concept": "fab4bad8-bda3-4e76-8498-decb4e691d14",
+                    "label": "Improving"
+                  },
+                  {
+                    "concept": "1eaea093-f156-4cae-ae29-5758f6c664aa",
+                    "label": "Deteriorating"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "visitType !== '244b67bf-da2d-4009-9bc9-91a52a92defe'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Management Plan",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Primary diagnosis:",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+               "rendering": "repeating",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Diagnosis categorization:",
+              "required": true,
+              "type": "obs",
+              "id": "dxCategory",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "7d44ddef-9173-429b-ab1b-13cb675288c8",
+                "answers": [
+                  {
+                    "concept": "a8a48066-1350-11df-a1f1-0026b9348838",
+                    "label": "New case"
+                  },
+                  {
+                    "concept": "5d38b72e-eee9-43ef-8256-483f8c5df4a6",
+                    "label": "Known case"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Secondary diagnosis:",
+              "id": "secondaryDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "rank": 3,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Prescribe drug(s):",
+              "id": "drugsWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe drugs",
+                "workspaceName": "order-basket"
+              }
+            },
+            {
+              "label": "Procedures order:",
+              "id": "proceduresWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Order Procedures",
+                "workspaceName": "order-basket",
+                "additionalProps": {
+                  "orderTypeUuid": "2315ab24-9a4e-4b36-b189-8e74d2c77394"
+                }
+              }
+            },
+            {
+              "label": "Visit outcome:",
+              "type": "obs",
+              "required": true,
+              "id": "outcomePatient",
+              "questionOptions": {
+                "concept": "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+                "rendering": "radio",
+                "answers": [
+                  {
+                    "concept": "48155468-0e21-401a-87f5-d037ae0e8db0",
+                    "label": "Released home"
+                  },
+                  {
+                    "concept": "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+                    "label": "Admit"
+                  },
+                  {
+                    "concept": "e609e8e7-12e0-45d0-a92b-ed044de21a3d",
+                    "label": "Referral"
+                  },
+                  {
+                    "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+                    "label": "Deceased"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Next appointment:",
+              "required": false,
+              "id": "appointmentWorkspaceLauncher",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Add appointments",
+                "workspaceName": "appointments-form-workspace"
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !== 'aae97bcc-258e-4c2b-bcef-5c701139a66b' && outcomePatient !== '60ccc5fd-6a97-49b4-81e9-bbffdf8f0c9d'"
+              }
+            },
+            {
+              "label": "Reffered for?",
+              "type": "obs",
+              "id": "referralsOrdered",
+              "questionOptions": {
+                "concept": "2c8bb721-b642-428a-b956-7902242776ab",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Referred to?",
+              "type": "obs",
+              "id": "referralTo",
+              "questionOptions": {
+                "concept": "6434322f-d050-4764-8c00-741e20c4c9e1",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+                    "label": "Other health facility"
+                  },
+                  {
+                    "concept": "59312903-dde9-4f7a-b6cf-7b41863b7e81",
+                    "label": "This health facility"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "outcomePatient !=='e609e8e7-12e0-45d0-a92b-ed044de21a3d'"
+              }
+            },
+            {
+              "label": "Transfer to facility:",
+              "type": "obs",
+              "id": "transferToFacility",
+              "questionOptions": {
+                "concept": "2722deae-f4e6-42f4-8259-f7e47d425d61",
+                "rendering": "encounter-location"
+              },
+              "hide": {
+                "hideWhenExpression": "referralTo !=='ab396b67-273c-4c97-9f90-f858d79b13b1'"
+              }
+            },
+            {
+              "label": "Department referred to:",
+              "type": "obs",
+              "id": "departmentSpecify",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "a8a06788-1350-11df-a1f1-0026b9348838",
+                    "label": "Ophthalmology (Eye)Clinic"
+                  },
+                  {
+                    "concept": "a8a066ca-1350-11df-a1f1-0026b9348838",
+                    "label": "Ear, Nose, and Throat(ENT)Clinic"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapy clinic"
+                  },
+                  {
+                    "concept": "63c079d9-87fb-4bea-b860-863bff0e29c5",
+                    "label": "Surgical outpatient clinic"
+                  },
+                  {
+                    "concept": "a8a37996-1350-11df-a1f1-0026b9348838",
+                    "label": "Paediatrics clinics"
+                  },
+                  {
+                    "concept": "1d7d7c76-d807-4f33-8c7e-2531e28126ed",
+                    "label": "Maxillofacial clinic"
+                  },
+                  {
+                    "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                    "label": "Medical outpatient clinic"
+                  },
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncology clinic"
+                  },
+                  {
+                    "concept": "a8a0660c-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental clinic"
+                  },
+                  {
+                    "concept": "597896cd-2841-42e9-8fb0-4292f82ac7b6",
+                    "label": "Renal clinic"
+                  },
+                  {
+                    "concept": "36cec0b9-8a27-49f9-ae73-08b25f4605d0",
+                    "label": "Mental health"
+                  },
+                  {
+                    "concept": "0d516ea7-218f-43d4-b5c0-58d126529271",
+                    "label": "Dermatology clinic"
+                  },
+                  {
+                    "concept": "832081a7-80b4-49d7-a649-7a30dc10c6fb",
+                    "label": "Diabetic clinic"
+                  },
+                  {
+                    "concept": "a8a0690e-1350-11df-a1f1-0026b9348838",
+                    "label": "Occupational therapy clinic"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic clinic"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others specify"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "referralTo !=='59312903-dde9-4f7a-b6cf-7b41863b7e81'"
+              }
+            },
+            {
+              "label": "Specify other:",
+              "type": "obs",
+              "id": "otherTransferTo",
+              "questionOptions": {
+                "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                "rendering": "textarea"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(departmentSpecify) || !arrayContains(departmentSpecify, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Ward Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "id": "inpatientDispositionConstruct",
+              "questionOptions": {
+                "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "id": "disposition",
+                  "label": "Disposition:",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "required": true,
+                    "concept": "ce085d74-323c-4c9a-9fdf-051de81dd020",
+                    "answers": [
+                      {
+                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  },
+                  "validators": []
+                },
+                {
+                  "id": "admitToLocation",
+                  "label": "Admit to location:",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "encounter-location",
+                    "concept": "b9cd9e47-da43-4a46-8f3c-e30ec9209cc7",
+                    "datasource": {
+                      "name": "location",
+                      "config": {
+                        "tag": "Admission Location"
+                      }
+                    }
+                  },
+                  "hide": {
+                    "hideWhenExpression": "outcomePatient !=='057dae68-3d6f-4d79-926c-ed75a0ce7fd5'"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+  
+}

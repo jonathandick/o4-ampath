@@ -1,0 +1,822 @@
+{
+  "name": "POC Post Exposure Prophylaxis Encounter Form v1.0",
+  "description": "PEP encounter form v1.0",
+  "version": "1.0",
+  "published": true,
+  "uuid": "",
+  "retired": false,
+  "encounter": "PEPRETURN",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "f091b833-9e1a-4eef-8364-fc289095a832",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Encounter Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "default": "",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "id": "pepVisitType",
+              "label": "Visit type:",
+              "type": "obs",
+              "required": true,
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ff9a6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "ab202fa8-ad2b-487d-83f8-991f8fa109a1",
+                    "label": "Initial"
+                  },
+                  {
+                    "concept": "a8a4812e-1350-11df-a1f1-0026b9348838",
+                    "label": "Follow up"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Occupation:",
+              "id": "occupation",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a8a0a00e-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89ad3a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Not applicable"
+                  },
+                  {
+                    "concept": "a8a09b90-1350-11df-a1f1-0026b9348838",
+                    "label": "Casual worker"
+                  },
+                  {
+                    "concept": "a89ff438-1350-11df-a1f1-0026b9348838",
+                    "label": "Commercial sex worker"
+                  },
+                  {
+                    "concept": "a8aaf158-1350-11df-a1f1-0026b9348838",
+                    "label": "Health care provider"
+                  },
+                  {
+                    "concept": "529a8c73-617d-4aee-ac0c-5c22f38f4265",
+                    "label": "Civil servant"
+                  },
+                  {
+                    "concept": "05b4c838-a185-4bb0-8c33-71f80ea7c4cf",
+                    "label": "Student"
+                  },
+                  {
+                    "concept": "3164799f-637a-45e7-82cf-19954710d0e8",
+                    "label": "Cleaner"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1') && methodExposure === '803b8da3-b200-4a6c-a682-979fd6478611' && !isEmpty(typePercutaneous) && isEmpty(myValue)",
+                  "message": "Record the occupation for an occupational percutaneous exposure."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Exposure details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date and time of exposure:",
+              "type": "obs",
+              "id": "expoDate",
+              "questionOptions": {
+                "concept": "9e46df49-d4b1-4a61-9fd8-36385175705c",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            },
+            {
+              "label": "Date and time of reporting:",
+              "type": "obs",
+              "id": "repDate",
+              "questionOptions": {
+                "concept": "b5e7a5c6-9ff3-4856-acd1-280a4c058516",
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            },
+            {
+              "label": "Time since exposure (hours):",
+              "type": "obs",
+              "id": "repTime",
+              "questionOptions": {
+                "concept": "c3d77cf4-0c41-42e5-8a85-0ac5f313f43e",
+                "rendering": "number"
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Type of Exposure",
+      "sections": [
+        {
+          "label": "Type of Exposure",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Method of exposure:",
+              "id": "methodExposure",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a899afec-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8933af4-1350-11df-a1f1-0026b9348838",
+                    "label": "Sexual exposure"
+                  },
+                  {
+                    "concept": "803b8da3-b200-4a6c-a682-979fd6478611",
+                    "label": "Occupational(work related)"
+                  },
+                  {
+                    "concept": "fb028d19-4e92-476f-ab69-4af293669ed4",
+                    "label": "Non occupational exposure"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            },
+            {
+              "label": "Sexual exposure:",
+              "id": "sexContact",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "c1b54d4e-5af4-4a41-8421-f815fedb898b",
+                "answers": [
+                  {
+                    "concept": "c07a5032-a218-4ae8-bcb4-4788b753262e",
+                    "label": "Unprotected sex"
+                  },
+                  {
+                    "concept": "a8933af4-1350-11df-a1f1-0026b9348838",
+                    "label": "Sexual assault"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1') || (!arrayContains(['a8933af4-1350-11df-a1f1-0026b9348838', 'a8aa96b8-1350-11df-a1f1-0026b9348838'], methodExposure))"
+              }
+            },
+            {
+              "type": "obsGroup",
+              "label": "Occupational exposure",
+              "questionOptions": {
+                "concept": "037d8329-5580-4b91-be2d-d0546d61f762",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Occupational exposure:",
+                  "id": "typePercutaneous",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "315195e6-e9b9-4c34-91b3-77a96f2b9394",
+                    "answers": [
+                      {
+                        "concept": "f0b04dbb-e297-49bb-b728-0d92167a0ef0",
+                        "label": "Needle Stick"
+                      },
+                      {
+                        "concept": "02bf8702-4b2c-4833-a92a-6d5226e88230",
+                        "label": "Body fluids"
+                      }
+                    ]
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "pepVisitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || methodExposure !== '803b8da3-b200-4a6c-a682-979fd6478611'"
+                  }
+                },
+                {
+                  "label": "Non-occupational exposure:",
+                  "id": "nonOccupationalExposure",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "315195e6-e9b9-4c34-91b3-77a96f2b9394",
+                    "answers": [
+                      {
+                        "concept": "f0b04dbb-e297-49bb-b728-0d92167a0ef0",
+                        "label": "Needle Stick"
+                      },
+                      {
+                        "concept": "02bf8702-4b2c-4833-a92a-6d5226e88230",
+                        "label": "Body fluids"
+                      }
+                    ]
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "methodExposure !== 'fb028d19-4e92-476f-ab69-4af293669ed4'"
+                  }
+                },
+                {
+                  "label": "Type of body fluids:",
+                  "id": "typeBodyFluids",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "f10e249e-2061-43e8-ba9c-fa1eb64528e7",
+                    "answers": [
+                      {
+                        "concept": "c7be8a4a-0ad3-442e-9355-eb481a23c0a6",
+                        "label": "Blood"
+                      },
+                      {
+                        "concept": "b788f6e0-f99f-45d9-8004-844609aacaae",
+                        "label": "Saliva"
+                      },
+                      {
+                        "concept": "91940950-8a78-405c-9fcb-8f417b84c856",
+                        "label": "Amniotic Fluid"
+                      },
+                      {
+                        "concept": "a8af80d8-1350-11df-a1f1-0026b9348838",
+                        "label": "CSF"
+                      },
+                      {
+                        "concept": "aef51bd0-9c85-4ca0-b0f3-55759e0622e5",
+                        "label": "Urine"
+                      },
+                      {
+                        "concept": "443B0843-C9BE-449E-A3CD-F857D7CFAE88",
+                        "label": "Semen"
+                      },
+                      {
+                        "concept": "37223098-533C-4228-85F7-6A4A15A954FA",
+                        "label": "Synovial fluids"
+                      },
+                      {
+                        "concept": "2d32b444-0c88-4452-b16c-4fe8079189f1",
+                        "label": "Blood culture"
+                      },
+                      {
+                        "concept": "a8ad2eb4-1350-11df-a1f1-0026b9348838",
+                        "label": "Vaginal secretions"
+                      },
+                      {
+                        "concept": "76a773cb-271e-41a4-9ada-6942eeef9d92",
+                        "label": "Blood stained fluids"
+                      },
+                      {
+                        "concept": "a89ddbf8-1350-11df-a1f1-0026b9348838",
+                        "label": "Pericardial/pleural membrane fluid"
+                      },
+                      {
+                        "concept": "a8b0281c-1350-11df-a1f1-0026b9348838",
+                        "label": "HIV cultures"
+                      }
+                    ]
+                  },
+                  "validators": [],
+                  "hide": {
+                    "hideWhenExpression": "typePercutaneous !== '02bf8702-4b2c-4833-a92a-6d5226e88230' && nonOccupationalExposure !== '02bf8702-4b2c-4833-a92a-6d5226e88230'"
+                  }
+                }
+              ],
+              "id": "__ozrE7LyHv",
+              "hide": {
+                "hideWhenExpression": "pepVisitType !== 'ab202fa8-ad2b-487d-83f8-991f8fa109a1' || methodExposure !== '803b8da3-b200-4a6c-a682-979fd6478611'"
+              }
+            }
+          ],
+          "type": "obsGroup",
+          "questionOptions": {
+            "concept": "a8a1808c-1350-11df-a1f1-0026b9348838",
+            "rendering": "group"
+          },
+          "hide": {
+            "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+          }
+        }
+      ],
+      "hide": {
+        "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+      }
+    },
+    {
+      "label": "HIV Status",
+      "sections": [
+        {
+          "label": "HIV status of source contact",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "HIV status of source contact:",
+              "id": "statusSource",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "b9f8175d-5edf-4e68-bebd-7520da5ae0c2",
+                "answers": [
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+          }
+        },
+        {
+          "label": "Lab results",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Rapid HIV:",
+              "type": "obs",
+              "id": "hivRapid",
+              "questionOptions": {
+                "concept": "a8999dfe-1350-11df-a1f1-0026b9348838",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "a89a7ae4-1350-11df-a1f1-0026b9348838",
+                    "label": "Indeterminate"
+                  },
+                  {
+                    "concept": "a89c3d8e-1350-11df-a1f1-0026b9348838",
+                    "label": "Poor sample quality"
+                  },
+                  {
+                    "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+                    "label": "Unknown"
+                  },
+                  {
+                    "concept": "a899ea48-1350-11df-a1f1-0026b9348838",
+                    "label": "Not done"
+                  }
+                ],
+                "showDate": "true",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "(pepVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') && !isEmpty(hivRapid) && isEmpty(myValue)",
+                      "message": "Date result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "!(pepVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838') || (isEmpty(hivRapid))"
+                  }
+                }
+              },
+              "validators": [],
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(pepVisitType === 'a8a4812e-1350-11df-a1f1-0026b9348838')"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Plan",
+      "sections": [
+        {
+          "label": "Diagnosis",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Primary diagnosis:",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Recommendations",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Recommendations made:",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89ed74c-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a89aadc0-1350-11df-a1f1-0026b9348838",
+                    "label": "ARV"
+                  },
+                  {
+                    "concept": "a897dd84-1350-11df-a1f1-0026b9348838",
+                    "label": "Hepatitis B"
+                  },
+                  {
+                    "concept": "14d88980-54b5-470d-b9b9-78f5c6dd6e56",
+                    "label": "Empiric treatment for STI"
+                  }
+                ]
+              },
+              "type": "obs",
+              "validators": [],
+              "id": "__xqHJztDII",
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            },
+            {
+              "id": "pepPrescription",
+              "label": "PEP prescription:",
+              "type": "control",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Prescribe drugs",
+                "workspaceName": "order-basket"
+              },
+              "hide": {
+                "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "!(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1')"
+          }
+        },
+        {
+          "label": "Lab Orders",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "id": "pepLabOrders",
+              "label": "Lab Order",
+              "type": "control",
+              "questionOptions": {
+                "rendering": "workspace-launcher",
+                "buttonLabel": "Lab order",
+                "workspaceName": "add-lab-order"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Referrals/Transfers",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "label": "Referrals",
+              "questionOptions": {
+                "concept": "a8a07c8c-1350-11df-a1f1-0026b9348838",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "label": "Patient referred to:",
+                  "id": "patientReferrals",
+                  "questionOptions": {
+                    "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                    "answers": [
+                      {
+                        "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+                        "label": "None"
+                      },
+                      {
+                        "concept": "355b199f-c9c7-4e91-831f-2be17d2c67bd",
+                        "label": "Legal counsel"
+                      },
+                      {
+                        "concept": "5fc2555b-cae1-4bb8-9cd8-e19c2c04fc37",
+                        "label": "Police department"
+                      },
+                      {
+                        "concept": "5a089407-22df-4242-99d8-0b4d4da56b75",
+                        "label": "Child protection services"
+                      },
+                      {
+                        "concept": "a8b02e16-1350-11df-a1f1-0026b9348838",
+                        "label": "Emergency shelter"
+                      },
+                      {
+                        "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                        "label": "Other"
+                      }
+                    ],
+                    "rendering": "multiCheckbox"
+                  },
+                  "type": "obs",
+                  "validators": []
+                },
+                {
+                  "label": "Patient referred to other, (specify):",
+                  "questionOptions": {
+                    "concept": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+                    "rendering": "text"
+                  },
+                  "type": "obs",
+                  "validators": [],
+                  "id": "referOther",
+                  "hide": {
+                    "hideWhenExpression": "!arrayContains(patientReferrals, 'a8aaf3e2-1350-11df-a1f1-0026b9348838')"
+                  }
+                }
+              ],
+              "id": "__rJnJGnGJE"
+            },
+            {
+              "label": "Department transferred to:",
+              "type": "obs",
+              "id": "departmentSpecify",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "conceptMappings": [],
+                "answers": [
+                  {
+                    "concept": "a8a06788-1350-11df-a1f1-0026b9348838",
+                    "label": "Ophthalmology (Eye)Clinic"
+                  },
+                  {
+                    "concept": "a8a066ca-1350-11df-a1f1-0026b9348838",
+                    "label": "Ear, Nose, and Throat(ENT)Clinic"
+                  },
+                  {
+                    "concept": "a8a06846-1350-11df-a1f1-0026b9348838",
+                    "label": "Physiotherapy clinic"
+                  },
+                  {
+                    "concept": "3cfb070d-70ac-4d20-bb60-88ea08e36178",
+                    "label": "Surgical Outpatient Clinic"
+                  },
+                  {
+                    "concept": "a89ee9a8-1350-11df-a1f1-0026b9348838",
+                    "label": "Paediatrics clinics"
+                  },
+                  {
+                    "concept": "1d7d7c76-d807-4f33-8c7e-2531e28126ed",
+                    "label": "Maxillofacial Clinic"
+                  },
+                  {
+                    "concept": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+                    "label": "Medical Outpatient clinic"
+                  },
+                  {
+                    "concept": "073ea366-834b-49bd-b4db-ce4e6c61bbc3",
+                    "label": "Oncology Clinic"
+                  },
+                  {
+                    "concept": "a8a0660c-1350-11df-a1f1-0026b9348838",
+                    "label": "Dental clinic"
+                  },
+                  {
+                    "concept": "597896cd-2841-42e9-8fb0-4292f82ac7b6",
+                    "label": "Renal Clinic"
+                  },
+                  {
+                    "concept": "a8a8b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "Mental Health"
+                  },
+                  {
+                    "concept": "0d516ea7-218f-43d4-b5c0-58d126529271",
+                    "label": "Dermatology Clinic"
+                  },
+                  {
+                    "concept": "832081a7-80b4-49d7-a649-7a30dc10c6fb",
+                    "label": "Diabetic Clinic"
+                  },
+                  {
+                    "concept": "a8a0690e-1350-11df-a1f1-0026b9348838",
+                    "label": "Occupational Therapy Clinic"
+                  },
+                  {
+                    "concept": "bd50ac6b-75f3-4faf-8e2c-56db64fe595b",
+                    "label": "Orthopaedic Clinic"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Others specify"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "PEP Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "PEP Outcome:",
+              "id": "pepOutcome",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "342b69d7-a0d5-4341-9ed6-bad88eb50b7a",
+                "answers": [
+                  {
+                    "label": "Completed",
+                    "concept": "a89c1ef8-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Not Completed",
+                    "concept": "a899ea48-1350-11df-a1f1-0026b9348838"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pepVisitType !== 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+              }
+            },
+            {
+              "label": "Reasons for not completing PEP:",
+              "id": "pepNonCompletionReasons",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "53240859-e84f-417d-867a-7b40b45a9624",
+                "answers": [
+                  {
+                    "label": "Side effects",
+                    "concept": "a89eb8c0-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Lost Pills",
+                    "concept": "a8af4cee-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Forgot",
+                    "concept": "a89eacc2-1350-11df-a1f1-0026b9348838"
+                  },
+                  {
+                    "label": "Self-discontinuation",
+                    "concept": "6daff4ce-bce7-41f5-9141-17e694155180"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "pepVisitType !== 'a8a4812e-1350-11df-a1f1-0026b9348838' || pepOutcome !== 'a899ea48-1350-11df-a1f1-0026b9348838'"
+              }
+            }
+          ],
+          "hide": {
+            "hideWhenExpression": "pepVisitType !== 'a8a4812e-1350-11df-a1f1-0026b9348838'"
+          }
+        },
+        {
+          "label": "Next appointment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Return to clinic Date:",
+              "type": "obs",
+              "questionOptions": {
+                "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+                "rendering": "date",
+                "weeksList": [
+                  2,
+                  4,
+                  8,
+                  12,
+                  16
+                ]
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "true"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(encDate) && !isEmpty(myValue) && ((new moment(encDate)).isAfter((new moment(myValue)), 'day') || (new moment(encDate)).isSame((new moment(myValue)), 'day'))",
+                  "message": "Return to clinic date should be greater than the encounter date."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(pepVisitType === 'ab202fa8-ad2b-487d-83f8-991f8fa109a1') && isEmpty(myValue)",
+                  "message": "Return to clinic date is required for an initial visit."
+                }
+              ],
+              "id": "returnClinic"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
