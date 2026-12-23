@@ -1,23 +1,22 @@
 {
   "totals": {
     "forms": 125,
-    "engineOpens": 69,
-    "opensHere": 8,
-    "savesHere": 7,
+    "engineOpens": 89,
+    "opensHere": 25,
+    "savesHere": 16,
     "inTheList": 29,
-    "inTheListOpensHere": 4,
-    "inTheListSavesHere": 4
+    "inTheListOpensHere": 14,
+    "inTheListSavesHere": 12
   },
   "forms": [
     {
       "file": "poc adult initial encounter form v1.8.json",
       "name": "POC Adult Initial Encounter Form v1.8",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 133,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc adult return encounter form v2.1.json",
@@ -35,18 +34,17 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 15,
+      "conceptsMissing": 3,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc age friendly encounter form v1.1.json",
       "name": "POC Age Friendly Prioritization Tool v1.1",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 37,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc anc clinical encounter form v1.0.json",
@@ -55,28 +53,28 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 295,
+      "conceptsMissing": 103,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc anc encounter form v1.1.json",
       "name": "POC ANC Encounter Form v1.1",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 224,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 3,
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc anc initial visit form v1.0.json",
       "name": "POC ANC Initial Encounter Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 236,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => groupMembers on class org.openmrs.Obs => value on class org.openmrs.Obs => URINE MICROSCOPY (AMPATH test data):Made-up text]"
     },
     {
       "file": "poc anc return visit form v1.0.json",
@@ -85,7 +83,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 124,
+      "conceptsMissing": 9,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -95,7 +93,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 52,
+      "conceptsMissing": 44,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -105,7 +103,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 164,
+      "conceptsMissing": 145,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -115,7 +113,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 68,
+      "conceptsMissing": 59,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -135,7 +133,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 13,
+      "conceptsMissing": 12,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -155,7 +153,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 264,
+      "conceptsMissing": 202,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -165,7 +163,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 144,
+      "conceptsMissing": 103,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -175,7 +173,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 167,
+      "conceptsMissing": 117,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -185,7 +183,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 253,
+      "conceptsMissing": 73,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -195,7 +193,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 404,
+      "conceptsMissing": 176,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -205,7 +203,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 253,
+      "conceptsMissing": 68,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -215,7 +213,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 7,
+      "conceptsMissing": 1,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -225,7 +223,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 9,
+      "conceptsMissing": 6,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -264,7 +262,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 114,
+      "conceptsMissing": 110,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -274,7 +272,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 74,
+      "conceptsMissing": 27,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -284,7 +282,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 21,
+      "conceptsMissing": 15,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -294,7 +292,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 32,
+      "conceptsMissing": 21,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -304,18 +302,17 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 90,
+      "conceptsMissing": 69,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc dental clinical form v1.0.json",
       "name": "POC Dental Clinical Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 37,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc ebola screening form v1.0.json",
@@ -324,7 +321,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 39,
+      "conceptsMissing": 31,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -344,7 +341,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 10,
+      "conceptsMissing": 8,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -354,7 +351,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 51,
+      "conceptsMissing": 36,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -371,11 +368,11 @@
       "file": "poc haemodialysis encounter form v1.0.json",
       "name": "POC Haemodialysis Flow Chart v1.0",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 64,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => value on class org.openmrs.Obs => For input string: \"Made-up text\"]"
     },
     {
       "file": "poc hiv exposed infant follow up card v1.4.json",
@@ -384,7 +381,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 51,
+      "conceptsMissing": 17,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -394,18 +391,18 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 15,
+      "conceptsMissing": 14,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc immunization encounter form v1.0.json",
       "name": "POC MNCH Immunization Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 20,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "encounter 2ad35339-f988-4ed3-ac8a-4dbf2258a0b2 is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
     },
     {
       "file": "poc inpatient discharge form v1.0.json",
@@ -414,7 +411,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 37,
+      "conceptsMissing": 33,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -424,7 +421,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 25,
+      "conceptsMissing": 20,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -434,7 +431,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 3,
+      "conceptsMissing": 2,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -453,7 +450,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 149,
+      "conceptsMissing": 118,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -463,7 +460,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 42,
+      "conceptsMissing": 22,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -473,7 +470,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 75,
+      "conceptsMissing": 31,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -483,7 +480,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 251,
+      "conceptsMissing": 187,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -493,7 +490,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 21,
+      "conceptsMissing": 17,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -503,7 +500,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 30,
+      "conceptsMissing": 16,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -513,18 +510,18 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 61,
+      "conceptsMissing": 49,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc maternity labour and delivery form v1.1.json",
       "name": "POC Maternity Labour And Delivery Form v1.1",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 99,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 75,
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc mdt form v1.3.json",
@@ -533,18 +530,17 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 14,
+      "conceptsMissing": 2,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc medication refill encounter form v1.6.json",
       "name": "AMPATH POC Medication Refill Encounter Form v1.6",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 75,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc mental health review form v1.1.json",
@@ -553,7 +549,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 6,
+      "conceptsMissing": 5,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -563,7 +559,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 78,
+      "conceptsMissing": 53,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -573,18 +569,18 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 76,
+      "conceptsMissing": 51,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc mental health treatment form v1.0.json",
       "name": "POC Mental Health Treatment Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 219,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 1,
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc mnch clinical encounter form v1.1.json",
@@ -593,7 +589,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 289,
+      "conceptsMissing": 83,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -603,7 +599,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 251,
+      "conceptsMissing": 57,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -613,7 +609,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 19,
+      "conceptsMissing": 0,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -621,10 +617,10 @@
       "name": "POC MOH 733 Nutrition Encounter Form v1.0",
       "inTheList": false,
       "engineOpens": true,
-      "opensHere": false,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 2,
-      "whyNot": "the test server lacks concepts the form needs"
+      "conceptsMissing": 0,
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => value on class org.openmrs.Obs => Cannot invoke \"org.openmrs.Concept.getDatatype()\" because the return value of \"org.openmrs.Obs.getConcept()\" is null]"
     },
     {
       "file": "poc mortality admission form v1.1.json",
@@ -633,7 +629,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 23,
+      "conceptsMissing": 20,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -643,7 +639,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 18,
+      "conceptsMissing": 15,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -653,7 +649,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 60,
+      "conceptsMissing": 34,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -663,7 +659,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 45,
+      "conceptsMissing": 24,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -673,7 +669,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 17,
+      "conceptsMissing": 11,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -683,7 +679,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 42,
+      "conceptsMissing": 30,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -693,7 +689,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 160,
+      "conceptsMissing": 137,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -712,7 +708,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 59,
+      "conceptsMissing": 52,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -722,7 +718,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 62,
+      "conceptsMissing": 53,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -742,7 +738,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 61,
+      "conceptsMissing": 53,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -752,7 +748,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 21,
+      "conceptsMissing": 15,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -762,7 +758,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 82,
+      "conceptsMissing": 61,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -792,7 +788,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 4,
+      "conceptsMissing": 3,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -812,38 +808,36 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 45,
+      "conceptsMissing": 42,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc pediatric ahd visit form v1.3.json",
       "name": "POC Pediatric AHD Visit Form v1.3",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 122,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the engine refuses to save: flucoProphyPlan^2: Fluconazole prophylaxis plan: is required; cryptoPlan^2: Cryptococcal meningitis treatment plan: is required"
     },
     {
       "file": "poc pediatric initial encounter form v2.0.json",
       "name": "POC Pediatric Initial Encounter Form v2.0",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 261,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc pediatric return encounter form v2.1.json",
       "name": "POC Pediatric Return Encounter Form v2.1",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 114,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc periodontics clinical form v1.0.json",
@@ -852,7 +846,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 6,
+      "conceptsMissing": 4,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -862,7 +856,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 55,
+      "conceptsMissing": 27,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -872,7 +866,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 65,
+      "conceptsMissing": 43,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -882,28 +876,28 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 281,
+      "conceptsMissing": 102,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc pnc initial visit form v1.0.json",
       "name": "POC PNC Initial Visit Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 248,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => value on class org.openmrs.Obs => Don't know how to handle ZZ for concept: FOURTH POLYMERASE CHAIN REACTION]"
     },
     {
       "file": "poc pnc return visit form v1.1.json",
       "name": "POC PNC Return Visit Form v1.1",
       "inTheList": false,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 126,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => value on class org.openmrs.Obs => Don't know how to handle ZZ for concept: FOURTH POLYMERASE CHAIN REACTION]"
     },
     {
       "file": "poc post anaesthesia care unit notes v1.0.json",
@@ -919,11 +913,10 @@
       "file": "poc post exposure prophylaxis encounter form v1.0.json",
       "name": "POC Post Exposure Prophylaxis Encounter Form v1.0",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 48,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc post exposure prophylaxis follow up form v1.0.json",
@@ -932,18 +925,18 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 20,
+      "conceptsMissing": 12,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc post exposure prophylaxis initial encounter form v1.0.json",
       "name": "Post exposure prophylaxis initial encounter form v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 75,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 36,
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc post moterm form v1.0.json",
@@ -952,7 +945,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 31,
+      "conceptsMissing": 29,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -962,7 +955,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 203,
+      "conceptsMissing": 114,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -972,7 +965,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 53,
+      "conceptsMissing": 52,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -982,7 +975,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 33,
+      "conceptsMissing": 25,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -992,7 +985,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 68,
+      "conceptsMissing": 39,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -1002,7 +995,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 70,
+      "conceptsMissing": 51,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1012,7 +1005,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 85,
+      "conceptsMissing": 59,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1022,7 +1015,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 54,
+      "conceptsMissing": 44,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1032,7 +1025,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 17,
+      "conceptsMissing": 10,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1052,7 +1045,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 49,
+      "conceptsMissing": 39,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -1062,7 +1055,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 22,
+      "conceptsMissing": 21,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1072,7 +1065,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 14,
+      "conceptsMissing": 12,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1091,7 +1084,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 73,
+      "conceptsMissing": 59,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -1101,7 +1094,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 86,
+      "conceptsMissing": 66,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -1111,7 +1104,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 34,
+      "conceptsMissing": 14,
       "whyNot": "the forms engine does not open it yet"
     },
     {
@@ -1121,7 +1114,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 45,
+      "conceptsMissing": 44,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1141,7 +1134,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 27,
+      "conceptsMissing": 25,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1182,7 +1175,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 2,
+      "conceptsMissing": 1,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1202,38 +1195,36 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 51,
+      "conceptsMissing": 47,
       "whyNot": "the forms engine does not open it yet"
     },
     {
       "file": "poc youth ahd visit form v1.3.json",
       "name": "POC Youth AHD Visit Form v1.3",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 146,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "poc youth initial encounter form v2.1.json",
       "name": "POC Youth Initial Encounter Form v2.1",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
+      "engineOpens": true,
+      "opensHere": true,
       "savesHere": false,
-      "conceptsMissing": 166,
-      "whyNot": "the forms engine does not open it yet"
+      "conceptsMissing": 0,
+      "whyNot": "the engine refuses to save: hospReason@__qrwqtKvKr#0: Patient previously marked as hospitalized. Please provide hospitalization reason."
     },
     {
       "file": "poc youth return encounter form v2.2.json",
       "name": "POC Youth Return Encounter Form v2.2",
       "inTheList": true,
-      "engineOpens": false,
-      "opensHere": false,
-      "savesHere": false,
-      "conceptsMissing": 141,
-      "whyNot": "the forms engine does not open it yet"
+      "engineOpens": true,
+      "opensHere": true,
+      "savesHere": true,
+      "conceptsMissing": 0
     },
     {
       "file": "test tb.json",
@@ -1242,7 +1233,7 @@
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 14,
+      "conceptsMissing": 2,
       "whyNot": "the test server lacks concepts the form needs"
     },
     {
@@ -1252,7 +1243,7 @@
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
-      "conceptsMissing": 340,
+      "conceptsMissing": 118,
       "whyNot": "the forms engine does not open it yet"
     }
   ]
