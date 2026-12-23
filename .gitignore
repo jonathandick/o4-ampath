@@ -4,3 +4,4 @@ modules/form/src/dist/
 modules/form/src/data/dist/
 modules/form/src/generated/
 .start/
+checks/.run/

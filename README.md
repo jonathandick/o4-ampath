@@ -29,6 +29,8 @@ You need Docker Desktop, and git signed in to a GitHub account that may read the
 ./start status   # what is running and from which commit
 ./stop           # stop; what you entered is kept
 ./start-over     # throw away what you entered and start from the made-up data again
+./check quick    # for whoever changes something: the quick checks. ./check runs all of them,
+                 # and begins with ./start-over
 ```
 
 The site answers at <http://localhost:8050/openmrs/spa>. Log in as `nurse` / `Nurse123` or
@@ -67,7 +69,8 @@ checked the answers. `test-backend/patients.json` holds every one of them.
 - "Prescribe drug" in the adult return form is drawn and does nothing.
 - AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
   are not in it.
-- `./check` runs only the guard so far.
+- `./check` is written before the parts it checks: until they are built, some of it is red, and
+  it says which by name (`checks/README.md`).
 - The clinical content has not been checked by a clinician.
 
 ## The layout
@@ -82,7 +85,7 @@ checked the answers. `test-backend/patients.json` holds every one of them.
 | `test-backend/` | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved |
 | `modules/` | O4 modules written for this distribution: `form/` |
 | `engine/` | The forms engine's home after its move. Empty until then |
-| `checks/` | The guard, and the distribution's checks |
+| `checks/` | The guard, and the distribution's checks (`checks/README.md`) |
 | `docs/` | Notes on the backend, and what production would need |
 
 ## Rules of this repository
