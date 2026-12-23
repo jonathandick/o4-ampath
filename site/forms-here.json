@@ -4,9 +4,9 @@
     "engineOpens": 69,
     "opensHere": 8,
     "savesHere": 7,
-    "inTheList": 27,
-    "inTheListOpensHere": 2,
-    "inTheListSavesHere": 2
+    "inTheList": 29,
+    "inTheListOpensHere": 4,
+    "inTheListSavesHere": 4
   },
   "forms": [
     {
@@ -699,7 +699,7 @@
     {
       "file": "poc newborn and infant review form v1.0.json",
       "name": "POC Newborn and Infant Review Form v1.0",
-      "inTheList": false,
+      "inTheList": true,
       "engineOpens": true,
       "opensHere": true,
       "savesHere": true,
@@ -1166,7 +1166,7 @@
     {
       "file": "poc triage encounter form v1.2.json",
       "name": "POC OPD Triage Encounter Form v1.2",
-      "inTheList": false,
+      "inTheList": true,
       "engineOpens": true,
       "opensHere": true,
       "savesHere": true,

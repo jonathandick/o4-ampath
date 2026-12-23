@@ -29,8 +29,10 @@ COPY forms/ forms/
 COPY modules/ modules/
 COPY test-backend/ test-backend/
 RUN node modules/form/scripts/prepare.mjs \
+ && node site/held.mjs \
  && node foundation/packages/forms-ui/scripts/bundle.mjs modules/form/src \
  && node foundation/packages/assemble/bin/o4-assemble.js build --site site \
+ && node site/pages/build.mjs \
  && date -u '+%Y-%m-%d %H:%M:%S UTC' > /built-at
 
 FROM nginx:1.30.8-alpine3.24@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
@@ -42,7 +44,8 @@ ARG O4_AMPATH_FOUNDATION=unknown
 ARG O4_AMPATH_UNCOMMITTED=unknown
 ARG O4_AMPATH_FINGERPRINT=unknown
 LABEL o4-ampath.commit=$O4_AMPATH_COMMIT o4-ampath.foundation=$O4_AMPATH_FOUNDATION o4-ampath.uncommitted=$O4_AMPATH_UNCOMMITTED o4-ampath.fingerprint=$O4_AMPATH_FINGERPRINT
-RUN built="$(cat /built-at)" && { \
+RUN built="$(cat /built-at)" && \
+    sed -i "s/@O4_COMMIT@/$O4_AMPATH_COMMIT/; s/@O4_BUILT@/$built/" /usr/share/nginx/html/openmrs/spa/what-this-is.html && { \
       echo "AMPATH demonstration on O4. Made-up data. Not run by AMPATH. Not for patient care."; \
       echo "Commit: $O4_AMPATH_COMMIT"; \
       echo "Foundation: $O4_AMPATH_FOUNDATION"; \

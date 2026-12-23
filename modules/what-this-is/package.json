@@ -1,0 +1,14 @@
+{
+  "name": "@o4-ampath/what-this-is",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The \"What this is\" link in the app menu, on every page. The page it opens, and the demonstration line on the login and home pages, are files of the site (site/pages/), because a module can draw neither on the login screen nor before anyone has logged in.",
+  "browser": "dist/o4-ampath-what-this-is.js",
+  "main": "src/index.js",
+  "source": true,
+  "o4Contract": 1,
+  "peerDependencies": {
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x"
+  }
+}
