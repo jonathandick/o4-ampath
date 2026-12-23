@@ -1,22 +1,28 @@
 #!/bin/bash
 # The distribution's checks. Run in a coding session, against the test backend; never on
-# GitHub Actions.
+# GitHub Actions. checks/README.md says what each one holds.
 #
-#   ./check guard   the guard of this public repository (checks/guard.mjs). Needs `node`.
-#   ./check quick   not built yet: the guard, then the type check, the rules, the unit tests,
-#                   the site built and a smoke test in a browser
-#   ./check         not built yet: quick, then the browser scenarios
+#   ./check guard          the guard of this public repository (checks/guard.mjs). Needs `node`.
+#   ./check quick          the guard, then what needs no browser and no test backend (a minute)
+#   ./check                the guard, quick, then the thirteen scenarios in a browser, on the site
+#                          that ./start brought up. It begins with ./start-over: WHAT YOU ENTERED
+#                          ON THIS COMPUTER'S TEST BACKEND IS THROWN AWAY.
+#   ./check only 6 8       the guard, then the scenarios of those numbers (13 is ./start-over)
+#   ./check clean-start    the guard, then ./start in a fresh clone in an empty folder
 #
-# Exit code 0: everything it ran passed. 1: something failed. 3: the part asked for is not
-# built yet, and nothing was run for it.
+# Exit code 0: everything it ran passed. 1: something was red, or could not be run.
 set -u
 case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
 case "${1:-}" in
   guard) exec node checks/guard.mjs ;;
-  quick | "")
+  quick | only | clean-start | "")
     node checks/guard.mjs || exit 1
-    echo "check: only the guard is built so far. The rest of \`./check ${1:-}\` was NOT run."
-    exit 3
+    if [ ! -d checks/node_modules ] || [ checks/package-lock.json -nt checks/node_modules ]; then
+      echo "Installing the checks' own packages (checks/package-lock.json)..."
+      (cd checks && npm ci --ignore-scripts --no-audit --no-fund && touch node_modules) ||
+        { echo "check: the checks' packages could not be installed. Nothing but the guard was run."; exit 1; }
+    fi
+    exec node checks/run.ts "${@:-all}"
     ;;
-  *) echo "Usage: ./check guard | ./check quick | ./check"; exit 64 ;;
+  *) echo "Usage: ./check guard | ./check quick | ./check | ./check only <scenario numbers> | ./check clean-start"; exit 64 ;;
 esac
