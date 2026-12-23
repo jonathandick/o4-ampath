@@ -16,3 +16,6 @@ One line for each place where the backend made a screen or a script harder than 
   filled again, not made again.
 - The test server refuses an arm circumference under 60 (its limits, 60 to 450, fit millimetres), and the
   triage form v1.2 asks for it in centimetres.
+- Asked for the reference ranges of several concepts at once, the server refuses the whole request
+  if it lacks one of them. So a form that names a number the server does not know says that the
+  ranges could not be read, and not that it cannot be opened.

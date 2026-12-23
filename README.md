@@ -56,9 +56,10 @@ checked the answers. `test-backend/patients.json` holds every one of them.
   page does not exist yet. AMPATH's logo is kept in `site/assets/` and is not shown until
   they do.
 - The chart's forms list offers 27 of AMPATH's HIV forms. Two of them open and can be saved here:
-  the adult return form v2.1 and the lab order form v1.3. The others say why they cannot be opened
-  yet: 13 because the forms engine does not open them yet, 12 because the test server lacks
-  concepts they need. `site/forms-here.json` lists all 125 forms.
+  the adult return form v2.1 and the lab order form v1.3. The others do not open: 13 because the
+  forms engine does not open them yet, 12 because the test server lacks concepts they need.
+  `site/forms-here.json` lists all 125 forms. Of these 25, 18 give the wrong reason on the screen
+  ("Could not be read: Reference ranges for this patient"); that is a fault to be mended.
 - Seven of the nineteen kinds of visit that the adult return form names have made-up names, marked
   so; no public name was found for them.
 - The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
