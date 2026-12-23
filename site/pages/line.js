@@ -38,7 +38,8 @@
         {},
         'On your own computer: open Terminal in the distribution’s folder and type ',
         el('code', {}, './start'),
-        '. It says when the server is ready, or what is wrong.',
+        '. It says when the server is ready, or what is wrong. If you have just started it, ' +
+          'give it a few minutes: this page goes away by itself once the server answers.',
       ),
       again,
       el('p', {}, `${LINE} `, el('a', { href: `${spa}what-this-is.html` }, 'What this is')),
@@ -51,9 +52,11 @@
     const onLogin = path === 'login' || path === 'login/location';
     const where = onLogin ? 'login' : path === 'home' || path === 'home/service-queues' ? 'home' : '';
 
-    // No server: the app shows its own error page, or nothing at all for a long while.
+    // No server: the app shows its own error page, or its "server is starting" page (it says that
+    // of a stopped server too, so we say only what is known: it does not answer), or nothing at all
+    // for a long while.
     const fields = document.querySelector('input[name="username"], input[type="radio"]');
-    const failed = document.querySelector('.omrs-app-error');
+    const failed = document.querySelector('.omrs-app-error, .omrs-server-starting');
     if (path === 'login' && !fields) waitingSince ??= Date.now();
     else waitingSince = undefined;
     const late = waitingSince !== undefined && Date.now() - waitingSince > PATIENCE;
