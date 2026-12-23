@@ -15,7 +15,7 @@
 // OPENMRS_URL: where the backend answers (default http://localhost:8080/openmrs).
 import console from 'node:console';
 import process from 'node:process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { call, every, find, named } from './lib/backend.mjs';
@@ -38,6 +38,38 @@ if (concepts.status !== 0) {
   process.exit(1);
 }
 say(concepts.stdout.trim().split('\n').pop());
+await plainNames();
+
+/** The test dictionary marks many names "(AMPATH test data)" or "(stand-in, test data)", and an
+ * earlier form, opened, shows them on line after line, as if the data were AMPATH's. Here the mark
+ * is taken off. The backend allows a name to one concept only, and often holds the plain one
+ * already: the made-up concept then keeps it with a small "·" after. */
+async function plainNames() {
+  const MARK = / \((AMPATH test data|stand-in, test data)\)$/;
+  const folder = new URL('harness/data/concepts/', foundation);
+  const uuids = new Set();
+  for (const file of readdirSync(folder).filter((f) => f.endsWith('.json')))
+    for (const { uuid } of JSON.parse(readFileSync(new URL(file, folder), 'utf8')).concepts)
+      uuids.add(uuid);
+  let renamed = 0;
+  for (const uuid of uuids) {
+    const { names } = await call('GET', `/concept/${encodeURIComponent(uuid)}?v=full`);
+    for (const held of names.filter((n) => MARK.test(n.display))) {
+      const plain = held.display.replace(MARK, '');
+      const tries = [plain, `${plain} ·`, `${plain} ··`];
+      for (const name of tries) {
+        try {
+          await call('POST', `/concept/${encodeURIComponent(uuid)}/name/${held.uuid}`, { name });
+          renamed += 1;
+          break;
+        } catch (error) {
+          if (!/duplicate/i.test(error.message) || name === tries.at(-1)) throw error;
+        }
+      }
+    }
+  }
+  say(`${renamed} concept names have their test-data mark taken off`);
+}
 
 // 2. The kinds of visit and the encounter types, under this distribution's names; then what else
 //    the forms need, from the foundation's own fixtures, which leave alone what is already there.
