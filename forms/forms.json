@@ -1,21 +1,113 @@
 {
   "providerRole": "240b26f9-dd88-4172-823d-4a8bfeb7841f",
   "forms": {
+    "5a3b1e00-0000-4000-8000-000000000201": {
+      "file": "poc medication refill encounter form v1.6.json",
+      "name": "AMPATH POC Medication Refill Encounter Form v1.6"
+    },
+    "5a3b1e00-0000-4000-8000-000000000202": {
+      "file": "poc adult initial encounter form v1.8.json",
+      "name": "POC Adult Initial Encounter Form v1.8"
+    },
     "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07": {
       "file": "poc adult return encounter form v2.1.json",
       "name": "POC Adult Return Visit Form v2.1"
     },
-    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a01": {
-      "file": "poc triage encounter form v1.2.json",
-      "name": "POC Triage Encounter Form v1.2"
+    "5a3b1e00-0000-4000-8000-000000000204": {
+      "file": "poc age friendly encounter form v1.1.json",
+      "name": "POC Age Friendly Prioritization Tool v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000205": {
+      "file": "poc cancer screening form v1.1.json",
+      "name": "POC Cancer Screening Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000206": {
+      "file": "poc interfacility referral form v1.1.json",
+      "name": "POC Clinical Interfacility Referral Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000207": {
+      "file": "poc psychosocial counselling form v1.1.json",
+      "name": "POC Counseling Visit Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000208": {
+      "file": "poc defaulter tracing form v1.2.json",
+      "name": "POC Defaulter Tracing Form v1.2"
+    },
+    "5a3b1e00-0000-4000-8000-000000000209": {
+      "file": "poc enhanced adherence encounter form v1.1.json",
+      "name": "POC Enhanced Adherence Encounter Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000210": {
+      "file": "poc hiv exposed infant follow up card v1.4.json",
+      "name": "POC HIV Exposed Infant Follow-up Card v1.4"
+    },
+    "5a3b1e00-0000-4000-8000-000000000211": {
+      "file": "poc home visit form v1.2.json",
+      "name": "POC Home Visit Form v1.2"
     },
     "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a06": {
       "file": "poc lab order encounter form v1.3.json",
-      "name": "POC Lab Order Form v1.3"
+      "name": "POC Lab Order Encounter Form v1.3"
     },
-    "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a16": {
-      "file": "poc newborn and infant review form v1.0.json",
-      "name": "POC Newborn and Infant Review Form v1.0"
+    "5a3b1e00-0000-4000-8000-000000000213": {
+      "file": "poc mdt form v1.3.json",
+      "name": "POC MDT Form v1.3"
+    },
+    "5a3b1e00-0000-4000-8000-000000000214": {
+      "file": "poc mental health review form v1.1.json",
+      "name": "POC Mental Health Review Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000215": {
+      "file": "poc mental health screening form v1.5.json",
+      "name": "POC Mental Health Screening Form v1.4"
+    },
+    "5a3b1e00-0000-4000-8000-000000000216": {
+      "file": "poc otz activity form v1.1.json",
+      "name": "POC OTZ Activity Form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000217": {
+      "file": "poc outreach pre follow up form v1.1.json",
+      "name": "POC outreach pre follow up form v1.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000218": {
+      "file": "poc pediatric ahd visit form v1.3.json",
+      "name": "POC Pediatric AHD Visit Form v1.3"
+    },
+    "5a3b1e00-0000-4000-8000-000000000219": {
+      "file": "poc pediatric initial encounter form v2.0.json",
+      "name": "POC Pediatric Initial Encounter Form v2.0"
+    },
+    "5a3b1e00-0000-4000-8000-000000000220": {
+      "file": "poc pediatric return encounter form v2.1.json",
+      "name": "POC Pediatric Return Encounter Form v2.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000221": {
+      "file": "poc post exposure prophylaxis encounter form v1.0.json",
+      "name": "POC Post Exposure Prophylaxis Encounter Form v1.0"
+    },
+    "5a3b1e00-0000-4000-8000-000000000222": {
+      "file": "POC pre exposure prophylaxis follow up form v1.4.json",
+      "name": "POC Pre Exposure Prophylaxis Follow Up Form v1.4"
+    },
+    "5a3b1e00-0000-4000-8000-000000000223": {
+      "file": "poc pre exposure prophylaxis initial encounter form v1.4.json",
+      "name": "POC Pre Exposure Prophylaxis Initial Form v1.4"
+    },
+    "5a3b1e00-0000-4000-8000-000000000224": {
+      "file": "poc telecare form v1.4.json",
+      "name": "POC Telecare Form v1.4"
+    },
+    "5a3b1e00-0000-4000-8000-000000000225": {
+      "file": "poc youth ahd visit form v1.3.json",
+      "name": "POC Youth AHD Visit Form v1.3"
+    },
+    "5a3b1e00-0000-4000-8000-000000000226": {
+      "file": "poc youth initial encounter form v2.1.json",
+      "name": "POC Youth Initial Encounter Form v2.1"
+    },
+    "5a3b1e00-0000-4000-8000-000000000227": {
+      "file": "poc youth return encounter form v2.2.json",
+      "name": "POC Youth Return Encounter Form v2.2"
     }
   }
 }

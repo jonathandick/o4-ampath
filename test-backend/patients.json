@@ -1,0 +1,434 @@
+{
+  "about": "Every clinic, clinician and patient here is made up, and so is every answer. Nothing is copied from any record. No clinician has checked the answers. Days are counted back from the day the data is loaded.",
+  "clinics": {
+    "mto": "Mto Clinic (made up)",
+    "kilima": "Kilima Health Centre (made up)"
+  },
+  "clinicians": {
+    "baraka": {
+      "uuid": "5a3b1e00-0000-4000-8000-0000000000b1",
+      "givenName": "Baraka",
+      "familyName": "Sample (made up)",
+      "gender": "M",
+      "identifier": "SAMPLE-1"
+    },
+    "zawadi": {
+      "uuid": "5a3b1e00-0000-4000-8000-0000000000b2",
+      "givenName": "Zawadi",
+      "familyName": "Sample (made up)",
+      "gender": "F",
+      "identifier": "SAMPLE-2"
+    }
+  },
+  "results": {
+    "encounterType": "3596fafb-6f6f-4396-8c87-6e63a0f1bd71",
+    "concepts": {
+      "viralLoad": "856AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "cd4": "5497AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  },
+  "everyVisit": {
+    "scheduledVisit": "Scheduled visit",
+    "nhif": "Yes",
+    "nhifStatus": "Active",
+    "__oLrvrLMn8": "No",
+    "__twDvp9zpt": "N/A",
+    "pwpServices": "Condom promotion/provision",
+    "wasHospitalized": "No",
+    "physical": "No",
+    "emmotional": "No",
+    "sexual": "No",
+    "financial": "No",
+    "onArt": "Yes",
+    "reasonUse": "Treatment",
+    "current_arv_line": "Initial regimen",
+    "current_art_regimen_adult": [
+      "DTG50mg/3TC300mg/TDF300mg"
+    ],
+    "forget": 0,
+    "notKeen": 0,
+    "feelWorse": 0,
+    "feelBetter": 0,
+    "pcpProphylaxisCurrent": "None",
+    "onTbProphylaxis": "No",
+    "onTbTreatment": "No",
+    "flucoProphy": "None",
+    "cryptCurrent": [
+      "None"
+    ],
+    "pcpCurrent": "None",
+    "toxoCurrent": [
+      "None"
+    ],
+    "kaposiCurrent": [
+      "None"
+    ],
+    "currSideEffect": "No",
+    "tbSymptoms": [
+      "None"
+    ],
+    "tbstatus": "Not TB presumptive",
+    "stiScreening": [
+      "None"
+    ],
+    "depression": "No",
+    "drugAbuse": "No",
+    "finalDiagnosisId": {
+      "concepts": [
+        "138405AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "arvPlan": "Continue regimen",
+    "pcpProphylaxisPlan": "Not on PCP prophylaxis",
+    "tbpropplan": "Not on TB prophylaxis",
+    "tbTreatmentPlan": "Not on TB treatment",
+    "flucoProphyPlan": "None",
+    "cryptoPlan": "None",
+    "pcpPlan": "None",
+    "toxoPlan": "None",
+    "kaposiPlan": "None",
+    "comorbidIllness": [
+      "None"
+    ],
+    "establishCategory": "Established",
+    "rtc": {
+      "days": 90
+    }
+  },
+  "patients": [
+    {
+      "uuid": "5a3b1e00-0000-4000-8000-000000000001",
+      "givenName": "Wanjiru",
+      "familyName": "Sample",
+      "gender": "F",
+      "age": 34,
+      "birthdayDaysAgo": 60,
+      "visits": [
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000011",
+          "daysAgo": 270,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "mto",
+          "clinician": "baraka",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 118,
+            "dias": 74,
+            "pulse": 76,
+            "temp": 36.6,
+            "weight": 61.5,
+            "height": 162,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "menStatus": "Menstruating",
+            "lmpDate1": {
+              "days": -14
+            },
+            "cervCanScreen": "Yes",
+            "caTestResult": "Negative",
+            "cercanDate": {
+              "days": -5
+            },
+            "hgbgdl_test": 12.4,
+            "date_hgbgdl_test": {
+              "days": 0
+            },
+            "assNote": "Made-up note. Well, no complaints. Taking her medicines every day. Viral load and CD4 taken today."
+          },
+          "results": {
+            "viralLoad": 120,
+            "cd4": 488
+          }
+        },
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000012",
+          "daysAgo": 180,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "mto",
+          "clinician": "zawadi",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 116,
+            "dias": 72,
+            "pulse": 74,
+            "temp": 36.5,
+            "weight": 62,
+            "height": 162,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "menStatus": "Menstruating",
+            "lmpDate1": {
+              "days": -10
+            },
+            "cervCanScreen": "Not done",
+            "cervCanNotdone": "Declined",
+            "assNote": "Made-up note. Well. Viral load under 200 at the last visit. Continue the same medicines."
+          }
+        },
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000013",
+          "daysAgo": 90,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "mto",
+          "clinician": "baraka",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 120,
+            "dias": 76,
+            "pulse": 78,
+            "temp": 36.7,
+            "weight": 62.8,
+            "height": 162,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "menStatus": "Menstruating",
+            "lmpDate1": {
+              "days": -20
+            },
+            "cervCanScreen": "Not done",
+            "cervCanNotdone": "Declined",
+            "hgbgdl_test": 12.8,
+            "date_hgbgdl_test": {
+              "days": 0
+            },
+            "assNote": "Made-up note. Well. Suppressed. Return in three months."
+          },
+          "results": {
+            "viralLoad": 40,
+            "cd4": 612
+          }
+        }
+      ]
+    },
+    {
+      "uuid": "5a3b1e00-0000-4000-8000-000000000002",
+      "givenName": "Otieno",
+      "familyName": "Sample",
+      "gender": "M",
+      "age": 41,
+      "birthdayDaysAgo": 200,
+      "visits": [
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000021",
+          "daysAgo": 150,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "mto",
+          "clinician": "zawadi",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 124,
+            "dias": 80,
+            "pulse": 82,
+            "temp": 36.8,
+            "weight": 70.2,
+            "height": 174,
+            "satuation": 98,
+            "__typtqLHrK": "Single",
+            "forget": 1,
+            "assNote": "Made-up note. Misses some doses when he travels. Viral load taken today."
+          },
+          "results": {
+            "viralLoad": 760,
+            "cd4": 352
+          }
+        },
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000022",
+          "daysAgo": 60,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "mto",
+          "clinician": "zawadi",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 126,
+            "dias": 82,
+            "pulse": 84,
+            "temp": 36.9,
+            "weight": 68.4,
+            "height": 174,
+            "satuation": 98,
+            "__typtqLHrK": "Single",
+            "forget": 1,
+            "notKeen": 1,
+            "feelWorse": 0,
+            "feelBetter": 1,
+            "medicineYesterday": 1,
+            "symptomControl": 0,
+            "underPressure": 1,
+            "difficultyRemembering": 0.5,
+            "referrals": [
+              "Adherence counselling"
+            ],
+            "rtc": {
+              "days": 30
+            },
+            "assNote": "Made-up note. Adherence poor. Viral load taken today. Adherence counselling, return in a month."
+          },
+          "results": {
+            "viralLoad": 18400,
+            "cd4": 271
+          }
+        }
+      ]
+    },
+    {
+      "uuid": "5a3b1e00-0000-4000-8000-000000000003",
+      "givenName": "Achieng",
+      "familyName": "Sample",
+      "gender": "F",
+      "age": 27,
+      "birthdayDaysAgo": 120,
+      "visits": [
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000031",
+          "daysAgo": 28,
+          "kind": "02e3ce61-fa24-445e-a1f0-6e3299142966",
+          "clinic": "kilima",
+          "clinician": "baraka",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 110,
+            "dias": 68,
+            "pulse": 84,
+            "temp": 36.6,
+            "weight": 58.4,
+            "height": 158,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "noPregnancy": 2,
+            "noDelivery": 1,
+            "menStatus": "Amenorrhea",
+            "pregnant": "Pregnant",
+            "delDate": {
+              "days": 182
+            },
+            "gestationWeeks": 14,
+            "cervCanScreen": "Not done",
+            "cervCanNotdone": "Declined",
+            "rtc": {
+              "days": 28
+            },
+            "assNote": "Made-up note. Fourteen weeks pregnant by her last period. Taking her medicines every day."
+          }
+        }
+      ]
+    },
+    {
+      "uuid": "5a3b1e00-0000-4000-8000-000000000004",
+      "givenName": "Kiprop",
+      "familyName": "Sample",
+      "gender": "M",
+      "age": 52,
+      "birthdayDaysAgo": 30,
+      "visits": [
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000041",
+          "daysAgo": 120,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "kilima",
+          "clinician": "baraka",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 158,
+            "dias": 98,
+            "pulse": 80,
+            "temp": 36.5,
+            "weight": 84.6,
+            "height": 171,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "comorbidIllness": [
+              "Hypertension"
+            ],
+            "htnType": "New HTN patient",
+            "htnStage": "Stage 2",
+            "cigconsumption": "No",
+            "alcconsuption": "Yes",
+            "physicalAct": "No",
+            "dietCons": "No",
+            "existpecifyComplications": [
+              "None"
+            ],
+            "genExamFindings": [
+              "None"
+            ],
+            "lifeAdvice": [
+              "Physical activities",
+              "Nutrition"
+            ],
+            "antiHypertensive#0": [
+              "Amlodipine"
+            ],
+            "medFreq@hyperdetailed#0": "Once a day",
+            "numberMg@hyperdetailed#0": 5,
+            "finalDiagnosisId": {
+              "concepts": [
+                "138405AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "117399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ]
+            },
+            "assNote": "Made-up note. Blood pressure high on two readings. Amlodipine started."
+          }
+        },
+        {
+          "uuid": "5a3b1e00-0000-4000-8000-000000000042",
+          "daysAgo": 30,
+          "kind": "d4ac2aa5-2899-42fb-b08a-d40161815b48",
+          "clinic": "kilima",
+          "clinician": "zawadi",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "answers": {
+            "syst": 138,
+            "dias": 86,
+            "pulse": 76,
+            "temp": 36.6,
+            "weight": 83.1,
+            "height": 171,
+            "satuation": 98,
+            "__typtqLHrK": "Married monogamous",
+            "comorbidIllness": [
+              "Hypertension"
+            ],
+            "htnType": "Known HTN patient",
+            "htnStage": "Stage 1",
+            "cigconsumption": "No",
+            "alcconsuption": "No",
+            "physicalAct": "Yes",
+            "dietCons": "Yes",
+            "existpecifyComplications": [
+              "None"
+            ],
+            "genExamFindings": [
+              "None"
+            ],
+            "lifeAdvice": [
+              "Physical activities",
+              "Nutrition"
+            ],
+            "antiHypertensive#0": [
+              "Amlodipine"
+            ],
+            "medFreq@hyperdetailed#0": "Once a day",
+            "numberMg@hyperdetailed#0": 5,
+            "finalDiagnosisId": {
+              "concepts": [
+                "138405AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "117399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              ]
+            },
+            "assNote": "Made-up note. Blood pressure better. Continue amlodipine."
+          }
+        }
+      ]
+    },
+    {
+      "uuid": "5a3b1e00-0000-4000-8000-000000000005",
+      "givenName": "Njeri",
+      "familyName": "Sample",
+      "gender": "F",
+      "age": 19,
+      "birthdayDaysAgo": 45,
+      "visits": []
+    }
+  ]
+}
