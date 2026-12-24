@@ -1,0 +1,54 @@
+# Decisions
+
+What the project owner decided, in paraphrase, newest first. No name and no quoted words are
+kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
+to overturn.
+
+## 24 December 2026
+
+- **Where the work lives.** What is general to O4 (the foundation, the module contract and its
+  checks) lives in the public repository `o4-openmrs`. Everything else (this distribution, the
+  forms engine, report definitions, form building, the issues) lives here. Another repository is
+  made only with the owner's word.
+- **Reports.** Report definitions (what a line means, the facts it needs, made-up patients with
+  the right answer) are kept here, beside the forms. A separate repository for an ETL server is
+  made when there is a server to build, and the owner is asked then.
+- **Report definitions read from code.** A page read from AMPATH's public report code by an
+  agent may be used before anyone who knows the report has confirmed it, provided it says so at
+  its head. An unconfirmed page may only warn.
+- **A defective form.** A form with a fault in its own file saves nothing, and the specific
+  error is shown to the user to report. The entry engine offers no way round. The fault is mended
+  in the form's file by its owner, ideally before the form is published.
+- **Two ways round come out** (issues 8 and 9): the advice to clear an answer and save the rest,
+  and saving the rest when one answer cannot be kept. The eleven checks that held them were
+  changed to match, each by name.
+- **The visit date written as a list** (nine forms) is not a failure of the build. It is noted
+  for the form's owner.
+- **The form checker** (`specs/form-checker.md`). A future publishing step may refuse a new
+  version of a form that the tool shows cannot be opened or cannot be saved, those two kinds
+  only. Every shared concept is listed as a warning, the probably-meant ones set apart. A fault
+  that depends on the dictionary says it is against the 2020 export, and is not called certain
+  until the tool is run against the form owner's own dictionary.
+- **Issues.** Faults, open questions and wishes are kept as issues in this repository, few, one
+  for each cause, filed by the coordinating session only (`docs/issues.md`).
+- **The first version** is the commit tagged `v0.1.0`.
+- **The distribution's check 7c** was changed to expect the engine's present wording, the
+  question's name in quote marks, in both halves.
+- **The dictionary.** The copy of AMPATH's 2020 dictionary export may be published here beside
+  the checks.
+- **The guard** lets through an email address inside a lockfile, and the build tool's own header
+  inside that tool's folders. Nothing else new.
+- **Comments and check titles** may be reworded to take names and quoted words out, each changed
+  line listed and the suite's figures shown the same before and after. No assertion changes.
+- **One browser check** (`browser-24b-24c-reference`) compares recorded fingerprints of the files
+  it guards, in place of asking git about a history that did not move here.
+- **Third-party notices** (`engine/THIRD-PARTY-NOTICES.md`) may carry the copyright lines that
+  licences require, including an author's name where the licence gives one.
+- **This record** paraphrases, without the owner's name or words.
+
+### Decided in the owner's place, the same day
+
+- The report definitions follow the "Ver. July 2023" set of AMPATH's definitions and note each
+  difference from the older set (the coordinating session).
+- The readings made in approving the form checker's scenarios are listed in its spec, under
+  "Decided by the architect".
