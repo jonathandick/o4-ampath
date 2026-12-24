@@ -1,0 +1,54 @@
+> Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.
+
+# MOH 731: everything flagged, for the reports team
+
+24 Dec 2026. Every oddity flagged on the pages in this folder, one line each, most consequential first by my judgement. Each is what the code does as I read it, never run; none is a correction. The page named at the end of each line gives the place in the code and a made-up patient. For the project owner to pass on or not.
+
+"Most consequential" means: likely to move a count a clinic would notice, for many patients, every month.
+
+## Likely to move a count
+
+1. The code, as read, takes a family planning method's start date as a TPT start date when "ever on TB prophylaxis" is Yes at the same visit, and never reads the form's own past-TPT start date; please check. ([3.4](starting-tpt.md))
+2. The code, as read, counts a patient as Not Established whenever the month's visit saved no categorization answer, even if an earlier visit said Established; please check. ([3.5](differentiated-service-delivery.md))
+3. The code, as read, counts under Community and Facility every patient who ever had a model saved at the facility, including patients who have died, transferred, been lost or are not on ART, and goes on counting them every month; please check. ([3.5](differentiated-service-delivery.md))
+4. The code, as read, never counts as a new ART start a patient who reports past antiretrovirals and starts treatment the same day: the start date becomes 1 January 1900 before "Start ARVs" is looked at; please check. ([3.1](starting-art.md))
+5. The code, as read, counts in no month an ART start that is recorded at the following visit ("started since last visit"); please check. ([3.1](starting-art.md))
+6. The code, as read, counts as screened for TB only patients who started ART in the same month, not everyone screened; please check. ([3.3](tb-screening.md))
+7. The code, as read, counts as starting TPT only patients who started ART in the same month and were screened in it; a patient who starts TPT a month later is counted in no month; please check. ([3.4](starting-tpt.md))
+8. The code, as read, does not see therapeutic or supplemental food unless it is saved on the same visit record as the nutrition status; food recorded by the clinician after a triage weighing is missed; please check. ([3.6](nutrition-and-hiv.md))
+9. The code, as read, puts a woman in the pregnant & lactating nutrition cell only on the answer "Yes", while the HIV forms' pregnancy question appears to answer "Pregnant"; pregnant women may never reach that cell; please check. ([3.6](nutrition-and-hiv.md))
+10. The code, as read, keeps a patient who dies during the month as active for that month; death counts only from the next month; please check. ([index](index.md))
+11. The code, as read, counts a malnourished patient only in a month when a nutrition status was saved, and only by the latest one in the month; SAM found in February with no status in March is not counted in March; please check. ([3.6](nutrition-and-hiv.md))
+12. The code, as read, treats a report of past treatment as a current regimen, so such a patient is on ART from that visit on; please check. ([3.2](currently-on-art.md))
+13. The code, as read, leaves a patient off ART after "Stop all" when a later visit says "Restart" but saves no regimen answer; please check. ([3.2](currently-on-art.md))
+14. The code, as read, reads the service delivery model only from answers saved at the report's own locations, so a model changed at another facility is not seen and one patient can be counted at two facilities; please check. ([3.5](differentiated-service-delivery.md))
+15. The code, as read, can count one patient as both Established and Not Established, and another as neither, so the two cells need not add up to Currently on ART; please check. ([3.5](differentiated-service-delivery.md))
+16. The code, as read, counts "Continue" on the TB prophylaxis plan as a TPT start on that day when no earlier start is on record; please check. ([3.4](starting-tpt.md))
+17. The code, as read, lets a TPT restart replace the start date, so a patient restarting is counted as starting; please check. ([3.4](starting-tpt.md))
+18. The code, as read, leaves out of the nutrition line any patient whose name contains the letters "test"; please check. ([3.6](nutrition-and-hiv.md))
+19. The code, as read, gives a start date of 1 January 1900 to a patient whose first sign of treatment is a regimen answer with no start; such a patient is never a new start; please check. ([3.1](starting-art.md))
+20. The code, as read, counts a new ART start only if the patient is still active at the month's end; please check. ([3.1](starting-art.md))
+21. The code, as read, measures lateness from the visit's time of day when there is no return date, and from midnight when there is one, so the 30-day edge can fall a day apart for the two; please check. ([index](index.md))
+
+## More than one definition of the same line
+
+22. The server, as read, holds three sets of MOH 731 definitions (the "Ver. July 2023" folder these pages follow, an older folder, and a third set of files named `moh-731-2023-…`); which one a clinic's report comes from, the code read does not say; please check. ([index](index.md))
+23. The older definition of "Screened for TB, under 15", as read, asks for a TPT start this month where the 2023 one asks for an ART start, though the 2023 file calls itself a copy; please check. ([3.3](tb-screening.md))
+24. The older definition of Starting TPT, as read, has no screening condition and no "active" condition of its own; please check. ([3.4](starting-tpt.md))
+25. The older definition of Community and Facility, as read, counts saved answers, voided ones included, not patients, and does not count standard care or fast track as facility; please check. ([3.5](differentiated-service-delivery.md))
+26. The older definition of Nutrition, as read, counts saved answers, not patients; does not ask that the patient be on ART; and takes the age today; please check. ([3.6](nutrition-and-hiv.md))
+
+## Smaller, or unlikely to move a count
+
+27. The code, as read, takes the nutrition status from the report's locations and "active and on ART" from anywhere, so a patient in care elsewhere and weighed here once is counted here; please check. ([3.6](nutrition-and-hiv.md))
+28. The code, as read, tests pregnant & lactating before age, so a breastfeeding girl of 16 is not in the 10–17 nutrition cell; please check. ([3.6](nutrition-and-hiv.md))
+29. The code, as read, takes the higher-numbered answer where one record holds two nutrition statuses, so SAM and MAM together are MAM; please check. ([3.6](nutrition-and-hiv.md))
+30. The code, as read, puts a patient whose sex is recorded as neither M nor F in no cell of lines 3.1 to 3.4; please check. ([3.2](currently-on-art.md))
+31. The code, as read, looks for a sputum or chest X-ray order by matching the digits 12, 307, 8064, 2311 or 2323 anywhere in the orders text, so another number containing them would match; please check. ([3.3](tb-screening.md))
+32. The code, as read, reads six concepts for TB screening that are in none of the 125 forms held here; please check. ([3.3](tb-screening.md))
+33. The code, as read, lists visit kind 34 as clinical but never reads visits of that kind; please check. ([index](index.md))
+34. The code, as read, has a status of "unknown" that no case seems to reach; please check. ([index](index.md))
+35. The procedure, as read, is named v1_4, calls its table version "v1.0" and deletes from a table named v1_2; please check. ([index](index.md))
+36. The code, as read, shows in the Community and Facility list of names the patient's age today, not at the month's end; please check. ([3.5](differentiated-service-delivery.md))
+37. The code, as read, takes the two patient numbers in the list of names from different places in the two files of line 3.5; please check. ([3.5](differentiated-service-delivery.md))
+38. The code, as read, makes Community plus Facility from a different crowd of patients than Established plus Not Established, though they are one line of the form; please check. ([3.5](differentiated-service-delivery.md))

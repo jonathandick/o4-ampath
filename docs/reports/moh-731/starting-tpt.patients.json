@@ -1,0 +1,80 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.4",
+  "name": "Starting TPT",
+  "numbers": [
+    "HV03-031",
+    "HV03-032"
+  ],
+  "page": "starting-tpt.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": "All are aged 30, seen on 3 Mar 2030 with plan \"Start ARVs\", TB symptoms answered, return date 17 Mar 2030, unless said.",
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "TB prophylaxis plan \"Start\" at the visit",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+",
+      "why": "New start, screened, TPT start date 3 Mar",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "TB prophylaxis plan \"Not on\" on 3 Mar; \"Start\" at a visit on 2 Apr 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No, in any month",
+      "why": "March has no TPT start; in April the patient is not a new ART start",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "On ART since 2027. TB prophylaxis plan \"Start\" on 10 Mar 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Not a new ART start",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "TB prophylaxis plan \"Continue\"; no earlier start on record",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+",
+      "why": "\"Continue\" with no start date sets it to the visit's date",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "TB prophylaxis plan \"Start\", but no TB symptoms or other screening answer saved in March",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Not screened this month",
+      "unsure": false
+    },
+    {
+      "patient": "F",
+      "facts": "Plan \"Not on TB prophylaxis\"; \"ever used the drugs in the past\" Yes; a family planning start date of 10 Mar 2030 on the same visit",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+, by my reading",
+      "why": "The family planning date is taken as the TPT start date",
+      "unsure": true
+    },
+    {
+      "patient": "G",
+      "facts": "Aged 14. TB prophylaxis plan \"Start\"",
+      "counted": true,
+      "cells": "under 15",
+      "answer": "Yes, under 15",
+      "why": "",
+      "unsure": false
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.1",
+  "name": "Starting ART",
+  "numbers": [
+    "HV03-01",
+    "HV03-014"
+  ],
+  "page": "starting-art.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": null,
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "First visit 3 Mar 2030; plan \"Start ARVs\"; return date 17 Mar 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "Start date 3 Mar; 31 Mar is 14 days after the return date: active",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "Seen 31 Mar 2030; plan \"Start ARVs\"; return date 14 Apr 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "The last day of the month is inside it",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "Seen 1 Apr 2030; plan \"Start ARVs\"",
+      "counted": false,
+      "cells": null,
+      "answer": "No (April)",
+      "why": "No visit in March has a start",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "Seen 3 Mar 2030; plan \"Start ARVs\"; return date typed as 28 Feb 2030 by mistake",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "31 days after the return date: a defaulter, so not counted",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "First visit 5 Mar 2030; says they took antiretrovirals in the past (2157 answered); plan \"Start ARVs\"; return date 19 Mar 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No, in any month",
+      "why": "Past treatment is tried first: 1 January 1900",
+      "unsure": false
+    },
+    {
+      "patient": "F",
+      "facts": "First visit 12 Mar 2030, arriving on treatment; current regimen answered; no start date; return date 9 Apr 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No, in any month",
+      "why": "1 January 1900. Counted on line 3.2",
+      "unsure": false
+    },
+    {
+      "patient": "G",
+      "facts": "Seen 20 Feb 2030, not on treatment, return date 2 Apr 2030. Seen 2 Apr 2030: \"started ART since last visit\", start date 28 Mar 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No, in any month",
+      "why": "March's row is the February visit, with no start; April's row has a start date in March",
+      "unsure": false
+    },
+    {
+      "patient": "H",
+      "facts": "Seen 3 Mar 2030; plan \"Start ARVs\". Seen 20 Mar 2030: ART start date entered as 1 Feb 2030; return date 17 Apr 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "The date set on 3 Mar is never changed",
+      "unsure": false
+    }
+  ]
+}

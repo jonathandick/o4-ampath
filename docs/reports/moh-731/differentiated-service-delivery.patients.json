@@ -1,0 +1,91 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.5",
+  "name": "Differentiated Service Delivery",
+  "numbers": [
+    "HV03-033",
+    "HV03-034",
+    "HV03-035",
+    "HV03-036"
+  ],
+  "page": "differentiated-service-delivery.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": "All are adults, active and on ART at 31 March 2030, seen at the one facility the report is run for, unless said.",
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "Seen 10 Mar 2030; \"Patient categorization\" answered \"Established\"; \"Service delivery model\" answered \"Facility\", fast track; return date 10 Jun 2030",
+      "counted": true,
+      "cells": "HV03-033 Established and HV03-036 Facility",
+      "answer": "Yes, HV03-033 Established and HV03-036 Facility",
+      "why": "Both answers are at the month's visit",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "Seen 10 Mar 2030; categorization answered \"Not Established\"; no model ever saved; return date 7 Apr 2030",
+      "counted": true,
+      "cells": "HV03-034 Not Established",
+      "answer": "Yes, HV03-034 Not Established",
+      "why": "In neither Community nor Facility: no model on record",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "Seen 10 Feb 2030, \"Established\". Seen again 12 Mar 2030 on a form with no categorization question; return date 12 Apr 2030",
+      "counted": true,
+      "cells": "HV03-034 Not Established",
+      "answer": "Yes, HV03-034 Not Established",
+      "why": "The month's visit is 12 Mar; it saved no answer, and no answer is counted as not established",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "Seen 10 Feb 2030, \"Established\"; return date 10 Mar 2030; no visit in March",
+      "counted": true,
+      "cells": "HV03-033 Established",
+      "answer": "Yes, HV03-033 Established",
+      "why": "The month's visit is the February one; 31 Mar is 21 days after the return date: active",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "Seen 10 Mar 2030; categorization \"Established\", and concept 12127 answered 9070 at the same visit; return date 10 Apr 2030",
+      "counted": true,
+      "cells": "HV03-033 Established and HV03-034 Not Established",
+      "answer": "Yes, HV03-033 Established and HV03-034 Not Established, by my reading",
+      "why": "Each cell has its own test; this visit passes both",
+      "unsure": true
+    },
+    {
+      "patient": "F",
+      "facts": "\"Community model\" saved on 4 May 2028. Died 9 Sep 2029",
+      "counted": true,
+      "cells": "HV03-035 Community",
+      "answer": "Yes, HV03-035 Community",
+      "why": "The community count does not ask whether the patient is alive, active or on ART",
+      "unsure": false
+    },
+    {
+      "patient": "G",
+      "facts": "Seen 10 Mar 2030, \"Established\"; return date 10 Apr 2030. \"Service delivery model\" first answered, \"Community\", on 1 Apr 2030",
+      "counted": true,
+      "cells": "HV03-033 Established",
+      "answer": "Yes, HV03-033 Established",
+      "why": "The model is dated after the month's end, so neither Community nor Facility in March",
+      "unsure": false
+    },
+    {
+      "patient": "H",
+      "facts": "\"Community model\" saved here in 2029. Since January 2030 seen at another facility, where \"Facility ART refill model\" was saved on 3 Mar 2030. Report run for here",
+      "counted": true,
+      "cells": "HV03-035 Community",
+      "answer": "Yes, HV03-035 Community",
+      "why": "Only answers saved at the report's locations are read; here the latest is the community one. Not in HV03-033 or HV03-034 here: the month's visit is at the other facility",
+      "unsure": false
+    }
+  ]
+}

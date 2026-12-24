@@ -1,0 +1,89 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.2",
+  "name": "Currently on ART",
+  "numbers": [
+    "HV03-015",
+    "HV03-028"
+  ],
+  "page": "currently-on-art.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": "All have a clinical visit as their last visit before the month's end, and are adults unless said.",
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "Seen 10 Feb 2030; plan \"Continue\"; current regimen answered; return date 1 Mar 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "31 Mar is 30 days after the return date: active",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "As A, but return date 28 Feb 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "31 days: a defaulter",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "Seen 30 Jan 2030 at 10:00; no return date; regimen answered",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "Visit plus 30 days is 1 Mar; active",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "Seen 28 Jan 2030 at 10:00; no return date; regimen answered",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Visit plus 30 days is 27 Feb at 10:00; 31 whole days: a defaulter",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "Seen 10 Mar 2030; plan \"Stop all\"; the regimen question is also answered; return date 10 Apr 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Active, but \"Stop all\" means no regimen",
+      "unsure": false
+    },
+    {
+      "patient": "F",
+      "facts": "\"Stop all\" in Jan 2030; seen 12 Mar 2030, plan \"Restart\", no regimen answer saved; return date 12 Apr 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Nothing at the visit sets a regimen",
+      "unsure": false
+    },
+    {
+      "patient": "G",
+      "facts": "Seen 1 Mar 2030; plan \"Continue\"; regimen answered; return date 29 Mar 2030; died 15 Mar 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "Death counts only from April",
+      "unsure": false
+    },
+    {
+      "patient": "H",
+      "facts": "First visit 5 Mar 2030 on a form with no ART plan question; \"patient-reported past treatment\" answered with a regimen; return date 2 Apr 2030",
+      "counted": true,
+      "cells": null,
+      "answer": "Yes",
+      "why": "The past-treatment answer is taken as a regimen",
+      "unsure": false
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.3",
+  "name": "TB Screening",
+  "numbers": [
+    "HV03-029",
+    "HV03-030"
+  ],
+  "page": "tb-screening.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": "All are seen on 3 Mar 2030 with plan \"Start ARVs\" and return date 17 Mar 2030, unless said.",
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "Aged 30. TB symptoms answered \"None\" at the visit",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+",
+      "why": "New start, active, screening dated 3 Mar",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "Aged 30. On treatment since 2027. TB symptoms answered on 10 Mar 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Not a new start this month",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "Aged 30. No TB answer on 3 Mar; TB symptoms last answered on 20 Feb 2030, before starting",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "The screening date is 20 Feb, outside March",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "Born 31 Mar 2015. TB symptoms answered",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+",
+      "why": "Aged 15 on the month's last day",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "Born 1 Apr 2015. TB symptoms answered",
+      "counted": true,
+      "cells": "under 15",
+      "answer": "Yes, under 15",
+      "why": "Aged 14 on the month's last day",
+      "unsure": false
+    },
+    {
+      "patient": "F",
+      "facts": "Aged 30. No symptoms question saved; a chest X-ray finding recorded at the visit",
+      "counted": true,
+      "cells": "15+",
+      "answer": "Yes, 15+",
+      "why": "An X-ray finding counts as screening",
+      "unsure": false
+    },
+    {
+      "patient": "G",
+      "facts": "Aged 30. TB symptoms answered. Sex recorded as neither M nor F",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "Only M and F are counted",
+      "unsure": false
+    }
+  ]
+}

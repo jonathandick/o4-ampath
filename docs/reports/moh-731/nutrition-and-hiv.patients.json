@@ -1,0 +1,89 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.6",
+  "name": "Nutrition and HIV",
+  "numbers": [
+    "HV03-037",
+    "HV03-060"
+  ],
+  "page": "nutrition-and-hiv.md",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "facts_common_to_all": "All are active and on ART at 31 March 2030 and seen at the one facility the report is run for, unless said. Cells are given by the code's names.",
+  "patients": [
+    {
+      "patient": "A",
+      "facts": "Man aged 30. Seen 10 Mar 2030: nutrition status \"Severe acute malnutrition\"; nutrition support answered 8301 (therapeutic) on the same record",
+      "counted": true,
+      "cells": "has_sam_18_and_above_years and severe_acute_supp_18_and_above_years",
+      "answer": "Yes, has_sam_18_and_above_years and severe_acute_supp_18_and_above_years",
+      "why": "Latest status in March is SAM; food is on the same record",
+      "unsure": false
+    },
+    {
+      "patient": "B",
+      "facts": "Man aged 30. Status SAM on 3 Mar 2030; status \"Normal\" on 20 Mar 2030",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "The latest status in the month is Normal",
+      "unsure": false
+    },
+    {
+      "patient": "C",
+      "facts": "Man aged 30. Status SAM on 28 Feb 2030; seen 14 Mar 2030 with no nutrition status saved",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "No status dated in March",
+      "unsure": false
+    },
+    {
+      "patient": "D",
+      "facts": "Man aged 30. Triage record 10 Mar 2030 at 09:00: status SAM. Clinician's record 10 Mar 2030 at 10:00: nutrition support 8301, no status",
+      "counted": true,
+      "cells": "has_sam_18_and_above_years only",
+      "answer": "Yes, has_sam_18_and_above_years only",
+      "why": "Food is read only from the record that holds the status",
+      "unsure": false
+    },
+    {
+      "patient": "E",
+      "facts": "Woman aged 25. Seen 10 Mar 2030: status \"Moderate acute malnutrition\"; breastfeeding answered \"Yes\" and nutrition support 2355 (supplemental) on the same record",
+      "counted": true,
+      "cells": "has_smm_preg_lact and severe_moderate_supp_preg_lact",
+      "answer": "Yes, has_smm_preg_lact and severe_moderate_supp_preg_lact",
+      "why": "Pregnant & lactating, so in no age cell",
+      "unsure": false
+    },
+    {
+      "patient": "F",
+      "facts": "Child born 1 Oct 2029. Seen 10 Mar 2030: status SAM",
+      "counted": true,
+      "cells": "has_sam_0_5_months",
+      "answer": "Yes, has_sam_0_5_months",
+      "why": "5 whole months old on 31 Mar 2030",
+      "unsure": false
+    },
+    {
+      "patient": "G",
+      "facts": "Child born 30 Sep 2029. Seen 10 Mar 2030: status SAM",
+      "counted": true,
+      "cells": "has_sam_6_59_months",
+      "answer": "Yes, has_sam_6_59_months",
+      "why": "6 whole months old on 31 Mar 2030",
+      "unsure": false
+    },
+    {
+      "patient": "H",
+      "facts": "Man aged 30. Seen 10 Feb 2030 with return date 28 Feb 2030; came on 10 Mar 2030 to triage only: status SAM",
+      "counted": false,
+      "cells": null,
+      "answer": "No",
+      "why": "The month's clinical visit is the February one; 31 days after the return date: a defaulter. This rests on a triage record not being a clinical kind of visit",
+      "unsure": false
+    }
+  ]
+}
