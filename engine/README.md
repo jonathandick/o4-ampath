@@ -63,6 +63,10 @@ contact no server but that one.
 | Browser | 129 passed                                                         | 2         |
 | Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
 
+**In this home the browser suite prints 128 passed, 1 failed, and exits 1.** The one,
+`browser-24b-24c-reference`, asks git about a commit of the old home's history, which did not
+move (`docs/engine-move.md`). Nothing was changed to hide it.
+
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
