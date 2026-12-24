@@ -1,0 +1,18 @@
+# suites: screen
+# screen-grep: s6-screen-|s5-screen-(most|19)|last
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index c3edc5e..33fefb9 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -547,10 +547,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+   const canTake =
+     lastValue !== undefined &&
+     empty &&
+-    state.enterable &&
+-    (question.settings.mostRecentValue === true ||
+-      question.settings.prefill === true ||
+-      question.rules.some((rule) => rule.where.key?.endsWith('historicalPrepopulateCondition')));
++    state.enterable;
+   const lastValueId = `${inputId(address)}-last`;
+   return h(
+     'div',

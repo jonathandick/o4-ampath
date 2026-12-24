@@ -1,0 +1,13 @@
+diff --git a/packages/clinical/src/growth.ts b/packages/clinical/src/growth.ts
+index 55aa4be..d3cb05f 100644
+--- a/packages/clinical/src/growth.ts
++++ b/packages/clinical/src/growth.ts
+@@ -115,7 +115,7 @@ export function weightForHeightZscore(
+ ): ZscoreResult {
+   const bad = heightAndWeight(heightCm, weightKg);
+   if (bad) return bad;
+-  const lying = child.ageMonths < HEIGHT_TABLE_FROM_MONTHS;
++  const lying = child.ageMonths < 0; // planted fault: the height table under 24 months too
+   const table = lying ? weightForLength : weightForHeight;
+   const range = lying ? WEIGHT_FOR_HEIGHT_RANGES.length : WEIGHT_FOR_HEIGHT_RANGES.height;
+   const found =

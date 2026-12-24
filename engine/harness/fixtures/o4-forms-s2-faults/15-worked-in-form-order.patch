@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..220eb89 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -238,7 +238,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // A question met again while it is being worked out is a loop; the checker holds such a
+     // form at load, so here it is simply empty.
+     if (!entry || underWay.has(address)) return null;
+-    return work(entry).value;
++    // The form is worked down the page; what is above is done.
++    return worked.get(address)?.value ?? null;
+   };
+   const scopeFor = (rule: Rule, entry: Entry, myValue?: Value): Scope => {
+     const values: Record<string, Value | Value[]> = {};

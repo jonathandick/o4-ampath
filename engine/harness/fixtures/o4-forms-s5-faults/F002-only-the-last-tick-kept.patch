@@ -1,0 +1,14 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..7a088f0 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -265,7 +265,7 @@ function TickBoxes(props: KindProps): React.ReactElement {
+         onChange: (_: unknown, change: { checked: boolean }) => {
+           // Kept in the order ticked: that is the order the ticks are saved in.
+           const next = change.checked
+-            ? [...ticked.filter((each) => each !== answer.concept), answer.concept]
++            ? [answer.concept]
+             : ticked.filter((each) => each !== answer.concept);
+           context.store.set(state.address, next.length === 0 ? null : next);
+         },

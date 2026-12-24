@@ -1,0 +1,15 @@
+# S. Sprint 8, 39, another half. The focus is lost on return (S8-Pg).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -617,7 +617,7 @@ function Launcher(props: KindProps): React.ReactElement {
+     if (answer === 'refused') setFailed(true);
+     else
+       setTimeout(() => {
+-        focusOnReturn(button, 20);
++        document.body.focus();
+       }, 0);
+   };
+   return h(

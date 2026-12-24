@@ -1,0 +1,15 @@
+# The kind of visit always empty (S7-Va, Vf), in the engine.
+# suites: forms screen backend
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 6f7a972..fee1c6f 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -436,7 +436,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     age: born ? Math.floor(months / 12) : null,
+     sex: input.patient.sex,
+     birthDate: input.patient.birthDate,
+-    visitTypeUuid: input.visitTypeUuid ?? input.fetched?.visitTypeUuid ?? null,
++    visitTypeUuid: null,
+     ageMonths: born ? months : null,
+     ageDays:
+       born && input.patient.birthDate

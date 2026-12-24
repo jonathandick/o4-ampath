@@ -1,0 +1,23 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 2f22c3a..62a8737 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -482,7 +482,16 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       const inPage = (key: string, other: Map<string, string>): boolean =>
+         key.includes('.') && !other.has(key.split('.')[0] ?? '');
+       for (const [key, name] of partsNow)
+-        if (!parts.has(key) && !inPage(key, parts)) said.push(WORDS.partApplies(name));
++        if (!parts.has(key) && !inPage(key, parts)) {
++          said.push(WORDS.partApplies(name));
++          setTimeout(() => {
++            root.current
++              ?.querySelector<HTMLElement>(
++                `[data-o4-page="${name}"] [data-o4-input], [data-o4-section="${name}"] [data-o4-input]`,
++              )
++              ?.focus();
++          }, 0);
++        }
+       if (!clearedWithPart)
+         for (const [key, name] of parts)
+           if (!partsNow.has(key) && !inPage(key, partsNow)) said.push(WORDS.partGone(name));

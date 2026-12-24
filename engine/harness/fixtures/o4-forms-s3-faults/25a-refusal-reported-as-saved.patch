@@ -1,0 +1,13 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index ea5b2ed..be2edf4 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -192,7 +192,7 @@ export async function createEncounter(
+     },
+     backend,
+   );
+-  if (!answered.ok) return answered;
++  if (!answered.ok) return answered.reached ? { ok: true, uuid: '' } : answered;
+   const uuid = (answered.body as { uuid?: unknown } | undefined)?.uuid;
+   if (typeof uuid !== 'string')
+     return {

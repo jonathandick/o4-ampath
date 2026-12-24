@@ -1,0 +1,19 @@
+# S. A form saved on another day and opened to edit is said to be dated today (S10-Ab).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Aa|Ab)\b
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 89abd08..64e67f6 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -1055,9 +1055,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+             'data-o4-date-line': '',
+             style: { marginBlockStart: '0.25rem', fontWeight: 600 },
+           },
+-          context.savedDay === undefined
+-            ? WORDS.dateToday(dayWords(context.today))
+-            : WORDS.dateSaved(dayWords(context.savedDay)),
++          WORDS.dateToday(dayWords(context.today)),
+         ),
+     question.hasDatePart === true && !empty ? h(AnswerDate, { question, address, context }) : null,
+     question.save === 'personAttribute' && held !== undefined && state.value === held.value

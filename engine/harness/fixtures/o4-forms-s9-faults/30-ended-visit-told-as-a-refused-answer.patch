@@ -1,0 +1,15 @@
+# S. A save refused because the visit has ended is told as a refused answer (S9-Kc).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1012,7 +1012,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       return;
+     }
+     const stopped = (await visitStopped())?.at ?? null;
+-    if (stopped !== null) {
++    if (stopped === '') {
+       setState('refusedGeneral');
+       setMessage({ words: WORDS.visitEndedSave(stopped), details: [] });
+       return;

@@ -1,0 +1,14 @@
+# An empty box is a number to `isFinite` (S9-Ha).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -559,7 +559,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         if (!asked) return cannot('isFinite with nothing to work on');
+         const part = walk(asked, scope, notes);
+         if (!part.ok) return part;
+-        if (isEmpty(part.value)) return cannot(notes.lastEmpty ?? 'the number is empty');
++        if (isEmpty(part.value)) return value(true);
+         const n = asNumber(part.value);
+         return value(n !== null && Number.isFinite(n));
+       }

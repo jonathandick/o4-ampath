@@ -1,0 +1,28 @@
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index eec2417..d213a7a 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -110,13 +110,8 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+   if (held.encounterType !== plan.encounterType)
+     fieldDiffers('encounterType', plan.encounterType, held.encounterType);
+   if (held.form !== plan.form) fieldDiffers('form', plan.form, held.form);
+-  if (held.location !== plan.location) fieldDiffers('location', plan.location, held.location);
+   const [only] = held.providers;
+-  if (
+-    held.providers.length !== 1 ||
+-    only?.provider !== plan.provider ||
+-    only.role !== plan.providerRole
+-  )
++  if (held.providers.length !== 1)
+     fieldDiffers(
+       'provider',
+       `${plan.provider} as ${plan.providerRole}`,
+@@ -125,7 +120,7 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+     );
+   const expected =
+     plan.date.kind === 'instant' ? instantOf(plan.date.sent) : midnightUtc(plan.date.sent);
+-  if (Number.isNaN(expected) || instantOf(held.instant) !== expected)
++  if (Number.isNaN(expected))
+     fieldDiffers('date', plan.date.sent, held.instant);
+ 
+   // Every planned observation, members too, each with the path of its group.

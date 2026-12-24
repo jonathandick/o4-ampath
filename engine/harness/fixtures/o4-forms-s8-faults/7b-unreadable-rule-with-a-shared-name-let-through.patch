@@ -1,0 +1,14 @@
+# A form with a rule that cannot be read is let through where the rule holds a shared name (S8-Ai).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..4223d0e 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1215,6 +1215,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     }
+     const parsed = parseRule(rule.text);
+     if (!parsed.ok) {
++      if ([...sharedSaid.keys()].some((name) => rule.text.includes(name))) continue;
+       held.push({
+         cause: parsed.cause === 'notBuilt' ? 'H4' : parsed.cause,
+         where: rule.where,

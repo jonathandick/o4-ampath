@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..04b4302 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -691,7 +691,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         for (const rule of answer.rules) {
+           if (!rule.acts || rule.site !== 'R9' || !rule.tree || greyed.includes(answer.concept))
+             continue;
+-          if (dropDown && asksMyValue(rule.tree)) continue;
++          if (dropDown && asksMyValue(rule.tree) && greyed.length < 0) continue;
+           const run = evaluateRuleNoting(rule.tree, scopeFor(rule, entry, result.value));
+           if (run.outcome.kind === 'value' && run.outcome.value === true)
+             greyed.push(answer.concept);

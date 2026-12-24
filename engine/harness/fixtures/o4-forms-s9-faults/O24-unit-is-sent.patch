@@ -1,0 +1,18 @@
+# Sprint 8, 24. A number's unit is sent with it (S8-Se).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -318,7 +318,11 @@ function planOne(
+   switch (question.valueType) {
+     case 'number':
+       return typeof value === 'number'
+-        ? [one('number', value)]
++        ? [
++            question.settings.unit === undefined
++              ? one('number', value)
++              : one('text', `${String(value)} ${question.settings.unit}`),
++          ]
+         : stop(`${question.id}: a number was expected`);
+     case 'date':
+       return typeof value === 'string' && DAY.test(value)

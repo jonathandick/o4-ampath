@@ -1,0 +1,14 @@
+# Sprint 8, 27. The length of a number is never known, so six digits are taken (S8-Tc).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -410,7 +410,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       if (node.test === 'length' && isEmpty(of.value) && node.of.types?.includes('number'))
+         return cannot(notes.lastEmpty ?? 'the number is empty');
+       if (node.test === 'length' && typeof of.value === 'number')
+-        return value(charactersOf(of.value));
++        return cannot('a number has no length');
+       const list = Array.isArray(of.value)
+         ? listOf(of.value)
+         : typeof of.value === 'string'

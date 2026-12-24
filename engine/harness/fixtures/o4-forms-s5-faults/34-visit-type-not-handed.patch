@@ -1,0 +1,13 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 5beb607..2f22c3a 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -364,7 +364,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           lastVisit: gotLast.encounter,
+           ...(saved ? { saved } : {}),
+           ...(handed.visitStartDatetime ? { visitStart: handed.visitStartDatetime } : {}),
+-          ...(handed.visitTypeUuid ? { visitTypeUuid: handed.visitTypeUuid } : {}),
+           ...(dateQuestion === undefined ? {} : { dateQuestion }),
+           answers: saved
+             ? {

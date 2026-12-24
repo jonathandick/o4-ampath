@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/clinical/src/form-dates.ts b/packages/clinical/src/form-dates.ts
+index 37437bf..634b4c2 100644
+--- a/packages/clinical/src/form-dates.ts
++++ b/packages/clinical/src/form-dates.ts
+@@ -56,7 +56,7 @@ export function wholeDifference(
+ ): number {
+   const days = daysBetween(earlier, later);
+   if (unit === 'days') return days;
+-  if (unit === 'weeks') return Math.trunc(days / 7) + 0;
++  if (unit === 'weeks') return Math.round(days / 7) + 0;
+   const months = days >= 0 ? completedMonths(earlier, later) : -completedMonths(later, earlier);
+   return (unit === 'months' ? months : Math.trunc(months / 12)) + 0;
+ }

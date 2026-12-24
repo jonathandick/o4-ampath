@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..fadde19 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -261,7 +261,7 @@ function planOne(
+   switch (question.valueType) {
+     case 'number':
+       return typeof value === 'number'
+-        ? [one('number', value)]
++        ? [one('number', question.kind === 'decimal' ? Math.round(value) : value)]
+         : stop(`${question.id}: a number was expected`);
+     case 'date':
+       return typeof value === 'string' && DAY.test(value)

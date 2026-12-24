@@ -1,0 +1,15 @@
+# The count calls an answer sent when anything at all is sent (S10-Qf).
+# suites: count
+diff --git a/e2e/forms-count/support/one-form.ts b/e2e/forms-count/support/one-form.ts
+index 0630712..13e6f75 100644
+--- a/e2e/forms-count/support/one-form.ts
++++ b/e2e/forms-count/support/one-form.ts
+@@ -590,7 +590,7 @@ export function notSent(model: FormModel, plan: Plan6, filled: Filled): string |
+           o.path === pathAt(address.slice('date_'.length)) &&
+           (o as { date?: string }).date?.startsWith(String(value)),
+       );
+-    return observations.some((o) => o.path === pathAt(address) && o.value !== null);
++    return observations.some((o) => o.value !== null);
+   };
+   const order = filled.state.questions.map((s) => s.address).filter((a) => filled.given.has(a));
+   return order.find((address) => !inPlan(address, filled.given.get(address) ?? null));

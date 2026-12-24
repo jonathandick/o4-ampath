@@ -1,0 +1,14 @@
+# suites: forms screen browser
+diff --git a/packages/forms-ui/src/store.ts b/packages/forms-ui/src/store.ts
+index e7aec2e..5a8b15f 100644
+--- a/packages/forms-ui/src/store.ts
++++ b/packages/forms-ui/src/store.ts
+@@ -180,7 +180,7 @@ export function createFormStore(start: StoreStart): FormStore {
+     const nextTexts = new Map<string, string>();
+     changed = [];
+     for (const each of state.questions) {
+-      const text = JSON.stringify(each);
++      const text = JSON.stringify({ ...each, refused: [] });
+       nextTexts.set(each.address, text);
+       const before = byAddress.get(each.address);
+       // The same object is kept while the question's state is the same, so nothing redraws it.

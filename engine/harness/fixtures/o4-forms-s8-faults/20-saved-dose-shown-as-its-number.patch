@@ -1,0 +1,27 @@
+# S. A saved dose is shown as "2", not by its label (S8-Sf, Sg).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 8b437ff..63d4c2a 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -191,7 +191,7 @@ export function numberChoices(
+ function shownValue(question: Question, value: Value, context: QuestionContext): string {
+   if (value === null) return '';
+   const choice = numberChoices(question)?.find((each) => each.value === value);
+-  if (choice) return choice.label;
++  if (choice) return String(choice.value);
+   if (Array.isArray(value))
+     return value.map((each) => shownValue(question, each, context)).join(', ');
+   const answer = answersOf(question, context).find((each) => each.concept === value);
+@@ -294,7 +294,10 @@ function OneChoice(props: KindProps): React.ReactElement {
+   const numbers = numberChoices(question);
+   const options =
+     listed?.map((each) => ({ value: each.uuid, text: each.display })) ??
+-    numbers?.map((each) => ({ value: String(each.value), text: each.label })) ??
++    numbers?.map((each) => ({
++      value: String(each.value),
++      text: each.value === state.value ? String(each.value) : each.label,
++    })) ??
+     answersOf(question, context).map((each) => ({ value: each.concept, text: each.label }));
+   // Carbon's Select writes its own `aria-describedby` over the one handed to it.
+   const described = describing(props)['aria-describedby'];

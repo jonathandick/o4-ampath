@@ -1,0 +1,15 @@
+# The same, by the way a place is read: its record compared whole, not by its id (S7-Ff).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index e598c5b..7ce85a8 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -256,7 +256,7 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
+       // By its day, however it was sent (21a, A4).
+       return typeof held === 'string' && held.slice(0, 10) === String(planned.value).slice(0, 10);
+     default:
+-      return planned.kind === 'text' ? placeId(held) === planned.value : held === planned.value;
++      return held === planned.value;
+   }
+ }
+ 

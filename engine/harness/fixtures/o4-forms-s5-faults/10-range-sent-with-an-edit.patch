@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 6dc81cf..01bc816 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -442,7 +442,7 @@ export async function editEncounter(
+     nested.set(group, [...(nested.get(group) ?? []), entry]);
+   };
+   for (const each of edit.replace) {
+-    const entry = { uuid: each.uuid, value: each.value };
++    const entry = { uuid: each.uuid, value: each.value, interpretation: 'NORMAL' };
+     if (each.group === null) obs.push(entry);
+     else inside(each.group, entry);
+   }

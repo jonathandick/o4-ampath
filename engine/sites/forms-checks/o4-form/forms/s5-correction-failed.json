@@ -1,0 +1,41 @@
+{
+  "name": "Synthetic form, changed since its correction (5E)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Made-up outcomes",
+          "isExpanded": "true",
+          "required": "true",
+          "questions": [
+            {
+              "label": "Onset (made up)",
+              "type": "obs",
+              "id": "onset",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                "answers": [
+                  {
+                    "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                    "label": "Gradual"
+                  },
+                  {
+                    "concept": "a8a4751c-1350-11df-a1f1-0026b9348838",
+                    "label": "Sudden"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

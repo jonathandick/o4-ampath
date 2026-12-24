@@ -1,0 +1,16 @@
+# S. When the reading back fails, the server's own words are nowhere (S10-Jb).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Ja|Jb)\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..c541e67 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1108,7 +1108,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       setMessage({
+         words: `${WORDS.readBackFailed} ${WORDS.tellAdministrator}`,
+         details: [],
+-        author: answer.message ?? '',
+       });
+     }
+   };

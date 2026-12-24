@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index d2a59d9..5b0edfa 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -315,7 +315,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+           });
+           return { ...node, types: ['empty'] };
+         }
+-        const type = concept.datatype === undefined ? undefined : DATATYPES[concept.datatype];
++        const type = concept.datatype === undefined ? undefined : ('text' as ValueType);
+         if (type === undefined) {
+           held(
+             `asks for the last visit's value of concept ${node.concept}, whose datatype "${concept.datatype ?? 'none'}" has no row in the meaning tables`,

@@ -1,0 +1,16 @@
+# A form that asks no date is held for it again (S10-Fb).
+# suites: forms screen backend count
+# screen-grep: s10-screen
+# count-only: poc pre authorization form v1.0
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..72d9aa2 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1410,7 +1410,6 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+ 
+   const unasked = saved ? new Set<string>() : unaskedFields(model, questions);
+   const filled: Filled[] = [];
+-  if (unasked.has('date')) filled.push({ what: 'date', from: 'today' });
+   for (const what of ['place', 'provider'] as const) {
+     const known = input.login?.[what];
+     if (unasked.has(what) && known) filled.push({ what, from: 'login', name: known.name });

@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..837d182 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -253,7 +253,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+       refuse(where, Q, raw);
+       return null;
+     }
+-    const id = typeof raw['id'] === 'string' ? raw['id'] : '';
++    const id = typeof raw['id'] === 'string' ? raw['id'].trim() : '';
+     const at: Place = { ...where, question: id };
+     const question: Question = {
+       id,

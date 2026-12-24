@@ -1,0 +1,24 @@
+# The rating that is shown and not saved sent in the request (S7-Kh).
+# suites: forms screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index c5bf0ed..ed78731 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -236,7 +236,7 @@ function planOne(
+     });
+     return [];
+   };
+-  if (question.save === 'notSaved') return [];
++  if (question.save === 'notSaved' && question.concept === undefined) return [];
+   if (question.save === 'diagnosis') {
+     const list = question.valueType === 'codedList';
+     if (list ? !Array.isArray(value) : typeof value !== 'string')
+@@ -282,7 +282,7 @@ function planOne(
+         walked.details.push({ question: question.id, attributeType, value });
+     return [];
+   }
+-  if (question.save !== 'obs')
++  if (question.save !== 'obs' && question.save !== 'notSaved')
+     return stop(`${question.id}: saving as "${question.save}" is not built`);
+   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };

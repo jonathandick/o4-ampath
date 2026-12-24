@@ -1,0 +1,15 @@
+# S. The date of a form opened to edit is cut from the server's text by the screen (S9-Za, Zb).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -671,7 +671,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                 // An edit keeps the saved encounter's own date, provider and location.
+                 ...(dateQuestion === undefined
+                   ? {}
+-                  : { [dateQuestion]: encounterDay(saved.instant) }),
++                  : { [dateQuestion]: saved.instant.slice(0, 10) }),
+                 ...(providerQuestion === undefined || saved.providers[0] === undefined
+                   ? {}
+                   : { [providerQuestion]: saved.providers[0].provider }),

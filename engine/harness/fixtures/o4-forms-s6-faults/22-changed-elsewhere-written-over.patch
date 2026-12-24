@@ -1,0 +1,15 @@
+# suites: screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..0c9640c 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -881,7 +881,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     for (const detail of planned) {
+       const held = look.details.find((each) => each.attributeType === detail.attributeType);
+       if (held?.value === detail.value) now.updated.add(detail.attributeType);
+-      else if (held?.value === opened.shownDetails[detail.attributeType]) send.push(detail);
++      else if (held?.value !== detail.value) send.push(detail);
+       else
+         now.conflicts.push({
+           detail,

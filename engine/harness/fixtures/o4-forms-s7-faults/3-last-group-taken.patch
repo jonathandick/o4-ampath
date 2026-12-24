@@ -1,0 +1,15 @@
+# With two groups, the last one taken (S7-Rc).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index a49ec9e..eb65ce6 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -343,7 +343,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       // Over several groups, the first value found (S7-Rc).
+       if (found.length > 1 && wanted === undefined)
+         return value(found.map((each) => String(each.value)));
+-      return value(found[0]?.value ?? null);
++      return value(found[found.length - 1]?.value ?? null);
+     }
+ 
+     case 'lastVisitPart': {

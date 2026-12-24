@@ -1,0 +1,15 @@
+# The report says a rule was read one way when it was read both (S8-Da, Dc).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..59dc540 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1145,7 +1145,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+         ? `taken to mean ${which(one.keys[0] ?? '')}, the only one in its own group`
+         : one.by === 'section'
+           ? `taken to mean ${which(one.keys[0] ?? '')}, the only one in its own section`
+-          : `cannot be told by place: worked out once for each of ${one.keys.map(which).join(', ')}`;
++          : `taken to mean ${which(one.keys[0] ?? '')}, the only one in its own section`;
+   };
+   // A question that takes an answer and has no id is one no rule can name and no report can point
+   // to by id: the form is held even when it is the only one (the owner, 22 Dec 2026; section 20a,

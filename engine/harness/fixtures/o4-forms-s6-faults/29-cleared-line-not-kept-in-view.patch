@@ -1,0 +1,16 @@
+# suites: screen browser
+# browser-grep: browser-Sa
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..2a16a68 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1813,8 +1813,6 @@ function ClearedLine(props: { model: FormModel; context: QuestionContext }): Rea
+         words === ''
+           ? { marginBlockEnd: '0.75rem' }
+           : {
+-              position: 'sticky',
+-              insetBlockStart: 0,
+               zIndex: 2,
+               background: '#ffffff',
+               borderBlockEnd: '1px solid #8d8d8d',

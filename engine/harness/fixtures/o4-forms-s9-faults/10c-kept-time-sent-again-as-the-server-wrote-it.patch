@@ -1,0 +1,14 @@
+# With the date changed, a kept time is sent again as the server wrote it, not as HH:MM (S9-Fb).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -547,7 +547,7 @@ export function planEdit(
+         kept.planned.kind === 'text'
+           ? placeId(held)
+           : kept.planned.kind === 'time'
+-            ? clockOf(String(held))
++            ? String(held)
+             : held;
+       again.push({
+         uuid,

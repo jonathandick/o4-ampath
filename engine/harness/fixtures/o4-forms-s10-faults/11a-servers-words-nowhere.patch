@@ -1,0 +1,16 @@
+# S. The server's own words are nowhere (S10-Ja).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Ja|Jb)\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..c6071e8 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1095,7 +1095,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     setMessage({
+       words: `${WORDS.refusedGeneral} ${WORDS.tellAdministrator}`,
+       details: [],
+-      author: answer.message ?? '',
+     });
+   };
+ 

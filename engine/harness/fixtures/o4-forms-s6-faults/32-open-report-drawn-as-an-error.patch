@@ -1,0 +1,27 @@
+# suites: screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..5aaff80 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1561,14 +1561,12 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         'section',
+         { 'data-o4-report': opened ? 'open' : 'held', 'aria-label': WORDS.reportHeading },
+         h('h4', null, opened ? WORDS.reportOpen : WORDS.reportHeading),
+-        opened
+-          ? null
+-          : h(InlineNotification, {
+-              kind: 'error',
+-              lowContrast: true,
+-              hideCloseButton: true,
+-              title: WORDS.cannotBeOpened,
+-            }),
++        h(InlineNotification, {
++          kind: 'error',
++          lowContrast: true,
++          hideCloseButton: true,
++          title: opened ? WORDS.reportOpen : WORDS.cannotBeOpened,
++        }),
+         h(
+           'pre',
+           { style: { whiteSpace: 'pre-wrap', fontSize: '0.8125rem', overflowX: 'auto' } },

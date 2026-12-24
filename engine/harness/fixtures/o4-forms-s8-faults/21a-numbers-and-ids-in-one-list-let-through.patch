@@ -1,0 +1,15 @@
+# A list that mixes numbers and ids is let through (S8-Sh).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..a45f082 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -906,7 +906,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+       const holdsNumber =
+         findConcept(dictionary, question.concept ?? '')?.datatype === 'Numeric' &&
+         question.kind === 'select' &&
+-        numbered.length === question.answers.length;
++        numbered.length <= question.answers.length;
+       if (holdsNumber) {
+         question.settings.numberChoices = numbered.map(({ answer, value }) => ({
+           value,

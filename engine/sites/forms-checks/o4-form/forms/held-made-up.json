@@ -1,0 +1,30 @@
+{
+  "name": "Synthetic held form (4E)",
+  "uuid": "",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Page",
+      "sections": [
+        {
+          "label": "Section",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Temperature",
+              "type": "obs",
+              "id": "temperature",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65fee-1350-11df-a1f1-0026b9348838"
+              },
+              "notAKeyTheEngineLists": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

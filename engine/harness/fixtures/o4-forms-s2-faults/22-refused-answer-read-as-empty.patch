@@ -1,0 +1,21 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..62d955b 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -238,7 +238,15 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // A question met again while it is being worked out is a loop; the checker holds such a
+     // form at load, so here it is simply empty.
+     if (!entry || underWay.has(address)) return null;
+-    return work(entry).value;
++    const done = work(entry);
++    // An answer outside the form's limits is refused, so no rule may read it.
++    const { min, max } = entry.question.settings;
++    if (
++      typeof done.value === 'number' &&
++      ((min !== undefined && done.value < min) || (max !== undefined && done.value > max))
++    )
++      return null;
++    return done.value;
+   };
+   const scopeFor = (rule: Rule, entry: Entry, myValue?: Value): Scope => {
+     const values: Record<string, Value | Value[]> = {};

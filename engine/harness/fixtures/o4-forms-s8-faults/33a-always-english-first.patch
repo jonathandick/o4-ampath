@@ -1,0 +1,14 @@
+# The first part always in English, whatever the language of the session (S8-Ld).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..6f00a12 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -341,6 +341,7 @@ async function ownLanguage(
+     q: words,
+     v: 'custom:(concept:(uuid,display,retired,conceptClass:(uuid,display)))',
+     limit: String(SEARCH_PAGE),
++    lang: 'en',
+   });
+   for (const each of classes) query.append('conceptClasses', CLASS_IDS[each] ?? each);
+   const got = (await get(`/conceptsearch?${query.toString()}`, backend)) as Got;

@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-14c
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..073bb09 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -428,7 +428,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       lastPlan.current = plan;
+       setState('noAnswer');
+       setMessage({
+-        words: WORDS.noAnswer,
++        words: WORDS.refusedGeneral,
+         details: plan === null ? [] : [WORDS.noAnswerLook],
+       });
+       return;

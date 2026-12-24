@@ -1,0 +1,14 @@
+# S. The notice is shown after a save that was refused (S9-Ae).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1061,6 +1061,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     }
+     setState('refusedGeneral');
+     setMessage({ words: WORDS.refusedGeneral, details: [answer.message ?? ''] });
++    calls.notify?.({ title: WORDS.savedAt(opened.what, ''), words: '' });
+   };
+ 
+   const readBackFailed = (answer: CallRefused): void => {

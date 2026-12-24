@@ -1,0 +1,17 @@
+# "30 weeks" is taken because it begins with digits (S10-Gc).
+# suites: forms screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Gc\b
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..cd42b5b 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1080,7 +1080,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         heldAs(question) === 'numeric' &&
+         enterable &&
+         typeof result.value === 'string' &&
+-        !NUMBER_WRITTEN.test(result.value)
++        Number.isNaN(parseFloat(result.value))
+       )
+         refused.push({
+           kind: 'digits',

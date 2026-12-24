@@ -1,0 +1,11 @@
+diff --git a/packages/forms/src/report/print.ts b/packages/forms/src/report/print.ts
+index 4acf64e..16cd52c 100644
+--- a/packages/forms/src/report/print.ts
++++ b/packages/forms/src/report/print.ts
+@@ -42,5 +42,6 @@ export function printReport(report: FormReport): string {
+     `Not built yet (${String(report.notBuilt.length)}):`,
+     ...report.notBuilt.flatMap(line),
+   ];
++  out.push(`Read on ${new Date().toISOString().slice(0, 10)}`);
+   return out.join('\n') + '\n';
+ }

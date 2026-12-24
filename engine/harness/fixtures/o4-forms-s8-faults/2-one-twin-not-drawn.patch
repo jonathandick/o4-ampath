@@ -1,0 +1,31 @@
+# S. The second of two twins is not drawn (S8-Ab).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 8282a0a..75b6c68 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2144,14 +2144,16 @@ function FormSection(props: {
+     h(
+       'div',
+       { hidden: !open },
+-      ...props.questions.map((question) =>
+-        h(QuestionRow, {
+-          key: props.context.keyOf(question),
+-          question,
+-          address: props.context.keyOf(question),
+-          context: props.context,
+-        }),
+-      ),
++      ...props.questions
++        .filter((one, at) => props.questions.findIndex((each) => each.id === one.id) === at)
++        .map((question) =>
++          h(QuestionRow, {
++            key: props.context.keyOf(question),
++            question,
++            address: props.context.keyOf(question),
++            context: props.context,
++          }),
++        ),
+     ),
+   );
+ }

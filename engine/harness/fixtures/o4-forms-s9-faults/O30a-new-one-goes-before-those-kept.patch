@@ -1,0 +1,14 @@
+# Sprint 8, 30, the other half. A diagnosis added by an edit is given a time before those the encounter keeps, so it takes the first place (S8-Gb).
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -274,7 +274,7 @@ function newDiagnoses(
+   const count = new Map<string, number>();
+   for (const path of [...held, ...add.map((each) => each.path)])
+     count.set(path, (count.get(path) ?? 0) + 1);
+-  let time = Math.max(Date.now(), latest + 1);
++  let time = latest === 0 ? Date.now() : latest - 1000;
+   return add.map((each) => ({
+     ...((count.get(each.path) ?? 0) > 1 ? { uuid: v7({ msecs: time++ }) } : {}),
+     ...diagnosisBody(each),

@@ -1,0 +1,15 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..723cc87 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -662,8 +662,8 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+           return;
+         }
+         if (list.length > 0)
+-          held.push({
+-            cause: 'H11',
++          reported.push({
++            cause: 'P11',
+             where: { key: 'referencedForms' },
+             what: 'The form names sub-forms in `referencedForms`; the sub-forms are not public.',
+             toDo: 'Give the engine the form with its sub-forms put in, by a correction.',

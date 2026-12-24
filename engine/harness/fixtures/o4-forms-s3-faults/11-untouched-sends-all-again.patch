@@ -1,0 +1,16 @@
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index a19bc6d..178de0f 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -300,7 +300,10 @@ export function planEdit(
+       },
+     };
+   if (voided.length === 0 && replace.length === 0 && add.length === 0 && !fieldChanged)
+-    return { nothingChanged: true };
++    return {
++      planned: true,
++      edit: { void: [], replace: [], add: parts.observations, keep: [], encounter, words: [] },
++    };
+   // A date or location changed together with an answer: tried once on the backend (case 2's
+   // temperature with the date), the answer is changed once and the rest saved again.
+   return {

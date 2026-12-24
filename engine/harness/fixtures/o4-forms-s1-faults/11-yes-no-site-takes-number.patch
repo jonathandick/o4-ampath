@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index d2a59d9..6f9b0d1 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -413,7 +413,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+   const typed = visit(tree, yesNoSite);
+ 
+   if (yesNoSite) {
+-    const wrong = (typed.types ?? []).filter((type) => type !== 'yesNo');
++    const wrong = (typed.types ?? []).filter((type) => type !== 'yesNo' && type !== 'number');
+     if (wrong.length > 0)
+       held(`must give a yes or no at site ${context.site}, and may give ${words(wrong)}`);
+   } else if (context.resultType !== undefined) {

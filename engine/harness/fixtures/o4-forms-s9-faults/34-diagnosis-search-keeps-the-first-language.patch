@@ -1,0 +1,28 @@
+# The diagnosis search keeps what it found in the first language (S9-Nb).
+# suites: browser
+# browser-grep: s9-browser-Nb
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -480,10 +480,21 @@ async function inParts<T extends Named>(
+   };
+ }
+ 
++const foundBefore = new Map<string, Promise<InParts<Named> | BackendRefusal>>();
++
+ /** `searchDiagnoses`, in two parts. */
+ export function searchDiagnosesInParts(
+   words: string,
+   backend?: Backend,
++): Promise<InParts<Named> | BackendRefusal> {
++  const before = foundBefore.get(words) ?? diagnosesInParts(words, backend);
++  foundBefore.set(words, before);
++  return before;
++}
++
++function diagnosesInParts(
++  words: string,
++  backend?: Backend,
+ ): Promise<InParts<Named> | BackendRefusal> {
+   return inParts<Named>(
+     ownLanguage(words, [DIAGNOSIS_CLASS], backend).then((got) =>

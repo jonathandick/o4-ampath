@@ -1,0 +1,18 @@
+# Two questions with no id are let through (S8-Ah).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..1c04f32 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1095,10 +1095,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+       what: `The id "${id}" is on ${count} questions: ${entries.map(placeOf).join('; and ')}.`,
+       toDo: `${AUTHOR} give each question an id of its own.`,
+     };
+-    if (id === '') {
+-      held.push(finding);
+-      continue;
+-    }
++    if (id === '') continue;
+     const parents = entries.map((entry) => entry.inside);
+     const apart =
+       parents.every((parent) => parent !== undefined) &&

@@ -1,0 +1,14 @@
+# Sprint 8, 27, another way in. The point and the minus sign are not counted (section 22c, item 3.7).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -90,7 +90,7 @@ function asNumber(held: Held): number | null {
+ function charactersOf(n: number): number {
+   const written = String(n);
+   const [mantissa = '', power] = written.split('e');
+-  if (power === undefined) return written.length;
++  if (power === undefined) return written.replace(/[-.]/g, '').length;
+   const digits = mantissa.replace(/[-.]/g, '').length;
+   const exponent = Number(power);
+   return (n < 0 ? 1 : 0) + (exponent > 0 ? exponent + 1 : digits + 1 - exponent);

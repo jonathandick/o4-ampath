@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-3
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 8d84bf9..dda1cd5 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -99,7 +99,7 @@ function common(props: KindProps): Props {
+     // Carbon names a refusal's message by `aria-errormessage`, which axe accepts only for a
+     // message that is announced or described: the input also names it as its description.
+     ...(props.refusal['invalid'] === true
+-      ? { 'aria-describedby': `${inputId(state.address)}-error-msg` }
++      ? { 'aria-describedby': `${inputId(state.address)}-message` }
+       : {}),
+   };
+ }

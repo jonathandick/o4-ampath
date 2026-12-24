@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..47bc869 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -920,7 +920,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+           ruleText: rule.text,
+         });
+     }
+-    if (rule.site === 'R1' && owner !== null) {
++    if (owner !== null) {
+       const live = liveNames(result.tree).filter((name) => hideEdges.has(name));
+       if (live.includes(owner.id)) selfHidden.add(owner.id);
+       else for (const name of live) hideEdges.get(owner.id)?.add(name);

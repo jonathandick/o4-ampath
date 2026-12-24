@@ -1,0 +1,22 @@
+# S. Sprint 8, 37. Coming back from the panel the form is opened again, and is empty (S8-Pb).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1746,6 +1746,15 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             buttonLabels: opened.buttonLabels,
+             panels: opened.panels,
+             ...panelAccess(opened, calls, handed.patientUuid),
++            ...(calls.openPanel && opened.saved === null
++              ? {
++                  openPanel: async (name: string) => {
++                    const answer = await panelAccess(opened, calls, handed.patientUuid).openPanel?.(name);
++                    setAttempt((before) => before + 1);
++                    return answer ?? 'refused';
++                  },
++                }
++              : {}),
+             ...(opened.saved === null && opened.openVisit !== null && calls.visitEnded
+               ? { visitEndedAt: visitStopped }
+               : {}),

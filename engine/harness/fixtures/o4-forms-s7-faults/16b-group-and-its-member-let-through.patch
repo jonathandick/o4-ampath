@@ -1,0 +1,17 @@
+# A group and its own member with one id let through (S7-Id).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..7c4724c 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1057,9 +1057,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     const parents = entries.map((entry) => entry.inside);
+     const apart =
+       id !== '' &&
+-      parents.every((parent) => parent !== undefined) &&
+-      new Set(parents).size === parents.length &&
+-      !entries.some((entry) => parents.includes(entry.question));
++      new Set(parents).size === parents.length;
+     if (apart) sharedApart.set(id, finding);
+     else held.push(finding);
+   }

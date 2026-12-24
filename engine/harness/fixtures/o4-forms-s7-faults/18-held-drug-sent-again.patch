@@ -1,0 +1,23 @@
+# A held drug answer sent again in an edit (S7-Kc).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index e598c5b..622e569 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -412,7 +412,16 @@ export function planEdit(
+   const add: (PlannedObservation & { inGroup?: string })[] = [];
+   const heldGroups = new Map<string, string>();
+   const unmatched: Wanted[] = [];
++  const drugs = new Set(
++    everyQuestion(model)
++      .filter((each) => each.question.kind === 'drug')
++      .map((each) => each.question.id),
++  );
+   for (const item of wanted) {
++    if (drugs.has(item.planned.question)) {
++      unmatched.push(item);
++      continue;
++    }
+     const candidates = left.get(keyOf(item.planned.path, item.planned.concept)) ?? [];
+     const at = candidates.findIndex(
+       (each) => sameValue(item.planned, each.value) && sameDay(item.planned, each, saved.instant),

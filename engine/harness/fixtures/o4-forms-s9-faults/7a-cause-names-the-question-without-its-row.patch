@@ -1,0 +1,15 @@
+# The cause handed to the screen names a question of a repeating group without its row (S9-Cd, 22e).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -687,7 +687,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     const key = rule.shared?.find((one) => one.name === name)?.keys[0] ?? name;
+     const group = keyGroups.get(key) ?? ids.get(name);
+     const address =
+-      group && from.group === group && from.row !== undefined
++      group === '' && from.row !== undefined
+         ? `${key}${SEPARATOR}${String(from.row)}`
+         : key;
+     return { kind: 'empty', question: dated ? `date_${address}` : address };

@@ -1,0 +1,16 @@
+# S. The day in the line of a saved form is cut from the server's text and not read by the browser's clock (S10-Ab).
+# suites: screen
+# screen-grep: s10-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..2d96db3 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1792,7 +1792,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                 kind.toLowerCase() === 'text' ? [id.toLowerCase()] : [],
+               ),
+             ),
+-            ...(opened.saved ? { savedDay: encounterDay(opened.saved.instant) } : {}),
++            ...(opened.saved ? { savedDay: opened.saved.instant.slice(0, 10) } : {}),
+             announce: (words: string) => {
+               setSpoken(words);
+             },

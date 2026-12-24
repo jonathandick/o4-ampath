@@ -1,0 +1,15 @@
+# Two questions with one name saved by the name alone, at one place, so both show one answer (S8-Ac, Af).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..5756c56 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -19,7 +19,7 @@ export function pathOf(question: string, row?: number): string {
+ }
+ /** A question's key as its place writes it, without the namespace. */
+ export function placeOfKey(key: string): string {
+-  return key.replace(/\^(\d+)$/, `${TWIN_PLACE_MARK}$1`);
++  return key.replace(/\^(\d+)$/, '').replace(/@.*$/, '');
+ }
+ 
+ /**

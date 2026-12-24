@@ -1,0 +1,14 @@
+# An odd id written in a rule and nowhere else is not reported (S9-Pf).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1752,7 +1752,7 @@ function readNaming(
+     for (const concept of (rule.answers ?? []).filter((each) => !each.includes(',')))
+       if (!namedConcepts.has(concept)) namedConcepts.set(concept, rule.where);
+   for (const [concept, where] of namedConcepts)
+-    if (concept.length !== 36)
++    if (concept.length !== 36 && where.key?.includes('questionOptions') !== false)
+       reported.push({
+         cause: 'P4',
+         where,

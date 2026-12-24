@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..0f2bdc1 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -256,7 +256,7 @@ function diagnosisEdit(
+       .map((each) => pathOf(each.question.id)),
+   );
+   const left = (saved.diagnoses ?? []).filter(
+-    (each) => each.namespace === FORM_FIELD_NAMESPACE && each.path !== null && paths.has(each.path),
++    (each) => each.namespace !== FORM_FIELD_NAMESPACE || paths.has(each.path ?? ''),
+   );
+   const add = planned.filter((wanted) => {
+     const at = left.findIndex(

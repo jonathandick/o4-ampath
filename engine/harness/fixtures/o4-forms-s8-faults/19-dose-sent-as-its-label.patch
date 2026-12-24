@@ -1,0 +1,20 @@
+# The dose is sent as its label (S8-Sa).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..0dd45e9 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -317,7 +317,12 @@ function planOne(
+   switch (question.valueType) {
+     case 'number':
+       return typeof value === 'number'
+-        ? [one('number', value)]
++        ? [
++            one(
++              'number',
++              question.settings.numberChoices?.find((each) => each.value === value)?.label ?? value,
++            ),
++          ]
+         : stop(`${question.id}: a number was expected`);
+     case 'date':
+       return typeof value === 'string' && DAY.test(value)

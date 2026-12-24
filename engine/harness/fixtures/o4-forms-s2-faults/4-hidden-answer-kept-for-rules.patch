@@ -1,0 +1,15 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..0eb5cba 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -238,7 +238,9 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // A question met again while it is being worked out is a loop; the checker holds such a
+     // form at load, so here it is simply empty.
+     if (!entry || underWay.has(address)) return null;
+-    return work(entry).value;
++    const done = work(entry);
++    // A hidden question shows nothing, but what was entered in it is still what was entered.
++    return done.shown ? done.value : tidy(input.answers[address]);
+   };
+   const scopeFor = (rule: Rule, entry: Entry, myValue?: Value): Scope => {
+     const values: Record<string, Value | Value[]> = {};

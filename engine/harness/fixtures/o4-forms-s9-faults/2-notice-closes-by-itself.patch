@@ -1,0 +1,15 @@
+# S. O3's notice of a good save closes by itself (S9-Ab).
+# suites: browser
+# browser-grep: s9-browser-Ab
+diff --git a/sites/forms-checks/o4-form/src/index.js b/sites/forms-checks/o4-form/src/index.js
+--- a/sites/forms-checks/o4-form/src/index.js
++++ b/sites/forms-checks/o4-form/src/index.js
+@@ -99,7 +99,7 @@ async function openPanel(name) {
+ 
+ /** O3's own notice of a good save: it stays until it is closed, and does not take the focus. */
+ function notify({ title, words }) {
+-  showSnackbar({ title, subtitle: words, kind: 'success', autoClose: false, isLowContrast: true });
++  showSnackbar({ title, subtitle: words, kind: 'success', isLowContrast: true });
+ }
+ 
+ // One object for every drawing: a new one would open the form again, and empty it.

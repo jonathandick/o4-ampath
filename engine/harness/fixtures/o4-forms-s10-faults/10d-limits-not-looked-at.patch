@@ -1,0 +1,16 @@
+# The form's own limits are not looked at for digits kept as text (S10-Ib).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..3f00f69 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1086,7 +1086,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+           kind: 'digits',
+           message: 'This answer is kept as a number. Enter digits only, for example 30.',
+         });
+-      const number = read(question, result.value);
++      const number = result.value;
+       const places = question.settings.decimalPlaces;
+       if (places !== undefined && typeof number === 'number' && enterable) {
+         const written = /\.(\d+)$/.exec(String(result.value))?.[1]?.length ?? 0;

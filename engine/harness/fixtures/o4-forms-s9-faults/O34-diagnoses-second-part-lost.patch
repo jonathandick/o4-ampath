@@ -1,0 +1,14 @@
+# Sprint 8, 34, for the diagnosis search. What only the second search finds is lost (S8-Lb, Lc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -489,7 +489,7 @@ export function searchDiagnosesInParts(
+     ownLanguage(words, [DIAGNOSIS_CLASS], backend).then((got) =>
+       got.ok ? { ok: true, found: got.found.map(({ uuid, display }) => ({ uuid, display })) } : got,
+     ),
+-    searchDiagnoses(words, backend),
++    Promise.resolve({ ok: true as const, found: [] }),
+   );
+ }
+ 

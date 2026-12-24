@@ -1,0 +1,17 @@
+# S. On a new form nothing under the list says that it will be dated today (S10-Aa).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Aa|Ab)\b
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 89abd08..4a246dd 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -1046,7 +1046,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+           },
+           WORDS.notKept(question.settings.notKept),
+         ),
+-    !isDateList(question, state)
++    !isDateList(question, state) || context.savedDay === undefined
+       ? null
+       : h(
+           'div',

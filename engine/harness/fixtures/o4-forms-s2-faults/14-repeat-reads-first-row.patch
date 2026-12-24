@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..ee7f179 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -228,7 +228,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     if (group === undefined) return undefined;
+     if (group === '') return valueAt(name);
+     if (from.group === group && from.row !== undefined)
+-      return valueAt(`${name}${SEPARATOR}${String(from.row)}`);
++      return valueAt(`${name}${SEPARATOR}0`);
+     return entries
+       .filter((entry) => entry.question.id === name && entry.group === group)
+       .map((entry) => valueAt(entry.address));

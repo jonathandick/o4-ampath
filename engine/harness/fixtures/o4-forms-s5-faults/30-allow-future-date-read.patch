@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/reader/misplaced.ts b/packages/forms/src/reader/misplaced.ts
+index 8d405b1..f5c1a31 100644
+--- a/packages/forms/src/reader/misplaced.ts
++++ b/packages/forms/src/reader/misplaced.ts
+@@ -113,7 +113,7 @@ export function misplacedSettings(file: JsonObject, holds = false): Misplaced {
+       if (written === 'false' || written === false)
+         move(check, 'allowFutureDate', check, 'allowFutureDates', 'allowFutureDates');
+       else if (written === 'true' || written === true)
+-        leave(check, 'allowFutureDate', 'read as meant it would accept a date in the future');
++        move(check, 'allowFutureDate', check, 'allowFutureDates', 'allowFutureDates');
+       else of(check).unknown.add('allowFutureDate');
+     }
+     for (const inner of Array.isArray(q['questions']) ? q['questions'] : [])

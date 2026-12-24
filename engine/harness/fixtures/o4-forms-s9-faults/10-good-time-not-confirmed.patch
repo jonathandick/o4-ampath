@@ -1,0 +1,14 @@
+# The time planned is compared with the server's own text, so a good save is "not confirmed" (S9-Fa).
+# suites: forms backend
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -170,7 +170,7 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
+       // A date answer as its day.
+       return typeof held === 'string' && dayOf(held) === dayOf(String(planned.value));
+     case 'time':
+-      return typeof held === 'string' && clockOf(held) === planned.value;
++      return held === planned.value;
+     case 'text':
+       return held !== null && placeId(held) === planned.value;
+     default:

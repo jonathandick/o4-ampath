@@ -1,0 +1,16 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..c8257f0 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -209,7 +209,10 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+   const patient = {
+     age: born ? Math.floor(months / 12) : null,
+     sex: input.patient.sex,
+-    ageMonths: born ? months : null,
++    ageMonths:
++      born && input.patient.birthDate
++        ? Math.floor(daysBetween(input.patient.birthDate, input.encounterDate) / 30)
++        : null,
+     ageDays:
+       born && input.patient.birthDate
+         ? daysBetween(input.patient.birthDate, input.encounterDate)

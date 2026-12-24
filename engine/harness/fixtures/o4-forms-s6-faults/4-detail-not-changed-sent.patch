@@ -1,0 +1,14 @@
+# suites: forms backend screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..ecab097 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -237,7 +237,7 @@ function planOne(
+     if (attributeType === undefined) return stop(`${question.id} names no detail of the person`);
+     if (typeof value !== 'string') return stop(`${question.id}: one value was expected`);
+     // A detail as it was shown is not sent; an empty or cleared one never is.
+-    if (value !== walked.shown[attributeType])
++    if (value.length > 0)
+       walked.details.push({ question: question.id, attributeType, value });
+     return [];
+   }

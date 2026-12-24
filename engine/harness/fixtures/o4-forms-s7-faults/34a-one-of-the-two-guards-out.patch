@@ -1,0 +1,14 @@
+# S. The same, with one of its two guards out: the sending is not remembered, and Save still cannot be pressed meanwhile (S7-Zd).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..212148d 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1424,7 +1424,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       return;
+     }
+     // One sending only: after a sending that was not answered, the look comes first.
+-    if (sent.current) return;
+     const { model, store } = opened;
+     const formState = store.state();
+     const at = now();

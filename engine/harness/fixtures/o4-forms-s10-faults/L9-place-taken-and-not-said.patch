@@ -1,0 +1,16 @@
+# S. The place is taken from the login and not said at the top (S10-Fa, Fc).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Fa\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..b7a899c 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2362,7 +2362,6 @@ function FilledLines(props: { context: QuestionContext }): React.ReactElement |
+   );
+   const each = JSON.parse(filled) as Filled[];
+   const fromLogin = [
+-    ...each.flatMap((one) => (one.what === 'place' ? [WORDS.filledPlace(one.name ?? '')] : [])),
+     ...each.flatMap((one) =>
+       one.what === 'provider' ? [WORDS.filledProvider(one.name ?? '')] : [],
+     ),

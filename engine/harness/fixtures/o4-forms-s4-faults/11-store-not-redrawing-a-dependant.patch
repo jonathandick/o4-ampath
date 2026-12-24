@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-7
+diff --git a/packages/forms-ui/src/store.ts b/packages/forms-ui/src/store.ts
+index 7ce1bdf..a132b87 100644
+--- a/packages/forms-ui/src/store.ts
++++ b/packages/forms-ui/src/store.ts
+@@ -140,7 +140,7 @@ export function createFormStore(start: StoreStart): FormStore {
+         nextByAddress.set(each.address, before);
+       else {
+         nextByAddress.set(each.address, each);
+-        changed.push(each.address);
++        if (each.calculation === undefined) changed.push(each.address);
+       }
+     }
+     for (const address of byAddress.keys()) if (!nextByAddress.has(address)) changed.push(address);

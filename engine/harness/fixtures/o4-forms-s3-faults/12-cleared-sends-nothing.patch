@@ -1,0 +1,12 @@
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index a19bc6d..3bfb7d8 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -283,6 +283,7 @@ export function planEdit(
+   }
+   const voided: Voiding[] = [...left.values()]
+     .flat()
++    .filter((each) => each.members !== undefined || each.group !== null)
+     .map((each) => ({ uuid: each.uuid, path: each.path, group: each.group }));
+ 
+   if (fieldChanged && voided.length === 0 && replace.length === 0 && add.length === 0)

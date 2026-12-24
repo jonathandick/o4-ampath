@@ -1,0 +1,21 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 6dc81cf..3f3c335 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -88,12 +88,15 @@ export interface HeldEncounter {
+ const NAMESPACE = 'o4-forms';
+ 
+ /** The representation of the amendment's trial 3: one request gives all of it. */
+-const READ_BACK =
++const READ_BACK_FULL =
+   'custom:(uuid,encounterDatetime,voided,location:(uuid),form:(uuid),encounterType:(uuid),' +
+   'visit:(uuid),patient:(uuid),encounterProviders:(uuid,provider:(uuid),encounterRole:(uuid)),' +
+   'obs:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
+   'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath)))';
+ 
++void READ_BACK_FULL;
++const READ_BACK = 'default';
++
+ interface ServerError {
+   error?: {
+     message?: string;

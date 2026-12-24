@@ -1,0 +1,15 @@
+# S. The second of two twins shows and takes the first one's answer (S8-Ab).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 8282a0a..7cb3adc 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2148,7 +2148,7 @@ function FormSection(props: {
+         h(QuestionRow, {
+           key: props.context.keyOf(question),
+           question,
+-          address: props.context.keyOf(question),
++          address: props.context.keyOf(question).replace(/\^\d+$/, ''),
+           context: props.context,
+         }),
+       ),

@@ -1,0 +1,16 @@
+# A question inside a plain group that the form hides is still shown and still required (S10-Ra).
+# suites: forms screen count
+# count-only: poc pnc initial visit form v1.0
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..f59dd01 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -918,7 +918,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // what was found meanwhile is not kept: no loop.
+     const group = entry.parent === undefined ? undefined : byAddress.get(entry.parent);
+     const groupUnderWay = group !== undefined && underWay.has(group.address);
+-    if (result.shown && group && !groupUnderWay) {
++    if (result.shown && group && entry.group !== undefined && !groupUnderWay) {
+       const around = work(group);
+       if (!around.shown) {
+         result.shown = false;

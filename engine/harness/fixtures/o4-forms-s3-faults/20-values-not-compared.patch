@@ -1,0 +1,20 @@
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index eec2417..69bdeee 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -78,14 +78,8 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
+   switch (planned.kind) {
+     case 'group':
+       return held === null;
+-    case 'number':
+-      // Numbers as numbers: 60 and 60.0 are one number; a text that reads as a number is not.
+-      return typeof held === 'number' && held === planned.value;
+-    case 'date':
+-      // A date answer as its day.
+-      return typeof held === 'string' && held.slice(0, 10) === planned.value;
+     default:
+-      return held === planned.value;
++      return held !== null;
+   }
+ }
+ 

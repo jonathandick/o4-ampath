@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-14a
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..7a452b6 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -444,7 +444,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       setMessage({ words: WORDS.sessionEnded, details: [] });
+       return;
+     }
+-    const named = plan === null ? [] : nameRefused(opened.model, plan);
++    const named = plan === null || plan !== null ? [] : nameRefused(opened.model, plan);
+     if (named.length > 0) {
+       setState('refusedNamed');
+       setMessage({

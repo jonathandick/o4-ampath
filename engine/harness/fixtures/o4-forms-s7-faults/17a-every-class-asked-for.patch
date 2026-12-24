@@ -1,0 +1,17 @@
+# S. The same, on the screen: the drug search asks for problems too (S7-Ka, Kb).
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index 57add4f..9b94c92 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -102,8 +102,8 @@ export function DiagnosisQuestion(props: KindProps): React.ReactElement {
+   });
+ }
+ 
+-const DRUG_CLASSES = ['Drug'];
+-const PROBLEM_CLASSES = ['Diagnosis', 'Finding', 'Symptom', 'Symptom/Finding'];
++const DRUG_CLASSES = ['Drug', 'Diagnosis', 'Finding', 'Symptom', 'Symptom/Finding'];
++const PROBLEM_CLASSES = DRUG_CLASSES;
+ 
+ /** A drug, a problem, or a place, searched for and chosen (S7-Ka, Kb, Fa). */
+ export function SearchedQuestion(props: KindProps): React.ReactElement {

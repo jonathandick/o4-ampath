@@ -1,0 +1,15 @@
+# The answer the server does not take is not named (S9-Ma).
+# suites: forms backend screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -601,7 +601,7 @@ export function nameRefused(model: FormModel, plan: SavePlan): SaveStop[] {
+   const look = (observation: PlannedObservation): void => {
+     for (const member of observation.members ?? []) look(member);
+     const answered = byId.get(observation.question);
+-    if (observation.kind === 'coded' && answered?.dictionary?.noAnswers === true) {
++    if (observation.kind === 'coded' && answered?.dictionary?.noAnswers === false) {
+       const { row } = observation;
+       stops.push({
+         question: observation.question,

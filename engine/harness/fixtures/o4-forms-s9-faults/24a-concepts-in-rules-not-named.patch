@@ -1,0 +1,14 @@
+# The concepts a rule names are not among those the core says a form names (S9-Pb).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1438,7 +1438,7 @@ function readNaming(
+             side.part === 'myValue' ? owner?.valueType : byId.get(side.name)?.question.valueType,
+           ),
+     ))
+-      if (!namedConcepts.has(concept)) namedConcepts.set(concept, rule.where);
++      if (!namedConcepts.has(concept) && owner === null) namedConcepts.set(concept, rule.where);
+     // From outside a repeating group, a question inside it means the list of its values (decision 4).
+     const across = namesIn(parsed.tree).filter(
+       (name) =>

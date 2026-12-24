@@ -1,0 +1,14 @@
+# An unknown part of a pattern is taken for a character, and the form opens (S9-Hd).
+# suites: forms
+diff --git a/packages/forms/src/rules/pattern.ts b/packages/forms/src/rules/pattern.ts
+--- a/packages/forms/src/rules/pattern.ts
++++ b/packages/forms/src/rules/pattern.ts
+@@ -47,7 +47,7 @@ export function parsePattern(source: string, flags: string): Pattern {
+       at = set.next;
+     } else if (mark === '(') {
+       return { ok: false, part: /^\((\?(<[=!]|[=!:<])?)?/.exec(source.slice(at))?.[0] ?? '(' };
+-    } else if ('|).^$*+?{'.includes(mark)) {
++    } else if ('.^$*+?{'.includes(mark)) {
+       return { ok: false, part: mark };
+     } else {
+       ranges = one(mark.charCodeAt(0));

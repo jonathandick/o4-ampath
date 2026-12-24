@@ -1,0 +1,16 @@
+# Sprint 8, 33, for the diagnosis search. The search in the server's order of today (S8-La).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -486,9 +486,7 @@ export function searchDiagnosesInParts(
+   backend?: Backend,
+ ): Promise<InParts<Named> | BackendRefusal> {
+   return inParts<Named>(
+-    ownLanguage(words, [DIAGNOSIS_CLASS], backend).then((got) =>
+-      got.ok ? { ok: true, found: got.found.map(({ uuid, display }) => ({ uuid, display })) } : got,
+-    ),
++    searchDiagnoses(words, backend),
+     searchDiagnoses(words, backend),
+   );
+ }

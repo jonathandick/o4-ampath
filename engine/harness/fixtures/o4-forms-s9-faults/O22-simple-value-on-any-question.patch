@@ -1,0 +1,14 @@
+# Sprint 8, 22. `isSimpleValue` is let through on any question (S8-Sb).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -942,7 +942,7 @@ function readNaming(
+           where,
+           what: `"${question.label}": \`isSimpleValue\` does nothing; a detail of the person is sent as typed.`,
+         });
+-      else hold(where, 'The key `isSimpleValue` is understood only on a detail of the person.');
++      else reported.push({ cause: 'P3', where, what: `"${question.label}": \`isSimpleValue\` does nothing.` });
+     }
+     if (units !== undefined) {
+       const path = `${O}.units`;

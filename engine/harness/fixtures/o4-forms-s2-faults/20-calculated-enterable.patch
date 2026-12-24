@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..719552f 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -323,7 +323,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     const { question, address, row } = entry;
+     const result = work(entry);
+     const calculated = question.rules.some((rule) => rule.acts && rule.site === 'R6');
+-    const enterable = !calculated && !question.settings.readOnly;
++    const enterable = !question.settings.readOnly;
+     const label = question.label || question.id;
+     const refused: Refusal[] = [];
+     const checks = new Map<Rule, { outcome: Outcome; met: string[] }>();

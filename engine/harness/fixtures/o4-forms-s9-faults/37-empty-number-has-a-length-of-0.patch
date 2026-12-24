@@ -1,0 +1,14 @@
+# An empty number has a length of 0 (S9-Rc).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -408,7 +408,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       if (!of.ok) return of;
+       // An empty number box has no length to give (S9-Rc); an empty text has a length of 0.
+       if (node.test === 'length' && isEmpty(of.value) && node.of.types?.includes('number'))
+-        return cannot(notes.lastEmpty ?? 'the number is empty');
++        return value(0);
+       if (node.test === 'length' && typeof of.value === 'number')
+         return value(charactersOf(of.value));
+       const list = Array.isArray(of.value)

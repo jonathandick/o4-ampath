@@ -1,0 +1,14 @@
+# A rule's `visitType` is the kind of visit the patient is in, though the form has a question of that id (22f, item 2(a); S9-Hc).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1426,7 +1426,7 @@ function readNaming(
+     // A name is the form's own question of that id where the form has one, `visitType` among them
+     // (section 22f). `encDate` is left: it is worked out from the question, or else the encounter.
+     walk(parsed.tree, (node) => {
+-      if (node.kind === 'patientFact' && node.name !== 'encDate' && byId.has(node.name))
++      if (node.kind === 'patientFact' && node.name !== 'encDate' && node.name !== 'visitType' && byId.has(node.name))
+         Object.assign(node, { kind: 'questionValue', part: 'answer' });
+     });
+     const codedType = (type: ValueType | undefined): boolean =>

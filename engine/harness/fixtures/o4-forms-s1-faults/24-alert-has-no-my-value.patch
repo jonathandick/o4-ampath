@@ -1,0 +1,17 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..f378b16 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -837,7 +837,11 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     for (const name of across) typesHere.set(name, 'rows');
+     const isCondition = rule.where.key?.endsWith('historicalPrepopulateCondition') === true;
+     const noMyValue =
+-      rule.site === 'R11' || rule.site === 'R12' || rule.site === 'R3' || owner === null;
++      rule.site === 'R11' ||
++      rule.site === 'R12' ||
++      rule.site === 'R3' ||
++      rule.site === 'R5' ||
++      owner === null;
+     const myValueType: ValueType | null = noMyValue
+       ? null
+       : datePart && (rule.site === 'R7' || rule.site === 'R8')

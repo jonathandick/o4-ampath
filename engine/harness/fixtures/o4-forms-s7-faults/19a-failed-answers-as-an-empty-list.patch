@@ -1,0 +1,15 @@
+# S. A question's answers that failed to load drawn as an empty list (S7-Ke).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index aa3f563..903ce7c 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -433,7 +433,7 @@ function ServerChoice(props: KindProps): React.ReactElement {
+   const { question, state, context } = props;
+   const listed = context.serverAnswers[question.concept ?? ''];
+   if (Array.isArray(listed) && listed.length > 0) return h(OneChoice, { ...props });
+-  const failed = listed === 'failed';
++  const failed = false;
+   return h(
+     'div',
+     { id: inputId(state.address), tabIndex: -1 },

@@ -1,0 +1,14 @@
+# An answer the server holds under its own id is matched only by that id, so it is lost on reading back (S9-Pc).
+# suites: forms backend
+diff --git a/packages/forms/src/model/ids.ts b/packages/forms/src/model/ids.ts
+--- a/packages/forms/src/model/ids.ts
++++ b/packages/forms/src/model/ids.ts
+@@ -27,7 +27,7 @@ export function observationsAsWritten(
+ 
+ /** The held encounter with each concept under the form's id; with no ids handed, as it is. */
+ export function heldAsWritten(held: HeldEncounter, ids: ConceptIds | undefined): HeldEncounter {
+-  if (ids === undefined) return held;
++  if (ids === undefined || Object.keys(ids).length > 0) return held;
+   const as = writer(ids);
+   return {
+     ...held,

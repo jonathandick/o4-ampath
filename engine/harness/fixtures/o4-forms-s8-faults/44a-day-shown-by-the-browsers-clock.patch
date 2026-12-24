@@ -1,0 +1,19 @@
+# A day held with a time is shown by the browser's clock (S8-Ze).
+# suites: forms backend
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index dd04e37..6e314ff 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -141,7 +141,11 @@ export type Comparison = { same: true } | { same: false; differences: SaveDiffer
+ export function dayOf(written: string): string {
+   if (!/T.*(Z|[+-]\d{2}:?\d{2})$/.test(written)) return written.slice(0, 10);
+   const at = instantOf(written);
+-  return Number.isNaN(at) ? written.slice(0, 10) : new Date(at).toISOString().slice(0, 10);
++  const local = new Date(at);
++  const two = (n: number): string => String(n).padStart(2, '0');
++  return Number.isNaN(at)
++    ? written.slice(0, 10)
++    : `${String(local.getFullYear())}-${two(local.getMonth() + 1)}-${two(local.getDate())}`;
+ }
+ 
+ /** A place is given back as its record, `{ uuid, display }`, or as its id (trial 11). */

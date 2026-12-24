@@ -1,0 +1,17 @@
+# In a group inside a group only the outer group is looked at: hidden by the inner one, the question stays (S10-Ra).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..9c2c1f4 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -410,7 +410,9 @@ function lay(
+       for (const each of rows)
+         for (const child of question.questions)
+           add(child, page, section, question.id, each, address);
+-    } else for (const child of question.questions) add(child, page, section, group, row, address);
++    } else
++      for (const child of question.questions)
++        add(child, page, section, group, row, parent ?? address);
+   };
+   for (const page of model.pages)
+     for (const section of page.sections)

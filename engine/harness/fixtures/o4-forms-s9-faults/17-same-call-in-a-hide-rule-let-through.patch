@@ -1,0 +1,18 @@
+# The same call in a hide rule is let through (S9-Gf).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1390,11 +1390,9 @@ function readNaming(
+     // rule, outside a repeating group; in any other place the text is lowered as any other rule,
+     // and its names hold the form.
+     const lookup =
+-      rule.site === 'R13' &&
+       owner !== null &&
+       owner.valueType === 'text' &&
+-      repeat === undefined &&
+-      rule.where.key === `${Q}.historicalExpression`
++      repeat === undefined
+         ? parseNoteLookup(rule.text)
+         : null;
+     if (lookup !== null && owner !== null) {

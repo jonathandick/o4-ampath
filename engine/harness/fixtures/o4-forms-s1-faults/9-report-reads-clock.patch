@@ -1,0 +1,12 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..8ef765c 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -967,6 +967,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+   const report: FormReport = {
+     form: {
+       name: model.name,
++      readAt: new Date().toISOString(),
+       ...(model.uuid !== undefined ? { uuid: model.uuid } : {}),
+       ...(model.version !== undefined ? { version: model.version } : {}),
+     },

@@ -1,0 +1,14 @@
+# A flag on a pattern is passed over (S9-Hd).
+# suites: forms
+diff --git a/packages/forms/src/rules/pattern.ts b/packages/forms/src/rules/pattern.ts
+--- a/packages/forms/src/rules/pattern.ts
++++ b/packages/forms/src/rules/pattern.ts
+@@ -22,7 +22,7 @@ const MOST_STEPS = 1000;
+ const LETTER_OR_DIGIT = /^[0-9A-Za-z]$/;
+ 
+ export function parsePattern(source: string, flags: string): Pattern {
+-  if (flags !== '') return { ok: false, part: flags };
++  if (flags.includes('g')) return { ok: false, part: flags };
+   const steps: Step[] = [];
+   let at = 0;
+   const fromStart = source.startsWith('^');

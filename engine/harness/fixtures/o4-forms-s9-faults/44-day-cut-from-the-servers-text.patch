@@ -1,0 +1,15 @@
+# The day of a saved encounter is cut from the server's text (S9-Za, Zb).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/state/visit.ts b/packages/forms/src/state/visit.ts
+--- a/packages/forms/src/state/visit.ts
++++ b/packages/forms/src/state/visit.ts
+@@ -17,7 +17,7 @@ export function dayOfInstant(instant: string | null | undefined): string | null
+ export function encounterDay(instant: string): string {
+   const written = instant.slice(0, 10);
+   const found = /T(\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})$/.exec(instant);
+-  if (!found || /^00:00(:00(\.0+)?)?$/.test(found[1] ?? '')) return written;
++  if (found !== undefined) return written;
+   const at = new Date(instant.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
+   if (Number.isNaN(at.getTime())) return written;
+   const two = (value: number): string => String(value).padStart(2, '0');

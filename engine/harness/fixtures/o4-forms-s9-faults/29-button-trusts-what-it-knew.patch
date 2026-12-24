@@ -1,0 +1,15 @@
+# S. The button trusts what the form knew when it was opened, and opens the panel in an ended visit (S9-Ka).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1746,7 +1746,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             buttonLabels: opened.buttonLabels,
+             panels: opened.panels,
+             ...panelAccess(opened, calls, handed.patientUuid),
+-            ...(opened.saved === null && opened.openVisit !== null && calls.visitEnded
++            ...(opened.saved !== null && opened.openVisit !== null && calls.visitEnded
+               ? { visitEndedAt: visitStopped }
+               : {}),
+             labelAt: (address: string) =>

@@ -1,0 +1,21 @@
+# S. Leaving the empty box draws its line at once, so the first press on "Use this value" is lost (S9-Ga, Ra).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -1001,9 +1001,11 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+       context,
+       refusal,
+       touch: () => {
+-        afterPress(() => {
+-          setTouched(true);
+-        });
++        if (state.note !== undefined) setTouched(true);
++        else
++          afterPress(() => {
++            setTouched(true);
++          });
+       },
+     }),
+     question.hasDatePart === true && !empty ? h(AnswerDate, { question, address, context }) : null,

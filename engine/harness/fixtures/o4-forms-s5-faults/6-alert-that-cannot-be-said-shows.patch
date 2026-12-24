@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..9037c8d 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -719,7 +719,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     if (alerting?.tree) {
+       const run = evaluateRuleNoting(alerting.tree, scopeFor(alerting, entry, result.value));
+       checks.set(alerting, run);
+-      if (result.shown && run.outcome.kind === 'value' && run.outcome.value === true)
++      if (result.shown && (run.outcome.kind === 'cannotBeSaid' || run.outcome.value === true))
+         ruleAlert = alerting.message ?? 'Check this answer';
+     }
+ 

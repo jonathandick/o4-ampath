@@ -1,0 +1,18 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..341e810 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -201,10 +201,10 @@ function lay(model: FormModel, answers: Record<string, Value>) {
+ export function workOut(model: FormModel, input: FormInput): FormState {
+   const { entries, ids } = lay(model, input.answers);
+   const byAddress = new Map(entries.map((entry) => [entry.address, entry]));
++  const now = new Date();
++  const today: CalendarDate = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
+   const months =
+-    input.patient.birthDate === null
+-      ? null
+-      : completedMonths(input.patient.birthDate, input.encounterDate);
++    input.patient.birthDate === null ? null : completedMonths(input.patient.birthDate, today);
+   const born = input.patient.birthDate !== null && months !== null && months >= 0;
+   const patient = {
+     age: born ? Math.floor(months / 12) : null,

@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..88df198 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -355,7 +355,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         question.valueType === 'date' &&
+         allowFutureDates === false &&
+         typeof result.value === 'string' &&
+-        result.value.slice(0, 10) > iso(input.encounterDate)
++        result.value.slice(0, 10) >= iso(input.encounterDate)
+       )
+         refused.push({
+           kind: 'futureDate',

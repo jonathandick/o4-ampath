@@ -1,0 +1,16 @@
+# suites: screen browser
+# browser-grep: browser-Sd
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..f010d20 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1245,7 +1245,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             opened.providers.find((each) => each.uuid === provider)?.display ?? provider,
+           );
+     const words = [
+-      provider !== undefined && changed.length === 0
++      provider !== undefined && changed.length < 0
+         ? WORDS.everyAnswerAsWas(opened.what)
+         : WORDS.editSaved(opened.what, changed.length, changed.join('; ')),
+       providerWords,

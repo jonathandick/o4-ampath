@@ -1,0 +1,14 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..cc88a4c 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -305,7 +305,7 @@ function LongText(props: KindProps): React.ReactElement {
+     rows: question.settings.rows ?? 3,
+     value: typeof state.value === 'string' ? state.value : '',
+     onChange: (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+-      context.store.set(state.address, event.target.value === '' ? null : event.target.value);
++      context.store.set(state.address, event.target.value.split('\n')[0] || null);
+     },
+   });
+ }

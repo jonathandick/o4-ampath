@@ -1,0 +1,14 @@
+# The diagnosis search asks for the names of English, whatever the session's language now is (S9-Nb).
+# suites: backend browser
+# browser-grep: s9-browser-Nb
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -431,6 +431,7 @@ async function ownLanguage(
+     v: 'custom:(concept:(uuid,display,retired,conceptClass:(uuid,display)))',
+     limit: String(SEARCH_PAGE),
+   });
++  if (classes.includes(DIAGNOSIS_CLASS) && classes.length === 1) query.set('lang', 'en');
+   for (const each of classes) query.append('conceptClasses', CLASS_IDS[each] ?? each);
+   const got = (await get(`/conceptsearch?${query.toString()}`, backend)) as Got;
+   if (!got.ok) return got;

@@ -1,0 +1,15 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..ac1e647 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -354,7 +354,8 @@ export function planEdit(
+   // The encounter's own fields: only what changed.
+   const encounter: EncounterChange = {};
+   const day = parts.date.kind === 'day' ? parts.date.sent : parts.date.sent.slice(0, 10);
+-  if (saved.instant.slice(0, 10) !== day) encounter.date = parts.date;
++  encounter.date =
++    saved.instant.slice(0, 10) !== day ? parts.date : { kind: 'instant', sent: now.instant };
+   if (saved.location !== parts.location) encounter.location = parts.location;
+   if (changedProvider && only.uuid !== undefined && only.role !== null)
+     encounter.provider = { provider: parts.provider, role: only.role, strike: only.uuid };

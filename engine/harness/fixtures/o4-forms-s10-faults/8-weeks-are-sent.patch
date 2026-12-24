@@ -1,0 +1,17 @@
+# "30 weeks" is taken and sent: the kind is looked for as the server writes it, "Numeric", and is held in small letters (S10-Gc).
+# suites: forms screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Gc\b
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..c1a2e6b 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1077,7 +1077,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         question.valueType === 'text' &&
+         question.kind !== 'time' &&
+         question.save === 'obs' &&
+-        heldAs(question) === 'numeric' &&
++        heldAs(question) === 'Numeric' &&
+         enterable &&
+         typeof result.value === 'string' &&
+         !NUMBER_WRITTEN.test(result.value)

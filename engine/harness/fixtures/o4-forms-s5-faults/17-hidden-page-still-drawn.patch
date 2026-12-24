@@ -1,0 +1,14 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 2f22c3a..fa97ff7 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1226,7 +1226,7 @@ function FormPage(props: { page: Page; context: QuestionContext }): React.ReactE
+         section.questions.some((question) => store.question(question.id)?.shown === true),
+       ),
+   );
+-  if (!anyShown) return null;
++  if (!anyShown && props.page.label === '') return null;
+   return h(
+     'div',
+     { 'data-o4-page': props.page.label },

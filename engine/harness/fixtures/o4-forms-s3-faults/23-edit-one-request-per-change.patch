@@ -1,0 +1,33 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 6dc81cf..b85cdcc 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -456,17 +456,17 @@ export async function editEncounter(
+     ? await providerChange(uuid, edit.encounter.provider, backend)
+     : null;
+   if (providers && !providers.ok) return providers;
+-  const answered = await send(
+-    'POST',
+-    `/encounter/${encodeURIComponent(uuid)}`,
+-    {
+-      ...(edit.encounter.date === undefined ? {} : { encounterDatetime: edit.encounter.date.sent }),
+-      ...(edit.encounter.location === undefined ? {} : { location: edit.encounter.location }),
+-      ...(obs.length === 0 ? {} : { obs }),
+-      ...(providers ? { encounterProviders: providers.rows } : {}),
+-    },
+-    backend,
+-  );
++  let answered: Answered = { ok: true, body: undefined };
++  const fields = {
++    ...(edit.encounter.date === undefined ? {} : { encounterDatetime: edit.encounter.date.sent }),
++    ...(edit.encounter.location === undefined ? {} : { location: edit.encounter.location }),
++    ...(providers ? { encounterProviders: providers.rows } : {}),
++  };
++  const parts = obs.length === 0 ? [fields] : obs.map((one, i) => ({ ...(i === 0 ? fields : {}), obs: [one] }));
++  for (const part of parts) {
++    answered = await send('POST', `/encounter/${encodeURIComponent(uuid)}`, part, backend);
++    if (!answered.ok) break;
++  }
+   return answered.ok ? { ok: true } : answered;
+ }
+ 

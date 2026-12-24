@@ -1,0 +1,16 @@
+# Two questions with one name both saved under the first one's concept (S8-Ag).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..3d36f62 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -304,7 +304,8 @@ function planOne(
+   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };
+   const path = pathOf(key, row);
+-  const concept = question.concept;
++  const concept =
++    [...walked.keys.keys()].find((each) => each.id === question.id)?.concept ?? question.concept;
+   const dated = question.hasDatePart ? valueAt(walked, `date_${address}`) : null;
+   const one = (kind: PlannedKind, sent: number | string): PlannedObservation => ({
+     ...base,

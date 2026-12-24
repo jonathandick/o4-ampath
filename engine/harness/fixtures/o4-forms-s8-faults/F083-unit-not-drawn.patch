@@ -1,0 +1,15 @@
+# F083: a number's unit is not drawn after its label (S8-Se).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 75980d5..1bf096f 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -163,7 +163,7 @@ const isCalculated = (state: QuestionState): boolean =>
+ 
+ export function label(question: Question, state: QuestionState): React.ReactNode {
+   const words = question.label.trim().replace(/:$/, '');
+-  const unit = question.settings.unit;
++  const unit: string | undefined = undefined;
+   const text = unit === undefined ? words : `${words} (${unit})`;
+   const notSaved = state.shownNotSaved === true;
+   return h(

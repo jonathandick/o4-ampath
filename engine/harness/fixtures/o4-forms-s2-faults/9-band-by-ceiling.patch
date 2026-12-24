@@ -1,0 +1,13 @@
+diff --git a/packages/clinical/src/growth.ts b/packages/clinical/src/growth.ts
+index 55aa4be..6ac0983 100644
+--- a/packages/clinical/src/growth.ts
++++ b/packages/clinical/src/growth.ts
+@@ -145,7 +145,7 @@ function heightAndWeight(heightCm: number, weightKg: number): ZscoreResult | nul
+  */
+ export function zscoreBand(z: number): number | null {
+   if (!Number.isFinite(z)) return null;
+-  return Math.min(3, Math.max(-4, Math.floor(z)));
++  return Math.min(3, Math.max(-4, Math.ceil(z)));
+ }
+ 
+ /** The range of each table the weight-for-height z-score reads, in centimetres. */

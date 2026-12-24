@@ -1,0 +1,19 @@
+# An answer she chose where the calculation gave nothing is not read back as hers in an edit (S8-Hb).
+# suites: forms
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..9df137a 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -59,11 +59,7 @@ function savesBeside(question: Question): boolean {
+  * but for a calculated one she may answer while the calculation gives nothing (Q14).
+  */
+ function isEntered(question: Question): boolean {
+-  return (
+-    question.save === 'obs' &&
+-    !question.settings.readOnly &&
+-    (nurseMayAnswer(question) || !isCalculated(question))
+-  );
++  return question.save === 'obs' && !question.settings.readOnly && !isCalculated(question);
+ }
+ 
+ function isCalculated(question: Question): boolean {

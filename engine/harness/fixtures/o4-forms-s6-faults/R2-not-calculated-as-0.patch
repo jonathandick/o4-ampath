@@ -1,0 +1,13 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..746d93f 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -171,6 +171,7 @@ interface Walked {
+ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
+   if (!state?.shown) return null;
++  if (state.calculation?.outcome === 'notCalculated') return 0;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept,
+   // or, in a new form, the default it started with.
+   const byDefault = walked.defaults && walked.answers[address] === undefined;

@@ -1,0 +1,15 @@
+# suites: forms screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index b4af648..b2afc49 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -965,7 +965,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     held.push({
+       cause: 'H8',
+       where: second.where,
+-      what: `The id "${id}" is on ${count} questions: ${entries.map(placeOf).join('; and ')}.`,
++      what: `The id "${id}" is on ${count} questions: ${placeOf(second)}.`,
+       toDo: `${AUTHOR} give each question an id of its own.`,
+     });
+   }

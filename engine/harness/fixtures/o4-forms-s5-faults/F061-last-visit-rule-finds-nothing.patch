@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 89a89ec..1172390 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -310,7 +310,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       const found = (scope.lastVisit?.observations ?? []).filter(
+         (each) =>
+           each.group === null &&
+-          each.value !== null &&
++          each.value === '' &&
+           each.concept.toLowerCase() === node.concept.toLowerCase(),
+       );
+       if (found.length === 0) notes.lastEmpty = 'there is no answer at the last visit';

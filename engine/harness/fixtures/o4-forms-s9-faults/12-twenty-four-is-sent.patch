@@ -1,0 +1,15 @@
+# "24:00" is taken for a time and sent (S9-Fd).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/model/time.ts b/packages/forms/src/model/time.ts
+--- a/packages/forms/src/model/time.ts
++++ b/packages/forms/src/model/time.ts
+@@ -1,7 +1,7 @@
+ // A time of day is held as the text `HH:MM` (specs/o4-forms-s9-amendment.md, S9-Fa to Fd). Pure.
+ 
+ /** 00:00 to 23:59. */
+-export const TIME_OF_DAY = /^([01]\d|2[0-3]):[0-5]\d$/;
++export const TIME_OF_DAY = /^([01]\d|2[0-4]):[0-5]\d$/;
+ 
+ export const NOT_A_TIME = 'Enter a time from 00:00 to 23:59, for example 14:05.';
+ 

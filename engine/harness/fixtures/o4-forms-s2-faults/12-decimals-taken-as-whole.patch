@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..b573280 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -348,7 +348,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+           refused.push({ kind: 'limits', message: `${label} must be at least ${String(min)}` });
+         if (max !== undefined && result.value > max)
+           refused.push({ kind: 'limits', message: `${label} must be at most ${String(max)}` });
+-        if (dictionary?.wholeNumber === true && !Number.isInteger(result.value))
++        if (dictionary?.wholeNumber === true && !Number.isInteger(Math.round(result.value)))
+           refused.push({ kind: 'wholeNumber', message: `${label} must be a whole number` });
+       }
+       if (

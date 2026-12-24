@@ -1,0 +1,15 @@
+{
+  "name": "@o4-sites/forms-checks-form",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The piece of the forms checks' site that fills O3's form-widget-slot with O4's form. A thin O4 module: it hands the screen (packages/forms-ui) the slot's hand-over, the data layer's calls and this site's form files. src/dist/ and src/data/dist/ are written by `npm run forms-checks:bundle` and are not kept in git. the design note, section 16.",
+  "browser": "dist/o4-forms-checks-form.js",
+  "main": "src/index.js",
+  "source": true,
+  "o4Contract": 1,
+  "peerDependencies": {
+    "@carbon/react": "1.x",
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x"
+  }
+}

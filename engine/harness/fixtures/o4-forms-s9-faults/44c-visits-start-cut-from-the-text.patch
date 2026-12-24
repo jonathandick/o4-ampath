@@ -1,0 +1,13 @@
+# The day a visit began is cut from the server's text, so a good save is refused as before the visit (22f, item 1).
+# suites: forms
+diff --git a/packages/forms/src/state/visit.ts b/packages/forms/src/state/visit.ts
+--- a/packages/forms/src/state/visit.ts
++++ b/packages/forms/src/state/visit.ts
+@@ -40,6 +40,6 @@ export function beforeVisitWords(instant: string): string {
+ 
+ /** True when `day` (`YYYY-MM-DD`) is earlier than the day the visit began. */
+ export function isBeforeVisit(day: string, visitStart: string | null | undefined): boolean {
+-  const began = dayOfInstant(visitStart) === null ? null : encounterDay(visitStart as string);
++  const began = dayOfInstant(visitStart);
+   return began !== null && /^\d{4}-\d{2}-\d{2}/.test(day) && day.slice(0, 10) < began;
+ }

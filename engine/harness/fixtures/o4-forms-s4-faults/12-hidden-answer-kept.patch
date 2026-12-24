@@ -1,0 +1,14 @@
+# suites: forms screen browser
+# browser-grep: browser-2-
+diff --git a/packages/forms/src/save/drop-hidden.ts b/packages/forms/src/save/drop-hidden.ts
+index 9e3bae1..64dad28 100644
+--- a/packages/forms/src/save/drop-hidden.ts
++++ b/packages/forms/src/save/drop-hidden.ts
+@@ -10,6 +10,6 @@ export function dropHidden(
+   answers: Readonly<Record<string, Value>>,
+   state: FormState,
+ ): Record<string, Value> {
+-  const hidden = new Set(state.questions.filter((each) => !each.shown).map((each) => each.address));
++  const hidden = new Set(state.questions.filter((each) => !each.shown && each.shown).map((each) => each.address));
+   return Object.fromEntries(Object.entries(answers).filter(([address]) => !hidden.has(address)));
+ }

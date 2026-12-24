@@ -1,0 +1,16 @@
+# A rule reads the digits as text, so "n > 10" is not worked out as a number (S10-Ib).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..3a99f12 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -641,7 +641,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // A question met again while it is being worked out is a loop; the checker holds such a
+     // form at load, so here it is simply empty.
+     if (!entry || underWay.has(address)) return null;
+-    return read(entry.question, work(entry).value);
++    return work(entry).value;
+   };
+   /** One way of reading a rule: for each shared name, the key it means and, from outside its group, the row. */
+   type Way = Record<string, { key: string; row?: number }>;

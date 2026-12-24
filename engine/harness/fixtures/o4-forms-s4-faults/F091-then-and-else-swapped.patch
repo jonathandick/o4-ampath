@@ -1,0 +1,14 @@
+# suites: forms screen backend
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..d4c2d94 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -239,7 +239,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       if (!test.ok) return test;
+       const yes = isEmpty(test.value) ? false : test.value;
+       if (typeof yes !== 'boolean') return cannot('a condition is not a yes or no');
+-      return walk(yes ? node.then : node.else, scope, notes);
++      return walk(yes ? node.else : node.then, scope, notes);
+     }
+ 
+     case 'arithmetic': {

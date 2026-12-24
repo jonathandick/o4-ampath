@@ -1,0 +1,163 @@
+{
+  "name": "Synthetic form, an exclusive answer and hidden parts (5C)",
+  "uuid": "",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Start",
+      "sections": [
+        {
+          "label": "Onset",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Onset (made up: the pages and sections below follow it)",
+              "type": "obs",
+              "id": "onset",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                "answers": [
+                  {
+                    "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                    "label": "Gradual"
+                  },
+                  {
+                    "concept": "a8a4751c-1350-11df-a1f1-0026b9348838",
+                    "label": "Sudden"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Level of consciousness",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Level (made up: every answer carries a rule, in the words of the newborn review's chest findings; \"Alert\" stands for \"None\". Nothing greys here until arrayContainsAny and .length are worked out, in build 1)",
+              "type": "obs",
+              "id": "level",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "48921243-38b9-4569-b52b-321a26aac763",
+                "answers": [
+                  {
+                    "concept": "04f9358a-226d-4fe1-9cd7-d47eabab15db",
+                    "label": "Alert",
+                    "disableWhenExpression": "!isEmpty(myValue) && !arrayContainsAny(['04f9358a-226d-4fe1-9cd7-d47eabab15db'], myValue)"
+                  },
+                  {
+                    "concept": "7ca3ba0c-7c11-418e-b7e0-4200c96107be",
+                    "label": "Reacts to Voice",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['04f9358a-226d-4fe1-9cd7-d47eabab15db'], myValue)"
+                  },
+                  {
+                    "concept": "9c057035-7d44-4a40-9f47-ac3798a13a96",
+                    "label": "Reacts to Pain",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['04f9358a-226d-4fe1-9cd7-d47eabab15db'], myValue)"
+                  },
+                  {
+                    "concept": "485a3b99-5cfa-43f6-9f3a-b1eb384385ee",
+                    "label": "Unresponsive",
+                    "disableWhenExpression": "!isEmpty(myValue) && myValue.length === 1 && arrayContainsAny(['04f9358a-226d-4fe1-9cd7-d47eabab15db'], myValue)"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Sudden onset only",
+          "isExpanded": "true",
+          "hide": {
+            "hideWhenExpression": "!(onset === 'a8a4751c-1350-11df-a1f1-0026b9348838')"
+          },
+          "questions": [
+            {
+              "label": "Complaints (made up: only the complaints carry a rule, as in clinical encounter v1.4; \"Anxiety\" stands for \"None\")",
+              "type": "obs",
+              "id": "complaints",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8a6ddb6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8932f00-1350-11df-a1f1-0026b9348838",
+                    "label": "Abdominal pain",
+                    "disableWhenExpression": "myValue === 'a89cec02-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "c89b50a6-f63f-4d42-8e9a-7231af702778",
+                    "label": "Aggression",
+                    "disableWhenExpression": "myValue === 'a89cec02-1350-11df-a1f1-0026b9348838'"
+                  },
+                  {
+                    "concept": "a89cec02-1350-11df-a1f1-0026b9348838",
+                    "label": "Anxiety"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Injury (made up: required, to show that a hidden section stops no save)",
+              "type": "obs",
+              "id": "injury",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "ab427eb7-af74-44bc-b358-0fc783abc711",
+                "answers": [
+                  {
+                    "concept": "a899b35c-1350-11df-a1f1-0026b9348838",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "No"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "After the onset is known",
+      "hide": {
+        "hideWhenExpression": "isEmpty(onset)"
+      },
+      "sections": [
+        {
+          "label": "Mobility",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Mobility",
+              "type": "obs",
+              "id": "mobility",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "answers": [
+                  {
+                    "concept": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+                    "label": "Walking"
+                  },
+                  {
+                    "concept": "128c543a-717e-4697-a7d7-a1627586d4b3",
+                    "label": "With Help"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

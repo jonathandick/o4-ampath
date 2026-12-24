@@ -1,0 +1,15 @@
+# S. The words typed taken as the facility (S7-Fa, Fb).
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index 57add4f..38029c9 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -231,6 +231,8 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+       onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+         setAlready(null);
+         setWords(event.target.value);
++        if (looked.list && question.kind === 'encounter-location')
++          context.store.set(state.address, event.target.value || null);
+       },
+     }),
+     h(

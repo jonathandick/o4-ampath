@@ -1,0 +1,16 @@
+# suites: forms browser
+# browser-grep: browser-23
+diff --git a/packages/forms/src/reader/corrections.ts b/packages/forms/src/reader/corrections.ts
+index 43162de..40e7374 100644
+--- a/packages/forms/src/reader/corrections.ts
++++ b/packages/forms/src/reader/corrections.ts
+@@ -161,7 +161,8 @@ export function readCorrected(
+     });
+   const found: { entry: FileCorrection; place: JsonObject }[] = [];
+   for (const entry of mine.filter(isShaped)) {
+-    const place = places(form, entry.kind).find((each) => equal(withoutQuestions(each), entry.old));
++    const all = places(form, entry.kind);
++    const place = all.find((each) => equal(withoutQuestions(each), entry.old)) ?? all[0];
+     if (!place || found.some((other) => other.place === place))
+       return asWritten({
+         id: entry.id,

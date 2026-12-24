@@ -1,0 +1,17 @@
+# A bare yes offered as an answer (S7-Ri).
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 6f7a972..480da0b 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -891,7 +891,9 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         .every(
+           (one) =>
+             typeof one === 'string' &&
+-            question.answers.some((each) => each.concept.toLowerCase() === one.toLowerCase()),
++            (one === 'true' ||
++              one === 'false' ||
++              question.answers.some((each) => each.concept.toLowerCase() === one.toLowerCase())),
+         );
+     const fill =
+       wanted && !saved && result.shown && enterable && visited && tidy(earlier) !== null

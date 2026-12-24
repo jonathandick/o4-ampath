@@ -1,0 +1,15 @@
+# The button adds weeks where the list says days (S7-Kf).
+# suites: forms screen
+diff --git a/packages/clinical/src/return-date.ts b/packages/clinical/src/return-date.ts
+index a484e3c..d26104b 100644
+--- a/packages/clinical/src/return-date.ts
++++ b/packages/clinical/src/return-date.ts
+@@ -3,7 +3,7 @@
+ import type { CalendarDate } from './calendar-date.js';
+ 
+ export function returnDate(visit: CalendarDate, n: number, unit: 'days' | 'weeks'): CalendarDate {
+-  const days = unit === 'weeks' ? n * 7 : n;
++  const days = unit === 'weeks' || unit === 'days' ? n * 7 : n;
+   const at = new Date(Date.UTC(visit.year, visit.month - 1, visit.day + days));
+   return { year: at.getUTCFullYear(), month: at.getUTCMonth() + 1, day: at.getUTCDate() };
+ }

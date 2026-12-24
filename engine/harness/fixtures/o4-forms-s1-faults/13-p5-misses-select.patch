@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..e44eccc 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -787,7 +787,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+   const hideEdges = new Map<string, Set<string>>(order.map((id) => [id, new Set<string>()]));
+   const selfHidden = new Set<string>();
+   const hides = new Set<RuleSite>(['R1', 'R7', 'R10', 'R11', 'R12']);
+-  const dropDowns = ['select', 'select-concept-answers', 'ui-select-extended'];
++  const dropDowns = ['select-concept-answers', 'ui-select-extended'];
+   for (const { rule, owner, repeat, datePart, direct } of pending) {
+     rulesBySite[rule.site] = (rulesBySite[rule.site] ?? 0) + 1;
+     if (direct) {

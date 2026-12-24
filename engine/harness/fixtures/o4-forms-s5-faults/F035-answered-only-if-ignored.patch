@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..bb5d6ac 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -634,7 +634,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       if ((required || waits) && result.value === null && !result.disabled)
+         refused.push({ kind: 'required', message: `${label} is required` });
+       const only = question.answeredOnlyIf;
+-      if (only && result.value !== null && !inList(seen(only.question, entry), only.answers))
++      if (only && result.value === null && !inList(seen(only.question, entry), only.answers))
+         refused.push({
+           kind: 'check',
+           message: only.message ?? `${label} is answered, and the form does not expect it here`,

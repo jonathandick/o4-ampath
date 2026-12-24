@@ -1,0 +1,15 @@
+# "0 of them worked out by the form" (S9-Ac).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/words.ts b/packages/forms-ui/src/words.ts
+--- a/packages/forms-ui/src/words.ts
++++ b/packages/forms-ui/src/words.ts
+@@ -156,7 +156,7 @@ export const WORDS = {
+   savedAt: (what: string, when: string): string => `${what} saved ${when}`,
+   recorded: (answers: number, workedOut: number): string =>
+     `${String(answers)} ${answers === 1 ? 'answer' : 'answers'} recorded${
+-      workedOut === 0 ? '' : `, ${String(workedOut)} of them worked out by the form`
++      workedOut === -1 ? '' : `, ${String(workedOut)} of them worked out by the form`
+     }.`,
+   next: 'Next',
+   nothingMissing: 'Every answer that was needed is now given. Press Save.',

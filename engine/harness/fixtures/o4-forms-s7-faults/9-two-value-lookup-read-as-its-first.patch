@@ -1,0 +1,15 @@
+# The two-value lookup read as its first value, so that something is offered (S7-Rl).
+# suites: forms
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+index cbf5861..f49dd9f 100644
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -166,7 +166,7 @@ function lower(node: Raw): RuleNode {
+         // Two values written out: the second is read as a place in a list of visits and is never
+         // one, so nothing is ever found (shape D). Read, inert, and reported.
+         if (isLookup && concept !== null && args.length === 2 && textArgument(args[1]) !== null)
+-          return { kind: 'lastVisit', concept, inert: true };
++          return { kind: 'lastVisit', concept };
+         if (isLookup)
+           throw new Refused('H4', 'a last-visit lookup must name exactly one concept, written out');
+       }

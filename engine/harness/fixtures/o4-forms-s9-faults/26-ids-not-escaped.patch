@@ -1,0 +1,14 @@
+# The ids are not escaped in the request (S9-Pd).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -142,7 +142,7 @@ export async function formDictionary(
+   const answers = (await Promise.all(
+     asked.map((page) =>
+       get(
+-        `/concept?references=${page.map(encodeURIComponent).join(',')}&limit=${String(DICTIONARY_PAGE)}&v=${CONCEPT_REP}`,
++        `/concept?references=${page.join(',')}&limit=${String(DICTIONARY_PAGE)}&v=${CONCEPT_REP}`,
+         backend,
+       ),
+     ),

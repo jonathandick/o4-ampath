@@ -1,0 +1,16 @@
+# S. When the reading back fails, she is not told to tell her administrator (S10-Jb).
+# suites: screen
+# screen-grep: s10-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..bf26d2a 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1106,7 +1106,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     } else {
+       setState('readBackFailed');
+       setMessage({
+-        words: `${WORDS.readBackFailed} ${WORDS.tellAdministrator}`,
++        words: WORDS.readBackFailed,
+         details: [],
+         author: answer.message ?? '',
+       });

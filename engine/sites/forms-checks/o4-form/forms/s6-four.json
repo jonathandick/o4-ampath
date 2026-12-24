@@ -1,0 +1,411 @@
+{
+  "name": "Synthetic form, four kinds (6D)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Pulse (made up)",
+              "type": "obs",
+              "id": "pulse",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838",
+                "min": "0",
+                "max": "230"
+              }
+            },
+            {
+              "label": "Primary diagnosis:",
+              "required": "true",
+              "id": "finalDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "min": "1",
+                "dataSource": "diagnoses",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "Secondary diagnosis:",
+              "id": "secondaryDiagnosisId",
+              "type": "diagnosis",
+              "questionOptions": {
+                "rendering": "repeating",
+                "rank": 3,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": {
+                    "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd"
+                  }
+                }
+              }
+            },
+            {
+              "label": "GeneXpert result",
+              "type": "obs",
+              "id": "genexpertResult",
+              "questionOptions": {
+                "concept": "741517cf-8bac-4755-b289-8dd2a2df7962",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Detected"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Not detected"
+                  }
+                ],
+                "showDate": "true",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    },
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(genexpertResult) && isEmpty(myValue)",
+                      "message": "Date of result is required."
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(genexpertResult)"
+                  }
+                }
+              },
+              "validators": []
+            }
+          ]
+        },
+        {
+          "label": "Test orders",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Tests Ordered",
+              "id": "order1",
+              "type": "testOrder",
+              "questionOptions": {
+                "rendering": "repeating",
+                "orderSettingUuid": "6f0c9a92-6f24-11e3-af88-005056821db0",
+                "orderType": "testorder",
+                "selectableOrders": [
+                  {
+                    "concept": "a8982474-1350-11df-a1f1-0026b9348838",
+                    "label": "Viral load"
+                  },
+                  {
+                    "concept": "a896cce6-1350-11df-a1f1-0026b9348838",
+                    "label": "CD4"
+                  },
+                  {
+                    "concept": "a898fe80-1350-11df-a1f1-0026b9348838",
+                    "label": "HIV DNA PCR "
+                  },
+                  {
+                    "concept": "a8908192-1350-11df-a1f1-0026b9348838",
+                    "label": "CXR"
+                  },
+                  {
+                    "concept": "a8a46fd6-1350-11df-a1f1-0026b9348838",
+                    "label": "HPV"
+                  },
+                  {
+                    "concept": "a8945d4e-1350-11df-a1f1-0026b9348838",
+                    "label": "Sputum AFB"
+                  },
+                  {
+                    "concept": "a897e450-1350-11df-a1f1-0026b9348838",
+                    "label": "Creatinine"
+                  },
+                  {
+                    "concept": "a898f50c-1350-11df-a1f1-0026b9348838",
+                    "label": "CBC"
+                  },
+                  {
+                    "concept": "a896ca48-1350-11df-a1f1-0026b9348838",
+                    "label": "SGPT(ALT)"
+                  },
+                  {
+                    "concept": "a896c8ae-1350-11df-a1f1-0026b9348838",
+                    "label": "AST"
+                  },
+                  {
+                    "concept": "a8970a26-1350-11df-a1f1-0026b9348838",
+                    "label": " CD4 %"
+                  },
+                  {
+                    "concept": "7243bed9-0bc7-4702-af28-a06ab1981e19",
+                    "label": "Crag test"
+                  },
+                  {
+                    "concept": "700b68ab-43eb-486e-b51c-dd6eb8cc2749",
+                    "label": "CSF Cryptococcal Ag test"
+                  },
+                  {
+                    "concept": "57677735-4310-4841-8902-dae4bac24d20",
+                    "label": "DST"
+                  },
+                  {
+                    "concept": "a89c7a4c-1350-11df-a1f1-0026b9348838",
+                    "label": "Hepatitis B surface antigen (HBsAg)"
+                  },
+                  {
+                    "concept": "a89c4bee-1350-11df-a1f1-0026b9348838",
+                    "label": "Hepatitis B surface antibody (HBsAb)"
+                  },
+                  {
+                    "concept": "a8981bd2-1350-11df-a1f1-0026b9348838",
+                    "label": "CT scan, head"
+                  },
+                  {
+                    "concept": "9e4a337c-7230-4020-922e-bf7d1c36ae45",
+                    "label": "CT scan, abdomen"
+                  },
+                  {
+                    "concept": "06f42089-8ed8-4620-9d42-6c717a12451e",
+                    "label": "CT scan, chest"
+                  },
+                  {
+                    "concept": "a8999fb6-1350-11df-a1f1-0026b9348838",
+                    "label": "Elisa"
+                  },
+                  {
+                    "concept": "a89dd9aa-1350-11df-a1f1-0026b9348838",
+                    "label": "Echo"
+                  },
+                  {
+                    "concept": "a89dda72-1350-11df-a1f1-0026b9348838",
+                    "label": "ECGn"
+                  },
+                  {
+                    "concept": "741517cf-8bac-4755-b289-8dd2a2df7962",
+                    "label": "Gene Xpert"
+                  },
+                  {
+                    "concept": "a8af7520-1350-11df-a1f1-0026b9348838",
+                    "label": "HbA1C"
+                  },
+                  {
+                    "concept": "a8908a16-1350-11df-a1f1-0026b9348838",
+                    "label": "Hgb"
+                  },
+                  {
+                    "concept": "7129af13-e39a-43b0-9923-6d1de22c9c5e",
+                    "label": "Microalbumin"
+                  },
+                  {
+                    "concept": "5f24edf3-da0f-4990-8a43-9c6e3ca52cfe",
+                    "label": "MRI"
+                  },
+                  {
+                    "concept": "a89a7418-1350-11df-a1f1-0026b9348838",
+                    "label": "Potassium"
+                  },
+                  {
+                    "concept": "a89a7418-1350-11df-a1f1-0026b9348838",
+                    "label": "Potassium"
+                  },
+                  {
+                    "concept": "a899f5ec-1350-11df-a1f1-0026b9348838",
+                    "label": "Sodium"
+                  },
+                  {
+                    "concept": "a8af843e-1350-11df-a1f1-0026b9348838",
+                    "label": "Serum Uric acid"
+                  },
+                  {
+                    "concept": "a8999dfe-1350-11df-a1f1-0026b9348838",
+                    "label": "Rapid HIV "
+                  },
+                  {
+                    "concept": "a8a47094-1350-11df-a1f1-0026b9348838",
+                    "label": "TB PCR "
+                  },
+                  {
+                    "concept": "a8a462a2-1350-11df-a1f1-0026b9348838",
+                    "label": "TB culture"
+                  },
+                  {
+                    "concept": "a4e85034-2b3e-4b4b-b8ea-4f00f3e99b10",
+                    "label": "TB Urine Lam"
+                  },
+                  {
+                    "concept": "e83f4f97-91eb-4858-89d8-371535c5c131",
+                    "label": "Ultrasound"
+                  },
+                  {
+                    "concept": "a894590c-1350-11df-a1f1-0026b9348838",
+                    "label": "Urinalysis"
+                  },
+                  {
+                    "concept": "a8945678-1350-11df-a1f1-0026b9348838",
+                    "label": "VDRL"
+                  },
+                  {
+                    "concept": "a890d0f2-1350-11df-a1f1-0026b9348838",
+                    "label": "X-ray abdomen"
+                  },
+                  {
+                    "concept": "a894c5a4-1350-11df-a1f1-0026b9348838",
+                    "label": "X-ray spine"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "The patient's details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "personAttribute",
+              "label": "Health Center",
+              "id": "healthCenter",
+              "required": "false",
+              "questionOptions": {
+                "rendering": "ui-select-extended",
+                "attributeType": "8d87236c-c2cc-11de-8d13-0010c6dffd0f"
+              }
+            },
+            {
+              "type": "personAttribute",
+              "label": "Treatment supporter's name",
+              "id": "supporterName",
+              "questionOptions": {
+                "rendering": "text",
+                "attributeType": "573af09d-4c3e-47c2-9a9d-4d78aff35312"
+              }
+            },
+            {
+              "label": "Relationship:",
+              "id": "supporterRela",
+              "questionOptions": {
+                "attributeType": "1c5a58a8-fb62-48ff-ada1-1f70dcaf350a",
+                "concept": "2ec6c229-afb6-4d95-89d2-c2f5e2715e9a",
+                "answers": [
+                  {
+                    "concept": "a898c0dc-1350-11df-a1f1-0026b9348838",
+                    "label": "Mother"
+                  },
+                  {
+                    "concept": "a898c1a4-1350-11df-a1f1-0026b9348838",
+                    "label": "Father"
+                  },
+                  {
+                    "concept": "a898c262-1350-11df-a1f1-0026b9348838",
+                    "label": "Sibling"
+                  },
+                  {
+                    "concept": "a89cd0fa-1350-11df-a1f1-0026b9348838",
+                    "label": "Husband"
+                  },
+                  {
+                    "concept": "a89cd1c2-1350-11df-a1f1-0026b9348838",
+                    "label": "Wife"
+                  },
+                  {
+                    "concept": "a8a171a0-1350-11df-a1f1-0026b9348838",
+                    "label": "Childrens home"
+                  },
+                  {
+                    "concept": "a89c9f54-1350-11df-a1f1-0026b9348838",
+                    "label": "Paternal grandparent"
+                  },
+                  {
+                    "concept": "a89c9e3c-1350-11df-a1f1-0026b9348838",
+                    "label": "Maternal grandparent"
+                  },
+                  {
+                    "concept": "a898c6f4-1350-11df-a1f1-0026b9348838",
+                    "label": "Self"
+                  },
+                  {
+                    "concept": "a8a17470-1350-11df-a1f1-0026b9348838",
+                    "label": "Paternal aunt"
+                  },
+                  {
+                    "concept": "a8a17394-1350-11df-a1f1-0026b9348838",
+                    "label": "Maternal aunt"
+                  },
+                  {
+                    "concept": "a8a175f6-1350-11df-a1f1-0026b9348838",
+                    "label": "Paternal uncle"
+                  },
+                  {
+                    "concept": "a8a1752e-1350-11df-a1f1-0026b9348838",
+                    "label": "Maternal uncle"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ],
+                "rendering": "select"
+              },
+              "type": "personAttribute"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

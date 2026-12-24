@@ -1,0 +1,14 @@
+# The answer the server does not take is left out of the plan, and the rest is saved without a word (S9-Ma, Mb).
+# suites: forms backend screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -303,6 +303,7 @@ function planOne(
+   if (question.save !== 'obs')
+     return stop(`${question.id}: saving as "${question.save}" is not built`);
+   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
++  if (question.dictionary?.noAnswers === true) return [];
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };
+   const path = pathOf(key, row);
+   const concept = question.concept;

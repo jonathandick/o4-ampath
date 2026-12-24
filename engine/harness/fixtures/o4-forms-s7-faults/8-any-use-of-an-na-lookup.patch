@@ -1,0 +1,25 @@
+# Any use of an "N/A" lookup let through (S7-Rk).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index fbee08c..5e1db13 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -217,7 +217,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+               const same =
+                 x === y &&
+                 (equality
+-                  ? x !== 'rows' && x !== 'record' && x !== 'codedList'
++                  ? x !== 'rows' && x !== 'codedList'
+                   : x === 'number' || x === 'date');
+               // A coded answer against a text written out is a concept against a concept id.
+               const codedText =
+@@ -473,7 +473,8 @@ function checkResult(typed: RuleNode, context: TypeContext, findings: TypeFindin
+     // A last visit's one coded answer, into tick-boxes, is a list of that one (table 3b).
+     const oneForList = want === 'codedList' && part.kind === 'lastVisit';
+     const wrong = (part.types ?? []).filter(
+-      (type) => type !== want && type !== 'empty' && !(oneForList && type === 'coded'),
++      (type) =>
++        type !== want && type !== 'empty' && type !== 'record' && !(oneForList && type === 'coded'),
+     );
+     // A last visit's yes or no, into a question whose answers are concepts (shape A): reported,
+     // not held. It is offered only when it is one of the question's own answers, so a bare yes

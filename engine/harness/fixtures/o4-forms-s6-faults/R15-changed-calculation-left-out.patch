@@ -1,0 +1,18 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..52781b3 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -421,6 +421,12 @@ export function planEdit(
+       heldGroups.set(path, other.uuid);
+       continue;
+     }
++    const { question, row } = item.planned;
++    const at = row === undefined ? question : `${question}#${String(row)}`;
++    if (state.questions.find((each) => each.address === at)?.calculation !== undefined) {
++      keep.push(other.uuid);
++      continue;
++    }
+     replace.push({
+       uuid: other.uuid,
+       path,

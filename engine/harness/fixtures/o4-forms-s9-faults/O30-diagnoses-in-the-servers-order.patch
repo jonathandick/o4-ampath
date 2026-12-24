@@ -1,0 +1,14 @@
+# Sprint 8, 30. Diagnoses are shown in the server's order (S8-Ga).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -186,7 +186,7 @@ export function readAnswers(
+     if (first !== undefined) answers[address] = question.valueType === 'codedList' ? chosen : first;
+   };
+   for (const [address, { question, at }] of beside) {
+-    const concepts = asEntered(at).flatMap((each) => (each.concept === null ? [] : [each.concept]));
++    const concepts = at.flatMap((each) => (each.concept === null ? [] : [each.concept]));
+     put(address, question, [...new Set(concepts)]);
+   }
+   // The orders of the tests a question lists (the first one that does).

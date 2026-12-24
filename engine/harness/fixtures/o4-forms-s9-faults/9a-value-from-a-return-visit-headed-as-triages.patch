@@ -1,0 +1,16 @@
+# S. Every last value is headed as triage's, the one from a return visit too (S9-Ea).
+# suites: backend screen browser
+# screen-grep: s9-screen
+# browser-grep: s9-browser-E
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -752,7 +752,7 @@ export async function lastVisit(
+   const kind = earlier.encounterType?.display;
+   return {
+     ok: true,
+-    encounter: { ...heldFrom(earlier), ...(kind ? { from: unescapeText(kind) } : {}) },
++    encounter: { ...heldFrom(earlier), ...(kind ? { from: 'Triage' } : {}) },
+   };
+ }
+ 

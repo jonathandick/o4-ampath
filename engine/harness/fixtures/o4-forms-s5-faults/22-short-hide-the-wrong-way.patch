@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..e896787 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -483,7 +483,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const items = (Array.isArray(held) ? held.flat() : [held]).filter(
+         (each): each is string => typeof each === 'string' && each !== '',
+       );
+-      if (items.length === 0 || !items.every((each) => inList(each, short.values))) {
++      if (items.length > 0 && items.every((each) => inList(each, short.values))) {
+         result.shown = false;
+         result.hiddenBy = `hide: ${short.field}`;
+       }

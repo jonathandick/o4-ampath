@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index ae6c640..f131925 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -264,7 +264,7 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+     });
+     checkGroup(item, other);
+   }
+-  for (const each of [...[...left.values()].flat(), ...strangers])
++  for (const each of strangers.slice(strangers.length))
+     differences.push({
+       kind: 'heldNotPlanned',
+       path: each.path,

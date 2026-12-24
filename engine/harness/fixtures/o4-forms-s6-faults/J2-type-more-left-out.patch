@@ -1,0 +1,16 @@
+# suites: screen browser
+# browser-grep: browser-slice
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index ec848ae..bbe4e03 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -179,7 +179,7 @@ export function DiagnosisQuestion(props: KindProps): React.ReactElement {
+       { role: 'status', 'data-o4-search-status': status, className: 'cds--form__helper-text' },
+       words_,
+     ),
+-    typeof found === 'object' && found !== null && found.more && already === null
++    typeof found === 'object' && found !== null && found.more && already !== null
+       ? h('p', { 'data-o4-search-more': '', className: 'cds--form__helper-text' }, WORDS.searchMore)
+       : null,
+     h(

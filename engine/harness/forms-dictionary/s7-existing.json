@@ -1,0 +1,1307 @@
+{
+  "about": "Forms sprint 7, session 7A, 22 Dec 2026. For each of the 106 concepts that AMPATH's form \"poc adult return encounter form v2.1\" names and no source of ampath-dictionary.json defines (its stand-ins; the engine's report counts 104, and two more are named only inside a rule): the existing concept that says what it is, found on Open Concept Lab, CIEL first and then every public source there. match: same (means the same thing), wider (the existing one lacks a detail the form's wording has), near (about the same thing but not the same question; the note says how), none (nothing found; searched says with which words). Judged by the session from names, not by a clinician. Read by s7-concepts.mjs, which keeps the form's own ids. Dictionary definitions only; no person.",
+  "fetched": "2026-12-22",
+  "concepts": {
+    "1899d98e-46df-437f-bd86-472d37fa3278": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "1493",
+      "name": "Has health insurance",
+      "class": "Question",
+      "datatype": "Boolean",
+      "note": "any health insurance, not SHIF/SHA by name",
+      "searched": {
+        "ciel": ["health insurance coverage", "national health insurance"],
+        "all": []
+      }
+    },
+    "ab0f59a7-963e-4a8b-860d-2ef6b15b8f97": {
+      "match": "wider",
+      "source": "mahis",
+      "id": "47559",
+      "name": "Insurance Status",
+      "class": "Misc",
+      "datatype": "None",
+      "note": "any insurance, not SHIF/SHA by name",
+      "searched": {
+        "ciel": ["insurance status", "health insurance status active", "SHA", "insurance active"],
+        "all": ["health insurance status", "insurance membership status"]
+      }
+    },
+    "7d291aeb-05a4-42d1-b263-8fb812442070": {
+      "match": "same",
+      "source": "OCT",
+      "id": "AntenatalScreening",
+      "name": "Antenatal Profile Screening done",
+      "class": "Procedure",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["ANC profile", "antenatal profile", "antenatal laboratory tests", "ANC lab panel"],
+        "all": ["ANC profile", "antenatal profile"]
+      }
+    },
+    "a109ac83-0b23-459f-9463-2338c90dc875": {
+      "match": "none",
+      "searched": {
+        "ciel": ["cervix not visualized", "cervix inaccessible"],
+        "all": ["cervix inaccessible", "cervix not accessible"]
+      }
+    },
+    "032f1b25-2e20-4641-aedb-627d289f11ac": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "167262",
+      "name": "Reason procedure not performed",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "any procedure, not the cervical screening by name",
+      "searched": {
+        "ciel": ["reason cervical cancer screening not done", "reason screening not performed"],
+        "all": []
+      }
+    },
+    "8fca5b8a-0674-49e5-8111-003db067ee22": {
+      "match": "near",
+      "source": "CIEL",
+      "id": "170886",
+      "name": "Hit, kicked, punched, or otherwise hurt in the past year",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "asks of the past year, the form of the last 3 months",
+      "searched": {
+        "ciel": [
+          "physically hurt by partner",
+          "physical abuse by partner",
+          "hit kicked slapped",
+          "intimate partner violence",
+          "physical violence partner"
+        ],
+        "all": ["partner hit kicked slapped physically hurt", "physical violence by partner"]
+      }
+    },
+    "374a34e2-71a0-4221-b59e-8d50721330ee": {
+      "match": "near",
+      "source": "CIEL",
+      "id": "170885",
+      "name": "Insulted, ignored, yelled at, felt ashamed/bad in the past year",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "asks of the past year and in other words; the form of the last 3 months",
+      "searched": {
+        "ciel": [
+          "threatens frightens insults",
+          "emotional abuse by partner",
+          "verbal abuse",
+          "psychological violence"
+        ],
+        "all": ["partner threatens frightens insults", "emotional violence by partner"]
+      }
+    },
+    "c900913e-1fcc-48c5-a39e-fb106c3645dc": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "denied financial support",
+          "economic violence",
+          "economic abuse",
+          "controls money"
+        ],
+        "all": ["partner denied financial support", "economic violence by partner"]
+      }
+    },
+    "a6678857-3e09-42ab-ad38-9680335b71cd": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "165616",
+      "name": "Administration of severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) vaccine",
+      "class": "Procedure",
+      "datatype": "N/A",
+      "note": "CIEL has the giving of the vaccine, a procedure; found under its synonym \"COVID-19 vaccination\", which the amendment's sample missed",
+      "searched": {
+        "ciel": [
+          "COVID-19 vaccine",
+          "COVID-19 vaccination",
+          "SARS-CoV-2 vaccine",
+          "COVID-19 immunization"
+        ],
+        "all": []
+      }
+    },
+    "18e86e1f-92b8-40cd-8266-0df0ab0a4a50": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "165086",
+      "name": "Dolutegravir / Lamivudine / Tenofovir disoproxil regimen",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["tenofovir lamivudine dolutegravir"],
+        "all": []
+      }
+    },
+    "a55fcb21-8ca5-4369-9807-2ce212e00377": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "169457",
+      "name": "Dolutegravir / lamivudine / tenofovir alafenamide regimen",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["tenofovir alafenamide lamivudine dolutegravir"],
+        "all": []
+      }
+    },
+    "ea501f4e-cbc5-4942-b9c8-0ac415929f08": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "164505",
+      "name": "Lamivudine / efavirenz / tenofovir",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no strength; the form means efavirenz 400mg",
+      "searched": {
+        "ciel": ["tenofovir lamivudine efavirenz 400", "TDF 3TC EFV"],
+        "all": []
+      }
+    },
+    "e78843da-fdb6-446d-8e99-873c278b3540": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "103166",
+      "name": "Abacavir / lamivudine",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["abacavir lamivudine"],
+        "all": []
+      }
+    },
+    "dabf36cb-dd9a-4542-a8ef-874c1ee5be4a": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "168601",
+      "name": "Emtricitabine / rilpivirine / tenofovir disoproxil",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["emtricitabine rilpivirine tenofovir"],
+        "all": []
+      }
+    },
+    "51669635-73b7-41fe-b215-33eefc9105f3": {
+      "match": "same",
+      "source": "RxNorm",
+      "id": "2475415",
+      "name": "cabotegravir 600 MG / rilpivirine 900 MG Extended Release Kit",
+      "class": "GPCK",
+      "datatype": "None",
+      "note": "CIEL has the two drugs singly only (168050, 168051)",
+      "searched": {
+        "ciel": [
+          "cabotegravir rilpivirine",
+          "cabotegravir",
+          "long acting injectable antiretroviral"
+        ],
+        "all": ["cabotegravir rilpivirine"]
+      }
+    },
+    "fa31b148-7bd4-42da-acc8-2acb802e1ca3": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "162796",
+      "name": "Darunavir / Ritonavir",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["darunavir ritonavir"],
+        "all": []
+      }
+    },
+    "98b0baf6-0b73-4429-9264-6233684b0969": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "165085",
+      "name": "Dolutegravir",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["dolutegravir"],
+        "all": []
+      }
+    },
+    "8fa45026-3de4-42dc-ad95-689f64c5286b": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "168612",
+      "name": "Tenofovir alafenamide",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["tenofovir alafenamide"],
+        "all": []
+      }
+    },
+    "db3c194b-3e1b-4001-9a1c-a5df1728fc28": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "75523",
+      "name": "Efavirenz",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["efavirenz"],
+        "all": []
+      }
+    },
+    "68a0a5dd-1e91-43a2-8dce-c6e84a14de04": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "74258",
+      "name": "Darunavir",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["darunavir"],
+        "all": []
+      }
+    },
+    "1baf254e-1429-4fd9-8db1-edf6523cea13": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "83412",
+      "name": "Ritonavir",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["ritonavir"],
+        "all": []
+      }
+    },
+    "42ef7c4d-d6fb-49c0-a46e-019c42dea203": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "83412",
+      "name": "Ritonavir",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["ritonavir"],
+        "all": []
+      }
+    },
+    "38fbba9c-4b26-412d-9659-8dd649514d66": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "159810",
+      "name": "Etravirine",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["etravirine"],
+        "all": []
+      }
+    },
+    "162724df-5a66-4ae3-bbf6-5dc6dbba4ebb": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169411",
+      "name": "Isoniazid prophylaxis - six months (6H)",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no tablet strength",
+      "searched": {
+        "ciel": ["isoniazid", "isoniazid 6 months preventive"],
+        "all": []
+      }
+    },
+    "b150ccdc-e7ec-4f99-b592-6f3fa73b3aea": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169411",
+      "name": "Isoniazid prophylaxis - six months (6H)",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no tablet strength",
+      "searched": {
+        "ciel": ["isoniazid", "isoniazid 6 months preventive"],
+        "all": []
+      }
+    },
+    "aeaed1af-5b0d-401e-a32a-e96cf4072ab5": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169415",
+      "name": "Isoniazide + Rifapentine prophylaxis - three months (3HP)",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no tablet strength",
+      "searched": {
+        "ciel": ["isoniazid rifapentine", "3HP"],
+        "all": []
+      }
+    },
+    "177635d0-793b-4a66-8324-976c46f795af": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169412",
+      "name": "Isoniazid + rifampicin prophylaxis - three months (3HR)",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no tablet strength",
+      "searched": {
+        "ciel": ["rifampicin isoniazid", "3RH"],
+        "all": []
+      }
+    },
+    "e5e24e6d-e6b0-4c81-8f7b-0e366df29426": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169412",
+      "name": "Isoniazid + rifampicin prophylaxis - three months (3HR)",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "no tablet strength",
+      "searched": {
+        "ciel": ["rifampicin isoniazid", "3RH"],
+        "all": []
+      }
+    },
+    "5d54bf19-2c65-4ad3-ab8c-3ab01eea21e3": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "76488",
+      "name": "Fluconazole",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["fluconazole"],
+        "all": []
+      }
+    },
+    "25bdc3a8-b099-4421-b6fb-c36c1a8b348e": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "76488",
+      "name": "Fluconazole",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["fluconazole"],
+        "all": []
+      }
+    },
+    "dc0418d1-b50a-4b72-925f-df0508e071e4": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "76488",
+      "name": "Fluconazole",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["fluconazole"],
+        "all": []
+      }
+    },
+    "10cf8e1e-0428-4675-80cf-1df08f5eccee": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "76488",
+      "name": "Fluconazole",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["fluconazole"],
+        "all": []
+      }
+    },
+    "59b33054-3056-4d4c-8843-f7051c01e990": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "76489",
+      "name": "Flucytosine",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no dose",
+      "searched": {
+        "ciel": ["flucytosine"],
+        "all": []
+      }
+    },
+    "250bb216-a1c6-4f6c-b2d2-b0bfa1df4526": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "71187",
+      "name": "Amphotericin B, liposomal",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no dose",
+      "searched": {
+        "ciel": ["liposomal amphotericin B"],
+        "all": []
+      }
+    },
+    "7f4e9382-da76-4dfc-94d4-30a1fee3ea0e": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "71184",
+      "name": "Amphotericin B",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "any amphotericin B, not the deoxycholate by name; no dose",
+      "searched": {
+        "ciel": ["amphotericin B deoxycholate", "amphotericin B"],
+        "all": []
+      }
+    },
+    "abecbb51-45e1-4150-914a-d0e33082672f": {
+      "match": "none",
+      "searched": {
+        "ciel": ["consolidation phase", "consolidation"],
+        "all": ["consolidation phase"]
+      }
+    },
+    "09748d74-2f28-4c2d-a224-fa9314bea5e3": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "167527",
+      "name": "Maintenance stage",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "a maintenance stage of any treatment",
+      "searched": {
+        "ciel": ["maintenance phase"],
+        "all": []
+      }
+    },
+    "27a4be5a-daf1-4ca8-ae00-5845f8dfb9b0": {
+      "match": "none",
+      "searched": {
+        "ciel": ["cryptococcal meningitis treatment phase", "cryptococcal treatment"],
+        "all": ["cryptococcal meningitis treatment phase"]
+      }
+    },
+    "1221a7dd-19ff-4880-b61a-4fab60cbd5a8": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "163526",
+      "name": "Treatment start date",
+      "class": "Question",
+      "datatype": "Date",
+      "note": "the start of any treatment",
+      "searched": {
+        "ciel": ["cryptococcal meningitis treatment start date", "treatment start date"],
+        "all": []
+      }
+    },
+    "be7384b3-2249-431e-872f-a57f0269a008": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "pneumocystis pneumonia treatment",
+          "PCP treatment",
+          "current pneumocystis treatment",
+          "pneumonia treatment"
+        ],
+        "all": ["PCP treatment", "pneumocystis treatment"]
+      }
+    },
+    "87f971b1-1537-417e-99bc-e18ab7f480ce": {
+      "match": "near",
+      "source": "CIEL",
+      "id": "105281",
+      "name": "Sulfamethoxazole / trimethoprim",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "the form uses one id for the drug (an answer) and for the question \"Toxoplasmosis treatment:\"; CIEL has the drug",
+      "searched": {
+        "ciel": ["toxoplasmosis treatment", "cotrimoxazole"],
+        "all": []
+      }
+    },
+    "010c530d-5433-4c1a-8b08-174c0224a2c5": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "82919",
+      "name": "Pyrimethamine",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["pyrimethamine"],
+        "all": []
+      }
+    },
+    "52e0e230-cfaf-4301-8fc5-cc4c2383de10": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "73546",
+      "name": "Clindamycin",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["clindamycin"],
+        "all": []
+      }
+    },
+    "c3ce4c2c-b5f7-455f-8c9b-7e58d8976cec": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "84459",
+      "name": "Sulfadiazine",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["sulfadiazine"],
+        "all": []
+      }
+    },
+    "d88dd806-5db1-49c0-a72e-8437fa718022": {
+      "match": "none",
+      "searched": {
+        "ciel": ["Kaposi sarcoma treatment", "kaposi sarcoma chemotherapy"],
+        "all": ["Kaposi sarcoma treatment"]
+      }
+    },
+    "5d08b98f-5123-4d6d-9972-825b6aa2f4ed": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "140520",
+      "name": "Fanconi syndrome",
+      "class": "Diagnosis",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["Fanconi syndrome"],
+        "all": []
+      }
+    },
+    "2bc6feb6-1a89-4f50-9310-468870c0236a": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "162867",
+      "name": "Serious adverse event",
+      "class": "Finding",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["serious adverse event", "adverse reaction serious"],
+        "all": []
+      }
+    },
+    "0d9d2481-ce71-46ae-9ec8-eee56885e0e0": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "162693",
+      "name": "Life threatening severity",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["life threatening"],
+        "all": []
+      }
+    },
+    "bfa798d4-a726-4d23-a71c-3c0b7f7c8c13": {
+      "match": "same",
+      "source": "mahis",
+      "id": "49265",
+      "name": "Seriousness of adverse effects",
+      "class": "Misc",
+      "datatype": "None",
+      "searched": {
+        "ciel": [
+          "seriousness of adverse event",
+          "adverse event seriousness criteria",
+          "reason serious adverse event",
+          "SAE criteria"
+        ],
+        "all": ["seriousness criteria adverse event", "reason adverse event serious"]
+      }
+    },
+    "f133d497-10c4-4b7b-a883-02376b038125": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "162873",
+      "name": "Problem resolved with sequela",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["recovered with sequelae", "recovered", "resolved with sequelae"],
+        "all": ["recovered with sequelae"]
+      }
+    },
+    "ecb1828b-1431-4aee-99ea-b14c172e0aa9": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "162871",
+      "name": "Adverse event reported",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "reported to anyone, not to the pharmacy and poisons board by name",
+      "searched": {
+        "ciel": ["adverse drug reaction reported", "adverse event reported"],
+        "all": []
+      }
+    },
+    "6f04d3c5-7edf-4823-9093-61703b56f643": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "166848",
+      "name": "Date of report",
+      "class": "Question",
+      "datatype": "Date",
+      "note": "the date of any report",
+      "searched": {
+        "ciel": [
+          "date adverse event reported",
+          "date reported",
+          "date of report",
+          "notification date"
+        ],
+        "all": ["date adverse drug reaction reported", "adverse event report date"]
+      }
+    },
+    "23bc7e2f-ab06-45ca-a55d-d4fb058a671a": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "161133",
+      "name": "Glomerular filtration rate, calculated",
+      "class": "Test",
+      "datatype": "Numeric",
+      "units": "ml/min/1.73m2",
+      "lowAbsolute": 0,
+      "allowDecimal": true,
+      "searched": {
+        "ciel": ["estimated glomerular filtration rate"],
+        "all": []
+      }
+    },
+    "a4e85034-2b3e-4b4b-b8ea-4f00f3e99b10": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "167459",
+      "name": "Mycobacterium tuberculosis lipoarabinomannan antigen, urine, rapid",
+      "class": "Test",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["lipoarabinomannan urine", "TB LAM"],
+        "all": []
+      }
+    },
+    "c65f52d4-e37c-413e-98ea-33f969896b0f": {
+      "match": "none",
+      "searched": {
+        "ciel": ["change to maintenance", "maintenance therapy"],
+        "all": ["change to maintenance", "maintenance phase cryptococcal"]
+      }
+    },
+    "a663409c-602b-466a-922b-326a5557ca81": {
+      "match": "none",
+      "searched": {
+        "ciel": ["reason for stopping treatment", "reason medication stopped"],
+        "all": ["reason for stopping"]
+      }
+    },
+    "51fff29b-7c60-4c23-96a3-d8535c45c54e": {
+      "match": "none",
+      "searched": {
+        "ciel": ["pneumocystis pneumonia treatment plan", "PCP treatment plan"],
+        "all": ["pneumocystis pneumonia treatment plan", "PCP treatment plan"]
+      }
+    },
+    "4ae39f1e-a41e-488b-bdaf-1bd28aa944c2": {
+      "match": "none",
+      "searched": {
+        "ciel": ["toxoplasmosis treatment plan"],
+        "all": ["toxoplasmosis treatment plan"]
+      }
+    },
+    "8c53ffb7-de82-4aff-ac0e-319bebfa0272": {
+      "match": "none",
+      "searched": {
+        "ciel": ["Kaposi sarcoma treatment plan"],
+        "all": ["Kaposi sarcoma treatment plan"]
+      }
+    },
+    "16bcc8b6-7eee-43ef-b8da-89ed597dc1c9": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "121927",
+      "name": "Acute renal disease",
+      "class": "Diagnosis",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["acute kidney disease", "acute kidney injury"],
+        "all": []
+      }
+    },
+    "9da6f97d-6f7c-4d14-aaa8-7180b11d7d64": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "156130",
+      "name": "End stage renal failure on dialysis",
+      "class": "Diagnosis",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["end stage renal disease dialysis", "dialysis dependent"],
+        "all": []
+      }
+    },
+    "85b45e49-2428-4898-b9f8-62a1b8a4b4e4": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "6033",
+      "name": "Renal disease",
+      "class": "Finding",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["kidney disease status", "renal disease status"],
+        "all": []
+      }
+    },
+    "4fae298d-c3c2-4483-ad31-bea9b637ae2b": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "166674",
+      "name": "High risk",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["high risk"],
+        "all": []
+      }
+    },
+    "22857905-ef07-4702-b576-bdb02677e301": {
+      "match": "none",
+      "searched": {
+        "ciel": ["amlodipine losartan", "losartan / amlodipine"],
+        "all": ["amlodipine losartan"]
+      }
+    },
+    "b0e484db-ab3c-4851-9cb6-56bfaf2348a5": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "76734",
+      "name": "Furosemide",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["furosemide"],
+        "all": []
+      }
+    },
+    "e476d21f-911d-4d2e-8c37-1ce76e48930f": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "104834",
+      "name": "Hydrochlorothiazide / losartan",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength",
+      "searched": {
+        "ciel": ["losartan hydrochlorothiazide"],
+        "all": []
+      }
+    },
+    "d6dd4ede-2a46-4eb1-99b7-360fb4e329e5": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "79764",
+      "name": "Metoprolol",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["metoprolol"],
+        "all": []
+      }
+    },
+    "c06c7786-0657-41db-babc-a16c350d35da": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "83528",
+      "name": "Rosuvastatin",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["rosuvastatin"],
+        "all": []
+      }
+    },
+    "59611435-e869-4a8d-8e58-649b7630e471": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "71617",
+      "name": "Aspirin",
+      "class": "Drug",
+      "datatype": "N/A",
+      "note": "no strength; the form means low-dose aspirin",
+      "searched": {
+        "ciel": ["aspirin 75", "aspirin low dose"],
+        "all": []
+      }
+    },
+    "0ea94c19-1e35-4aaa-9dd8-07bc48048145": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "78070",
+      "name": "Insulin, lispro, human",
+      "class": "Drug",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["insulin lispro"],
+        "all": []
+      }
+    },
+    "ae026f08-86d4-4f63-aa71-9ac5d2f964f3": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "170299",
+      "name": "Desires pregnancy in next three months",
+      "class": "Question",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["planning pregnancy", "desire to become pregnant next 3 months"],
+        "all": []
+      }
+    },
+    "3a60fe6f-a116-41ce-9daf-1340085bc02d": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "164154",
+      "name": "Patient with complications from contraceptive use",
+      "class": "Finding",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["complications of contraceptive method", "contraceptive complication"],
+        "all": []
+      }
+    },
+    "accda087-1043-46cd-9b97-7d94364ac271": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "wants to wait first child",
+          "waiting until first baby born",
+          "reason not on family planning nulliparous",
+          "desires first child"
+        ],
+        "all": ["wants to wait until first baby is born"]
+      }
+    },
+    "84ff12bd-41b6-4ed0-9f82-6f421983f713": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "162951",
+      "name": "Lack of knowledge as reason for not obtaining care",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "a reason for not obtaining any care",
+      "searched": {
+        "ciel": ["lack of knowledge"],
+        "all": []
+      }
+    },
+    "fd98547e-7db1-4ba7-9299-b51d2dc22f3f": {
+      "match": "none",
+      "searched": {
+        "ciel": ["complication of family planning method", "contraception side effects text"],
+        "all": ["complications caused by family planning method", "contraceptive complications"]
+      }
+    },
+    "19a7233b-2db1-4d7b-a2fb-4473e6b58f9d": {
+      "match": "wider",
+      "source": "BEMRS",
+      "id": "BEMR-2545",
+      "name": "Post-treatment follow-up",
+      "class": "Finding",
+      "datatype": "Coded",
+      "note": "follow-up after any treatment",
+      "searched": {
+        "ciel": [
+          "post treatment screening",
+          "screening after treatment cervical",
+          "cervical screening type",
+          "follow-up screening post treatment"
+        ],
+        "all": ["post treatment screening cervical", "post-treatment follow-up screening"]
+      }
+    },
+    "aa14f397-5d82-4cd3-8dc8-bb381a935717": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "169972",
+      "name": "Specimen collection method",
+      "class": "Question",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["specimen collection method", "sample collection method self provider collected"],
+        "all": []
+      }
+    },
+    "13e72035-c017-489e-815b-31dd528c084a": {
+      "match": "same",
+      "source": "MSF",
+      "id": "8048",
+      "name": "Baseline",
+      "class": "Misc",
+      "datatype": "None",
+      "searched": {
+        "ciel": ["baseline", "baseline test", "baseline CD4", "new patient"],
+        "all": ["baseline"]
+      }
+    },
+    "5103f427-691d-4033-bfd3-77fc21890553": {
+      "match": "none",
+      "searched": {
+        "ciel": ["cryptococcal meningitis follow up", "follow up cryptococcal"],
+        "all": ["follow up for cryptococcal meningitis"]
+      }
+    },
+    "7300e4a0-5ce3-44bc-8d28-b7f13019524a": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "169131",
+      "name": "Reason for CD4 count testing",
+      "class": "Question",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": ["reason for CD4 count", "CD4 indication"],
+        "all": []
+      }
+    },
+    "d7a8dd98-d5de-4774-823a-a8ab06134d63": {
+      "match": "none",
+      "searched": {
+        "ciel": ["first viral load", "initial viral load"],
+        "all": ["first viral load"]
+      }
+    },
+    "535f6faa-14bc-4989-a189-7f15de3f65d5": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "repeat viral load after enhanced adherence",
+          "repeat viral load",
+          "enhanced adherence counseling",
+          "confirmatory viral load"
+        ],
+        "all": ["repeat viral load after enhanced adherence counselling", "repeat viral load"]
+      }
+    },
+    "635f446c-bab9-428a-9930-ae4f46363c0c": {
+      "match": "wider",
+      "source": "UgandaEMR",
+      "id": "165397",
+      "name": "Newly HIV Positive",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "newly positive in any clinic, not PMTCT by name",
+      "searched": {
+        "ciel": [
+          "newly diagnosed HIV pregnant PMTCT",
+          "new positive PMTCT",
+          "new HIV positive pregnant woman",
+          "newly tested positive pregnancy"
+        ],
+        "all": ["PMTCT new positive", "newly tested positive PMTCT"]
+      }
+    },
+    "e883376e-80cb-4ec7-a958-f0fbc0a0bad3": {
+      "match": "wider",
+      "source": "UgandaEMR",
+      "id": "165350",
+      "name": "Known Positive",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "known positive in any clinic, not PMTCT by name",
+      "searched": {
+        "ciel": ["known positive PMTCT", "known HIV positive pregnancy"],
+        "all": ["PMTCT known positive", "known positive at entry ANC"]
+      }
+    },
+    "1a5f76c2-e08f-4090-bb8e-9222d86794b0": {
+      "match": "none",
+      "searched": {
+        "ciel": ["viral load after ART initiation", "viral load 6 months after ART"],
+        "all": ["viral load after ART initiation"]
+      }
+    },
+    "f06c293e-5991-4a06-bc3c-723eee2c4237": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169116",
+      "name": "Indication for HIV viral load testing",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "the reason for any viral load, not the first by name",
+      "searched": {
+        "ciel": ["reason for viral load", "viral load indication"],
+        "all": []
+      }
+    },
+    "d19945a5-4c8e-4a3d-b160-e77dad2a30ad": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "169116",
+      "name": "Indication for HIV viral load testing",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "the reason for any viral load, not a follow-up by name",
+      "searched": {
+        "ciel": ["follow up viral load reason", "routine viral load"],
+        "all": []
+      }
+    },
+    "4b2bb2ce-4160-4e44-b310-5ceeb761ec38": {
+      "match": "none",
+      "searched": {
+        "ciel": ["treatment of injuries", "gender based violence treatment"],
+        "all": ["treatment of injuries", "gender based violence injury treatment"]
+      }
+    },
+    "717c50e1-48da-4148-aeee-c49fdd957b64": {
+      "match": "same",
+      "source": "mahis",
+      "id": "47933",
+      "name": "first-line support",
+      "class": "Misc",
+      "datatype": "None",
+      "searched": {
+        "ciel": ["first line support LIVES", "psychological first aid"],
+        "all": ["first line support LIVES", "first-line support"]
+      }
+    },
+    "5fc2555b-cae1-4bb8-9cd8-e19c2c04fc37": {
+      "match": "same",
+      "source": "PIH",
+      "id": "9674",
+      "name": "Police",
+      "class": "Misc",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["police", "police referral", "legal referral", "law enforcement"],
+        "all": ["police department", "police"]
+      }
+    },
+    "5a089407-22df-4242-99d8-0b4d4da56b75": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "167815",
+      "name": "Protection services",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "protection of anyone, not children by name",
+      "searched": {
+        "ciel": ["child protection services", "child protection"],
+        "all": []
+      }
+    },
+    "57e92f60-0c54-4769-ba3c-e00bae83f811": {
+      "match": "same",
+      "source": "SNOMED-GPS",
+      "id": "168450005",
+      "name": "Forensic examination",
+      "class": "procedure",
+      "datatype": "None",
+      "searched": {
+        "ciel": [
+          "forensic examination",
+          "forensic",
+          "rape examination",
+          "medicolegal examination",
+          "sexual assault examination"
+        ],
+        "all": ["forensic examination", "forensic exam"]
+      }
+    },
+    "8f2d9ee8-ad95-4f37-b81d-7eff531ad80b": {
+      "match": "none",
+      "searched": {
+        "ciel": ["established on ART", "stable patient ART", "clinically stable", "established"],
+        "all": ["established on ART"]
+      }
+    },
+    "dc8eb4d5-8e3c-4c48-bec9-340cf125ff55": {
+      "match": "none",
+      "searched": {
+        "ciel": ["not established on ART", "unstable patient"],
+        "all": ["not established on ART"]
+      }
+    },
+    "0c61f19e-e1d0-4808-8612-07663ac08cc9": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "patient categorization",
+          "stability assessment ART",
+          "ART patient category",
+          "differentiated service delivery category"
+        ],
+        "all": ["patient categorization", "established on ART status"]
+      }
+    },
+    "d5e8c52f-7a38-44ed-a76a-bc771cc9b2ee": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "170096",
+      "name": "Facility-based differentiated service delivery model",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "the form uses one id for the answer \"Facility\" and the question \"Facility ART refill model:\"",
+      "searched": {
+        "ciel": ["facility ART refill model", "facility based ART distribution"],
+        "all": []
+      }
+    },
+    "f930b22e-8b8e-4b8c-8d19-4c34a5d34a5e": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "170094",
+      "name": "Community-based differentiated service delivery model",
+      "class": "Question",
+      "datatype": "Coded",
+      "note": "the form uses one id for the answer \"Community\" and the question \"Community model:\"",
+      "searched": {
+        "ciel": ["community ART refill model", "community ART model"],
+        "all": []
+      }
+    },
+    "20838ff5-7a28-4877-889c-300155627a6f": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "166446",
+      "name": "Express pharmacy pickup without clinician visit",
+      "class": "Procedure",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["fast track"],
+        "all": []
+      }
+    },
+    "bf6b9fc9-a3bb-4881-aa06-df9071c47e33": {
+      "match": "same",
+      "source": "CIEL",
+      "id": "166445",
+      "name": "Facility group medication distribution",
+      "class": "Procedure",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["facility ART distribution group"],
+        "all": []
+      }
+    },
+    "7e5e7759-e9f7-4b16-b904-041fcdddb390": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "individual community ART distribution",
+          "community ART distribution",
+          "home ART delivery",
+          "community individual"
+        ],
+        "all": ["individual community ART distribution"]
+      }
+    },
+    "33363568-fb62-4063-b0ac-e37be1d23514": {
+      "match": "same",
+      "source": "NMRS",
+      "id": "167653",
+      "name": "CBM1 - Community pharmacy ART refill",
+      "class": "Misc",
+      "datatype": "Coded",
+      "searched": {
+        "ciel": [
+          "community pharmacy",
+          "private pharmacy",
+          "pharmacy ART pickup",
+          "retail pharmacy"
+        ],
+        "all": ["community pharmacy"]
+      }
+    },
+    "fc3e030d-f29a-4385-8171-4b2c3559016a": {
+      "match": "same",
+      "source": "UgandaEMR",
+      "id": "165142",
+      "name": "Community Drug Distribution Point",
+      "class": "Program",
+      "datatype": "N/A",
+      "searched": {
+        "ciel": ["community ART distribution point"],
+        "all": ["community ART distribution point"]
+      }
+    },
+    "907c74df-b0a1-416b-848d-87dac8bf20b9": {
+      "match": "none",
+      "searched": {
+        "ciel": [
+          "medication delivery eligible",
+          "home delivery of medication",
+          "differentiated care eligibility",
+          "eligible for differentiated"
+        ],
+        "all": ["eligible for medication delivery", "medication delivery"]
+      }
+    },
+    "b924bd11-2a02-4dbb-a3d7-bae1d796edc2": {
+      "match": "near",
+      "source": "CIEL",
+      "id": "167731",
+      "name": "Internal facility transfer/referral",
+      "class": "Procedure",
+      "datatype": "N/A",
+      "note": "CIEL has the transfer itself, a procedure; the form asks yes or no",
+      "searched": {
+        "ciel": ["transfer within facility", "internal transfer"],
+        "all": []
+      }
+    },
+    "0998e404-d0ea-4271-abe0-a8a69c08c2cf": {
+      "match": "none",
+      "searched": {
+        "ciel": ["PMTCT postnatal new positive up to 6 weeks", "newly positive postnatal"],
+        "all": ["PMTCT postnatal new positive up to 6 weeks", "newly positive postnatal"]
+      }
+    },
+    "4d74eab9-4cad-4efb-8d58-82b53d23fcb9": {
+      "match": "none",
+      "searched": {
+        "ciel": ["PMTCT postnatal new positive after 6 weeks", "newly positive breastfeeding"],
+        "all": ["PMTCT postnatal new positive after 6 weeks", "newly positive breastfeeding"]
+      }
+    },
+    "1d54b745-0afc-4568-a9ba-17ba3fc1dda0": {
+      "match": "wider",
+      "source": "CIEL",
+      "id": "163488",
+      "name": "Community",
+      "class": "Misc",
+      "datatype": "N/A",
+      "note": "the community in general, not a community health unit; no source searched has the unit as an answer (ICL ehospital E-0002 \"Referred to Community Unit\" is a question). Added 23 Dec for general consultation v1.2's \"Referred to?\"",
+      "searched": {
+        "ciel": [
+          "community health unit",
+          "community unit",
+          "community health facility",
+          "referred to community"
+        ],
+        "all": [
+          "community health unit",
+          "community unit",
+          "CHU",
+          "community health units",
+          "community health post"
+        ]
+      }
+    }
+  }
+}

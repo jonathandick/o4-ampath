@@ -1,0 +1,32 @@
+[
+  {
+    "id": "5E-applied",
+    "form": "Synthetic form, corrected (5E)",
+    "kind": "section",
+    "old": {
+      "label": "Made-up outcome",
+      "isExpanded": "true",
+      "required": "true"
+    },
+    "new": {
+      "label": "Made-up outcome",
+      "isExpanded": "true"
+    },
+    "why": "A section cannot be required; its questions say for themselves"
+  },
+  {
+    "id": "5E-failed",
+    "form": "Synthetic form, changed since its correction (5E)",
+    "kind": "section",
+    "old": {
+      "label": "Made-up outcome",
+      "isExpanded": "true",
+      "required": "true"
+    },
+    "new": {
+      "label": "Made-up outcome",
+      "isExpanded": "true"
+    },
+    "why": "A section cannot be required; its questions say for themselves"
+  }
+]

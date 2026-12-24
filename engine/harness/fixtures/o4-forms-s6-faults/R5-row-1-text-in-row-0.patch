@@ -1,0 +1,20 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..ca04b48 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -309,7 +309,13 @@ function planQuestions(questions: Question[], walked: Walked): PlannedObservatio
+         ? Array.from({ length: rowsIn(question, walked) }, (_, row) => row)
+         : [undefined];
+     for (const row of rows) {
+-      const members = question.questions.flatMap((child) => planOne(child, row, walked));
++      const members = question.questions.flatMap((child) =>
++        child.valueType !== 'text' || row === undefined || row > 1
++          ? planOne(child, row, walked)
++          : row === 0
++            ? [...planOne(child, 0, walked), ...planOne(child, 1, walked)]
++            : [],
++      );
+       // A group with nothing in it is not saved.
+       if (members.length === 0) continue;
+       if (question.concept === undefined) {

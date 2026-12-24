@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index a19bc6d..a30536e 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -267,7 +267,7 @@ export function planEdit(
+       add.push(inGroup === undefined ? item.planned : { ...item.planned, inGroup });
+       continue;
+     }
+-    if (value === null) {
++    if (value === null || state.questions.some((q) => q.address === item.planned.question && q.calculation)) {
+       keep.push(other.uuid);
+       heldGroups.set(path, other.uuid);
+       continue;

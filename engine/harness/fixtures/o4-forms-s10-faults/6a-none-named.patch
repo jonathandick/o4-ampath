@@ -1,0 +1,17 @@
+# S. After a refusal the screen does not ask the core which answer it is: the general words (S10-Ga).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Ga\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..131b85d 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1046,7 +1046,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     }
+     const named = plan === null ? [] : nameRefused(opened.model, plan);
+     // The answers the server cannot take, by what it says of their concepts (S10-Ga).
+-    const cannot = plan === null ? [] : cannotTake(plan, opened.datatypes);
++    const cannot: ReturnType<typeof cannotTake> = [];
+     // A question whose answer the server cannot take: named by its label above the buttons,
+     // and told at the question what she can do (S9 107, S10 117).
+     const unanswerable = new Set([

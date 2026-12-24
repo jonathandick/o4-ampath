@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..ec75e04 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -384,7 +384,7 @@ export function planEdit(
+   const keep: string[] = [];
+   const keptAs = new Map<string, { planned: PlannedObservation; held: HeldObservation }>();
+   const replace: Replacement[] = [];
+-  const add: (PlannedObservation & { inGroup?: string })[] = [];
++  const add: (PlannedObservation & { inGroup?: string })[] = [...parts.observations];
+   const heldGroups = new Map<string, string>();
+   const unmatched: Wanted[] = [];
+   for (const item of wanted) {

@@ -1,0 +1,15 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..13ca7f1 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -591,8 +591,7 @@ export async function editEncounter(
+       value: each.value,
+       ...(each.date === undefined ? {} : { obsDatetime: each.date }),
+     };
+-    if (each.group === null) obs.push(entry);
+-    else inside(each.group, entry);
++    obs.push(entry);
+   }
+   for (const each of edit.add) {
+     if (each.inGroup === undefined) obs.push(toSend(each));

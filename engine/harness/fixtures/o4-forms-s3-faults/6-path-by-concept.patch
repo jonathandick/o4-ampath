@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..17663d3 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -130,8 +130,8 @@ function planOne(
+     return stop(`${question.id}: saving as "${question.save}" is not built`);
+   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };
+-  const path = pathOf(question.id, row);
+   const concept = question.concept;
++  const path = pathOf(concept, row);
+   const one = (kind: PlannedKind, sent: number | string): PlannedObservation => ({
+     ...base,
+     path,

@@ -1,0 +1,15 @@
+# F011: the answers the server lists for a question's concept are not offered (S7-Kd).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index aa3f563..503f868 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -171,7 +171,7 @@ function answersOf(
+ ): { concept: string; label: string }[] {
+   if (question.answers.length > 0) return question.answers;
+   const listed = context.serverAnswers[question.concept ?? ''];
+-  return listed === undefined || listed === 'failed' ? [] : [...listed];
++  return listed === undefined || listed === 'failed' ? [] : [];
+ }
+ 
+ /** The value of a question as a person reads it: a coded answer by its label or name, never its id. */

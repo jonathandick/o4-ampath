@@ -1,0 +1,23 @@
+# S. The screen tells the core the kind of a concept for dates only, as before: "30 weeks" is sent, and a first 0 is lost (S10-Gc, Ib).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Gc|Ib)\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..89d8db0 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -656,10 +656,12 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         );
+         // The core asks by the id the form writes, whatever case the dictionary answers in.
+         const conceptDatatypes = {
+-          ...datatypes,
+           ...Object.fromEntries(
+             everyQuestion(all).flatMap((each) => {
+-              const datatype = each.concept ? datatypes[each.concept.toLowerCase()] : undefined;
++              const datatype =
++                each.valueType === 'date' && each.concept
++                  ? datatypes[each.concept.toLowerCase()]
++                  : undefined;
+               return each.concept && datatype !== undefined ? [[each.concept, datatype]] : [];
+             }),
+           ),

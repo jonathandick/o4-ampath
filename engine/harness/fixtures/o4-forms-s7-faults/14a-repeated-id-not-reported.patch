@@ -1,0 +1,20 @@
+# A harmless repeated id opened and left out of the report (S7-Ia, If).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..1fb7896 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1345,13 +1345,6 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+   for (const [id, finding] of sharedApart) {
+     if (namedByRules.has(id))
+       held.push({ ...finding, what: `${finding.what} A rule of the form names this id.` });
+-    else
+-      reported.push({
+-        cause: 'P9',
+-        where: finding.where,
+-        what: `${finding.what} Each is inside a different group and no rule names the id, so the form opens.`,
+-        toDo: finding.toDo as string,
+-      });
+   }
+   // Where the form is followed and looks wrong, the report says so by question (S7 79).
+   for (const [id, what] of LOOKS_WRONG[model.name] ?? []) {

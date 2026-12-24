@@ -1,0 +1,14 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/store.ts b/packages/forms-ui/src/store.ts
+index e7aec2e..519520d 100644
+--- a/packages/forms-ui/src/store.ts
++++ b/packages/forms-ui/src/store.ts
+@@ -195,7 +195,7 @@ export function createFormStore(start: StoreStart): FormStore {
+     byAddress = nextByAddress;
+     texts = nextTexts;
+     for (const [address, put] of filled)
+-      if (JSON.stringify(answers[address]) !== put.value) filled.delete(address);
++      if (put.value === '') filled.delete(address);
+     for (const address of Object.keys(given))
+       if (!(address in answers) && byAddress.get(address)?.emptied) emptied.add(address);
+     for (const address of emptied) if (!byAddress.get(address)?.emptied) emptied.delete(address);

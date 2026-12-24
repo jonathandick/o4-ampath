@@ -1,0 +1,15 @@
+# The first line counts every form dated today, failing ones too, among those that pass (S10-Qc, Qe).
+# suites: count
+diff --git a/e2e/forms-count/support/page.ts b/e2e/forms-count/support/page.ts
+index a26284e..fb435b1 100644
+--- a/e2e/forms-count/support/page.ts
++++ b/e2e/forms-count/support/page.ts
+@@ -50,7 +50,7 @@ export function printPage(run: Run, listed: Listed[]): string {
+   return [
+     run.part
+       ? `Not the whole count: ${String(run.results.length)} of the forms were asked for (FORMS_COUNT_ONLY).`
+-      : `**${String(passed.length)} of ${String(run.open)} forms in use that open are filled, saved and read back (of ${String(run.inUse)} in use). ${String(passed.filter((r) => r.datedTodayOnly).length)} of the ${String(passed.length)} are dated today only.**`,
++      : `**${String(passed.length)} of ${String(run.open)} forms in use that open are filled, saved and read back (of ${String(run.inUse)} in use). ${String(today.length)} of the ${String(passed.length)} are dated today only.**`,
+     '',
+     ...(run.noResult.length > 0
+       ? [

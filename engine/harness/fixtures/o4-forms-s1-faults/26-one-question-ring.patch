@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/fold.ts b/packages/forms/src/rules/fold.ts
+index 4b3df01..3efa613 100644
+--- a/packages/forms/src/rules/fold.ts
++++ b/packages/forms/src/rules/fold.ts
+@@ -127,7 +127,7 @@ export function rings(edges: Map<string, Set<string>>, order: string[]): string[
+         onStack.delete(top);
+         ring.push(top);
+       } while (top !== id);
+-      if (ring.length > 1) found.push(ring.sort((a, b) => order.indexOf(a) - order.indexOf(b)));
++      if (ring.length > 0) found.push(ring.sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+     }
+   };
+   for (const id of order) if (!index.has(id)) connect(id);

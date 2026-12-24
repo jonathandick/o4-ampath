@@ -1,0 +1,16 @@
+# The member looked up anywhere in the last visit, not inside its group (S7-Rb).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index a49ec9e..538869b 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -326,8 +326,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         (each) =>
+           (wanted === undefined
+             ? each.group === null
+-            : each.group !== null &&
+-              (groupIds.has(each.group) || each.group.toLowerCase() === wanted)) &&
++            : true) &&
+           each.value !== null &&
+           each.concept.toLowerCase() === node.concept.toLowerCase(),
+       );

@@ -1,0 +1,13 @@
+# Sprint 8, 26, the other half. An empty box is taken for 0, so the follow-ups are asked (S8-Tb).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -190,6 +190,7 @@ function dateChain(
+ const isCoded = (node: RuleNode): boolean => node.types?.includes('coded') ?? false;
+ 
+ function same(left: Held, right: Held, coded: boolean): boolean {
++  if (isEmpty(left) && right === 0) return true;
+   if (isEmpty(left) || isEmpty(right)) return isEmpty(left) && isEmpty(right);
+   if (typeof left === 'string' && typeof right === 'string')
+     return coded ? left.toLowerCase() === right.toLowerCase() : left === right;

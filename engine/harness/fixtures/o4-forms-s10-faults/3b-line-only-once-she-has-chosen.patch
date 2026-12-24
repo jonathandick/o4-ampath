@@ -1,0 +1,17 @@
+# S. The line at an answer that is not kept is drawn only after something is chosen (S10-Ca, Cb).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Cb\b
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 89abd08..ff97071 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -1035,7 +1035,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+         });
+       },
+     }),
+-    question.settings.notKept === undefined
++    question.settings.notKept === undefined || empty
+       ? null
+       : h(
+           'div',

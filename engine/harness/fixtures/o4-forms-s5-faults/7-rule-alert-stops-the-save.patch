@@ -1,0 +1,13 @@
+# suites: forms screen browser
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..c6a4881 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -895,6 +895,6 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     rules,
+     differences,
+     findings,
+-    canSave: questions.every((each) => each.refused.length === 0),
++    canSave: questions.every((each) => each.refused.length === 0 && each.ruleAlert === undefined),
+   };
+ }

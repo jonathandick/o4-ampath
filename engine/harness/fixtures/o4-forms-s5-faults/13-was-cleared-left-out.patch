@@ -1,0 +1,14 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..b8b1cbe 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -280,7 +280,7 @@ function TickBoxes(props: KindProps): React.ReactElement {
+         'data-o4-cleared': 'excluded',
+         className: 'cds--form__helper-text',
+       },
+-      clearedWords,
++      clearedWords.slice(0, 0),
+     ),
+   );
+ }

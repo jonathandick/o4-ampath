@@ -1,0 +1,17 @@
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 89a89ec..d39f095 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -523,8 +523,9 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         const wanted = lower(other.value);
+         const found = (item: string): boolean => held.includes(item);
+         return value(
+-          wanted.length > 0 &&
+-            (node.name === 'arrayContains' ? wanted.every(found) : wanted.some(found)),
++          node.name === 'arrayContains'
++            ? wanted.length > 0 && wanted.every(found)
++            : wanted.length === 0 || wanted.some(found),
+         );
+       }
+       if (node.name === 'calcBSA' || node.name === 'calcGravida') {

@@ -1,0 +1,14 @@
+# For the naming of F056: a rule that writes a date as dayjs(x) is not read, so its form is shut (survey, section 3).
+# suites: forms
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -373,7 +373,7 @@ function dateChain(node: Raw): RuleNode | null {
+   if (
+     (node.type === 'CallExpression' || node.type === 'NewExpression') &&
+     callee.type === 'Identifier' &&
+-    (callee['name'] === 'moment' || callee['name'] === 'dayjs')
++    (callee['name'] === 'moment' || callee['name'] === 'day')
+   ) {
+     if (args.length > 1)
+       throw new Refused(

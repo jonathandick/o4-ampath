@@ -1,0 +1,14 @@
+# F079, enter and edit: a saved form opened to edit has none of its answers.
+# suites: backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..e64b580 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -138,6 +138,7 @@ export function readAnswers(model: FormModel, held: HeldEncounter): Record<strin
+     grouped.set(address, entry);
+   }
+   const answers: Record<string, Value> = {};
++  grouped.clear();
+   for (const { question, address, at } of grouped.values()) {
+     const value = answerFor(question, at);
+     if (value === null) continue;

@@ -1,0 +1,14 @@
+# The census counts every form in use, those held too (S9-Sa).
+# suites: forms
+diff --git a/packages/forms/src/census/census.ts b/packages/forms/src/census/census.ts
+--- a/packages/forms/src/census/census.ts
++++ b/packages/forms/src/census/census.ts
+@@ -226,7 +226,7 @@ export function printCensus(
+     out.push(`${padLeft(String(figures.notJudged), 5)}  not judged (something is not built yet)`);
+   if (used) {
+     const open = entries.filter(
+-      (entry) => used.inUse.includes(entry.file) && entry.report.held.length === 0,
++      (entry) => used.inUse.includes(entry.file),
+     ).length;
+     out.push(
+       '',

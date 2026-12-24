@@ -1,0 +1,14 @@
+# The kind of visit is given with the server's `&amp;` left in (S9-Ea).
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -752,7 +752,7 @@ export async function lastVisit(
+   const kind = earlier.encounterType?.display;
+   return {
+     ok: true,
+-    encounter: { ...heldFrom(earlier), ...(kind ? { from: unescapeText(kind) } : {}) },
++    encounter: { ...heldFrom(earlier), ...(kind ? { from: kind } : {}) },
+   };
+ }
+ 

@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index b4af648..21bb0d7 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -393,7 +393,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+           // A date check refuses a future date unless it says `allowFutureDates: "true"` (meaning 1.10).
+           question.settings.allowFutureDates ??= false;
+         } else if (check.type === 'number' && !datePart) {
+-          question.settings.numberCheck = check.message ?? '';
++          void check.message;
+         } else if (check.type === 'decimal' && !datePart) {
+           if (check.places !== undefined) question.settings.decimalPlaces = check.places;
+         } else if (!['date', 'decimal', 'number'].includes(check.type ?? '')) {

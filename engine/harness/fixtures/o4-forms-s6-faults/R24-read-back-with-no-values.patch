@@ -1,0 +1,14 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..b658df6 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -468,7 +468,7 @@ export async function readEncounter(
+ ): Promise<{ ok: true; encounter: HeldEncounter } | BackendRefusal> {
+   const answered = await send(
+     'GET',
+-    `/encounter/${encodeURIComponent(uuid)}?${new URLSearchParams({ v: READ_BACK }).toString()}`,
++    `/encounter/${encodeURIComponent(uuid)}?${new URLSearchParams({ v: 'default' }).toString()}`,
+     undefined,
+     backend,
+   );

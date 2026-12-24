@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/reader/key-table.ts b/packages/forms/src/reader/key-table.ts
+index 50cc790..839c711 100644
+--- a/packages/forms/src/reader/key-table.ts
++++ b/packages/forms/src/reader/key-table.ts
+@@ -480,7 +480,7 @@ export const KEY_TABLE: readonly KeyRow[] = [
+   {
+     key: 'pages.sections.questions.questionOptions.enablePreviousValue',
+     class: 'notActedOn',
+-    reported: true,
++    reported: false,
+     note: 'Understood; does nothing more',
+   },
+   {

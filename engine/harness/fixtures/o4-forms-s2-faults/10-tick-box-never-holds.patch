@@ -1,0 +1,17 @@
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..3d9f031 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -189,11 +189,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       const answer = walk(node.answer, scope, notes);
+       if (!answer.ok) return answer;
+       const wanted = typeof answer.value === 'string' ? answer.value.toLowerCase() : null;
+-      const items = Array.isArray(list.value)
+-        ? list.value
+-        : isEmpty(list.value)
+-          ? []
+-          : [list.value];
++      const items = isEmpty(list.value) ? [] : [list.value];
+       const holds =
+         wanted !== null &&
+         items.some((item) => typeof item === 'string' && item.toLowerCase() === wanted);

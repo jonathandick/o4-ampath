@@ -1,0 +1,16 @@
+# S. A last value whose kind of visit is not known is headed as triage's (S9-Eb).
+# suites: screen browser
+# screen-grep: s9-screen
+# browser-grep: s9-browser-E
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -1078,7 +1078,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+         WORDS.lastValue(
+           shownValue(question, lastValue.value, context),
+           dayWords(lastValue.date),
+-          (lastValue as { from?: string }).from,
++          (lastValue as { from?: string }).from ?? 'Triage',
+         ),
+       ),
+     canTake &&

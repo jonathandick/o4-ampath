@@ -1,0 +1,14 @@
+# A time of day asked on a concept that holds a number is let through (S9-Fg).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -903,7 +903,7 @@ function readNaming(
+     const timed = findConcept(dictionary, question.concept ?? '');
+     if (
+       (rendering === 'time' || rendering === 'Time') &&
+-      timed?.datatype === 'Numeric' &&
++      timed?.datatype === 'Boolean' &&
+       timed.source !== 'stand-in'
+     )
+       held.push({

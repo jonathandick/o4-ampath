@@ -1,0 +1,17 @@
+# A day is sent at the browser's own midnight (S8-Zd).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..df0f4fc 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -230,7 +230,9 @@ function valueAt(walked: Walked, address: string): Value {
+ 
+ /** A day on a concept the server holds with a time is sent as that day at 00:00:00 (section 21a, A4). */
+ function daySent(walked: Walked, concept: string, day: string): string {
+-  return walked.datatypes[concept]?.toLowerCase() === 'datetime' ? `${day}T00:00:00.000Z` : day;
++  return walked.datatypes[concept]?.toLowerCase() === 'datetime'
++    ? new Date(`${day}T00:00:00.000`).toISOString()
++    : day;
+ }
+ 
+ /** One question at one address, as observations: none when hidden or empty, one for each tick. */

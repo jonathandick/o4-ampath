@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..592a77d 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -211,7 +211,7 @@ function planOne(
+         ...(row === undefined ? {} : { row }),
+         path: pathOf(question.id, row),
+         concept,
+-        rank,
++        rank: Math.min(rank, 1),
+         certainty: DIAGNOSIS_CERTAINTY,
+       });
+     return [];

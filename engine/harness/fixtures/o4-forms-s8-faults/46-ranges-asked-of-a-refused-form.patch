@@ -1,0 +1,15 @@
+# S. The ranges are asked for before the report is judged (S8-Xa).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 8282a0a..f6d305a 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -432,7 +432,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     const ranges = track(
+       'ranges',
+       judged.then((read) =>
+-        facts.numeric.length === 0 || read === null || refusedForm(read)
++        facts.numeric.length === 0 || read === null
+           ? { ok: true as const, ranges: [] }
+           : calls.ranges(handed.patientUuid, facts.numeric),
+       ),

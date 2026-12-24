@@ -1,0 +1,15 @@
+# suites: backend browser
+# browser-grep: browser-P
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 6dc81cf..e1a7ecf 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -401,7 +401,7 @@ async function providerChange(
+     ok: true,
+     rows: [
+       { uuid: change.strike, voided: true },
+-      struck[0]
++      struck[0] && struck[0].voided !== true
+         ? { uuid: struck[0].uuid, voided: false }
+         : { provider: change.provider, encounterRole: change.role },
+     ],

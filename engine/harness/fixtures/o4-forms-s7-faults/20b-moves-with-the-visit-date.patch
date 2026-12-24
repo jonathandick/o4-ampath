@@ -1,0 +1,37 @@
+# The return date moves when the visit date moves afterwards (S7-Kf).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index aa3f563..5adba9e 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -384,6 +384,22 @@ function DateQuestion(props: KindProps): React.ReactElement {
+     },
+   });
+   const listed = question.settings.returnDates;
++  const pressed = React.useRef<number | null>(null);
++  const visitNow =
++    context.dateQuestion === undefined ? undefined : context.store.answers()[context.dateQuestion];
++  React.useEffect(
++    () =>
++      context.store.subscribeAll(() => {
++        if (pressed.current === null || context.dateQuestion === undefined) return;
++        if (listed === undefined || listed.unit === 'neither') return;
++        const visit = context.store.answers()[context.dateQuestion];
++        if (typeof visit !== 'string') return;
++        const moved = returnDay(visit, pressed.current, listed.unit, context.today);
++        if (context.store.answers()[state.address] !== moved)
++          context.store.set(state.address, moved);
++      }),
++    [context, listed, state.address, visitNow],
++  );
+   if (listed === undefined || listed.unit === 'neither') return input;
+   return h(
+     React.Fragment,
+@@ -418,6 +434,7 @@ function DateQuestion(props: KindProps): React.ReactElement {
+                   context.today,
+                 ),
+               );
++              pressed.current = n;
+               props.touch();
+             },
+           },

@@ -1,0 +1,17 @@
+# S. The server's own words are open under her sentence (S10-Ja, Jb).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-(Ja|Jb)\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..6715ea0 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2331,7 +2331,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+ 
+ /** The server's own words, closed until "For the form's author" is pressed (S10-Ja, Jb). */
+ function AuthorWords(props: { words: string }): React.ReactElement {
+-  const [open, setOpen] = React.useState(false);
++  const [open, setOpen] = React.useState(true);
+   return h(
+     'div',
+     { style: { paddingBlockEnd: '0.5rem' } },

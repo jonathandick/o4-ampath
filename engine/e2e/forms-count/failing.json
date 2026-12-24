@@ -1,0 +1,144 @@
+{
+  "failing": [
+    {
+      "form": "POC pre exposure prophylaxis follow up form v1.4",
+      "cause": "noAnswerTaken",
+      "question": "PrEP plan:",
+      "required": true,
+      "words": "“PrEP plan:” takes none of the answers tried (\"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b7c50-1350-11df-a1f1-0026b9348838\", \"a8a00220-1350-11df-a1f1-0026b9348838\"): Patient HIV test results marked as positive. Therefore PrEP status can only be discontinue."
+    },
+    {
+      "form": "poc adult return encounter form v2.1",
+      "cause": "noAnswerTaken",
+      "question": "TB Treatment plan:",
+      "required": true,
+      "words": "“TB Treatment plan:” takes none of the answers tried (\"a899e0ac-1350-11df-a1f1-0026b9348838\", \"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b77aa-1350-11df-a1f1-0026b9348838\"): Patient marked as on TB Prophylaxis. Therefore cannot start TB treatment."
+    },
+    {
+      "form": "poc anc initial visit form v1.0",
+      "cause": "refusedByServer",
+      "question": "Urine microscopy:",
+      "required": false,
+      "words": "The server refuses what is entered at “Urine microscopy:” (\"Synthetic answer for the forms count.\"): its concept holds a list of answers. So too “Hepatitis B prophylaxis:” (its concept takes no answer). Without that the form is taken."
+    },
+    {
+      "form": "poc anc return visit form v1.0",
+      "cause": "refusedByServer",
+      "question": "Urine microscopy:",
+      "required": false,
+      "words": "The server refuses what is entered at “Urine microscopy:” (\"Synthetic answer for the forms count.\"): its concept holds a list of answers. So too “Hepatitis B prophylaxis:” (its concept takes no answer). Without that the form is taken."
+    },
+    {
+      "form": "poc cancer screening form v1.1",
+      "cause": "refusedByServer",
+      "question": "Cervical cancer screening test/examination result:",
+      "required": false,
+      "words": "The server refuses what is entered at “Cervical cancer screening test/examination result:” (\"a896d2cc-1350-11df-a1f1-0026b9348838\"): its concept takes no answer. Without that the form is taken."
+    },
+    {
+      "form": "poc maternity labour and delivery form v1.0",
+      "cause": "heldAtSave",
+      "question": "Duration of labour (Total hours):",
+      "required": true,
+      "words": "“Duration of labour (Total hours):”: Save is held: Duration of labour (Total hours): must be at most 96"
+    },
+    {
+      "form": "poc mental health review form v1.1",
+      "cause": "noAnswerTaken",
+      "question": "TCA:",
+      "required": false,
+      "words": "“TCA:” takes none of the answers tried (\"2026-12-23\", \"2026-12-24\", \"2026-12-21\"): Return to clinic date should be greater than the encounter date."
+    },
+    {
+      "form": "poc mental health screening form v1.4",
+      "cause": "refusedByServer",
+      "question": "Have you ever felt you should cut down on drinking?",
+      "required": true,
+      "words": "The server refuses what is entered at “Have you ever felt you should cut down on drinking?” (\"a899b35c-1350-11df-a1f1-0026b9348838\"): its concept takes no answer. Without that the form is taken."
+    },
+    {
+      "form": "poc mental health screening form v1.5",
+      "cause": "refusedByServer",
+      "question": "Have you ever felt you should cut down on drinking?",
+      "required": true,
+      "words": "The server refuses what is entered at “Have you ever felt you should cut down on drinking?” (\"a899b35c-1350-11df-a1f1-0026b9348838\"): its concept takes no answer. Without that the form is taken."
+    },
+    {
+      "form": "poc ncd encounter form v1.1",
+      "cause": "noAnswerTaken",
+      "question": "Treatment supporter contact number:",
+      "required": false,
+      "words": "“Treatment supporter contact number:” takes none of the answers tried (\"Synthetic answer for the forms count.\", \"30\"): Enter a valid phone number, with an optional country code."
+    },
+    {
+      "form": "poc newborn admission form v1.0",
+      "cause": "refusedByServer",
+      "question": "Duration of fever?",
+      "required": true,
+      "words": "The server refuses what is entered at “Duration of fever?” (1): its concept holds a list of answers. Without that the form is taken."
+    },
+    {
+      "form": "poc pediatric return encounter form v2.1",
+      "cause": "noAnswerTaken",
+      "question": "TB Treatment plan:",
+      "required": true,
+      "words": "“TB Treatment plan:” takes none of the answers tried (\"a899e0ac-1350-11df-a1f1-0026b9348838\", \"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b77aa-1350-11df-a1f1-0026b9348838\"): Patient marked as on TB Prophylaxis. Therefore cannot start TB treatment."
+    },
+    {
+      "form": "poc pnc initial visit form v1.0",
+      "cause": "heldAtSave",
+      "question": "TB Treatment plan:",
+      "required": true,
+      "words": "“TB Treatment plan:”: Save is held: TB Treatment plan: is required"
+    },
+    {
+      "form": "poc pnc return visit form v1.1",
+      "cause": "refusedByServer",
+      "question": "Hepatitis B prophylaxis:",
+      "required": false,
+      "words": "The server refuses what is entered at “Hepatitis B prophylaxis:” (\"a89cc876-1350-11df-a1f1-0026b9348838\"): its concept takes no answer. So too “Urine microscopy:” (its concept holds a list of answers). Without that the form is taken."
+    },
+    {
+      "form": "poc post moterm form v1.0",
+      "cause": "testData",
+      "question": "",
+      "required": null,
+      "words": "The test backend has no “Cadre:”, which the form names: our dictionary file's fault, not shown to be the form's or the engine's."
+    },
+    {
+      "form": "poc pre exposure prophylaxis initial encounter form v1.4",
+      "cause": "noAnswerTaken",
+      "question": "Medically eligible to start PrEP:",
+      "required": true,
+      "words": "“Medically eligible to start PrEP:” takes none of the answers tried (\"a899b35c-1350-11df-a1f1-0026b9348838\", \"a899b42e-1350-11df-a1f1-0026b9348838\"): Patient's HIV test marked as positive, therefore should not be enrolled to PrEP."
+    },
+    {
+      "form": "poc pre operation checklist clinical form v1.0",
+      "cause": "testData",
+      "question": "",
+      "required": null,
+      "words": "The test backend has no “SURGICAL SAFETY SIGN-IN VERIFICATION ITEMS” and no “URINALYSIS RESULTS, FREE TEXT”, which the form names: our dictionary file's fault, not shown to be the form's or the engine's."
+    },
+    {
+      "form": "poc surgical safety checklist (sign in) form v1.0",
+      "cause": "testData",
+      "question": "",
+      "required": null,
+      "words": "The test backend has no “SURGICAL SAFETY SIGN-IN VERIFICATION ITEMS”, which the form names: our dictionary file's fault, not shown to be the form's or the engine's."
+    },
+    {
+      "form": "poc surgical safety checklist (sign out) form v1.0",
+      "cause": "testData",
+      "question": "",
+      "required": null,
+      "words": "The test backend has no “SURGICAL SAFETY SIGN-IN VERIFICATION ITEMS”, which the form names: our dictionary file's fault, not shown to be the form's or the engine's."
+    },
+    {
+      "form": "poc youth return encounter form v2.2",
+      "cause": "noAnswerTaken",
+      "question": "TB Treatment plan:",
+      "required": true,
+      "words": "“TB Treatment plan:” takes none of the answers tried (\"a899e0ac-1350-11df-a1f1-0026b9348838\", \"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b77aa-1350-11df-a1f1-0026b9348838\"): Patient marked as on TB Prophylaxis. Therefore cannot start TB treatment."
+    }
+  ]
+}

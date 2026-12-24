@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..ba42e0a 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -81,7 +81,7 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
+       return values.map(String);
+     case 'number': {
+       const [first] = values;
+-      return typeof first === 'number' ? first : Number(first);
++      return String(first);
+     }
+     case 'date': {
+       const [first] = values;

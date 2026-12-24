@@ -1,0 +1,15 @@
+# S. A form the server is not set up for is said to have something wrong in itself (S9-Dc, Pe).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -558,7 +558,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             report.held.length > 0 &&
+             report.held.every((each) => LACKS.test(each.what));
+           setState('cannotOpen');
+-          setMessage({ words: lacking ? WORDS.notSetUp : WORDS.cannotOpen, details: [] });
++          setMessage({ words: WORDS.cannotOpen, details: [] });
+           return;
+         }
+         setReport(report);

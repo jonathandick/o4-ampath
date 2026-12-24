@@ -1,0 +1,15 @@
+# S. A sum that cannot be worked out for any other cause gives the engine's own words (S9-Cc).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -313,7 +313,7 @@ function reasonWords(calculation: object, context: QuestionContext): string {
+   }
+   if (cause?.kind === 'divisionByZero') return WORDS.divisionByZero;
+   if (cause?.kind === 'outsideTable') return WORDS.outsideTable;
+-  return WORDS.notWorkedOut;
++  return (calculation as { because?: string }).because ?? WORDS.notWorkedOut;
+ }
+ 
+ /** A time of day, typed as text: what is not a time is refused by the core, at the question. */

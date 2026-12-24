@@ -1,0 +1,17 @@
+# Sprint 8, 31. The order entered is written into the rank (S8-Gc).
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -275,9 +275,10 @@ function newDiagnoses(
+   for (const path of [...held, ...add.map((each) => each.path)])
+     count.set(path, (count.get(path) ?? 0) + 1);
+   let time = Math.max(Date.now(), latest + 1);
+-  return add.map((each) => ({
++  return add.map((each, at) => ({
+     ...((count.get(each.path) ?? 0) > 1 ? { uuid: v7({ msecs: time++ }) } : {}),
+     ...diagnosisBody(each),
++    rank: at + 1,
+   }));
+ }
+ 

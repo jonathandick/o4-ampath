@@ -1,0 +1,13 @@
+# suites: forms
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index ae6c640..f5f1fa4 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -139,6 +139,7 @@ interface PlannedItem {
+ }
+ 
+ function sameValue(planned: PlannedObservation, held: number | string | null): boolean {
++  if (planned.kind !== 'group') return held !== null;
+   switch (planned.kind) {
+     case 'group':
+       return held === null;

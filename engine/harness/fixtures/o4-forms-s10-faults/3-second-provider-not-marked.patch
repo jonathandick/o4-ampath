@@ -1,0 +1,17 @@
+# S. Only a second question of the place is marked as not kept, not one of the provider (S10-Cb).
+# suites: forms screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Cb\b
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1e7a946..78cd3ea 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -140,7 +140,7 @@ function markNotKept(model: FormModel): void {
+     for (const question of questions) {
+       const save = question.save as keyof typeof what;
+       if (Object.hasOwn(what, save)) {
+-        if (met.has(save)) question.settings.notKept = what[save];
++        if (met.has(save) && save !== 'encounterProvider') question.settings.notKept = what[save];
+         met.add(save);
+       }
+       visit(question.questions);

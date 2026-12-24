@@ -1,0 +1,15 @@
+# suites: forms screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index b4af648..62b87a0 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -772,7 +772,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+         question.settings.byDefault = Number(byDefault);
+       else if (!Array.isArray(byDefault)) question.settings.byDefault = byDefault;
+     }
+-    if (named !== undefined && !(named === 'diagnoses' && list.name === 'diagnoses'))
++    if (named !== undefined)
+       held.push({
+         cause: 'H9',
+         where: { ...at, key: `${O}.dataSource` },

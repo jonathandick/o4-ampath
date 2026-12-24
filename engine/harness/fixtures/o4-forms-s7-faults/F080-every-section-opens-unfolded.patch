@@ -1,0 +1,15 @@
+# F080: a section the form says starts folded opens unfolded (S7-Kj).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..ca6bd81 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -977,7 +977,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+                 }
+                 const open = rawSection['isExpanded'];
+                 const section: Section = {
+-                  startsOpen: open !== false && open !== 'false',
++                  startsOpen: open !== null,
+                   label: typeof rawSection['label'] === 'string' ? rawSection['label'] : '',
+                   rules: [],
+                   questions: [],

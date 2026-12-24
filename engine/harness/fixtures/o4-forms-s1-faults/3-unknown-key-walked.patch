@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..50614c6 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -168,7 +168,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+           if (isObject(child) && !claimed.has(child)) meet(child, path, where, {}, soft);
+       };
+       if (!row || row.class === 'unknown') {
+-        if (!quiet)
++        if (!quiet && !row)
+           held.push({
+             cause: 'H1',
+             where: at,

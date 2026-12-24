@@ -1,0 +1,94 @@
+{
+  "name": "Synthetic form, a tick list filled from the last visit (5E)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brought forward",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Weight (made up: filled)",
+              "type": "obs",
+              "id": "weight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "min": "0",
+                "max": "250"
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8a660ca-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8a660ca-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulate": "true"
+            },
+            {
+              "label": "Complaints (made up: a tick list, filled with a list of one)",
+              "type": "obs",
+              "id": "complaints",
+              "questionOptions": {
+                "rendering": "multiCheckbox",
+                "concept": "a8a6ddb6-1350-11df-a1f1-0026b9348838",
+                "answers": [
+                  {
+                    "concept": "a8932f00-1350-11df-a1f1-0026b9348838",
+                    "label": "Abdominal pain"
+                  },
+                  {
+                    "concept": "a89cec02-1350-11df-a1f1-0026b9348838",
+                    "label": "Anxiety"
+                  }
+                ]
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8a6ddb6-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8a6ddb6-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulate": "true"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

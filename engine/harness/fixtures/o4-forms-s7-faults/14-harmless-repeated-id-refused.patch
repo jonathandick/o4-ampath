@@ -1,0 +1,15 @@
+# A harmless repeated id refused (S7-Ia).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..e2d2cb9 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1061,7 +1061,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+       new Set(parents).size === parents.length &&
+       !entries.some((entry) => parents.includes(entry.question));
+     if (apart) sharedApart.set(id, finding);
+-    else held.push(finding);
++    held.push(finding);
+   }
+   // A question that takes an answer and has no id is one no rule can name and no report can point
+   // to by id: the form is held even when it is the only one (the owner, 22 Dec 2026; section 20a,

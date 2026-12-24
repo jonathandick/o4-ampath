@@ -1,0 +1,15 @@
+# A form opens with one page of its concepts missing (S8-Zc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..a671e97 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -138,7 +138,7 @@ export async function formDictionary(
+   )) as Got[];
+   const out: Record<string, FetchedConcept> = {};
+   for (const got of answers) {
+-    if (!got.ok) return got;
++    if (!got.ok) continue;
+     const results = (got.body as { results?: Record<string, unknown>[] }).results ?? [];
+     for (const each of results) {
+       const uuid = each['uuid'];

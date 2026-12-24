@@ -1,0 +1,14 @@
+# suites: screen
+# screen-grep: s6-screen-|s5-screen-(most|19)|last
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index c3edc5e..033a6c4 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -546,7 +546,6 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+   const lastValue = state.lastValue;
+   const canTake =
+     lastValue !== undefined &&
+-    empty &&
+     state.enterable &&
+     (question.settings.mostRecentValue === true ||
+       question.settings.prefill === true ||

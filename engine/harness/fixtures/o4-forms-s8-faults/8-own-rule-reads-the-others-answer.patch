@@ -1,0 +1,16 @@
+# A question's own rule reads the other question's answer (S8-Ba, Bb).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..e1dcaa4 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1116,7 +1116,8 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     const sharers = sharing.get(name) ?? [];
+     if (sharers.length < 2 || name === '') return null;
+     const on = owner === null ? undefined : questions.find((entry) => entry.question === owner);
+-    if (on && sharers.includes(on)) return { name, by: 'itself', keys: [keyOf(on)] };
++    if (on && sharers.includes(on))
++      return { name, by: 'itself', keys: [keyOf(sharers.find((one) => one !== on) ?? on)] };
+     const inGroup = sharers.filter((one) => on?.inside !== undefined && one.inside === on.inside);
+     const [onlyInGroup] = inGroup;
+     if (inGroup.length === 1 && onlyInGroup)

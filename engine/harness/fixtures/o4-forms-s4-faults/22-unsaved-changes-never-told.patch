@@ -1,0 +1,15 @@
+# suites: browser
+# browser-grep: browser-13e
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..d9f3645 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -399,7 +399,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     if (!opened) return;
+     let told = false;
+     return opened.store.subscribeAll(() => {
+-      if (!told) handed.setHasUnsavedChanges?.(true);
++      if (!told && told) handed.setHasUnsavedChanges?.(true);
+       told = true;
+     });
+   }, [opened, handed]);

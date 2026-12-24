@@ -1,0 +1,35 @@
+{
+  "about": "The forms checks written before what they check is built (specs/o4-forms-s1-amendment.md, specs/o4-forms-s2-amendment.md, specs/o4-forms-s3-amendment.md, specs/o4-forms-s5-amendment.md specs/o4-forms-s6-amendment.md, specs/o4-forms-s7-amendment.md and specs/o4-forms-s8-amendment.md; the design note, sections 10, 12, 14 and 18, \"Not built\", section 20, items 2 to 7, section 21, item 4, and section 22, item 6, and section 22a). Each entry's test carries @piece and forms-pending, so `npm run check:forms` leaves it out and `CHECK_FORMS_ONLY=pending npm run check:forms` runs exactly them. When the builder's work for an entry is in, the builder's pull request deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run. An entry marked \"backend\": true is a test of `npm run check:forms-backend` (e2e/forms-backend/), which uses the Docker backend; the others are `npm run check:forms`'s.",
+  "pending": [
+    {
+      "id": "s9-Za-visit-words",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Ma: the browser's clock for the words that say when a visit began. Red in New York and Nairobi: \"The date is before this visit began, 24 Dec 2026, 01:00\", which is the server's clock, for a visit begun at 20:00 on 23 Dec in New York."
+    },
+    {
+      "id": "s10-Fd-report",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Fd as narrowed: one line of cause P7 for each of the three that a form asking for some does not ask for. Red: there is none."
+    },
+    {
+      "id": "s10-Cc-report",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Cc: `Question.settings.notKept` and its line of cause P7. Red: neither is there."
+    },
+    {
+      "id": "s10-Pa-sgbv",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Pa: one line for many. Red: 84 lines, or six. The first to fall to sprint 11 if the build runs short."
+    },
+    {
+      "id": "s10-Pa-five",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Pa: one line for many. Red: 84 lines, or six. The first to fall to sprint 11 if the build runs short."
+    },
+    {
+      "id": "s10-Gb-medicines",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Gb: `ConceptAnswer.isMedicine`, given by the data layer (build 2's). Red: it is not given.",
+      "backend": true
+    },
+    {
+      "id": "s10-Mb-clock",
+      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Mb: an answer's own date read by the browser's clock (build 2's, `encounters.ts`). Red in New York: the server's day is given.",
+      "backend": true
+    }
+  ]
+}

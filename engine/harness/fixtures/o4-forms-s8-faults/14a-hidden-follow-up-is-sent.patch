@@ -1,0 +1,31 @@
+# The answer of a follow-up that neither question calls for is kept and sent: both guards out (S8-Ce).
+# suites: forms
+diff --git a/packages/forms/src/save/drop-hidden.ts b/packages/forms/src/save/drop-hidden.ts
+index 916ae45..f4a0f71 100644
+--- a/packages/forms/src/save/drop-hidden.ts
++++ b/packages/forms/src/save/drop-hidden.ts
+@@ -14,5 +14,7 @@ export function dropHidden(
+   const hidden = new Set(
+     state.questions.filter((each) => !each.shown || each.emptied).map((each) => each.address),
+   );
++  for (const each of state.workedOut)
++    if (each.site === 'R1' && each.readings > 1) hidden.delete(each.address);
+   return Object.fromEntries(Object.entries(answers).filter(([address]) => !hidden.has(address)));
+ }
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..12c78f8 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -220,6 +220,12 @@ interface Walked {
+ 
+ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
++  const either = [...walked.keys].some(
++    ([question, key]) =>
++      key === address &&
++      question.rules.some((rule) => rule.shared?.some((one) => one.by === 'cannotBeTold')),
++  );
++  if (!state?.shown && either) return walked.answers[address] ?? null;
+   if (!state?.shown) return null;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept,
+   // or, in a new form, the default it started with.

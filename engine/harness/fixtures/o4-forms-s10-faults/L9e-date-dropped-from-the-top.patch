@@ -1,0 +1,15 @@
+# S. That the form is dated today is not said at the top (S10-Fb).
+# suites: screen
+# screen-grep: s10-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..a3cea1d 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2368,7 +2368,6 @@ function FilledLines(props: { context: QuestionContext }): React.ReactElement |
+     ),
+   ];
+   const lines = [
+-    ...(each.some((one) => one.what === 'date') ? [WORDS.filledDate(dayWords(today))] : []),
+     ...(fromLogin.length === 0
+       ? []
+       : [[...fromLogin, WORDS.filledNotAsked(fromLogin.length)].join(' ')]),

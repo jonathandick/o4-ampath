@@ -1,0 +1,15 @@
+# S. The note is looked for when a saved form is opened to edit (S9-Ge).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -625,7 +625,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         // fails does not keep the form shut.
+         const notes: Record<string, NoteGiven | 'failed'> = {};
+         const visitForNotes = handed.visitUuid ?? '';
+-        if (!editing && visitForNotes !== '' && calls.sameVisitNote !== undefined)
++        if (visitForNotes !== '' && calls.sameVisitNote !== undefined)
+           for (const each of everyQuestion(all)) {
+             const lookup = each.settings.noteLookup;
+             if (lookup === undefined) continue;

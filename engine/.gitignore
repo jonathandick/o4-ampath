@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+test-results/
+e2e-report/
+e2e/forms/.results/
+e2e/forms-count/.results/

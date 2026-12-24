@@ -1,0 +1,15 @@
+# What only the second search finds is lost (S8-Lb, Lc, Lf).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..a35fe7e 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -385,7 +385,7 @@ async function inParts<T extends Named>(
+     ok: true,
+     first: got.found,
+     also: every.then((all) =>
+-      all.ok ? all.found.filter((each) => !there.has(each.uuid)) : ('failed' as const),
++      all.ok ? all.found.filter((each) => there.has(each.uuid) && false) : ('failed' as const),
+     ),
+     more: every.then((all) => all.ok && all.more === true),
+   };

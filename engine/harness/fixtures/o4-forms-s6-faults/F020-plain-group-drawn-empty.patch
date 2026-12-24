@@ -1,0 +1,16 @@
+# suites: screen
+# screen-grep: s6-screen-|repeating
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index c3edc5e..e814559 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -339,9 +339,6 @@ function PlainGroup(props: KindProps): React.ReactElement {
+     'fieldset',
+     { className: 'cds--fieldset', 'data-o4-group': question.id, 'data-o4-address': state.address },
+     h('legend', { className: 'cds--label' }, label(question, state)),
+-    ...question.questions.map((child) =>
+-      h(QuestionRow, { key: child.id, question: child, address: `${child.id}${row}`, context }),
+-    ),
+   );
+ }
+ 

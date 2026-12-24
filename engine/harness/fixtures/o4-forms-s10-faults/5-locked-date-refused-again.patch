@@ -1,0 +1,21 @@
+# The date that O4 itself filled at a locked question is refused as typed (S10-Ea).
+# suites: forms screen count
+# screen-grep: s10-screen
+# count-only: poc ophthamology clinical form v1.0
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..27da4bb 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1016,11 +1016,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       // Where she may answer, the calculated value wins over an answer still in the input, with no
+       // refusal (21a, A8); elsewhere an answer offered to a question that takes none is refused.
+       const offered = tidy(input.answers[address]);
+-      const lockedDay =
+-        question.save === 'encounterDatetime' &&
+-        typeof offered === 'string' &&
+-        offered.slice(0, 10) === iso(input.encounterDate);
+-      if (!enterable && !hers && !result.disabled && offered !== null && !lockedDay)
++      if (!enterable && !hers && !result.disabled && offered !== null)
+         refused.push({
+           kind: 'notEnterable',
+           message: `${label} cannot be typed into; the answer offered is not taken`,

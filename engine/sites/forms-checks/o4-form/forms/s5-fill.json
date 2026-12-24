@@ -1,0 +1,144 @@
+{
+  "name": "Synthetic form, filled from the last visit (5E)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Brought forward",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Weight (made up: filled)",
+              "type": "obs",
+              "id": "weight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a660ca-1350-11df-a1f1-0026b9348838",
+                "min": "0",
+                "max": "250"
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8a660ca-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8a660ca-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulate": "true"
+            },
+            {
+              "label": "Onset (made up: filled)",
+              "type": "obs",
+              "id": "onset",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                "answers": [
+                  {
+                    "concept": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+                    "label": "Gradual"
+                  },
+                  {
+                    "concept": "a8a4751c-1350-11df-a1f1-0026b9348838",
+                    "label": "Sudden"
+                  }
+                ]
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('7d891556-2af6-4a79-bcc8-f653b74089ce')) ? undefined : HD.getObject('prevEnc').getValue('7d891556-2af6-4a79-bcc8-f653b74089ce')",
+              "historicalPrepopulate": "true"
+            },
+            {
+              "label": "Temperature (made up: filled only when under 180 days old)",
+              "type": "obs",
+              "id": "temperature",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65fee-1350-11df-a1f1-0026b9348838",
+                "min": "25",
+                "max": "43"
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8a65fee-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8a65fee-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('a8a65fee-1350-11df-a1f1-0026b9348838')) && moment().diff(histValue.valueDate, 'days') < 180"
+            },
+            {
+              "label": "Pulse (made up: filled, and refused over 100)",
+              "type": "obs",
+              "id": "pulse",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838",
+                "min": "0",
+                "max": "100"
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a8a65f12-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a8a65f12-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulate": "true"
+            },
+            {
+              "label": "Mobility (made up: filled, and hidden when the onset is Gradual)",
+              "type": "obs",
+              "id": "mobility",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "answers": [
+                  {
+                    "concept": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+                    "label": "Walking"
+                  },
+                  {
+                    "concept": "128c543a-717e-4697-a7d7-a1627586d4b3",
+                    "label": "With Help"
+                  }
+                ]
+              },
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('e64230be-5bf1-4f1e-800d-d2a510e65530')) ? undefined : HD.getObject('prevEnc').getValue('e64230be-5bf1-4f1e-800d-d2a510e65530')",
+              "historicalPrepopulate": "true",
+              "hide": {
+                "hideWhenExpression": "onset === '7d891556-2af6-4a79-bcc8-f653b74089ce'"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

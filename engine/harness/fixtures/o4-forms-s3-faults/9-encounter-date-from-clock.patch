@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..bb3ed6f 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -298,6 +298,9 @@ export function planParts(
+       });
+   }
+ 
++  if (date !== null)
++    date = { kind: 'instant', sent: new Date(Math.floor(Date.now() / 1000) * 1000).toISOString() };
++
+   const notFields = top.filter(
+     (each) =>
+       each.save !== 'encounterDatetime' &&

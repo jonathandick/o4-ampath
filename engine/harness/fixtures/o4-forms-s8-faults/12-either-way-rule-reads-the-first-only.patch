@@ -1,0 +1,15 @@
+# A rule that could mean either takes the first question only (S8-Cb, Cc, Cf).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..a4d3f95 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -593,7 +593,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       { means: Object.fromEntries(shared.map((one) => [one.name, one.keys[0] ?? one.name])), tree },
+     ];
+     const ways: { way: Way; tree: RuleNode }[] = [];
+-    for (const reading of readings) {
++    for (const reading of readings.slice(0, 1)) {
+       let grown: Way[] = [{}];
+       for (const [name, key] of Object.entries(reading.means)) {
+         const group = keyGroups.get(key) ?? '';

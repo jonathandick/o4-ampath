@@ -1,0 +1,15 @@
+# suites: forms screen browser
+# browser-grep: browser-19
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..9fd0328 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -763,7 +763,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         histValue: earlier,
+       });
+       checks.set(condition, run);
+-      wanted = run.outcome.kind === 'value' && run.outcome.value === true;
++      wanted = run.outcome.kind !== undefined;
+     }
+     const fill =
+       wanted && !saved && result.shown && enterable && visited && tidy(earlier) !== null

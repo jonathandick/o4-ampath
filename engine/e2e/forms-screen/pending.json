@@ -1,0 +1,37 @@
+{
+  "about": "The screen's checks written before what they check is built (specs/o4-forms-s4-amendment.md; the design note, section 16, wherever it says \"not built\"). Each entry's test carries @forms-screen-pending in its title, so `npm run check:forms-screen` leaves it out and names it at the end, and `CHECK_FORMS_SCREEN_ONLY=pending npm run check:forms-screen` runs exactly them. When the builder's work for an entry is in, the builder's pull request deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
+  "pending": [
+    {
+      "id": "s9-screen-Za-visit-words",
+      "needs": "sprint 10's build of row S10-Ma: the browser's clock for the words that say when a visit began. Red in New York: \"The date is before this visit began, 24 Dec 2026, 01:00\", which is the server's clock, for a visit begun at 20:00 on 23 Dec in New York."
+    },
+    {
+      "id": "s10-screen-Jc",
+      "needs": "row falls to sprint 11 (section 22j): S10-Jc. No builder of sprint 10 touches it. Red: what differs is said with ids and not by the label."
+    },
+    {
+      "id": "s10-screen-Ac",
+      "needs": "row falls to sprint 11 (section 22j): S10-Ac. No builder of sprint 10 touches it. Red: the saved line does not end \"Dated 21 Dec 2026.\""
+    },
+    {
+      "id": "s10-screen-Ma-Nairobi",
+      "needs": "row falls to sprint 11 (section 22j): S10-Ma. No builder of sprint 10 touches it. Red: 01:00, the server's clock, and not 04:00."
+    },
+    {
+      "id": "s10-screen-Gb-answer",
+      "needs": "row falls to sprint 11 (section 22j): S10-Gb. No builder of sprint 10 touches it. Red: \"write the medicine in the notes\" for kidney disease."
+    },
+    {
+      "id": "s10-screen-Kb",
+      "needs": "row falls to sprint 11 (section 22j): S10-Kb. No builder of sprint 10 touches it. Red: the last sentence is not there."
+    },
+    {
+      "id": "s10-screen-Kc",
+      "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: after the refused save no button is closed."
+    },
+    {
+      "id": "s10-screen-Kc-press",
+      "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: it is not closed."
+    }
+  ]
+}

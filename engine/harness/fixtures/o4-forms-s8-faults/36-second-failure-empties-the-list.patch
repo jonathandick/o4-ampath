@@ -1,0 +1,16 @@
+# S. The second part's failure empties the list (S8-Lg).
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index 9e41f30..60e1e84 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -193,7 +193,8 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+           setFound({ found: answer.found, more: false, also: 'under way' });
+           const also = await answer.also;
+           const more = (await answer.more) === true;
+-          if (mine === asked.current) setFound({ found: answer.found, more, also });
++          if (mine === asked.current)
++            setFound(also === 'failed' ? 'failed' : { found: answer.found, more, also });
+         },
+       );
+     }, SEARCH_AFTER_MS);

@@ -1,0 +1,14 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..48a527d 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -438,7 +438,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+   const refused =
+     question.save === 'encounterDatetime' &&
+     typeof state.value === 'string' &&
+-    state.value.slice(0, 10) > context.today
++    state.value.slice(0, 10) > '9999-12-31'
+       ? [...state.refused, { kind: 'futureDate', message: WORDS.dateInFuture }]
+       : state.refused;
+   const showing = (touched || context.showAll) && refused.length > 0;

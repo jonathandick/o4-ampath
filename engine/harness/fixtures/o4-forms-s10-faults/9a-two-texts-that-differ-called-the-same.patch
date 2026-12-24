@@ -1,0 +1,19 @@
+# A first 0 lost on the way is not seen: digits held as text are compared as numbers (S10-Ia).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index a5719e6..7b4b19e 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -172,7 +172,10 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
+     case 'time':
+       return typeof held === 'string' && clockOf(held) === planned.value;
+     case 'text':
+-      return held !== null && placeId(held) === planned.value;
++      return (
++        held !== null &&
++        (placeId(held) === planned.value || Number(placeId(held)) === Number(planned.value))
++      );
+     default:
+       return held === planned.value;
+   }

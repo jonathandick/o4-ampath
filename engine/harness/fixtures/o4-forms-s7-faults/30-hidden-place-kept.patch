@@ -1,0 +1,21 @@
+# A place hidden in an edit kept, not struck out (S7-Fi).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index e598c5b..374f0f3 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -456,8 +456,14 @@ export function planEdit(
+       group: other.group,
+     });
+   }
++  const places = new Set(
++    everyQuestion(model)
++      .filter((each) => each.question.kind === 'encounter-location')
++      .map((each) => pathOf(each.question.id)),
++  );
+   const voided: Voiding[] = [...left.values()]
+     .flat()
++    .filter((each) => !(each.path !== null && places.has(each.path) && each.value !== null))
+     .map((each) => ({ uuid: each.uuid, path: each.path, group: each.group }));
+ 
+   if (

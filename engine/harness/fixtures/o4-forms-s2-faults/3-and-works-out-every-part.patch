@@ -1,0 +1,17 @@
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..12a4eef 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -222,9 +222,9 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         if (isEmpty(filled.value) || filled.value === false) return value(null);
+         return walk(second, scope, notes);
+       }
+-      // Left part first, in the order written; a part that is not needed is not worked out.
+-      for (const each of node.parts) {
+-        const part = walk(each, scope, notes);
++      // Left part first, in the order written.
++      const walked = node.parts.map((each) => walk(each, scope, notes));
++      for (const part of walked) {
+         if (!part.ok) return part;
+         const yes = isEmpty(part.value) ? false : part.value;
+         if (typeof yes !== 'boolean') return cannot('a part is not a yes or no');

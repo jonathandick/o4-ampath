@@ -1,0 +1,23 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..fc8e97c 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -421,15 +421,8 @@ export function planEdit(
+       heldGroups.set(path, other.uuid);
+       continue;
+     }
+-    replace.push({
+-      uuid: other.uuid,
+-      path,
+-      concept,
+-      kind,
+-      value,
+-      ...(item.planned.date === undefined ? {} : { date: item.planned.date }),
+-      group: other.group,
+-    });
++    keep.push(other.uuid);
++    add.push(other.group === null ? item.planned : { ...item.planned, inGroup: other.group });
+   }
+   const voided: Voiding[] = [...left.values()]
+     .flat()

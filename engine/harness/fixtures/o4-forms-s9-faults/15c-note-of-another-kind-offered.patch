@@ -1,0 +1,15 @@
+# The newest note of the visit is taken, whatever its kind (S9-Gc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -309,7 +309,8 @@ export async function sameVisitNote(
+     .filter(
+       (each) =>
+         each.voided !== true &&
+-        each.encounterType?.uuid?.toLowerCase() === encounterType.toLowerCase() &&
++        each.encounterType?.uuid !== undefined &&
++        encounterType !== '' &&
+         !Number.isNaN(stamp(each)),
+     )
+     .sort((a, b) => stamp(b) - stamp(a))[0];

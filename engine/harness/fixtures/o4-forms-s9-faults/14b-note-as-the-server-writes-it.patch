@@ -1,0 +1,14 @@
+# The note is offered with the server's `&lt;` left in, and taken so by the first press (S9-Ga; 22f, item 3).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -322,7 +322,7 @@ export async function sameVisitNote(
+       newest !== undefined && typeof answer?.value === 'string' && answer.value.trim() !== ''
+         ? {
+             // As it was written: the server escapes `&`, `<` and `>` in what it keeps.
+-            text: unescapeText(answer.value),
++            text: answer.value,
+             instant: newest.encounterDatetime ?? '',
+             from: unescapeText(newest.encounterType?.display ?? ''),
+           }

@@ -1,0 +1,28 @@
+# suites: forms screen browser
+# browser-grep: browser-(6|case)
+diff --git a/packages/forms/src/save/drop-hidden.ts b/packages/forms/src/save/drop-hidden.ts
+index 916ae45..3eb21fa 100644
+--- a/packages/forms/src/save/drop-hidden.ts
++++ b/packages/forms/src/save/drop-hidden.ts
+@@ -12,7 +12,7 @@ export function dropHidden(
+ ): Record<string, Value> {
+   // A question a rule has disabled and emptied is dropped as a hidden one is (table of part 2, Q7).
+   const hidden = new Set(
+-    state.questions.filter((each) => !each.shown || each.emptied).map((each) => each.address),
++    state.questions.filter((each) => (!each.shown && each.hiddenIn === undefined) || each.emptied).map((each) => each.address),
+   );
+   return Object.fromEntries(Object.entries(answers).filter(([address]) => !hidden.has(address)));
+ }
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 0e55af8..1136e9a 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -112,7 +112,7 @@ interface Walked {
+ 
+ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
+-  if (!state?.shown) return null;
++  if (!state || (!state.shown && state.hiddenIn === undefined)) return null;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept.
+   const value = state.calculation ? state.value : (walked.kept[address] ?? null);
+   return value === '' || (Array.isArray(value) && value.length === 0) ? null : value;

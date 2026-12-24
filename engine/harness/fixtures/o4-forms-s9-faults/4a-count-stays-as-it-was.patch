@@ -1,0 +1,15 @@
+# S. The count of answers that need attention is the one at Save, whatever is answered since (S9-Ba).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1825,7 +1825,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           ].includes(state)
+         ? 'notSaved'
+         : undefined;
+-  const count = needed === null ? 0 : needed.changed ? liveNeeded : needed.count;
++  const count = needed === null ? 0 : needed.count;
+   const heading =
+     outcomeKind === 'needs'
+       ? count === 0

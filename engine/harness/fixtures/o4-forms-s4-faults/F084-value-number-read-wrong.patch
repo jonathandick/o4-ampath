@@ -1,0 +1,14 @@
+# suites: forms screen backend
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..d330054 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -133,7 +133,7 @@ function growthZscore(name: string, args: RuleNode[], scope: Scope, notes: Notes
+ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+   switch (node.kind) {
+     case 'value':
+-      return value(node.value === '' ? null : node.value);
++      return value(node.value === '' ? null : typeof node.value === 'number' ? node.value + 1 : node.value);
+ 
+     case 'questionValue': {
+       if (node.part === 'date') return notBuilt("a question's date part");

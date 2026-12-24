@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..12635b4 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -336,7 +336,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const { required, allowFutureDates } = question.settings;
+       // The limits are the tighter of the form's and the dictionary's, and the dictionary's whole-number
+       // rule applies; correction C3 sets the dictionary's side aside for the one question it names.
+-      const dictionary = correctionFor('C3', question.id) ? undefined : question.dictionary;
++      const dictionary = question.dictionary;
+       const lows = [question.settings.min, dictionary?.low].filter((n) => n !== undefined);
+       const highs = [question.settings.max, dictionary?.high].filter((n) => n !== undefined);
+       const min = lows.length > 0 ? Math.max(...lows) : undefined;

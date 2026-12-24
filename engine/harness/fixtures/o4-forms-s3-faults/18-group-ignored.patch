@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index eec2417..0977bd7 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -149,7 +149,7 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+   }
+   const checkGroup = (item: PlannedItem, match: HeldObservation): void => {
+     const heldGroup = match.group === null ? null : (heldByUuid.get(match.group)?.path ?? '');
+-    if (heldGroup !== item.group)
++    if ((heldGroup === null) !== (item.group === null))
+       differences.push({
+         kind: 'otherGroup',
+         path: item.planned.path,

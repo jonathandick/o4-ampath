@@ -1,0 +1,76 @@
+{
+  "form": "harness/forms/ampath/poc triage encounter form v1.2.json",
+  "dictionary": "harness/forms-dictionary/ampath-dictionary.json",
+  "patient": {
+    "sex": "F",
+    "birthDate": "2014-12-21"
+  },
+  "encounterDate": "2026-12-21",
+  "steps": [
+    {
+      "name": "3.0 Nothing entered",
+      "set": {}
+    },
+    {
+      "name": "3.1 Mobility (adult) Walking, mobility (child) normal for age, weight 32, height 145",
+      "set": {
+        "mobilityAdult": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+        "mobilityChild": "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "weightForBMI": 32,
+        "heightForBMI": 145
+      }
+    },
+    {
+      "name": "3.2 Mobility (adult) cleared",
+      "set": {
+        "mobilityAdult": null
+      }
+    },
+    {
+      "name": "3.3 Temperature 36.8, pulse 88, respiration 18, blood pressure 105/70, saturation 99, Alert, injury Yes, mobility Walking",
+      "set": {
+        "temperature": 36.8,
+        "pulseRate": 88,
+        "respRate": 18,
+        "sysBP": 105,
+        "diasBP": 70,
+        "oxygenSat": 99,
+        "avpuLevelAdult": ["04f9358a-226d-4fe1-9cd7-d47eabab15db"],
+        "traumaInjury": "a899b35c-1350-11df-a1f1-0026b9348838",
+        "mobilityAdult": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f"
+      }
+    },
+    {
+      "name": "3.4a HPV vaccinated Yes, dose 4",
+      "set": {
+        "clientHpvVaccinated": "a899b35c-1350-11df-a1f1-0026b9348838",
+        "doseGiven": 4
+      }
+    },
+    {
+      "name": "3.4b Dose 2, vaccine date 10 Mar 2026",
+      "set": {
+        "doseGiven": 2,
+        "vaccineDate": "2026-03-10"
+      }
+    },
+    {
+      "name": "3.5a MUAC 20",
+      "set": {
+        "muac": 20
+      }
+    },
+    {
+      "name": "3.5b MUAC 95",
+      "set": {
+        "muac": 95
+      }
+    },
+    {
+      "name": "3.5c MUAC 20.5",
+      "set": {
+        "muac": 20.5
+      }
+    }
+  ]
+}

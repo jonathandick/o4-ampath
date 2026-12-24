@@ -1,0 +1,15 @@
+# S. The line stands at the foot of the form and is not kept in view (S9-Aa, Ad, Ba).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2157,7 +2157,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             role: 'status',
+             ...(outcomeKind === undefined ? {} : { 'data-o4-outcome': outcomeKind }),
+             style: banner
+-              ? { position: 'sticky', insetBlockEnd: 0, zIndex: 3, background: '#ffffff' }
++              ? { background: '#ffffff' }
+               : {},
+           },
+           banner,

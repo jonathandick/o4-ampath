@@ -1,0 +1,16 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..2bb4e72 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -197,6 +197,11 @@ function planQuestions(questions: Question[], walked: Walked): PlannedObservatio
+         });
+         continue;
+       }
++      const first = out.find((each) => each.question === question.id);
++      if (first?.members && row !== undefined && row > 0) {
++        first.members.push(...members.filter((m) => m.kind === 'text'));
++        members.splice(0, members.length, ...members.filter((m) => m.kind !== 'text'));
++      }
+       out.push({
+         question: question.id,
+         ...(row === undefined ? {} : { row }),

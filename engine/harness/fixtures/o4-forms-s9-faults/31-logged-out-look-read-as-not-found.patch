@@ -1,0 +1,16 @@
+# S. A 401 at the look is read as "not found", and the form is sent twice (S9-La).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1349,7 +1349,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     setMessage({ words: WORDS.looking, details: [] });
+     const instant =
+       plan.date.sent.length === 10 ? `${plan.date.sent}T00:00:00.000+0000` : plan.date.sent;
+-    const found = await calls.findAt(handed.patientUuid, plan.encounterType, instant);
++    const got = await calls.findAt(handed.patientUuid, plan.encounterType, instant);
++    const found = !got.ok && got.status === 401 ? { ok: true as const, encounters: [] } : got;
+     if (!found.ok) {
+       setState('noAnswer');
+       if (found.status === 401) {

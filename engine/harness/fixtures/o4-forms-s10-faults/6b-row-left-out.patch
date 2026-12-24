@@ -1,0 +1,16 @@
+# An answer in a row is named without its row, so nothing is said at it (S10-Ga).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 0cba870..ef79886 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -704,7 +704,7 @@ export function cannotTake(
+         row === undefined ? undefined : -`-${String(row)}`.length,
+       )
+       .replace(new RegExp(`${TWIN_PLACE_MARK}(\\d+)$`), `${TWIN_MARK}$1`);
+-    out.push({ address: row === undefined ? place : `${place}#${String(row)}`, why: found });
++    out.push({ address: place, why: found });
+   };
+   plan.observations.forEach(look);
+   return out;

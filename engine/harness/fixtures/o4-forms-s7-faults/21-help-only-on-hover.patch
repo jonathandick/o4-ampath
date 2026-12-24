@@ -1,0 +1,22 @@
+# S. Help text only on hover (S7-Kg).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index aa3f563..d03583e 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -814,8 +814,13 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+           ),
+           h(
+             'div',
+-            { id: helpId(address), 'data-o4-help': '', className: 'cds--form__helper-text' },
+-            help,
++            {
++              id: helpId(address),
++              'data-o4-help': '',
++              className: 'cds--form__helper-text',
++              title: help,
++            },
++            '?',
+           ),
+         ),
+     h(componentFor(question, state), {

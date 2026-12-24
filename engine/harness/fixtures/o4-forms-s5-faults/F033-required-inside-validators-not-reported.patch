@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 8102039..0019ea5 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -365,7 +365,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+               ...(check.message === undefined ? {} : { message: check.message }),
+             };
+         } else if (check.type === 'conditionalRequired' || check.type === 'conditionalAnswered') {
+-          reported.push({
++          [...reported].push({
+             cause: 'P4',
+             where: { ...at, key: `${V}.type` },
+             what: `\`${check.type}\` inside \`validators\` can never match; it does nothing, as today.`,

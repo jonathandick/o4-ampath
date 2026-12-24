@@ -1,0 +1,17 @@
+# The search in the server's order of today, the neck first (S8-La).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..ccdaa26 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -411,7 +411,9 @@ export function searchConceptsInParts(
+   backend?: Backend,
+ ): Promise<InParts<Named & { class: string }> | BackendRefusal> {
+   return inParts(
+-    ownLanguage(words, classes, backend),
++    searchConcepts(words, classes, backend).then((got) =>
++      got.ok ? { ok: true, found: got.results } : got,
++    ),
+     searchConcepts(words, classes, backend).then((got) =>
+       got.ok ? { ok: true, found: got.results, more: got.more } : got,
+     ),

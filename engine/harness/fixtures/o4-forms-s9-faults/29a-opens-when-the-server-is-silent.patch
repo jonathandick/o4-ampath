@@ -1,0 +1,19 @@
+# S. The panel is opened when the server does not say whether the visit has ended (S9-Kb).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -599,11 +599,7 @@ function Launcher(props: KindProps): React.ReactElement {
+     setEnded(null);
+     if (context.visitEndedAt !== undefined) {
+       const visit = await context.visitEndedAt();
+-      if (visit === null) {
+-        setFailed(true);
+-        return;
+-      }
+-      if (visit.at !== null) {
++      if (visit !== null && visit.at !== null) {
+         setEnded(visit.at);
+         return;
+       }
