@@ -5,7 +5,8 @@
   "description": "Form core and checker. No UI.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./check": "./src/check/index.ts"
   },
   "dependencies": {
     "@o4/clinical": "0.0.0",
