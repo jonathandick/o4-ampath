@@ -12,7 +12,6 @@ import { YES, fill7, opened, seven, type With } from '../../forms/support/s7.js'
 import {
   encounterAnswers,
   fixtures7,
-  okOf,
   planOf7,
   saveAndTake,
   withSeven,
@@ -136,37 +135,6 @@ describe('an answer the server does not take', () => {
           refusedAndCleared(v, 'at', nowForBackend().day, 'dateOnTime', START_TIME),
         ),
       );
-    },
-  );
-  test(
-    's10-Gb-medicines: the data layer says of each answer the server lists whether it is a medicine, by the class the server holds for it: the two of "Hepatitis B prophylaxis" are, "Yes" is not',
-    marks('s10-Gb-medicines'),
-    async () => {
-      const { answers } = oneOf(ANC_INITIAL, 'hpvProphy')['questionOptions'] as {
-        answers: { concept: string }[];
-      };
-      const medicines = answers.map((a) => a.concept);
-      const question = '10d00000-0000-4000-8000-0000000000e1';
-      const list = { uuid: question, name: 'O4 forms checks: a list with medicines', datatype: 'Coded' as const }; // prettier-ignore
-      await withTestData({ concepts: [{ ...list, answers: [...medicines, YES] }] }, async () => {
-        const layer = data6 as unknown as {
-          conceptAnswers(
-            concepts: string[],
-            backend: typeof BACKEND,
-          ): Promise<
-            Parameters<
-              typeof okOf<{ answers: Record<string, { concept: string; isMedicine?: boolean }[]> }>
-            >[0]
-          >;
-        };
-        const given = okOf(await layer.conceptAnswers([question], BACKEND)).answers[question];
-        const told = new Map((given ?? []).map((a) => [a.concept, a.isMedicine]));
-        expect(medicines.length).toBeGreaterThan(0);
-        expect([...medicines, YES].map((c) => told.get(c))).toEqual([
-          ...medicines.map(() => true),
-          false,
-        ]);
-      });
     },
   );
 });

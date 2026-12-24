@@ -112,12 +112,50 @@ export async function atTheTop(page: Page): Promise<void> {
   );
 }
 
+// ---- An answer that stops the form being saved (specs/o4-forms-issues-8-9-amendment.md).
+
+/** At an answer the server refused (S9-Ma, S10-Ga), and nothing else. */
+export const REFUSED_HERE = 'The server does not take an answer here. Tell your administrator.';
+/** At an answer to a second question of the encounter's place or provider (S10-Ca, Cb), and nothing else. */
+export const cannotKeep = (what: 'place' | 'provider'): string =>
+  `This form can keep one ${what} only, so this answer cannot be kept. Tell your administrator.`;
+
+/** The message above the buttons and nothing more; the label may keep the form's own last colon. */
+const whole = (before: string, label: string, after: string): RegExp =>
+  new RegExp(
+    `^\\s*${[`Not saved. Nothing was recorded. ${before} “${label}`, `”. ${after}`]
+      .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join(':?')}\\s*$`,
+  );
+export const serverRefused = (label: string): RegExp =>
+  whole('The server refused', label, 'Your answers are still here.');
+export const formCannotKeep = (label: string): RegExp =>
+  whole(
+    'This form cannot keep an answer to',
+    label,
+    'Your answers are still here. Tell your administrator.',
+  );
+
+/** Ways of telling her how to get past a fault of the form. None of AMPATH's labels reads so. */
+const WAYS_ROUND = [
+  /in the notes|on paper|another form/i,
+  /(clear|empty|remove|delete|skip|undo) (it|this|that|the|your)/i,
+  /leave (it|this|that|the question|the answer) (empty|blank|out|open|unanswered)/i,
+  /(save|keep|send) the (rest|others?)|(rest|others?) (is|are|will be|can be) (saved|kept|sent)/i,
+  /(save|saved) without/i,
+  /what you (choose|type|enter|answer) here/i,
+  /(use|try|choose|pick|give) (another|a different|the other)/i,
+];
 /**
- * What is said at an answer the server refused (S10-Ga): the mockup's words (S10 117), or today's, which
- * section 22j, item 1, keeps while "answer" or "medicine" (S10-Gb) waits for sprint 11.
+ * Nothing on the panel, seen or folded, tells her a way round the fault: not to clear or leave out the
+ * answer, not to save the rest, not to write it elsewhere (the owner's rule, 24 Dec 2026).
  */
-export const REFUSED_HERE =
-  /The server does not take (this answer|an answer here)\. Clear (it|this answer) to save the rest, write the (answer|medicine) in the notes, and tell your administrator\./;
+export async function noWayRound(page: Page): Promise<void> {
+  const all = ((await panel(page).textContent()) ?? '').replace(/\s+/g, ' ');
+  for (const way of WAYS_ROUND)
+    expect(all, 'no advice on getting round the fault').not.toMatch(way);
+  await expect(notKept(page), 'no line that an answer is not saved').toHaveCount(0);
+}
 
 // ---- The server's words, folded inside the message.
 

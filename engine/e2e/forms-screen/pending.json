@@ -18,10 +18,6 @@
       "needs": "row falls to sprint 11 (section 22j): S10-Ma. No builder of sprint 10 touches it. Red: 01:00, the server's clock, and not 04:00."
     },
     {
-      "id": "s10-screen-Gb-answer",
-      "needs": "row falls to sprint 11 (section 22j): S10-Gb. No builder of sprint 10 touches it. Red: \"write the medicine in the notes\" for kidney disease."
-    },
-    {
       "id": "s10-screen-Kb",
       "needs": "row falls to sprint 11 (section 22j): S10-Kb. No builder of sprint 10 touches it. Red: the last sentence is not there."
     },
@@ -32,6 +28,48 @@
     {
       "id": "s10-screen-Kc-press",
       "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: it is not closed."
+    },
+    {
+      "id": "s9-screen-Ma",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs the advice taken out of the line at a refused answer. Red: \"Clear this answer to save the rest, write the medicine in the notes\"."
+    },
+    {
+      "id": "s10-screen-Ga-text",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs the advice taken out of the line at a refused answer. Red: \"Clear this answer to save the rest, write the medicine in the notes\"."
+    },
+    {
+      "id": "s10-screen-Ga-date",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs the advice taken out of the line at a refused answer. Red: \"Clear this answer to save the rest, write the medicine in the notes\"."
+    },
+    {
+      "id": "s10-screen-Ga-number",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs the advice taken out of the line at a refused answer. Red: \"Clear this answer to save the rest, write the medicine in the notes\"."
+    },
+    {
+      "id": "s10-screen-Gb-medicine",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs the advice taken out of the line at a refused answer. Red: \"Clear this answer to save the rest, write the medicine in the notes\"."
+    },
+    {
+      "id": "s10-screen-Ca",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs Save refused when the second question of the place is answered, and the line at it taken out. Red: the line \"What you choose here is not saved. Write it in the notes.\"."
+    },
+    {
+      "id": "s10-screen-Ca-required",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs Save refused when the second question of the place is answered, and the line at it taken out. Red: the same line."
+    },
+    {
+      "id": "s10-screen-Cb",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs Save refused when the second question of the provider is answered, and the line at it taken out. Red: the same line."
+    },
+    {
+      "id": "s10-screen-Cb-saved",
+      "needs": "was green until 24 Dec 2026, when the owner allowed its change by name (the decisions record; specs/o4-forms-issues-8-9-amendment.md). Needs Save refused when the second question of the provider is answered, and the line at it taken out. Red: the form is saved without the answer."
+    }
+  ],
+  "dropped": [
+    {
+      "id": "s10-screen-Gb-answer",
+      "why": "never green, and taken out with its row on 24 Dec 2026: S10-Gb gave better words to the advice \"write the ... in the notes\", and the owner's rule has no such advice (the design note, section 22k, item 3; specs/o4-forms-issues-8-9-amendment.md)."
     }
   ]
 }
