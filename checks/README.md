@@ -11,6 +11,7 @@ screen. They are run in a coding session, against the test backend; never on Git
 | `./check`             | The guard, `quick`, then the thirteen scenarios on the site `./start` brought up  | a few minutes      |
 | `./check only 6 8`    | The guard, then the scenarios of those numbers                                    | seconds each       |
 | `./check clean-start` | The guard, then `./start` from a fresh clone in an empty folder                   | as long as a start |
+| `./check engine`      | The guard, then the forms engine's own suites in `engine/` (`engine/README.md`)   | half an hour       |
 
 **`./check` begins with `./start-over`: what you entered on this computer's test backend is thrown
 away.** It has to: the scenarios speak of five patients with a known history. It also stops the
