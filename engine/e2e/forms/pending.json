@@ -22,14 +22,15 @@
       "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Pa: one line for many. Red: 84 lines, or six. The first to fall to sprint 11 if the build runs short."
     },
     {
-      "id": "s10-Gb-medicines",
-      "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Gb: `ConceptAnswer.isMedicine`, given by the data layer (build 2's). Red: it is not given.",
-      "backend": true
-    },
-    {
       "id": "s10-Mb-clock",
       "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Mb: an answer's own date read by the browser's clock (build 2's, `encounters.ts`). Red in New York: the server's day is given.",
       "backend": true
+    }
+  ],
+  "dropped": [
+    {
+      "id": "s10-Gb-medicines",
+      "why": "never green, and taken out with its row on 24 Dec 2026: the data layer was to say which answers are medicines only so that S10-Gb could word the advice, and the owner's rule has no such advice (the design note, section 22k, item 3; specs/o4-forms-issues-8-9-amendment.md)."
     }
   ]
 }

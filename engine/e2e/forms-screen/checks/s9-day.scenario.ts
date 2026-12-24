@@ -1,12 +1,14 @@
 // Sprint 9 on the screen: the day of a saved encounter opened to edit, by the clock of the browser she
 // is at (the design note, section 22f, item 1, rows S9-Za to Zc), and what is said
-// at an answer the server does not take (S9-Ma; the mockup S9 107; section 22f, item 4). Written from
+// at an answer the server does not take (S9-Ma; the mockup S9 107; section 22f, item 4; its words since
+// 24 Dec 2026: specs/o4-forms-issues-8-9-amendment.md). Written from
 // that section, the page it names (docs/proposals/forms-s8-zd-new-york-red-24-dec.md) and AMPATH's own
 // form file alone; the mend was not written. Every person is made up.
 import { expect, test, type Page } from '@playwright/test';
 import { C, heldEncounter, number, onePage } from '../support/made-up.js';
 import { heldNow, refusal, save, sentObs, state, writesOfEdit } from '../support/s7.js';
 import { ampath, answerOf, nine, outcome, outcomeInView, questionOf } from '../support/s9.js';
+import { REFUSED_HERE, noWayRound, seen, serverRefused } from '../support/s10.js';
 import {
   PIECE,
   axeProblems,
@@ -14,7 +16,6 @@ import {
   input,
   open,
   panel,
-  row,
   titled,
   typeInto,
 } from '../support/screen.js';
@@ -95,7 +96,7 @@ const ANC = ampath('poc anc initial visit form v1.0.json');
 
 check(
   's9-screen-Ma',
-  'S9-Ma: ANC initial v1.0’s two hepatitis B questions, the prophylaxis answered, and the server refuses the form: just above the buttons, that nothing was recorded and that the server refused “Hepatitis B prophylaxis”; at the question, that it does not take an answer there and what she can do; the answers are kept; that answer cleared, the rest is saved; axe clean (S9 107; planted fault 32)',
+  'S9-Ma: ANC initial v1.0’s two hepatitis B questions, the prophylaxis answered, and the server refuses the form: just above the buttons, that nothing was recorded and that the server refused “Hepatitis B prophylaxis”; at the question, that it does not take an answer there and whom to tell, and nowhere a way round it; the answers are kept; that answer cleared, the rest is saved; axe clean (S9 107; planted fault 32)',
   async ({ page }) => {
     await open(
       page,
@@ -122,9 +123,9 @@ check(
     await expect(outcome(page)).toContainText(
       /Not saved\. Nothing was recorded\. The server refused “Hepatitis B prophylaxis:?”\. Your answers are still here\./,
     );
-    await expect(row(page, 'hpvProphy')).toContainText(
-      'The server does not take an answer here. Clear this answer to save the rest, write the medicine in the notes, and tell your administrator.',
-    );
+    expect(await seen(outcome(page))).toMatch(serverRefused('Hepatitis B prophylaxis'));
+    await expect(refusal(page, 'hpvProphy')).toHaveText(REFUSED_HERE);
+    await noWayRound(page);
     for (const id of ['hepB', 'pulse']) await expect(refusal(page, id)).toHaveCount(0);
     await expect(input(page, 'hpvProphy')).toHaveValue(first?.concept ?? '');
     expect(await axeProblems(page)).toEqual([]);

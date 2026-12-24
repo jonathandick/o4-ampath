@@ -11,13 +11,16 @@ import { prescribe } from '../../forms-screen/support/s8.js';
 import { outcome, spoken } from '../../forms-screen/support/s9.js';
 import {
   REFUSED_HERE,
+  cannotKeep,
   dateLine,
   filledWords,
   fold,
   foldedInside,
-  notKept,
+  formCannotKeep,
+  noWayRound,
   realPress,
   seen,
+  serverRefused,
 } from '../../forms-screen/support/s10.js';
 import { restOk } from '../../forms/support/s6-backend.js';
 import { gone, openEight, openEightToEdit, save } from '../support/s8.js';
@@ -162,21 +165,29 @@ test(
 test(
   titled(
     's10-browser-Cb',
-    'S10-Cb: at "Signed by", a second question of the provider, that the form keeps one provider only and that what is chosen is not saved, before anything is chosen; another person chosen and the form saved: the server holds the provider at the top alone (S10 115; planted fault 3)',
+    'S10-Cb: at "Signed by", a second question of the provider, nothing is said before Save; another person chosen, Save writes nothing and the server holds nothing: the question is named, at it that the form keeps one provider only and whom to tell, and no way round is told; that answer taken away, the form is saved with the provider at the top alone (planted fault 3)',
   ),
   PIECE,
   async ({ page }) => {
     await withCase('1', async (made) => {
       await openEight(page, made.patient, FORMS, 'told');
-      await expect(notKept(page, 'signedBy')).toHaveText(
-        'This form can keep one provider only, the one at the top. What you choose here is not saved. Write it in the notes.',
-      );
-      await expect(notKept(page)).toHaveCount(1);
+      await noWayRound(page);
       await input(page, 'signedBy').selectOption(await otherProvider(page));
-      await picture(page, 'S10-115-signed-by');
       await type(page, 'muac', '250');
+      await expect(refusal(page, 'signedBy'), 'nothing is said before Save').toHaveCount(0);
+      const writes = countWrites(page);
+      await action(page, 'save').click();
+      await expect(outcome(page, 'notSaved')).toHaveCount(1, { timeout: 30_000 });
+      expect(await seen(outcome(page))).toMatch(formCannotKeep('Signed by'));
+      await expect(refusal(page, 'signedBy')).toHaveText(cannotKeep('provider'));
+      await noWayRound(page);
+      await picture(page, 'S10-115-signed-by');
+      expect(writes.writes, 'nothing is sent').toBe(0);
+      expect(await encountersOf(made.patient)).toEqual([]);
+      await input(page, 'signedBy').selectOption('');
       await action(page, 'save').click();
       await gone(page);
+      expect((await heldOf(await theOne(made.patient))).answers).toEqual({ muac: 250 });
       expect(await heldProviders(made.patient)).toEqual([await sessionProvider()]);
     });
   },
@@ -268,7 +279,7 @@ const post = async (page: Page, change: (route: Route) => Promise<void>): Promis
 test(
   titled(
     's10-browser-Ga',
-    'S10-Ga: "Urine microscopy", a box of text whose concept the server keeps as a list, answered with a text: the server really refuses, and the question is named by its label, with what to do at it; nothing is held; cleared, the rest is saved (S10 117; planted fault 6)',
+    'S10-Ga: "Urine microscopy", a box of text whose concept the server keeps as a list, answered with a text: the server really refuses, and the question is named by its label, at it that the server does not take an answer there and whom to tell, and nowhere a way round it; nothing is held; cleared, the rest is saved (S10 117; planted fault 6)',
   ),
   PIECE,
   async ({ page }) => {
@@ -278,10 +289,9 @@ test(
       await type(page, 'urineMiscroscopy', 'no growth');
       await action(page, 'save').click();
       await expect(outcome(page, 'notSaved')).toHaveCount(1, { timeout: 30_000 });
-      expect((await seen(outcome(page))).replace(/:”/g, '”')).toContain(
-        'Not saved. Nothing was recorded. The server refused “Urine microscopy”. Your answers are still here.',
-      );
-      await expect(row(page, 'urineMiscroscopy')).toContainText(REFUSED_HERE);
+      expect(await seen(outcome(page))).toMatch(serverRefused('Urine microscopy'));
+      await expect(refusal(page, 'urineMiscroscopy')).toHaveText(REFUSED_HERE);
+      await noWayRound(page);
       await picture(page, 'S10-117-named');
       expect(await encountersOf(made.patient)).toEqual([]);
       await type(page, 'urineMiscroscopy', '');
