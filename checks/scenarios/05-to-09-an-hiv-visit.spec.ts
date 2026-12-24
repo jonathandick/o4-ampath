@@ -260,12 +260,12 @@ test(
     const shared = (m: string) => empty.filter((id) => own(id).includes(m)).length;
     const unnamed = empty.filter(
       (id) =>
-        !new RegExp(`${escape(label(id))}[:.?]* is required`, 'i').test(words) &&
+        !new RegExp(`“${escape(label(id))}[:.?]*” is required`, 'i').test(words) &&
         !own(id).some((m) => times(m) >= shared(m)),
     );
     expect(unnamed, 'required, empty, and not named').toEqual([]);
     expect(words, 'an answered one is not named').not.toMatch(
-      new RegExp(`${escape(label('nhif'))}:? is required`),
+      new RegExp(`“${escape(label('nhif'))}:?” is required`),
     );
     await page.waitForTimeout(2_000); // long enough for a request that should not be sent
     expect(writes, 'requests sent').toEqual([]);
