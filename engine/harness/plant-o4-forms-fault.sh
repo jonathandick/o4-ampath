@@ -173,12 +173,21 @@ if [ -n "$(git status --porcelain -- "${watched[@]}")" ]; then
   echo "plant: packages/forms or packages/clinical/src has changes of its own; not planting." >&2
   exit 2
 fi
-if ! git apply --check "$patch"; then
+# In this home the engine is a folder of a larger repository and the patches' paths begin at the
+# engine's own top: git is told the folder, or it would skip every patch without a word and the
+# fault would be called slipped with nothing planted. After planting, the change must be there.
+here=()
+[ -z "$(git rev-parse --show-prefix)" ] || here=(--directory="$(git rev-parse --show-prefix)")
+if ! git apply "${here[@]}" --check "$patch"; then
   echo "plant: $patch no longer applies; not run." >&2
   exit 2
 fi
-git apply "$patch"
-trap 'git apply -R "$patch"' EXIT
+git apply "${here[@]}" "$patch"
+if [ -z "$(git status --porcelain -- "${watched[@]}")" ]; then
+  echo "plant: $patch changed no file; nothing was planted." >&2
+  exit 2
+fi
+trap 'git apply "${here[@]}" -R "$patch"' EXIT
 
 suites="${PLANT_SUITES:-}"
 if [ -z "$suites" ] && [ "$backend" = suites ]; then
@@ -236,7 +245,7 @@ if [ -n "$suites" ]; then
     report="$report $label (exit $sstatus): ${sred:-none red};"
     rm -f "$slog"
   done
-  git apply -R "$patch"
+  git apply "${here[@]}" -R "$patch"
   trap - EXIT
   if [ -n "$(git status --porcelain -- "${watched[@]}")" ]; then
     echo "plant: the tree is not clean after reversing $patch" >&2
@@ -270,7 +279,7 @@ fi
 red=$(grep -E '^ +(×|FAIL)' "$log" | grep -oE 's[0-9]+-[A-Za-z0-9.-]*[A-Za-z0-9]' | grep -v 'check\.ts$' | not_known_red)
 rm -f "$log"
 
-git apply -R "$patch"
+git apply "${here[@]}" -R "$patch"
 trap - EXIT
 if [ -n "$(git status --porcelain -- "${watched[@]}")" ]; then
   echo "plant: the tree is not clean after reversing $patch" >&2
