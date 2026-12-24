@@ -4,7 +4,10 @@ The forms engine and its checks, being moved here in slices. **The site does not
 yet:** it still takes the engine from the pinned foundation (`foundation/`). Nothing in this
 folder may read from `site/`, `modules/` or `test-backend/`; `./check guard` refuses it.
 
-This folder keeps the layout the engine was written in, so that its checks run unchanged.
+The folder keeps the layout the engine was written in, so that its checks run unchanged.
+`docs/engine-move.md`, at the top of the repository, says what moved in each slice.
+
+## What is here
 
 | Folder                                 | What it holds                                                                |
 | -------------------------------------- | ---------------------------------------------------------------------------- |
@@ -12,37 +15,72 @@ This folder keeps the layout the engine was written in, so that its checks run u
 | `packages/forms-ui`                    | The screen: one component for each kind of question, the panel, the words    |
 | `packages/clinical`                    | Pure clinical calculations the forms use                                     |
 | `packages/core/src/data`               | The data layer's calls the forms need                                        |
+| `packages/assemble`                    | The tool that builds a site; here it builds the site the browser suite uses  |
+| `packages/shell`, `seam`, `backend`    | What that tool needs to build a site: the page's start, the join to O3       |
 | `e2e/forms`, `-backend`, `-screen`     | The core, backend and screen suites, with their pending lists                |
 | `e2e/forms-browser`, `e2e/forms-count` | The browser suite and the count of forms filled, saved and read back         |
-| `harness/`                             | The suites' commands, the test concepts, the dictionary copy, planted faults |
+| `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults  |
 | `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once          |
+| `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest    |
 | `sites/forms-checks`                   | The made-up forms and settings of the site the browser suite runs on         |
 | `specs/`, `docs/proposals/`            | Only the four documents that a check reads                                   |
 | `scripts/scrub-for-publication.mjs`    | The search every copied file went through before it was published            |
 
 ## Running the checks
 
-Node 22 or later. From this folder:
+Node 22 or later, Docker, and a browser for Playwright. They are run in a coding session,
+never on GitHub Actions. All of them, from the top of the repository:
+
+```sh
+./check engine
+```
+
+It takes about half an hour, and **it resets the backend: what was saved there is thrown
+away.** It exits 0 only when every suite does, which none does yet (the figures below say why),
+and prints each suite's exit code beside the one to expect. One at a time, from this folder:
 
 ```sh
 npm ci --ignore-scripts
+docker compose -f openmrs/docker-compose.yml up -d   # the backend, on localhost:8080 only
+harness/reset.sh               # the backend back to its starting state, test data loaded
 npm run check:forms            # the core suite: no browser, no backend
-npm run check:forms-backend    # needs an OpenMRS test backend answering on localhost:8080
-npm run check:forms-screen     # needs a browser for Playwright
+npm run check:forms-backend    # after a reset
+npm run check:forms-screen     # a browser, no backend
+npm run check:forms-browser    # after a reset; installs and builds the checks' site first
+npm run check:forms-count      # last: its loader leaves data on the backend
 ```
 
-One check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose and is expected
-to be the only red one.
+The backend's logins are well-known test passwords and its data is made up. The suites
+contact no server but that one.
 
-## What has not moved yet
+## The figures to expect
 
-- The tool that builds a site, and the lockfile of `sites/forms-checks`: without them
-  `npm run check:forms-browser` and `npm run check:forms-count` cannot build their site here.
-- The test backend the suites were written against (its compose file, images and reset;
-  `harness/reset.sh` names files that are not here).
-- The engine's specification, its mockups, the design note and the suites' own READMEs.
-- `harness/plant-o4-forms-fault.sh` is here with its patches, but the faults have not been
-  planted again in this home.
+| Suite   | What it prints                                                     | Exit code |
+| ------- | ------------------------------------------------------------------ | --------- |
+| Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
+| Backend | 146 passed, 2 pending                                              | 2         |
+| Screen  | 371 passed, 8 pending                                              | 2         |
+| Browser | 129 passed                                                         | 2         |
+| Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
+
+The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
+exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
+known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
+
+## Planted faults
+
+`harness/plant-o4-forms-fault.sh` puts one known fault into the engine, runs the suites that
+should catch it, takes it out again and says whether it was caught. The patches are in
+`harness/fixtures/`. A check that still passes with its fault planted is not looking at the
+engine.
+
+## What has not moved
+
+- The engine's specification, its mockups, the design note and the suites' own READMEs. Some
+  comments still name them; they will be written fresh for this home.
+- The lists of planted faults that the plant script's opening lines name.
+- The record of what the backend's two images hold, and the recipe that built them. The
+  compose file names each image by its digest, which is the pin.
 
 `harness/forms-dictionary/ampath-dictionary.json` holds dictionary definitions taken from public
 sources, AMPATH's 2020 export among them (`harness/forms-dictionary/README.md`): concept

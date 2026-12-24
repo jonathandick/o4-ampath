@@ -209,7 +209,7 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 | `forms/extensions/` | A distribution's own additions to the engine. Empty |
 | `test-backend/` | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved |
 | `modules/` | O4 modules written for this distribution: `form/`, `what-this-is/` (the app menu's link) |
-| `engine/` | The forms engine's home after its move. Empty until then |
+| `engine/` | The forms engine's home, being moved in slices; the site does not use it yet (`engine/README.md`) |
 | `checks/` | The guard, and the distribution's checks (`checks/README.md`) |
 | `docs/` | Notes on the backend, and what production would need |
 
