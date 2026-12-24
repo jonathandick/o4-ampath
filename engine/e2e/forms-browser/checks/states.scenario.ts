@@ -4,7 +4,8 @@
 // removed. A picture of the panel is taken in each mockup state reached (test-results/
 // forms-browser-pictures/, named by the mockup's file and number).
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
 import { api, date, triage } from '../../forms/support/state.js';
@@ -974,11 +975,33 @@ test(
     expect(ref).toContain('@openmrs/esm-form-engine-app');
     expect(ref).not.toContain('forms-checks-form');
     expect(ref).not.toContain('"formsEngine"');
-    const changed = execFileSync('git', ['diff', '--name-only', 'cf2dc94', 'HEAD'], {
-      cwd: root,
-      encoding: 'utf8',
-    });
-    expect(changed.split('\n').filter((f) => f.includes('@openmrs/'))).toEqual([]);
-    expect(changed.split('\n').filter((f) => f.startsWith('packages/site-demo/'))).toEqual([]);
+    // The old home's git was asked which of these files changed since cf2dc94, the commit sprint 4
+    // began at. That history did not move here, so the files are held by their fingerprints
+    // (SHA-256), taken from the old home's commit e73a357, where git named none of them as changed.
+    // Every file of an OpenMRS package or of packages/site-demo that git would see is looked at:
+    // one that changed, is missing or is new makes the two lists differ. There was no file of an
+    // OpenMRS package at either commit, so none is listed and none may appear.
+    const recorded = {
+      'packages/site-demo/package.json':
+        'a774d463796326718691a4f79d670f658a80fc158a6e8c07adb31a744145d52b',
+      'packages/site-demo/src/index.ts':
+        '702c1ff3fb771081085166bec386c7624e8bd0285c6a4bb3a57338cade873faa',
+      'packages/site-demo/tsconfig.json':
+        '9222ec437c1c4b8378784ebceca444214102b64598ff2d611cb4f362d576990d',
+    };
+    const seen = execFileSync(
+      'git',
+      ['ls-files', '-z', '--cached', '--others', '--exclude-standard'],
+      { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 },
+    )
+      .split('\0')
+      .filter((f) => f.includes('@openmrs/') || f.startsWith('packages/site-demo/'));
+    const fingerprint = (f: string) =>
+      existsSync(path.join(root, f))
+        ? createHash('sha256')
+            .update(readFileSync(path.join(root, f)))
+            .digest('hex')
+        : 'missing';
+    expect(Object.fromEntries(seen.map((f) => [f, fingerprint(f)]))).toEqual(recorded);
   },
 );
