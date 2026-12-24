@@ -67,23 +67,26 @@ suite, the count last.
 The one red check of the core suite is `s5-4f-date-rules-of-open-forms`, red on purpose in both
 homes. Exit codes in the last column: core 1, backend 2, screen 2, browser 2, count 2.
 
-**Two runs on that commit, and they differ.** The table holds the first: each suite by its own
-command. The second was `./check engine`, all five as one command, exit code 1:
+**Three runs, and one of them differs.** The table holds the first: each suite by its own
+command. The other two were `./check engine`, all five as one command, exit code 1 both times (the
+core suite's one red check is enough for that). The second of them was run once, after the cause
+of the first one's failures was found, and with nothing changed but this page and
+`engine/README.md`:
 
-| Suite   | Each by its own command          | `./check engine`, first time          |
-| ------- | -------------------------------- | ------------------------------------- |
-| Core    | 692 passed, 1 failed, 5 skipped  | 692 passed, 1 failed, 5 skipped       |
-| Backend | 146 passed                       | 146 passed                            |
-| Screen  | 371 passed                       | 371 passed                            |
-| Browser | 129 passed                       | **120 passed, 9 failed**, exit code 1 |
-| Count   | 41 of 61                         | **no count, failed**, exit code 1     |
+| Suite   | Each by its own command          | `./check engine`, first time          | `./check engine`, second time   |
+| ------- | -------------------------------- | ------------------------------------- | ------------------------------- |
+| Core    | 692 passed, 1 failed, 5 skipped  | 692 passed, 1 failed, 5 skipped       | 692 passed, 1 failed, 5 skipped |
+| Backend | 146 passed                       | 146 passed                            | 146 passed                      |
+| Screen  | 371 passed                       | 371 passed                            | 371 passed                      |
+| Browser | 129 passed                       | **120 passed, 9 failed**, exit code 1 | 129 passed                      |
+| Count   | 41 of 61                         | **no count, failed**, exit code 1     | 41 of 61                        |
 
-What was found: after the second reset of that run the test backend answered every search for a
+What was found: after the second reset of the first of them the test backend answered every search for a
 concept with an error of its own (500, "locale" is null). The nine browser checks that failed are
 those that search "cou"; the count stopped at the same error. The backend's own list of languages,
 which it reads once at its start and keeps in memory, held "en" twice and seven empty places, while
 the setting it is read from was whole; the same images, started before and beside it, held the list
-right. It looks like two requests filling the list at once as OpenMRS starts; that was not proven.
+right, and so it was held after both resets of the second `./check engine`. It looks like two requests filling the list at once as OpenMRS starts; that was not proven.
 It is neither the engine's fault nor a check's, but it can happen at any start. To see it, ask
 `/ws/rest/v1/session` and look for `null` in `allowedLocales`. `harness/reset.sh` does not look;
 whether it should is for the next slice. Nothing was changed for it.
@@ -273,7 +276,7 @@ backend or browser suite or the count in this slice.
 - **The plant script was edited** so that it works in this layout. It is a tool, not a check,
   but it is the tool that says whether checks look at the engine.
 - **The backend's list of languages** can come up broken at a start (above), and then the browser
-  suite and the count are red. How often is not known: once in the five resets of this step.
+  suite and the count are red. How often is not known: once in the seven resets of this step.
 - **`s7-screen-Zb` measures time,** so it can go red on a slow or busy computer.
 - **Comments in copied files** still name documents and commands of the old home that are not
   here (the compose file's opening lines among them). They were left as copied.
