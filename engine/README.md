@@ -17,6 +17,7 @@ The folder keeps the layout the engine was written in, so that its checks run un
 | `packages/core/src/data`               | The data layer's calls the forms need                                        |
 | `packages/assemble`                    | The tool that builds a site; here it builds the site the browser suite uses  |
 | `packages/shell`, `seam`, `backend`    | What that tool needs to build a site: the page's start, the join to O3       |
+| `packages/site-demo`                   | An empty package; one browser check holds that it stays unchanged            |
 | `e2e/forms`, `-backend`, `-screen`     | The core, backend and screen suites, with their pending lists                |
 | `e2e/forms-browser`, `e2e/forms-count` | The browser suite and the count of forms filled, saved and read back         |
 | `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults  |
@@ -60,16 +61,18 @@ contact no server but that one.
 | Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
 | Backend | 146 passed, 2 pending                                              | 2         |
 | Screen  | 371 passed, 8 pending                                              | 2         |
-| Browser | 129 passed                                                         | 2         |
+| Browser | 129 passed, 8 pending                                              | 2         |
 | Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
-
-**In this home the browser suite prints 128 passed, 1 failed, and exits 1.** The one,
-`browser-24b-24c-reference`, asks git about a commit of the old home's history, which did not
-move (`docs/engine-move.md`). Nothing was changed to hide it.
 
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
+
+Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
+and goes red on a busy computer (`docs/engine-move.md`).
+If the browser suite and the count are red with `"locale" is null`, the backend came up with a broken
+list of languages: `allowedLocales` of `/ws/rest/v1/session` holds `null`. `docs/engine-move.md` says
+what is known of it.
 
 ## Planted faults
 
