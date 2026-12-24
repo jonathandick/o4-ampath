@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 89a89ec..ee75e03 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -125,7 +125,7 @@ function dateChain(
+             call.method === 'isBefore'
+               ? order < 0
+               : call.method === 'isAfter'
+-                ? order > 0
++                ? order >= 0
+                 : order === 0;
+         }
+         break;

@@ -1,0 +1,16 @@
+# A dotted last-visit lookup read as one concept, found nowhere (S7-Ra).
+# suites: forms screen
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index a49ec9e..a637987 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -329,7 +329,8 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+             : each.group !== null &&
+               (groupIds.has(each.group) || each.group.toLowerCase() === wanted)) &&
+           each.value !== null &&
+-          each.concept.toLowerCase() === node.concept.toLowerCase(),
++          each.concept.toLowerCase() ===
++            (wanted === undefined ? '' : `${wanted}.`) + node.concept.toLowerCase(),
+       );
+       // A concept typed "N/A" is only ever tested for being empty: it is there when the last visit
+       // has an observation of it, whatever it holds (shape B).

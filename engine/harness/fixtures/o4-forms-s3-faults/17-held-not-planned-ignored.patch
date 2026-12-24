@@ -1,0 +1,18 @@
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index eec2417..cc9deb8 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -188,13 +188,5 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+     });
+     checkGroup(item, other);
+   }
+-  for (const each of [...[...left.values()].flat(), ...strangers])
+-    differences.push({
+-      kind: 'heldNotPlanned',
+-      path: each.path,
+-      concept: each.concept,
+-      held: each.value,
+-      uuid: each.uuid,
+-    });
+   return differences.length === 0 ? { same: true } : { same: false, differences };
+ }

@@ -1,0 +1,22 @@
+# A rule takes its section's question in place of its group's (S8-Bf).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..885a764 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1117,13 +1117,14 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     if (sharers.length < 2 || name === '') return null;
+     const on = owner === null ? undefined : questions.find((entry) => entry.question === owner);
+     if (on && sharers.includes(on)) return { name, by: 'itself', keys: [keyOf(on)] };
+-    const inGroup = sharers.filter((one) => on?.inside !== undefined && one.inside === on.inside);
++    const inGroup: Entry[] = [];
+     const [onlyInGroup] = inGroup;
+     if (inGroup.length === 1 && onlyInGroup)
+       return { name, by: 'group', keys: [keyOf(onlyInGroup)] };
+     const inSection = sharers.filter(
+       (one) =>
+         where.section !== undefined &&
++        (on?.inside === undefined || one.inside !== on.inside) &&
+         one.where.section === where.section &&
+         one.where.page === where.page,
+     );

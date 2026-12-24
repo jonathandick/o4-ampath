@@ -1,0 +1,21 @@
+# A folded section's answers left out of the save (S7-Kk): the answers of a section that starts folded.
+# suites: forms screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index c5bf0ed..22edc5f 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -501,7 +501,13 @@ export function planParts(
+       });
+   }
+ 
+-  const notFields = top.filter(
++  const folded = new Set(
++    model.pages
++      .flatMap((page) => page.sections)
++      .filter((section) => section.startsOpen === false)
++      .flatMap((section) => section.questions),
++  );
++  const notFields = top.filter((each) => !folded.has(each)).filter(
+     (each) =>
+       each.save !== 'encounterDatetime' &&
+       each.save !== 'encounterLocation' &&

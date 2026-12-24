@@ -1,0 +1,14 @@
+# The core's own reason no longer names the question by its id, for the form's author (S9-Cd).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -853,7 +853,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         const because =
+           outcome.kind === 'value' && typeof outcome.value === 'boolean'
+             ? 'the rule gives a yes or no, not a value'
+-            : (outcome.because ?? 'the rule gives no value for these answers');
++            : 'the rule gives no value for these answers';
+         const cause = causeAt(
+           outcome.kind === 'value' && typeof outcome.value === 'boolean' ? undefined : ran.cause,
+           calculation,

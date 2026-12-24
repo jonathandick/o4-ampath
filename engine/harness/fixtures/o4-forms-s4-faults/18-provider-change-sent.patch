@@ -1,0 +1,15 @@
+# suites: forms browser
+# browser-grep: browser-15g
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 392db77..5c997da 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -208,7 +208,7 @@ export function planEdit(
+     parts.provider !== null &&
+     (saved.providers.length !== 1 || only?.provider !== parts.provider)
+   )
+-    stops.push({ kind: 'encounterField', message: PROVIDER_NOT_BUILT });
++    void PROVIDER_NOT_BUILT;
+   if (stops.length > 0 || parts.date === null || parts.location === null || parts.provider === null)
+     return { planned: false, stops };
+   if (!state.canSave)

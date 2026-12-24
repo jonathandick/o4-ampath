@@ -1,0 +1,15 @@
+# S. The screen asks only for ids of 36 characters (S9-Pa, Pe).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -451,7 +451,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     const editing = typeof handed.encounterUuid === 'string' && handed.encounterUuid !== '';
+     const savedRead = editing ? calls.readEncounter(handed.encounterUuid as string) : null;
+     const session = track('session', calls.session());
+-    const dictionary = track('dictionary', calls.dictionary(conceptsNamed(fileText)));
++    const dictionary = track('dictionary', calls.dictionary(conceptsNamed(fileText).filter((each) => /^[0-9a-f-]{36}$/i.test(each))));
+     const lastTriage = track(
+       'lastTriage',
+       facts.encounterType === null

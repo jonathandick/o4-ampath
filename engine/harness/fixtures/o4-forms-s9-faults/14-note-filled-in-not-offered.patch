@@ -1,0 +1,18 @@
+# S. The note is put into the box as the form opens, not offered (S9-Ga).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -680,6 +680,11 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                   : { [locationQuestion]: saved.location }),
+               }
+             : {
++                ...Object.fromEntries(
++                  Object.entries(notes).flatMap(([id, note]) =>
++                    note === 'failed' ? [] : [[id, note.text]],
++                  ),
++                ),
+                 ...Object.fromEntries(Object.entries(record).map(([id, held]) => [id, held.value])),
+                 ...(dateQuestion === undefined ? {} : { [dateQuestion]: today }),
+                 ...(providerQuestion === undefined || !gotSession.session.provider

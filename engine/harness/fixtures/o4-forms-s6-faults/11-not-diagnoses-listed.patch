@@ -1,0 +1,17 @@
+# suites: backend browser
+# browser-grep: browser-slice
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 41032af..5932539 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -205,8 +205,8 @@ export async function searchDiagnoses(
+       .filter(
+         (each) =>
+           each['retired'] !== true &&
+-          (each['conceptClass'] as { display?: unknown } | null | undefined)?.display ===
+-            DIAGNOSIS_CLASS,
++          (each['conceptClass'] as { display?: unknown } | null | undefined)?.display !==
++            `not ${DIAGNOSIS_CLASS}`,
+       )
+       .flatMap((each) => {
+         const found = named(each);

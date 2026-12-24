@@ -1,0 +1,15 @@
+# The machine stops after one pass, so what is newly asked is left empty and still passes (S10-Qb).
+# suites: count
+diff --git a/e2e/forms-count/support/answer.ts b/e2e/forms-count/support/answer.ts
+index df63fb1..cc3d2fb 100644
+--- a/e2e/forms-count/support/answer.ts
++++ b/e2e/forms-count/support/answer.ts
+@@ -275,7 +275,7 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
+       tried.set(address, n + 1);
+       set.push([address, tries[n] ?? null]);
+     }
+-    if (set.length === 0) {
++    if (set.length === 0 || pass === 1) {
+       // Answered while the form could not work it out, and worked out since: no longer hers.
+       const workedOut = new Set(
+         state.questions.filter((s) => s.calculation?.outcome === 'value').map((s) => s.address),

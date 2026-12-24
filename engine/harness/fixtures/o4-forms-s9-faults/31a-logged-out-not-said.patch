@@ -1,0 +1,15 @@
+# S. At a look refused with 401 the nurse is not told that she is logged out (S9-Lb).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1352,7 +1352,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     const found = await calls.findAt(handed.patientUuid, plan.encounterType, instant);
+     if (!found.ok) {
+       setState('noAnswer');
+-      if (found.status === 401) {
++      if (found.status === 403) {
+         const session = await calls.session();
+         if (!session.ok || !session.session.authenticated) {
+           setMessage({ words: WORDS.loggedOutLook, details: [] });

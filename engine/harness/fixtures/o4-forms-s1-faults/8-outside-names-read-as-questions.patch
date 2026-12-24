@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+index 84dd16f..d780dfa 100644
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -91,7 +91,7 @@ function lower(node: Raw): RuleNode {
+       if ((PATIENT_FACTS as readonly string[]).includes(name))
+         return { kind: 'patientFact', name: name as PatientFact };
+       if (name === 'histValue') return { kind: 'lastVisitPart', part: 'histValue' };
+-      if (NAMES_OUTSIDE.includes(name) || name === 'HD' || TABLE_NAMES.includes(name)) {
++      if (name === 'HD' || TABLE_NAMES.includes(name)) {
+         throw new Refused('H4', `the name \`${name}\` is outside the vocabulary`);
+       }
+       if (name.startsWith('date_'))

@@ -1,0 +1,15 @@
+# F018, the other half: a question with no `type` whose kind holds an answer let through.
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..3db9d87 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -812,7 +812,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     if (save !== undefined) question.save = save;
+     else if (type === undefined) {
+       // A group, a repeating group and a button hold no answer of their own; the rest need a `type`.
+-      if (!['record', 'rows', 'empty'].includes(question.valueType))
++      if (question.valueType === ('none' as string))
+         held.push({
+           cause: 'H2',
+           where: { ...at, key: `${Q}.type` },

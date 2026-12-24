@@ -1,0 +1,14 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..7c84dad 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -144,7 +144,7 @@ function NumberQuestion(props: KindProps): React.ReactElement {
+       const next = event.target.value;
+       setText(next);
+       const number = next.trim() === '' ? null : Number(next);
+-      context.store.set(state.address, number !== null && Number.isFinite(number) ? number : null);
++      context.store.set(state.address, number !== null && Number.isFinite(number) ? Math.trunc(number) : null);
+     },
+     ...(notANumber
+       ? {

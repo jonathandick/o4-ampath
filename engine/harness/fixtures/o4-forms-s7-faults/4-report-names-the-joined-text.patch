@@ -1,0 +1,15 @@
+# The report of a dotted lookup names the joined text, not the part that is missing (S7-Rd).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index fbee08c..8713402 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -322,7 +322,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+         if (node.group !== undefined && !findConcept(context.dictionary, node.group)) {
+           findings.push({
+             cause: 'H10',
+-            what: `asks for the last visit's value inside a group of concept ${node.group}, which the dictionary file does not have`,
++            what: `asks for the last visit's value of concept ${node.group}.${node.concept}, which the dictionary file does not have`,
+           });
+           return { ...node, types: ['empty'] };
+         }

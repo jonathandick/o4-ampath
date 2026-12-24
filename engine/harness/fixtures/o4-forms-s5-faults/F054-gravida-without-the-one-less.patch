@@ -1,0 +1,12 @@
+# suites: forms
+diff --git a/packages/clinical/src/form-sums.ts b/packages/clinical/src/form-sums.ts
+index 6b03a9a..f3522f0 100644
+--- a/packages/clinical/src/form-sums.ts
++++ b/packages/clinical/src/form-sums.ts
+@@ -11,5 +11,5 @@ export function gravida(term: number | null, abortion: number | null): number |
+   const parts = [term, abortion].filter((n): n is number => n !== null && Number.isInteger(n));
+   if (parts.length === 0) return null;
+   const sum = parts.reduce((total, n) => total + n + 1, 0);
+-  return parts.length === 2 ? sum - 1 : sum;
++  return sum;
+ }

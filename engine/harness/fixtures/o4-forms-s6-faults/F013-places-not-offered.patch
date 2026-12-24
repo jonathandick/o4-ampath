@@ -1,0 +1,16 @@
+# suites: screen browser
+# browser-grep: browser-Wa
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..d26b6cc 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1348,7 +1348,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                       ? [[question.id, opened.locations]]
+                       : question.save === 'personAttribute' &&
+                           question.valueType === 'coded' &&
+-                          question.answers.length === 0
++                          question.answers.length < 0
+                         ? [[question.id, opened.locations]]
+                         : [],
+                 ),

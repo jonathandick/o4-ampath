@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..229efed 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -99,7 +99,7 @@ function growthZscore(name: string, args: RuleNode[], scope: Scope, notes: Notes
+   if (!height.ok) return height;
+   if (isEmpty(height.value)) return value(null);
+   let weight: Held = null;
+-  if (name !== 'calcHeightForAgeZscore' && second) {
++  if (second) {
+     const walked = walk(second, scope, notes);
+     if (!walked.ok) return walked;
+     if (isEmpty(walked.value)) return value(null);

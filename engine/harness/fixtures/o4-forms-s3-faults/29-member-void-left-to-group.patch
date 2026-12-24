@@ -1,0 +1,13 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index ea5b2ed..c5bd710 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -334,7 +334,7 @@ export async function editEncounter(
+   const obs: Record<string, unknown>[] = [];
+   // A group being voided carries each of its members, named voided (trial 8).
+   for (const each of edit.void) {
+-    if (each.group !== null && voidedUuids.has(each.group)) continue;
++    if (each.group !== null) continue;
+     const members = edit.void.filter((other) => other.group === each.uuid);
+     obs.push(
+       members.length > 0

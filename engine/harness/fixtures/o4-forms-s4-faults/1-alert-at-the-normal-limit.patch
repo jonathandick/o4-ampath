@@ -1,0 +1,15 @@
+# suites: forms browser
+# browser-grep: browser-5c
+diff --git a/packages/clinical/src/range.ts b/packages/clinical/src/range.ts
+index a236eef..a2d3301 100644
+--- a/packages/clinical/src/range.ts
++++ b/packages/clinical/src/range.ts
+@@ -24,7 +24,7 @@ const isNumber = (side: number | null | undefined): side is number =>
+   typeof side === 'number' && Number.isFinite(side);
+ 
+ function outside(value: number, low: number | null, high: number | null): boolean {
+-  return (low !== null && value < low) || (high !== null && value > high);
++  return (low !== null && value <= low) || (high !== null && value >= high);
+ }
+ 
+ /** At or beyond a side: the critical alert begins at the limit itself (sprint 4, 21 Dec 2026). */

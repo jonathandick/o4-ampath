@@ -1,0 +1,14 @@
+# Two questions of one id in one group let through (S7-Id).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..1e8a0ad 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1058,7 +1058,6 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     const apart =
+       id !== '' &&
+       parents.every((parent) => parent !== undefined) &&
+-      new Set(parents).size === parents.length &&
+       !entries.some((entry) => parents.includes(entry.question));
+     if (apart) sharedApart.set(id, finding);
+     else held.push(finding);

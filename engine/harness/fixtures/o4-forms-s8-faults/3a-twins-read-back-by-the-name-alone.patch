@@ -1,0 +1,20 @@
+# Two questions with one name read back by the name alone (S8-Ac, Af).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..22d7485 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -123,7 +123,12 @@ export function readAnswers(model: FormModel, held: HeldEncounter): Record<strin
+   const keys = questionKeys(model);
+   const keyFor = (question: Question): string => keys.get(question) ?? question.id;
+   // By the key as a place writes it.
+-  const byId = new Map(questions.map((each) => [placeOfKey(keyFor(each.question)), each]));
++  const byId = new Map(
++    questions.map((each) => [
++      placeOfKey(keyFor(each.question)),
++      questions.find((one) => one.question.id === each.question.id) ?? each,
++    ]),
++  );
+   const grouped = new Map<string, { question: Question; address: string; at: HeldObservation[] }>();
+   for (const each of held.observations) {
+     if (each.namespace !== FORM_FIELD_NAMESPACE || each.path === null) continue;

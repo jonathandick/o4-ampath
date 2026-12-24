@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..c2d0703 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -500,7 +500,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     for (const rule of acting.filter((each) => each.site === 'R2')) {
+       const run = evaluateRuleNoting(rule.tree as NonNullable<Rule['tree']>, scopeFor(rule, entry));
+       result.outcomes.set(rule, run);
+-      if (run.outcome.kind === 'value' && run.outcome.value === true) {
++      if (run.outcome.kind === 'value' && run.outcome.value === 'yes') {
+         result.disabled = true;
+         if (!entry.question.settings.keepWhenDisabled) result.emptied = true;
+       }

@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..3e7e29f 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -763,7 +763,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+   // One id on two questions holds the form (H8): which of them a rule means cannot be known.
+   const byId = new Map<string, { question: Question; repeat: string | undefined; where: Place }>();
+   for (const entry of questions) {
+-    if (byId.has(entry.question.id)) {
++    if (byId.get(entry.question.id) === entry) {
+       held.push({
+         cause: 'H8',
+         where: entry.where,

@@ -1,0 +1,15 @@
+# Any last-visit rule of the wrong kind let through (S7-Ro).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index fbee08c..3b4c421 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -492,7 +492,7 @@ function checkResult(typed: RuleNode, context: TypeContext, findings: TypeFindin
+     }
+     // A last visit's value that is no date, written for an answer's own date: the old engine hands
+     // back the value with the visit's date beside it, and the rule can give the date nothing.
+-    if (context.resultForDatePart && part.kind === 'lastVisit' && wrong.length > 0) {
++    if (part.kind === 'lastVisit' && wrong.length > 0) {
+       findings.push({
+         cause: 'P7',
+         what: `gives ${words(wrong)} from the last visit for an answer's own date, which can hold a date only; nothing is offered`,

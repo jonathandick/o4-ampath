@@ -1,0 +1,146 @@
+{
+  "about": "Test data: the concepts that the made-up form FOUR of sprint 6 (sites/forms-checks/o4-form/forms/s6-four.json) names and the files of triage and lab order v1.3 do not hold, with AMPATH's own identifiers, from harness/forms-dictionary (see its README): the treatment supporter's relationship and its answers. Loaded by harness/add-concepts.mjs after every reset. Dictionary definitions only; no person; no concept is new.",
+  "form": "s6-four (made up by session 6D)",
+  "concepts": [
+    {
+      "uuid": "a898c1a4-1350-11df-a1f1-0026b9348838",
+      "name": "FATHER",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898c6f4-1350-11df-a1f1-0026b9348838",
+      "name": "SELF",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898c262-1350-11df-a1f1-0026b9348838",
+      "name": "SIBLING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898c0dc-1350-11df-a1f1-0026b9348838",
+      "name": "MOTHER",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a171a0-1350-11df-a1f1-0026b9348838",
+      "name": "CHILDREN'S HOME",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c9f54-1350-11df-a1f1-0026b9348838",
+      "name": "PATERNAL GRANDPARENT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c9e3c-1350-11df-a1f1-0026b9348838",
+      "name": "MATERNAL GRANDPARENT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a17470-1350-11df-a1f1-0026b9348838",
+      "name": "PATERNAL AUNT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc Order",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a175f6-1350-11df-a1f1-0026b9348838",
+      "name": "PATERNAL UNCLE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a1752e-1350-11df-a1f1-0026b9348838",
+      "name": "MATERNAL UNCLE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a17394-1350-11df-a1f1-0026b9348838",
+      "name": "MATERNAL AUNT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cd0fa-1350-11df-a1f1-0026b9348838",
+      "name": "HUSBAND",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cd1c2-1350-11df-a1f1-0026b9348838",
+      "name": "WIFE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2ec6c229-afb6-4d95-89d2-c2f5e2715e9a",
+      "name": "PATIENT REPORTED RELATIONSHIP TO ANOTHER INDIVIDUAL",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a898c1a4-1350-11df-a1f1-0026b9348838",
+        "a898c6f4-1350-11df-a1f1-0026b9348838",
+        "a898c262-1350-11df-a1f1-0026b9348838",
+        "a898c0dc-1350-11df-a1f1-0026b9348838",
+        "a8a171a0-1350-11df-a1f1-0026b9348838",
+        "a89c9f54-1350-11df-a1f1-0026b9348838",
+        "a89c9e3c-1350-11df-a1f1-0026b9348838",
+        "a8a17470-1350-11df-a1f1-0026b9348838",
+        "a8a175f6-1350-11df-a1f1-0026b9348838",
+        "a8a1752e-1350-11df-a1f1-0026b9348838",
+        "a8a17394-1350-11df-a1f1-0026b9348838",
+        "a89cd0fa-1350-11df-a1f1-0026b9348838",
+        "a89cd1c2-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    }
+  ]
+}

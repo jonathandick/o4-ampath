@@ -1,0 +1,24 @@
+# suites: screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index ec848ae..c0eaf35 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -66,15 +66,8 @@ function removeAt(
+     left.length === 0 ? null : props.question.valueType === 'codedList' ? left : (left[0] ?? null),
+   );
+   context.announce(WORDS.removed(name));
+-  setTimeout(() => {
+-    const button =
+-      next === undefined
+-        ? null
+-        : rows.current?.querySelector<HTMLElement>(
+-            `[data-o4-chosen="${next}"] [data-o4-action="removeChosen"]`,
+-          );
+-    (button ?? document.getElementById(inputId(state.address)))?.focus();
+-  }, 0);
++  void next;
++  void rows;
+ }
+ 
+ /** How long the typing must have stopped before the one search is made. */

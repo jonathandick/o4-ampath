@@ -1,0 +1,19 @@
+# S. A drug, problem or place search that failed drawn as nothing found (S7-Ke, Fb).
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index 57add4f..ea603de 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -163,7 +163,11 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+       void (search ? search(typed) : Promise.resolve({ ok: false as const })).then((answer) => {
+         if (mine !== asked.current) return;
+         setFound(
+-          answer.ok ? { found: answer.found, more: 'more' in answer && answer.more } : 'failed',
++          answer.ok
++            ? { found: answer.found, more: 'more' in answer && answer.more === true }
++            : looked.list
++              ? { found: [], more: false }
++              : 'failed',
+         );
+       });
+     }, SEARCH_AFTER_MS);

@@ -1,0 +1,21 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..b678b11 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -624,6 +624,15 @@ export async function editEncounter(
+     const patient = (held.body as RestEncounter | undefined)?.patient?.uuid ?? '';
+     orders.push(...edit.orders.add.map((each) => orderBody(each, patient)));
+   }
++  while (obs.length > 1) {
++    const first = await send(
++      'POST',
++      `/encounter/${encodeURIComponent(uuid)}`,
++      { obs: [obs.shift()] },
++      backend,
++    );
++    if (!first.ok) return first;
++  }
+   const answered = await send(
+     'POST',
+     `/encounter/${encodeURIComponent(uuid)}`,

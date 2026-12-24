@@ -1,0 +1,15 @@
+# S. The reason a sum is not worked out names the question by its id (S9-Ca, Cb).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -309,7 +309,7 @@ function reasonWords(calculation: object, context: QuestionContext): string {
+   const { cause } = calculation as { cause?: { kind: string; question?: string } };
+   if (cause?.kind === 'empty') {
+     const label = context.labelAt(cause.question ?? '').replace(/:$/, '');
+-    return label === '' ? WORDS.needsUnnamed : WORDS.needsNamed(label);
++    return label === '' ? WORDS.needsUnnamed : WORDS.needsNamed(cause.question ?? '');
+   }
+   if (cause?.kind === 'divisionByZero') return WORDS.divisionByZero;
+   if (cause?.kind === 'outsideTable') return WORDS.outsideTable;

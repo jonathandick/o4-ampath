@@ -1,0 +1,37 @@
+{
+  "about": "The browser scenarios written before what they check is built (specs/o4-forms-s4-amendment.md; the design note, section 16, wherever it says 'not built' or 'in part'). Each entry's test carries @forms-browser-pending in its title, so `npm run check:forms-browser` leaves it out and names it at the end, and `CHECK_FORMS_BROWSER_ONLY=pending npm run check:forms-browser` runs exactly them. When the builder's work for an entry is in, the builder's pull request deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
+  "pending": [
+    {
+      "id": "s9-browser-Ea-two-kinds",
+      "needs": "no build yet, for the architect: v2.1 is given values from earlier encounters of its own kind only, so a height from triage is not shown on it at all. The row and the mockup draw one; section 22e names no second read."
+    },
+    {
+      "id": "s10-browser-Ac",
+      "needs": "row falls to sprint 11 (section 22j): S10-Ac. No builder of sprint 10 touches it. Red: the saved line names no day. The date itself is held as yesterday today."
+    },
+    {
+      "id": "s10-browser-Jc",
+      "needs": "row falls to sprint 11 (section 22j): S10-Jc. No builder of sprint 10 touches it. Red: what differs is said with ids."
+    },
+    {
+      "id": "s10-browser-Kb",
+      "needs": "row falls to sprint 11 (section 22j): S10-Kb. No builder of sprint 10 touches it. Red: the last sentence is not there."
+    },
+    {
+      "id": "s10-browser-Kc",
+      "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: after the refused save no button is closed."
+    },
+    {
+      "id": "s10-browser-Ma-New-York",
+      "needs": "row falls to sprint 11 (section 22j): S10-Ma. No builder of sprint 10 touches it. Red: the hour the visit began is the server's."
+    },
+    {
+      "id": "s10-browser-Ma-Nairobi",
+      "needs": "row falls to sprint 11 (section 22j): S10-Ma. No builder of sprint 10 touches it. Red: the hour the visit began is the server's."
+    },
+    {
+      "id": "s10-browser-Mb-New-York",
+      "needs": "row falls to sprint 11 (section 22j): S10-Mb. No builder of sprint 10 touches it. Red: an answer recorded at 01:00 UTC shows the server's day, and not the day before."
+    }
+  ]
+}

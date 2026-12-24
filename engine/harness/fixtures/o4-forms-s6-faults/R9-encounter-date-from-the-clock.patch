@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..612c9a1 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -417,7 +417,7 @@ export function planParts(
+ 
+   let date: PlannedDate | null = null;
+   if (day !== null) {
+-    const written = day.slice(0, 10);
++    const written = now.day;
+     if (!DAY.test(day)) {
+       walked.stops.push({ kind: 'encounterField', message: `"${day}" is not a date` });
+     } else if (written === now.day) {

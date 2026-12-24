@@ -1,0 +1,18 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..4a8b034 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -572,11 +572,7 @@ export async function editEncounter(
+     const members = edit.void.filter((other) => other.group === each.uuid);
+     obs.push(
+       members.length > 0
+-        ? {
+-            uuid: each.uuid,
+-            voided: true,
+-            groupMembers: members.map((member) => ({ uuid: member.uuid, voided: true })),
+-          }
++        ? { uuid: each.uuid, voided: true, groupMembers: [] }
+         : { uuid: each.uuid, voided: true },
+     );
+   }

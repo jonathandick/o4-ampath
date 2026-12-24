@@ -1,0 +1,15 @@
+# A list that fits neither days nor weeks is given buttons of days (S7-Kf).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..e196626 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -519,7 +519,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+               : low <= 4 && high <= 60
+                 ? 'weeks'
+                 : null;
+-          question.settings.returnDates = unit ? { unit, numbers } : { unit: 'neither' };
++          question.settings.returnDates = { unit: unit ?? 'days', numbers };
+           const where = { ...at, key: `${O}.weeksList` };
+           if (unit === null)
+             reported.push({

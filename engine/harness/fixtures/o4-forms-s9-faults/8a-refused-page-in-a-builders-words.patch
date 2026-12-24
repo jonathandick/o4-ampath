@@ -1,0 +1,18 @@
+# S. The refused page opens with the report's own words, not the plain sentence (S9-Da).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -558,7 +558,10 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             report.held.length > 0 &&
+             report.held.every((each) => LACKS.test(each.what));
+           setState('cannotOpen');
+-          setMessage({ words: lacking ? WORDS.notSetUp : WORDS.cannotOpen, details: [] });
++          setMessage({
++            words: lacking ? WORDS.notSetUp : WORDS.cannotOpen,
++            details: report.held.map((each) => each.what),
++          });
+           return;
+         }
+         setReport(report);

@@ -1,0 +1,16 @@
+# A date hidden by the kind of visit is sent all the same (S8-Ha).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..20f26fc 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -220,7 +220,8 @@ interface Walked {
+ 
+ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
+-  if (!state?.shown) return null;
++  const typed = walked.answers[address];
++  if (!state?.shown) return typeof typed === 'string' && DAY.test(typed) ? typed : null;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept,
+   // or, in a new form, the default it started with.
+   const byDefault = walked.defaults && walked.answers[address] === undefined;

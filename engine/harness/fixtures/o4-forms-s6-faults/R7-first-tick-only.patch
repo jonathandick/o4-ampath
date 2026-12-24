@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..017549a 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -277,7 +277,7 @@ function planOne(
+         : stop(`${question.id}: one answer was expected`);
+     case 'codedList':
+       return Array.isArray(value)
+-        ? value.map((tick) => one('coded', tick))
++        ? value.slice(0, 1).map((tick) => one('coded', tick))
+         : stop(`${question.id}: a list of ticks was expected`);
+     default:
+       return stop(`${question.id}: saving a "${question.valueType}" answer is not built`);

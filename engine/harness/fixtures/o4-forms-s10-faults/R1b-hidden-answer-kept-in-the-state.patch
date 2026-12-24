@@ -1,0 +1,24 @@
+# The answer of a question hidden with its group stays in the state, and rules still read it (S10-Ra).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..836067f 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -913,6 +913,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       if (keptAsText(entry.question) && typeof result.value === 'number')
+         result.value = String(result.value);
+     }
++    // A hidden question's answer is empty in the state and to every rule (E2).
++    if (!result.shown || result.emptied) result.value = null;
+     // A question inside a group that the form's rule hides is hidden with it (S10-Ra). A group whose
+     // own rule asks for one of its questions is taken as not hidden while it is worked out, and
+     // what was found meanwhile is not kept: no loop.
+@@ -925,8 +927,6 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         if (around.hiddenBy !== undefined) result.hiddenBy = around.hiddenBy;
+       }
+     }
+-    // A hidden question's answer is empty in the state and to every rule (E2).
+-    if (!result.shown || result.emptied) result.value = null;
+     underWay.delete(entry.address);
+     if (!groupUnderWay) worked.set(entry.address, result);
+     return result;

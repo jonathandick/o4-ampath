@@ -1,0 +1,13 @@
+# The same call on a question of a repeating group is let through (S9-Gf).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1393,7 +1393,6 @@ function readNaming(
+       rule.site === 'R13' &&
+       owner !== null &&
+       owner.valueType === 'text' &&
+-      repeat === undefined &&
+       rule.where.key === `${Q}.historicalExpression`
+         ? parseNoteLookup(rule.text)
+         : null;

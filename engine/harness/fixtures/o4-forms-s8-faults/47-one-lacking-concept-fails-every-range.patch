@@ -1,0 +1,15 @@
+# One concept the server lacks fails every range (S8-Xb).
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 39f588a..44aeae7 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -750,7 +750,7 @@ export async function referenceRanges(
+   concepts: string[],
+   backend?: Backend,
+ ): Promise<{ ok: true; ranges: ReferenceRange[] } | BackendRefusal> {
+-  const held = concepts.filter((concept) => !lacking.has(concept));
++  const held = concepts.filter((concept) => concept !== '' || !lacking.has(concept));
+   const answered: Answered =
+     held.length === 0 && concepts.length > 0
+       ? { ok: true, body: { results: [] } }

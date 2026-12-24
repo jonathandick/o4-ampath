@@ -1,0 +1,14 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 5beb607..fbc62d4 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -521,7 +521,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           .slice(0, inputs.indexOf(at))
+           .reverse()
+           .find((each) => each.isConnected && !each.matches(':disabled'));
+-        (document.getElementById(at.id) ?? before)?.focus();
++        document.getElementById(at.id)?.focus();
+       }, 0);
+     });
+   }, [opened]);

@@ -1,0 +1,15 @@
+# suites: forms browser
+# browser-grep: browser-5
+diff --git a/packages/clinical/src/range.ts b/packages/clinical/src/range.ts
+index a236eef..4010a5e 100644
+--- a/packages/clinical/src/range.ts
++++ b/packages/clinical/src/range.ts
+@@ -52,7 +52,7 @@ export function rangeAlert(
+   if (range === null || range === undefined || !Number.isFinite(value)) return null;
+   const side = (n: number | null | undefined): number | null => (isNumber(n) ? n : null);
+   const critical = { low: side(range.lowCritical), high: side(range.hiCritical) };
+-  if (atOrBeyond(value, critical.low, critical.high))
++  if (critical.low === -Infinity && atOrBeyond(value, critical.low, critical.high))
+     return {
+       kind: 'critical',
+       ...critical,

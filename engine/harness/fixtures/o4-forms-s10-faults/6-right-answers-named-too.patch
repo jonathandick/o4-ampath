@@ -1,0 +1,16 @@
+# Every answer on a list is named as one the server cannot take (S10-Ga).
+# suites: forms screen backend
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 0cba870..cea7821 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -682,7 +682,7 @@ export function cannotTake(
+     const held = datatypes[observation.concept]?.toLowerCase();
+     const { kind, value } = observation;
+     if (held === 'n/a') return 'noAnswer';
+-    if (held === 'coded' && (kind === 'text' || kind === 'time')) return 'textOnList';
++    if (held === 'coded' && kind !== 'number') return 'textOnList';
+     if (held === 'coded' && kind === 'number') return 'numberOnList';
+     if (held === 'time' && kind === 'date') return 'dateOnTime';
+     if (held === 'numeric' && kind === 'text' && !NUMBER_WRITTEN.test(String(value)))

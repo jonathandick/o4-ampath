@@ -1,0 +1,19 @@
+# suites: screen browser
+# browser-grep: browser-Pi
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..e8ea0e7 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -986,6 +986,11 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     lastPlan.current = plan;
+     setState('saving');
+     setMessage({ words: WORDS.saving, details: [] });
++    if (plan.details)
++      await calls.saveDetails?.(
++        handed.patientUuid,
++        plan.details.map(({ attributeType, value }) => ({ attributeType, value })),
++      );
+     const created = await calls.createEncounter(plan);
+     if (!created.ok) {
+       await refusedSend(created, plan);

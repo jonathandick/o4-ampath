@@ -1,0 +1,23 @@
+# suites: screen browser
+# browser-grep: browser-1c-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..a5d325d 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -250,7 +250,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           !gotSession.ok ||
+           !gotDictionary.ok ||
+           !gotLast.ok ||
+-          !gotRanges.ok ||
+           !gotLocations.ok ||
+           !gotProviders.ok
+         ) {
+@@ -290,7 +289,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             birthDate: dayOf(handed.patient?.birthDate),
+           },
+           today,
+-          ranges: gotRanges.ranges,
++          ranges: gotRanges.ok ? gotRanges.ranges : [],
+           lastVisit: gotLast.encounter,
+           ...(handed.visitStartDatetime ? { visitStart: handed.visitStartDatetime } : {}),
+           ...(dateQuestion === undefined ? {} : { dateQuestion }),

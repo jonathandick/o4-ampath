@@ -1,0 +1,165 @@
+{
+  "name": "Synthetic form, what a nurse is told (sprint 10)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Encounter date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Questions",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "MUAC:",
+              "type": "obs",
+              "id": "muac",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                "max": "450",
+                "min": "60"
+              },
+              "validators": []
+            },
+            {
+              "label": "Specify gestation age (weeks)",
+              "type": "obs",
+              "id": "gestAge",
+              "questionOptions": {
+                "concept": "0670d3d9-950c-4836-b147-0dc8e6b013aa",
+                "rendering": "text"
+              }
+            },
+            {
+              "label": "Facility contact number:",
+              "type": "obs",
+              "id": "facContactNumber",
+              "questionOptions": {
+                "concept": "bcb3220f-57b5-467e-ad8a-282df45a3642",
+                "rendering": "number"
+              }
+            },
+            {
+              "label": "Urine microscopy:",
+              "type": "obs",
+              "id": "urineMiscroscopy",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "a890a7e4-1350-11df-a1f1-0026b9348838"
+              }
+            },
+            {
+              "label": "GeneXpert result",
+              "type": "obs",
+              "id": "genexpertResult",
+              "questionOptions": {
+                "concept": "741517cf-8bac-4755-b289-8dd2a2df7962",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+                    "label": "Detected"
+                  },
+                  {
+                    "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+                    "label": "Not detected"
+                  }
+                ],
+                "showDate": "true",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(genexpertResult)"
+                  }
+                }
+              },
+              "validators": []
+            },
+            {
+              "label": "Mobility",
+              "type": "obs",
+              "id": "mobility",
+              "questionOptions": {
+                "concept": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+                "rendering": "select",
+                "answers": [
+                  {
+                    "concept": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+                    "label": "Walking"
+                  }
+                ],
+                "showDate": "true",
+                "shownDateOptions": {
+                  "validators": [
+                    {
+                      "type": "date"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "isEmpty(mobility)"
+                  }
+                }
+              },
+              "validators": []
+            },
+            {
+              "label": "Signed by:",
+              "type": "encounterProvider",
+              "id": "signedBy",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

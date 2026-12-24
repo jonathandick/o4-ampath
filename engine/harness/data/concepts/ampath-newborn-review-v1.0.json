@@ -1,0 +1,1029 @@
+{
+  "about": "Test data: the concepts named by AMPATH's form \"poc newborn and infant review form v1.0\", with AMPATH's own identifiers, from harness/forms-dictionary (see its README). Loaded by harness/add-concepts.mjs after every reset. Dictionary definitions only; no person. One concept is typed Boolean in AMPATH's 2020 dictionary and is loaded here as Coded, with the form's own Yes and No as its answers: a8aafc70 (CURRENTLY BREASTFEEDING CHILD), marked \"datatypeInSource\". Why: the backend takes only true or false for a Boolean concept and refuses the form's own Yes, while a server whose own Yes and No are the form's behaves as a Coded concept does (specs/o4-forms-s5-amendment.md, Q4, part 0a). In production the server's concept.true and concept.false must be the Yes and No the site's forms use.",
+  "form": "poc newborn and infant review form v1.0",
+  "concepts": [
+    {
+      "uuid": "a4a4f118-b4f6-48cf-ad91-271d375b6230",
+      "name": "THREE TO 14 DAYS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "fbb01e3b-7e6b-4569-ad36-c0602e818228",
+      "name": "MORE THAN FOUR TO SIX WEEKS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2f8f4fda-4d58-427a-939a-0180f1346146",
+      "name": "FOUR TO SIX MONTHS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6db3be5f-ad58-4d87-a66e-e7adaba3654d",
+      "name": "Postpartum timing:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a4a4f118-b4f6-48cf-ad91-271d375b6230",
+        "fbb01e3b-7e6b-4569-ad36-c0602e818228",
+        "2f8f4fda-4d58-427a-939a-0180f1346146"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a4528a-1350-11df-a1f1-0026b9348838",
+      "name": "UNABLE TO DRINK OR BREASTFEED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b35c-1350-11df-a1f1-0026b9348838",
+      "name": "YES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b42e-1350-11df-a1f1-0026b9348838",
+      "name": "NO",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad0038-1350-11df-a1f1-0026b9348838",
+      "name": "FEVER",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom/Finding",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a454d8-1350-11df-a1f1-0026b9348838",
+      "name": "COUGH OR DIFFICULTY BREATHING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+      "name": "OTHER NON-CODED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899e0ac-1350-11df-a1f1-0026b9348838",
+      "name": "NONE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a897eda6-1350-11df-a1f1-0026b9348838",
+      "name": "TACHYPNEA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89366a0-1350-11df-a1f1-0026b9348838",
+      "name": "JAUNDICE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a45730-1350-11df-a1f1-0026b9348838",
+      "name": "CODED DANGER SIGNS THIS VISIT",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8a4528a-1350-11df-a1f1-0026b9348838",
+        "a8ad0038-1350-11df-a1f1-0026b9348838",
+        "a8a454d8-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838",
+        "a897eda6-1350-11df-a1f1-0026b9348838",
+        "a89366a0-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad49a8-1350-11df-a1f1-0026b9348838",
+      "name": "IRRITABILITY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5e7a9a4f-0f22-45a3-ac1f-bbe005edde1e",
+      "name": "HEAD AND FACE SYMMETRY FINDINGS",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8f68cdc1-63b1-43af-84d8-a5915d3f1a7f",
+      "name": "ANTERIOR FONTANELLE EXAMINATION FINDINGS",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a77686-1350-11df-a1f1-0026b9348838",
+      "name": "HEAD CIRCUMFERENCE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 60,
+      "lowAbsolute": 25,
+      "units": "cm",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a899e7b4-1350-11df-a1f1-0026b9348838",
+      "name": "NORMAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899e890-1350-11df-a1f1-0026b9348838",
+      "name": "ABNORMAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f313783c-8491-47f6-9c0a-73540d6e4ae7",
+      "name": "EARS EXAMINATION FINDINGS",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899e7b4-1350-11df-a1f1-0026b9348838", "a899e890-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+      "name": "FREETEXT GENERAL",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "27a6a455-b2d9-4cf0-b513-73d9f76410cc",
+      "name": "EYES EXAMINATION FINDINGS",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899e7b4-1350-11df-a1f1-0026b9348838", "a899e890-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "568a495d-4c0e-40f9-9260-3fdb0e4c0379",
+      "name": "CLEFT LIP AND PALATE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "1db594cd-a4fc-40d1-8d28-a7750801e032",
+      "name": "CONGENITAL ABNORMALITIES OF THE EYE, EAR, FACE, NECK",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["568a495d-4c0e-40f9-9260-3fdb0e4c0379", "a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "1325b1ae-f5ee-4d01-8543-3d08b2378355",
+      "name": "NASAL FLARING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8965298-1350-11df-a1f1-0026b9348838",
+      "name": "CYANOSIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a8209a-1350-11df-a1f1-0026b9348838",
+      "name": "CANDIDIASIS, ORAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a6f9a4-1350-11df-a1f1-0026b9348838",
+      "name": "PALLOR",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "54ab93ba-14a6-43bd-942e-c549c13fea87",
+      "name": "Neonatal teeth",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899eeb2-1350-11df-a1f1-0026b9348838",
+      "name": "CHEST EXAM FINDINGS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "a899e890-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "5d1206ad-c9b0-44fb-acc3-46f06fd589e5",
+      "name": "CHEST ASYMMETRY",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "79ecbbf4-b2e0-4bf9-a125-66b4ea9b7216",
+      "name": "CHEST INDRAWING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "25cf67bc-40d4-4b07-bb2c-fdcb76229c21",
+      "name": "ABDOMINAL DISTENSION PRESENT",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a49830-1350-11df-a1f1-0026b9348838",
+      "name": "INFECTION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "25136dd1-625e-458a-9574-c5c82bdf5f62",
+      "name": "NEONATAL UMBILICAL STUMP CLEAN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "c95f075d-34eb-407a-be23-066ed5996cee",
+      "name": "UMBILICAL CORD, POSTNATAL EXAM",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a8a49830-1350-11df-a1f1-0026b9348838", "25136dd1-625e-458a-9574-c5c82bdf5f62"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a498ee-1350-11df-a1f1-0026b9348838",
+      "name": "BLEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "36f35398-5beb-4d62-86bf-07ec2bf000d7",
+      "name": "NEONATAL ABDOMINAL OR BACK DEFORMITIES PRESENT",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "ea77019f-b5d5-4bce-80f0-5942a74b4de9",
+      "name": "ABDOMINAL OR BACK DEFORMITY DETAILS",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "3fa2a7ec-5eeb-47b7-8d8c-0e6e526ddf81",
+      "name": "AMBIGUOUS GENITALIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "AC4AF56F-4EDD-4AFB-85BF-8BC15B60D085",
+      "name": "Testes descended",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "b2f54ff4-3456-4065-939f-2f48fe668c1c",
+      "name": "IMPERFORATED ANUS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "918546ce-51e1-4fbc-a7d2-ccb1c39dd94b",
+      "name": "GENITALS/ANUS ABNORMALITIES ARE PRESENT",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "3fa2a7ec-5eeb-47b7-8d8c-0e6e526ddf81",
+        "AC4AF56F-4EDD-4AFB-85BF-8BC15B60D085",
+        "b2f54ff4-3456-4065-939f-2f48fe668c1c"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "b1bd0334-3699-4ea3-8ca9-a4458ff452a2",
+      "name": "GENITALIA EXAMINATION FINDINGS",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5a846d12-c61b-4683-bfaf-c2632de9c9a6",
+      "name": "ABNORMAL LIMB POSITION PRESENT",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "17945299-8c6f-4610-bc8b-04bdff46f93f",
+      "name": "ABNORMAL LIMB MOVEMENTS PRESENT",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "73b4c140-6ef2-4723-bb15-d7eef405dea7",
+      "name": "LIMB ABNORMALITY DETAILS",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cf224-1350-11df-a1f1-0026b9348838",
+      "name": "PUSTULES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899ec00-1350-11df-a1f1-0026b9348838",
+      "name": "SKIN EXAM FINDINGS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "a899e890-1350-11df-a1f1-0026b9348838",
+        "a89cf224-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "47710a12-d5e9-4715-b30a-c8bbe2be4971",
+      "name": "Blisters",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7325eb90-7806-48e7-b94f-8524fa7d1bf8",
+      "name": "SKIN EXAMINATION TEXT",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "ABF7A29B-C0FD-4A5A-B01E-85A29F767310",
+      "name": "Injuries to skin",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9751D93D-366D-4147-83C9-96639D6A65CB",
+      "name": "Muscle trauma",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a893465c-1350-11df-a1f1-0026b9348838",
+      "name": "FRACTURE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8965b30-1350-11df-a1f1-0026b9348838",
+      "name": "CRANIAL NERVE ABNORMALITIES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "c4dff9ff-49b0-432f-9c24-188afa9e01ec",
+      "name": "BIRTH INJURY FINDINGS",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "ABF7A29B-C0FD-4A5A-B01E-85A29F767310",
+        "9751D93D-366D-4147-83C9-96639D6A65CB",
+        "a893465c-1350-11df-a1f1-0026b9348838",
+        "a8965b30-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a0cc32-1350-11df-a1f1-0026b9348838",
+      "name": "PHYSICAL EXAM NOTE, FREETEXT",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "75f5c540-158d-4d3c-9bd4-550a955f2d8e",
+      "name": "SMILE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5940589b-8d0a-4753-88e4-0b87d22c33a0",
+      "name": "HEAD HOLDING AND CONTROL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+      "name": "TURN TOWARD ORIGIN OF SOUND",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "818a2fbd-07b6-406b-8026-1546f02c94f3",
+      "name": "REACHING AND GRASPING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8c6c1eaa-469c-499d-9a8a-425772c23ce8",
+      "name": "SIT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "ffd9cd0a-95ee-49ee-a5d6-2bfeb8b73679",
+      "name": "DEVELOPMENTAL MILESTONES ACHIEVED",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "75f5c540-158d-4d3c-9bd4-550a955f2d8e",
+        "5940589b-8d0a-4753-88e4-0b87d22c33a0",
+        "92fa06f5-b1ad-4f5d-a128-21e6c7d47df8",
+        "818a2fbd-07b6-406b-8026-1546f02c94f3",
+        "8c6c1eaa-469c-499d-9a8a-425772c23ce8"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "00b04679-1365-455a-b080-0d9e8c50edb1",
+      "name": "LIFTS HEAD",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "3a924d30-4221-4a20-9b62-90079749e633",
+      "name": "MOVES HAND TOWARDS MOUTH",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7563357b-4792-41e4-a361-79e38011c6c5",
+      "name": "FIXATES ON BRIGHT OBJECTS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9723bab4-7946-4b62-95a4-b57da4313e92",
+      "name": "EYES FOLLOW OBJECTS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8302d983-adb1-4d98-942d-766c7af7ca3f",
+      "name": "STARTLES AT LOUD SOUNDS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "d100b4b0-1745-48ca-ba3a-dae9f30a488b",
+      "name": "VARIES CRY TONE TO EXPRESS NEEDS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7d7191a0-f5ca-4763-872b-37adc07ea1b4",
+      "name": "ROLLS OVER",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "cc27e978-3765-49bc-a282-649e19beeedb",
+      "name": "BEARS WEIGHT ON LEGS WHEN HELD STANDING",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7c146bdb-701f-40bd-8a29-d877a4946f6d",
+      "name": "BRINGS OBJECTS TO MOUTH",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7d6767b3-0322-44f0-98de-41a53048607c",
+      "name": "TRACKS OBJECTS SMOOTHLY",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "087d0cf1-4ad6-4244-8a1f-8ed985140f45",
+      "name": "VISUALLY RECOGNISES FAMILIAR FACES",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f0ec5aea-6841-46eb-9259-2fd36b9e08d4",
+      "name": "RESPONDS TO OWN NAME",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "784518c1-2040-4cc7-bd61-089a3ad90ba3",
+      "name": "RESPONDS TO TONE OF VOICE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "11d32792-458e-4482-acc9-ce54fc72c0a2",
+      "name": "SHOWS STRANGER ANXIETY",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "88638991-b958-45cd-8f28-7e94ba5384fa",
+      "name": "RESPONDS TO HAPPY EMOTIONS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7ef6f674-5411-44a1-b48e-6f6aa729cbd6",
+      "name": "SHOWS RECOGNITION OF FAMILIAR PEOPLE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "32bed787-351f-4bf6-a0c8-0dcfe125ad3a",
+      "name": "BABBLES WITH CONSONANT SOUNDS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "84ce2589-6374-4764-a6b8-02f9d4c63667",
+      "name": "EXPRESSES JOY AND DISPLEASURE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a897de60-1350-11df-a1f1-0026b9348838",
+      "name": "POLIO VACCINATION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89840bc-1350-11df-a1f1-0026b9348838",
+      "name": "BACILLE CAMILE-GUERIN VACCINATION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+      "name": "ROTAVIRUS VACCINE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "96ecae74-0704-475e-ade3-17cd6b080926",
+      "name": "PENTAVALENT VACCINE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f60456b4-2797-4f98-8fb5-41830f205427",
+      "name": "PNEUMOCOCCAL CONJUGATE VACCINE 10",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "79c722a0-17cf-4aca-bdec-fee0810bc5ba",
+      "name": "POLIO VACCINATION, INACTIVATED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89b20ca-1350-11df-a1f1-0026b9348838",
+      "name": "PREVIOUS IMMUNIZATIONS ADMINISTERED",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a897de60-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a89840bc-1350-11df-a1f1-0026b9348838",
+        "22b92c90-026c-469c-9e63-786ecc1cd2fc",
+        "96ecae74-0704-475e-ade3-17cd6b080926",
+        "f60456b4-2797-4f98-8fb5-41830f205427",
+        "a899e0ac-1350-11df-a1f1-0026b9348838",
+        "79c722a0-17cf-4aca-bdec-fee0810bc5ba"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "7f4915e0-87c0-4f9f-8c81-0ad45fd42b23",
+      "name": "ADMINISTRATION OF VITAMIN A SUPPLEMENT",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Procedure",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a76cae-1350-11df-a1f1-0026b9348838",
+      "name": "CHILDS CURRENT HIV STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+      "name": "High Risk",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "d9a3eac7-7f3f-4a00-b7ed-76400bae1cdb",
+      "name": "LOW RISK OF HIV",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "03019f05-7e81-4bbe-a24c-bf6e8188e566",
+      "name": "HIV Risk Category:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["4fae298d-c3c2-4483-ad31-bea9b637ae2b", "d9a3eac7-7f3f-4a00-b7ed-76400bae1cdb"],
+      "setMembers": []
+    },
+    {
+      "uuid": "481827a4-6ba5-4e60-a6c3-d238baa0d6b6",
+      "name": "INFANT BIRTH HIV DNA PCR TEST PERFORMED",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "cec78ed4-f7b3-4e1c-84fe-692589c8e6c8",
+      "name": "REASON INFANT BIRTH HIV DNA PCR TEST NOT PERFORMED",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "018401ea-2e97-4437-8232-162af88d3683",
+      "name": "INFANT EXPOSED TO HEPATITIS B",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "26b17c09-47bc-44c4-9a60-6614c63f2b30",
+      "name": "INFANT HEPATITIS B VACCINE BIRTH DOSE ADMINISTERED",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "bcccd07c-44f4-48b1-a853-7adca1710a3f",
+      "name": "INFANT HEPATITIS B IMMUNOGLOBULIN ADMINISTERED WITHIN 24 HOURS OF BIRTH",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "e0173d12-5215-4a35-bba5-14107d039008",
+      "name": "REASON INFANT HEPATITIS B PROPHYLAXIS NOT GIVEN",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7cd55988-e414-4978-a6f8-6b78abbacb39",
+      "name": "INFANT EXPOSED TO SYPHILIS",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "aa26ba9d-efba-4ad9-9f45-ab8390a6d175",
+      "name": "INFANT CONGENITAL SYPHILIS SCENARIO AND TREATMENT",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8aafc70-1350-11df-a1f1-0026b9348838",
+      "name": "CURRENTLY BREASTFEEDING CHILD",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": [],
+      "datatypeInSource": "Boolean"
+    },
+    {
+      "uuid": "16b4c2f3-4518-4489-a9da-78184d9cc048",
+      "name": "REASON INFANT IS NOT BREASTFEEDING",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "56cad188-4fcb-4330-a954-e374ac51ac32",
+      "name": "INFANT RECEIVING BREAST MILK SUBSTITUTE",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "301c1918-c6d8-4ec9-8d7c-8d3c61cb638a",
+      "name": "INFANT BREAST MILK SUBSTITUTE TYPE",
+      "source": "content-package",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+      "name": "THERAPEUTIC PLAN NOTES",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a666ba-1350-11df-a1f1-0026b9348838",
+      "name": "RETURN VISIT DATE",
+      "source": "ampath-2020-export",
+      "datatype": "Date",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# One rule that names two such names is worked out for matching pairs only, not every pairing (S8-Cl).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..8ea8934 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1252,6 +1252,10 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     for (const one of shared)
+       ways = ways.flatMap((way) => one.keys.map((key) => ({ ...way, [one.name]: key })));
+     const untold = shared.filter((one) => one.by === 'cannotBeTold');
++    if (untold.length > 1)
++      ways = ways.filter(
++        (way) => new Set(untold.map((one) => one.keys.indexOf(way[one.name] ?? ''))).size === 1,
++      );
+     for (const one of shared)
+       sharedSaid
+         .get(one.name)

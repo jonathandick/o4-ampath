@@ -1,0 +1,14 @@
+# Only the first row of the repeating group is looked at (S8-Cd).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..65b2fe2 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -603,6 +603,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+               .filter((each) => (keys.get(each.question) ?? each.question.id) === key)
+               .map((each) => each.row)
+               .filter((row): row is number => row !== undefined)
++              .slice(0, 1)
+           : [undefined];
+         grown = grown.flatMap((way) =>
+           rows.map((row) => ({ ...way, [name]: { key, ...(row === undefined ? {} : { row }) } })),

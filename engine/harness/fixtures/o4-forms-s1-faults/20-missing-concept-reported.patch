@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index d2a59d9..e33c799 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -310,7 +310,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+         const concept = findConcept(context.dictionary, node.concept);
+         if (!concept) {
+           findings.push({
+-            cause: 'H10',
++            cause: 'P1',
+             what: `asks for the last visit's value of concept ${node.concept}, which the dictionary file does not have`,
+           });
+           return { ...node, types: ['empty'] };

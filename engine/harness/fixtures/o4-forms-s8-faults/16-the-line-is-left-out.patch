@@ -1,0 +1,14 @@
+# S. The line under a question that is shown for either of two is left out (S8-Ci).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 8b437ff..3718119 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -892,6 +892,7 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+         WORDS.filledFrom(dayWords(filled.date)),
+       ),
+     state.eitherWay === true &&
++      question.label === '' &&
+       h(
+         'div',
+         {

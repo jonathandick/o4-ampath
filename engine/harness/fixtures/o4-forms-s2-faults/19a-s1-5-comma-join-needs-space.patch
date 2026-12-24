@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index f30607c..e267508 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -489,7 +489,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+             true,
+           );
+         const joined = (Array.isArray(answers) ? answers : [answers]).filter(
+-          (one) => typeof one === 'string' && one.includes(','),
++          (one) => typeof one === 'string' && one.includes(', '),
+         );
+         if (joined.length > 0)
+           reported.push({

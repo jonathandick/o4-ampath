@@ -1,0 +1,13 @@
+# suites: forms
+diff --git a/packages/forms/src/rules/vocabulary.ts b/packages/forms/src/rules/vocabulary.ts
+index fab3561..2ecdb12 100644
+--- a/packages/forms/src/rules/vocabulary.ts
++++ b/packages/forms/src/rules/vocabulary.ts
+@@ -42,6 +42,7 @@ export const HELPERS: readonly HelperRow[] = [
+   { name: 'calcBSA', takes: [NUM, NUM], gives: NUM },
+   { name: 'calcGravida', takes: [NUM, NUM], gives: NUM },
+   { name: 'String', takes: [ANY], gives: ['text', 'empty'] },
++  { name: 'addMonthsToDate', takes: [ANY, ANY], gives: ['date', 'empty'] },
+ ];
+ 
+ /** Every helper in the spec's vocabulary now has a row above; nothing is left to build. Kept so the export stays. */

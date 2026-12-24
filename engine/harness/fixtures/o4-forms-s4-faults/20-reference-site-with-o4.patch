@@ -1,0 +1,13 @@
+# suites: browser
+# browser-grep: browser-24
+diff --git a/sites/reference-48/modules.json b/sites/reference-48/modules.json
+index b828bd9..c4a9cf5 100644
+--- a/sites/reference-48/modules.json
++++ b/sites/reference-48/modules.json
+@@ -1,5 +1,6 @@
+ {
+   "pageTitle": "O4 · OpenMRS",
++  "formsEngine": "o4",
+   "modules": {
+     "@openmrs/esm-active-visits-app": "12.1.1",
+     "@openmrs/esm-appointments-app": "12.1.1",

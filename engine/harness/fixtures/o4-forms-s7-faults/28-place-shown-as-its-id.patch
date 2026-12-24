@@ -1,0 +1,19 @@
+# The picker's answer shown as an id in an edit (S7-Fe).
+# suites: screen browser
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..9969454 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -610,7 +610,11 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           const { value, display } = each as { value: unknown; display?: string };
+           // A record handed back as it is (a place) is named by its id, as the core reads it.
+           const id = typeof value === 'object' ? (value as { uuid?: string } | null)?.uuid : value;
+-          if (typeof id === 'string' && display !== undefined) names.set(id, display);
++          const isPlace = everyQuestion(all).some(
++            (one) =>
++              one.kind === 'encounter-location' && one.save === 'obs' && one.concept === each.concept,
++          );
++          if (typeof id === 'string' && display !== undefined && !isPlace) names.set(id, display);
+         }
+         setHeldOrders(saved?.orders ?? []);
+         setOpened({

@@ -1,0 +1,15 @@
+# The reading back forgets the row of a diagnosis (S9-Pg; section 22c, 3.1).
+# suites: forms backend screen
+# screen-grep: s9-screen|s8-screen-G|diagnos
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -176,7 +176,7 @@ export function readAnswers(
+     const found = questionAt(byId, each.path);
+     if (!found || found.question.save !== 'diagnosis') continue;
+     const key = keyFor(found.question);
+-    const address = found.row === undefined ? key : `${key}#${String(found.row)}`;
++    const address = key;
+     const entry = beside.get(address) ?? { question: found.question, at: [] };
+     entry.at.push(each);
+     beside.set(address, entry);

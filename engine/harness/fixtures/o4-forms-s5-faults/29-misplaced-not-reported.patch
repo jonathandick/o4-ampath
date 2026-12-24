@@ -1,0 +1,13 @@
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 8102039..9c98e87 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -178,7 +178,6 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+       const said = moved?.handled.get(key);
+       if (said !== undefined) {
+         writtenAt.set(object, (writtenAt.get(object) ?? new Map<string, string>()).set(key, path));
+-        reported.push({ cause: 'P3', where: at, what: said });
+         inside(true);
+         continue;
+       }

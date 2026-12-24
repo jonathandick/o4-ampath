@@ -1,0 +1,14 @@
+# A struck-out answer of a good note is offered (S9-Gc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -314,7 +314,7 @@ export async function sameVisitNote(
+     )
+     .sort((a, b) => stamp(b) - stamp(a))[0];
+   const answer = newest?.obs?.find(
+-    (each) => each.voided !== true && each.concept?.uuid?.toLowerCase() === concept.toLowerCase(),
++    (each) => each.concept?.uuid?.toLowerCase() === concept.toLowerCase(),
+   );
+   return {
+     ok: true,

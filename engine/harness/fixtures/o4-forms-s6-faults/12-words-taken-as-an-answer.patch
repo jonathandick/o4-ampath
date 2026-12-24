@@ -1,0 +1,14 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index ec848ae..eba9c52 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -172,6 +172,8 @@ export function DiagnosisQuestion(props: KindProps): React.ReactElement {
+       onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+         setAlready(null);
+         setWords(event.target.value);
++        if (question.valueType !== 'codedList')
++          context.store.set(state.address, event.target.value || null);
+       },
+     }),
+     h(

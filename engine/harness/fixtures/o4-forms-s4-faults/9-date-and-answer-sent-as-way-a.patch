@@ -1,0 +1,15 @@
+# suites: forms backend browser
+# browser-grep: browser-15e
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 392db77..e8a6640 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -328,7 +328,7 @@ export function planEdit(
+       planned: true,
+       edit: {
+         void: voided,
+-        replace: [...replace, ...again],
++        replace: [...replace, ...again.filter(() => false)],
+         add,
+         keep: keep.filter((uuid) => !resent.has(uuid)),
+         encounter,

@@ -1,0 +1,25 @@
+# S. A visit that could not be read treated as "no visit" (S7-Vd, Ve).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..1b6ecb5 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -461,8 +461,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           !gotRanges.ok ||
+           !gotLocations.ok ||
+           !gotProviders.ok ||
+-          !gotDetails.ok ||
+-          (gotVisit !== null && !gotVisit.ok)
++          !gotDetails.ok
+         ) {
+           const failed = [
+             ...(gotSession.ok ? [] : [WORDS.needs.session]),
+@@ -556,7 +555,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             return each.concept && datatype !== undefined ? [[each.concept, datatype]] : [];
+           }),
+         );
+-        const found = gotVisit?.ok ? gotVisit.visit : undefined;
++        const found = gotVisit === null ? undefined : gotVisit.ok ? gotVisit.visit : null;
+         const visitTypeUuid =
+           found === undefined ? handed.visitTypeUuid : (found?.type.uuid ?? null);
+         const store = createFormStore({

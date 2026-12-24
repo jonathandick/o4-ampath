@@ -1,0 +1,16 @@
+# A login with no place: Save goes, with none (S10-Fa, Fc).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..39e6b7d 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -668,6 +668,8 @@ export function planSave(
+     const value = what === 'date' ? now.day : state.login?.[what]?.uuid;
+     if (value !== undefined) taken[what] = value;
+   }
++  for (const what of ['place', 'provider'] as const)
++    if (unaskedFields(model, state.questions).has(what)) taken[what] ??= '';
+   const parts = planParts(model, state, answers, fields, now, true, taken);
+   const { stops, date, location, provider, encounterType, observations } = parts;
+   if (

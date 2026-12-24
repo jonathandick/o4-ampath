@@ -1,0 +1,17 @@
+# S. Sprint 8, 39, another half. The button can be pressed with no visit (S8-Pe).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -369,9 +369,7 @@ function panelAccess(
+     // An order is made in today's open visit, which need not be the saved form's.
+     ...(opened.saved !== null
+       ? { panelsOff: WORDS.panelEditing }
+-      : visit === null
+-        ? { panelsOff: WORDS.panelNoVisit }
+-        : {}),
++      : {}),
+   };
+ }
+ 

@@ -1,0 +1,17 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..cf1c6bd 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -390,7 +390,10 @@ export function planEdit(
+   for (const item of wanted) {
+     const candidates = left.get(keyOf(item.planned.path, item.planned.concept)) ?? [];
+     const at = candidates.findIndex(
+-      (each) => sameValue(item.planned, each.value) && sameDay(item.planned, each, saved.instant),
++      (each) =>
++        sameValue(item.planned, each.value) &&
++        sameDay(item.planned, each, saved.instant) &&
++        state.questions.find((one) => one.id === item.planned.question)?.calculation === undefined,
+     );
+     if (at < 0) {
+       unmatched.push(item);

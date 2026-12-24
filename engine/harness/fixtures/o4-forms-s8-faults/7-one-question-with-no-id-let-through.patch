@@ -1,0 +1,15 @@
+# One question with no id, which takes an answer, is let through (S8-Ah).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..0bae445 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1154,7 +1154,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+   const alone = nameless[0];
+   if (
+     alone !== undefined &&
+-    nameless.length === 1 &&
++    nameless.length < 1 &&
+     alone.question.save !== 'notSaved' &&
+     alone.question.save !== 'obsGroup'
+   )

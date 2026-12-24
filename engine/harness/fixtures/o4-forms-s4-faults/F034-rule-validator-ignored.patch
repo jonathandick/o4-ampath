@@ -1,0 +1,14 @@
+# suites: forms screen backend
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 084b83c..db8ea44 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -474,7 +474,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       if (!rule.tree) continue;
+       const run = evaluateRuleNoting(rule.tree, scopeFor(rule, entry, result.value));
+       checks.set(rule, run);
+-      if (result.shown && run.outcome.kind === 'value' && run.outcome.value === true)
++      if (result.shown && run.outcome.kind === 'value' && run.outcome.value === 'never')
+         refused.push({ kind: 'check', message: rule.message ?? 'This answer is refused' });
+     }
+ 

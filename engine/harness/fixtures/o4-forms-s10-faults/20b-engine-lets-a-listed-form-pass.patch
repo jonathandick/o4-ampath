@@ -1,0 +1,15 @@
+# The engine no longer holds Save for a required question, so a form on the list passes; the count must turn red until it is taken off (S10-Qd).
+# suites: count
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..bf9593e 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1049,7 +1049,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         entries.some((other) => other.group === question.id && work(other).value !== null);
+       // A question that takes no answer because its list is elsewhere is never required (A8).
+       if (
+-        (required || waits) &&
++        waits &&
+         result.value === null &&
+         !rowGiven &&
+         !result.disabled &&

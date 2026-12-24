@@ -1,0 +1,14 @@
+# Sprint 8, 23. A section's `required` makes its questions required (S8-Sd).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1223,6 +1223,8 @@ function readNaming(
+                     }
+                   },
+                 });
++                if (rawSection['required'] === true || rawSection['required'] === 'true')
++                  for (const each of section.questions) each.settings.required = true;
+                 page.sections.push(section);
+               }
+             },

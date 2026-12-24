@@ -1,0 +1,14 @@
+# A held time is read through a date, by the browser's clock (S9-Fc).
+# suites: forms backend
+diff --git a/packages/forms/src/model/time.ts b/packages/forms/src/model/time.ts
+--- a/packages/forms/src/model/time.ts
++++ b/packages/forms/src/model/time.ts
+@@ -11,5 +11,7 @@ export const NOT_A_TIME = 'Enter a time from 00:00 to 23:59, for example 14:05.'
+  * A text of any other shape is given back as it is.
+  */
+ export function clockOf(held: string): string {
+-  return /^\d{4}-\d{2}-\d{2}T(\d{2}:\d{2})/.exec(held)?.[1] ?? held;
++  if (!/^\d{4}-\d{2}-\d{2}T/.test(held)) return held;
++  const at = new Date(held.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
++  return `${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}`;
+ }

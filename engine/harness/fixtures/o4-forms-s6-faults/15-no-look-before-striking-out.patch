@@ -1,0 +1,16 @@
+# suites: screen browser
+# browser-grep: browser-Oh
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..eb0e2a1 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1104,7 +1104,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       return;
+     }
+     // Before an order is struck out the orders are read again: the laboratory may have begun it.
+-    if (result.edit.orders && result.edit.orders.void.length > 0) {
++    if (result.edit.orders && result.edit.orders.void.length > 99) {
+       setState('saving');
+       setMessage({ words: WORDS.saving, details: [] });
+       const fresh = await calls.readEncounter(saved.uuid);

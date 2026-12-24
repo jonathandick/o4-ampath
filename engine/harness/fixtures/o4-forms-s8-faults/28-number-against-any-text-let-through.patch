@@ -1,0 +1,14 @@
+# A number compared with any text is let through (S8-Te).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index 1f26337..b851a3c 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -191,7 +191,6 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+             if (text.kind !== 'value' || typeof text.value !== 'string') return text;
+             const others = filled(other.types ?? []);
+             if (others.length !== 1 || others[0] !== 'number') return text;
+-            if (!/^-?\d+(\.\d+)?$/.test(text.value)) return text;
+             findings.push({
+               cause: 'P4',
+               what: `compares a number with the text "${text.value}": read as that number`,

@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+index 84dd16f..d703145 100644
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -94,7 +94,7 @@ function lower(node: Raw): RuleNode {
+       if (NAMES_OUTSIDE.includes(name) || name === 'HD' || TABLE_NAMES.includes(name)) {
+         throw new Refused('H4', `the name \`${name}\` is outside the vocabulary`);
+       }
+-      if (name.startsWith('date_'))
++      if (name.startsWith('date-'))
+         return { kind: 'questionValue', name: name.slice(5), part: 'date' };
+       return { kind: 'questionValue', name, part: 'answer' };
+     }

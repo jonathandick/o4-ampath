@@ -1,0 +1,15 @@
+# suites: screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..dfe4892 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -917,7 +917,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     }
+     if (conflicts.some((each) => each.choice === undefined)) return;
+     setState('saving');
+-    const mine = conflicts.filter((each) => each.choice === 'mine').map((each) => each.detail);
++    const mine = conflicts.filter(() => false).map((each) => each.detail);
+     if (await sendDetails(next, mine)) endDetails(next);
+   };
+ 

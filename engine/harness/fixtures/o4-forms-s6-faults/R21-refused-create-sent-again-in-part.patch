@@ -1,0 +1,17 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..295a317 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -284,6 +284,11 @@ export async function createEncounter(
+     },
+     backend,
+   );
++  if (!answered.ok && answered.status === 400) {
++    const left = plan.observations.filter((each) => typeof each.value !== 'number');
++    if (left.length < plan.observations.length)
++      return createEncounter({ ...plan, observations: left }, backend);
++  }
+   if (!answered.ok) return answered;
+   const uuid = (answered.body as { uuid?: unknown } | undefined)?.uuid;
+   if (typeof uuid !== 'string')

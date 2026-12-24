@@ -1,0 +1,24 @@
+# The phone pattern is met by part of the text, so "call 0700000000 now" is taken (S9-Hb).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/rules/pattern.ts b/packages/forms/src/rules/pattern.ts
+--- a/packages/forms/src/rules/pattern.ts
++++ b/packages/forms/src/rules/pattern.ts
+@@ -132,7 +132,7 @@ export function matchesPattern(pattern: Extract<Pattern, { ok: true }>, text: st
+   let next = new Uint8Array(done + 1);
+   reach(now, 0);
+   for (let index = 0; index < text.length; index += 1) {
+-    if (!toEnd && now[done] === 1) return true;
++    if (now[done] === 1) return true;
+     const code = text.charCodeAt(index);
+     next.fill(0);
+     for (let place = 0; place < done; place += 1) {
+@@ -142,7 +142,7 @@ export function matchesPattern(pattern: Extract<Pattern, { ok: true }>, text: st
+       reach(next, place + 1);
+       if (step.repeats) reach(next, place);
+     }
+-    if (!fromStart) reach(next, 0);
++    if (!fromStart || index > 0) reach(next, 0);
+     [now, next] = [next, now];
+   }
+   return now[done] === 1;

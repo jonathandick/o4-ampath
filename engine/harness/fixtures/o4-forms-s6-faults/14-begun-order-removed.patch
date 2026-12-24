@@ -1,0 +1,15 @@
+# suites: forms backend screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..53d7228 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -296,7 +296,7 @@ function orderEdit(
+       one.question.answers.some((test) => test.concept === each.concept),
+     );
+     if (listing === undefined) continue;
+-    if (each.begun) {
++    if (each.begun && each.stopped) {
+       const test = listing.question.answers.find((one) => one.concept === each.concept);
+       stops.push({
+         question: listing.question.id,

@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 791d7e8..895ae5b 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1017,7 +1017,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     // A section or page whose rule asks about a question inside itself would take away the answer
+     // that hid it, and come back empty: the form is held (amendment, part 0a; section 18b, item 1).
+     // A part of the rule that folds away is not asked, as for a question's own hide.
+-    if ((rule.site === 'R11' || rule.site === 'R12') && rule.acts && !ruleHeld) {
++    if (rule.site === 'R11' && rule.acts && !ruleHeld) {
+       const part = rule.site === 'R11' ? 'section' : 'page';
+       const inside = liveNames(result.tree).filter((name) =>
+         questions.some(

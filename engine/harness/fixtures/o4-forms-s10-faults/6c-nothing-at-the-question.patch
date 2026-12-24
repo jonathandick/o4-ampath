@@ -1,0 +1,23 @@
+# S. The refused question is named above the buttons and nothing is said at it (S10-Ga).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Ga\b
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 1d10233..21c03af 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1063,14 +1063,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         const question = all.find((each) => keyOf(each) === key || each.id === key);
+         return question?.label.trim() ?? key ?? '';
+       });
+-      setPlanStops(
+-        Object.fromEntries(
+-          [...unanswerable].map((address) => [
+-            address,
+-            { kind: 'check', message: WORDS.takesNoAnswer },
+-          ]),
+-        ),
+-      );
+       setShowAll(true);
+       setState('refusedNamed');
+       setMessage({ words: WORDS.refusedQuestion(labels), details: [] });

@@ -1,0 +1,14 @@
+# The data layer gives a visit the server does not answer for as an open one (S9-Kb).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -342,7 +342,7 @@ export async function visitEnded(
+     `/visit/${encodeURIComponent(visit)}?v=custom:(uuid,stopDatetime)`,
+     backend,
+   )) as Got;
+-  if (!got.ok) return got;
++  if (!got.ok) return { ok: true, stopped: null };
+   const stopped = (got.body as { stopDatetime?: unknown } | undefined)?.stopDatetime;
+   return { ok: true, stopped: typeof stopped === 'string' ? stopped : null };
+ }

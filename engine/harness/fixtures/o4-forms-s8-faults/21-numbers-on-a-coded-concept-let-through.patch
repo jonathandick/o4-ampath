@@ -1,0 +1,18 @@
+# A list of numbers on a concept that holds no number is let through (S8-Sh).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..af2947d 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -903,10 +903,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     // A list whose every answer is a number, on a concept that holds a number, is a choice of
+     // numbers by their labels; any other number among answers is refused.
+     if (numbered.length > 0) {
+-      const holdsNumber =
+-        findConcept(dictionary, question.concept ?? '')?.datatype === 'Numeric' &&
+-        question.kind === 'select' &&
+-        numbered.length === question.answers.length;
++      const holdsNumber = question.kind === 'select' && numbered.length === question.answers.length;
+       if (holdsNumber) {
+         question.settings.numberChoices = numbered.map(({ answer, value }) => ({
+           value,

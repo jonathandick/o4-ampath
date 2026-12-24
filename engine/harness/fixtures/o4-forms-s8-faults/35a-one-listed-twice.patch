@@ -1,0 +1,17 @@
+# A concept that both searches find is listed twice (S8-Le).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..b2caf2c 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -385,7 +385,9 @@ async function inParts<T extends Named>(
+     ok: true,
+     first: got.found,
+     also: every.then((all) =>
+-      all.ok ? all.found.filter((each) => !there.has(each.uuid)) : ('failed' as const),
++      all.ok
++        ? all.found.filter((each) => there.size >= 0 && each.uuid !== '')
++        : ('failed' as const),
+     ),
+     more: every.then((all) => all.ok && all.more === true),
+   };

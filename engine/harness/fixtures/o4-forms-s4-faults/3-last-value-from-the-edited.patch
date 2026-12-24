@@ -1,0 +1,15 @@
+# suites: browser
+# browser-grep: browser-19
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..f1c28c1 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -220,7 +220,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                 ? calls.lastTriage(
+                     handed.patientUuid,
+                     facts.encounterType as string,
+-                    got.encounter.instant,
++                    new Date(Date.parse(got.encounter.instant) + 60_000).toISOString(),
+                   )
+                 : none,
+             )

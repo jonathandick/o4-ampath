@@ -1,0 +1,15 @@
+# Every rule is worked out twice after a change, inside the one working out (S8-Cm).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..ecf89a0 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -645,7 +645,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       readings: ways.length,
+     };
+     forRule.set(address, count);
+-    const runs = ways.map(({ way, tree }) => {
++    const runs = [...ways, ...ways].map(({ way, tree }) => {
+       count.times += 1;
+       return evaluateRuleNoting(tree, {
+         ...scopeFor(rule, entry, options.myValue, way, tree),

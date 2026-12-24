@@ -1,0 +1,15 @@
+# A box left half filled ("14:") is sent (S9-Fd).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1013,7 +1013,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       if (
+         question.kind === 'time' &&
+         result.value !== null &&
+-        !(typeof result.value === 'string' && TIME_OF_DAY.test(result.value))
++        !(typeof result.value === 'string' && /^([01]\d|2[0-3]):([0-5]\d)?/.test(result.value))
+       )
+         refused.push({ kind: 'time', message: NOT_A_TIME });
+       const places = question.settings.decimalPlaces;

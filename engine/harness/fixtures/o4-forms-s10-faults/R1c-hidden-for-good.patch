@@ -1,0 +1,15 @@
+# A question inside a plain group is never required, so with the group shown Save is not held for it (S10-Ra).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..1d8db8d 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1050,6 +1050,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       // A question that takes no answer because its list is elsewhere is never required (A8).
+       if (
+         (required || waits) &&
++        (entry.parent === undefined || entry.group !== undefined) &&
+         result.value === null &&
+         !rowGiven &&
+         !result.disabled &&

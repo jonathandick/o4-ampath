@@ -1,0 +1,14 @@
+# The follow-up stays shown when neither question calls for it (S8-Ce).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..0c35e0b 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -656,6 +656,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     if (only === undefined)
+       return { outcome: { kind: 'cannotBeSaid', because: 'the rule has no reading' }, met: [] };
+     if (runs.length === 1) return only;
++    if (rule.site === 'R1') return { outcome: { kind: 'value', value: false }, met: [] };
+     const yes = (each: { outcome: Outcome }): boolean =>
+       each.outcome.kind === 'value' && each.outcome.value === true;
+     const met = [...new Set(runs.flatMap((each) => each.met))].sort();

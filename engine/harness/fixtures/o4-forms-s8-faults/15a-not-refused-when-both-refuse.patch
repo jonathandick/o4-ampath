@@ -1,0 +1,31 @@
+# An answer is not refused though both readings refuse it (S8-Ch).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..9459ed9 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -659,6 +659,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     const yes = (each: { outcome: Outcome }): boolean =>
+       each.outcome.kind === 'value' && each.outcome.value === true;
+     const met = [...new Set(runs.flatMap((each) => each.met))].sort();
++    if (rule.site === 'R4' || rule.site === 'R8')
++      return { outcome: { kind: 'value', value: false }, met };
+     const notYes = runs.find((each) => !yes(each));
+     return { outcome: (notYes ?? only).outcome, met };
+   };
+@@ -907,6 +909,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         waits = (waited.shared?.[0]?.keys ?? [waited.text]).every((key) =>
+           inList(seen(waited.text, entry, key), waited.answers ?? []),
+         );
++        if ((waited.shared?.[0]?.keys.length ?? 0) > 1) waits = false;
+         checks.set(waited, { outcome: { kind: 'value', value: waits }, met: [] });
+       }
+       // A required group that repeats is met by one row with an answer (21a, A1).
+@@ -926,6 +929,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const only = question.answeredOnlyIf;
+       if (
+         only &&
++        (only.keys?.length ?? 0) < 2 &&
+         result.value !== null &&
+         readingsOf(only.question, only.keys, entry).every((held) => !inList(held, only.answers))
+       )

@@ -1,0 +1,13 @@
+# Sprint 8, 23, the other half. A section written as a group is read as a group: the section's own hide rule is lost (S8-Sc).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1195,6 +1195,7 @@ function readNaming(
+                   },
+                   label: text(() => undefined, inSection, 'pages.sections.label'),
+                   hide: (hide) => {
++                    if (asGroup) return;
+                     if (!isObject(hide)) {
+                       refuse(inSection, 'pages.sections.hide', hide);
+                       return;

@@ -1,0 +1,23 @@
+# suites: screen browser
+# browser-grep: browser-13
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..b463870 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -690,7 +690,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       return;
+     }
+     // One sending only: after a sending that was not answered, the look comes first.
+-    if (sent.current) return;
+     const { model, store } = opened;
+     const formState = store.state();
+     const at = now();
+@@ -1021,7 +1020,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+                   kind: 'primary',
+                   type: 'submit',
+                   'data-o4-action': 'save',
+-                  disabled: state === 'saving',
++                  disabled: false,
+                 },
+                 state === 'saving' ? WORDS.saving : opened.saved ? WORDS.saveChanges : WORDS.save,
+               ),

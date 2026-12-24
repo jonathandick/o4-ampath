@@ -1,0 +1,25 @@
+# When the nearest question is hidden, the rule turns to the other (S8-Be).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..1967744 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -566,7 +566,17 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const meant = way[name];
+       const held = name.startsWith('date_')
+         ? dateAnswer(name.slice(5), entry)
+-        : seen(name, entry, meant?.key, meant?.row);
++        : seen(
++            name,
++            entry,
++            meant !== undefined &&
++              byAddress.has(meant.key) &&
++              !work(byAddress.get(meant.key) as Entry).shown
++              ? (entries.find((one) => one.question.id === name && one.address !== meant.key)
++                  ?.address ?? meant.key)
++              : meant?.key,
++            meant?.row,
++          );
+       if (held !== undefined) values[name] = held;
+     }
+     return {

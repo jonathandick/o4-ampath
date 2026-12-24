@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..2c5182a 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -642,7 +642,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const places = question.settings.decimalPlaces;
+       if (places !== undefined && typeof result.value === 'number' && enterable) {
+         const written = /\.(\d+)$/.exec(String(result.value))?.[1]?.length ?? 0;
+-        if (written > places)
++        if (written > 0 && written !== places)
+           refused.push({
+             kind: 'check',
+             message: `Value must have at most ${String(places)} decimal place${places === 1 ? '' : 's'}`,

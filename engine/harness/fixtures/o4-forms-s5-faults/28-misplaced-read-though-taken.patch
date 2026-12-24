@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/reader/misplaced.ts b/packages/forms/src/reader/misplaced.ts
+index 8d405b1..badd59e 100644
+--- a/packages/forms/src/reader/misplaced.ts
++++ b/packages/forms/src/reader/misplaced.ts
+@@ -55,7 +55,7 @@ export function misplacedSettings(file: JsonObject, holds = false): Misplaced {
+   /** Moves `from[key]` to `to[name]` when that place is empty; says so either way. */
+   const move = (from: JsonObject, key: string, to: JsonObject, name: string, place: string) => {
+     const value = from[key] as Json;
+-    const free = empty(to[name]) && !of(to).added.some((added) => added.name === name);
++    const free = !of(to).added.some((added) => added.name === name);
+     const taken = free
+       ? `It is read at \`${place}\`.`
+       : `\`${place}\` is already filled, so this one is not read.`;

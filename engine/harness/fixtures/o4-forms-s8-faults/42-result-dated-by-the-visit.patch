@@ -1,0 +1,15 @@
+# A result is dated by the visit, not by its own date (S8-Hd).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..9029d98 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -312,7 +312,7 @@ function planOne(
+     concept,
+     kind,
+     value: sent,
+-    ...(typeof dated === 'string' ? { date: dated.slice(0, 10) } : {}),
++    ...(typeof dated === 'string' && dated === '' ? { date: dated.slice(0, 10) } : {}),
+   });
+   switch (question.valueType) {
+     case 'number':

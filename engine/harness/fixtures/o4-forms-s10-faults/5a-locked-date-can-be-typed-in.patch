@@ -1,0 +1,16 @@
+# S. A nurse can type in the date that the author locked (S10-Ea).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..909e060 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1007,7 +1007,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       (!calculated || (hers && !given)) &&
+       !elsewhere &&
+       question.kind !== 'workspace-launcher' &&
+-      !question.settings.readOnly &&
++      (!question.settings.readOnly || question.save === 'encounterDatetime') &&
+       !result.disabled;
+     const label = question.label || question.id;
+     const refused: Refusal[] = [];

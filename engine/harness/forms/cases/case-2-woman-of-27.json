@@ -1,0 +1,88 @@
+{
+  "form": "harness/forms/ampath/poc triage encounter form v1.2.json",
+  "dictionary": "harness/forms-dictionary/ampath-dictionary.json",
+  "patient": {
+    "sex": "F",
+    "birthDate": "1999-06-15"
+  },
+  "encounterDate": "2026-12-21",
+  "steps": [
+    {
+      "name": "2.0 Nothing entered",
+      "set": {}
+    },
+    {
+      "name": "2.1 Two complaints: Abdominal pain; Other, specified as \"Back pain\"",
+      "set": {
+        "cOmplaIntField#0": "a8932f00-1350-11df-a1f1-0026b9348838",
+        "cOmplaIntField#1": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "OtherSpecificComplaints#1": "Back pain"
+      }
+    },
+    {
+      "name": "2.2 Vital signs, systolic left empty",
+      "set": {
+        "temperature": 38.6,
+        "pulseRate": 96,
+        "respRate": 18,
+        "diasBP": 64,
+        "oxygenSat": 95,
+        "satMode": "40f55914-ce71-40f4-b636-190efb9733b8",
+        "mobilityAdult": "128c543a-717e-4697-a7d7-a1627586d4b3",
+        "traumaInjury": "a899b42e-1350-11df-a1f1-0026b9348838",
+        "avpuLevelAdult": ["7ca3ba0c-7c11-418e-b7e0-4200c96107be"]
+      }
+    },
+    {
+      "name": "2.3 Systolic 120",
+      "set": {
+        "sysBP": 120
+      }
+    },
+    {
+      "name": "2.4 Weight 60, height 160, waist 85",
+      "set": {
+        "weightForBMI": 60,
+        "heightForBMI": 160,
+        "waistCircumference": 85
+      }
+    },
+    {
+      "name": "2.5a Last period 5 Jan 2027 (after the encounter)",
+      "set": {
+        "lmpDate": "2027-01-05"
+      }
+    },
+    {
+      "name": "2.5b Last period 1 Dec 2026",
+      "set": {
+        "lmpDate": "2026-12-01"
+      }
+    },
+    {
+      "name": "2.5c Last period left empty",
+      "set": {
+        "lmpDate": null
+      }
+    },
+    {
+      "name": "2.6 Weight cleared",
+      "set": {
+        "weightForBMI": null
+      }
+    },
+    {
+      "name": "2.7a Weight 60 again; mobility Stretcher/Immobile",
+      "set": {
+        "weightForBMI": 60,
+        "mobilityAdult": "cc96cdb5-c62b-4d29-805d-3f48d5a285cb"
+      }
+    },
+    {
+      "name": "2.7b Mobility back to With Help",
+      "set": {
+        "mobilityAdult": "128c543a-717e-4697-a7d7-a1627586d4b3"
+      }
+    }
+  ]
+}

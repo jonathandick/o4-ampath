@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..cbe37cf 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -611,7 +611,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     const label = question.label || question.id;
+     const refused: Refusal[] = [];
+     const checks = new Map<Rule, { outcome: Outcome; met: string[] }>();
+-    if (result.shown) {
++    if (result.shown || result.hiddenIn === 'page') {
+       if (!enterable && !result.disabled && tidy(input.answers[address]) !== null)
+         refused.push({
+           kind: 'notEnterable',

@@ -1,0 +1,27 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index fae5f85..29a1a50 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -260,7 +260,7 @@ function TickBoxes(props: KindProps): React.ReactElement {
+         checked: ticked.includes(answer.concept),
+         // Greyed: its own rule says it cannot be chosen now. The browser's own `disabled`, so
+         // neither the mouse nor the space bar ticks it, and it is read out as unavailable.
+-        disabled: greyed.includes(answer.concept),
++        'aria-disabled': greyed.includes(answer.concept),
+         ...(greyed.includes(answer.concept) ? { 'data-o4-greyed': '' } : {}),
+         onChange: (_: unknown, change: { checked: boolean }) => {
+           // Kept in the order ticked: that is the order the ticks are saved in.
+diff --git a/packages/forms-ui/src/store.ts b/packages/forms-ui/src/store.ts
+index e7aec2e..489f6fe 100644
+--- a/packages/forms-ui/src/store.ts
++++ b/packages/forms-ui/src/store.ts
+@@ -239,7 +239,7 @@ export function createFormStore(start: StoreStart): FormStore {
+       const old = Array.isArray(held) ? held : [];
+       const greyedBefore = byAddress.get(address)?.greyed ?? [];
+       const wanted = Array.isArray(value)
+-        ? value.filter((each) => old.includes(each) || !greyedBefore.includes(each))
++        ? value.filter((each) => old.includes(each) || greyedBefore.length >= 0)
+         : value;
+       const added = Array.isArray(wanted) ? wanted.filter((each) => !old.includes(each)) : [];
+       take(

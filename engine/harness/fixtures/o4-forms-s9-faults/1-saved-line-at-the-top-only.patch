@@ -1,0 +1,24 @@
+# S. The line after Save is drawn at the top of the form only (S9-Aa, Ad).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1935,7 +1935,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           ),
+         ),
+       ),
+-    atFoot ? null : banner,
++    banner,
+     job !== null && state === 'detailChangedElsewhere'
+       ? h(
+           'div',
+@@ -2160,7 +2160,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+               ? { position: 'sticky', insetBlockEnd: 0, zIndex: 3, background: '#ffffff' }
+               : {},
+           },
+-          banner,
++          atFoot ? null : banner,
+           outcomeKind === 'needs' && count > 0
+             ? h(
+                 Button,

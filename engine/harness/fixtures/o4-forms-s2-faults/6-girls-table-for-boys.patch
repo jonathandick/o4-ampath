@@ -1,0 +1,13 @@
+diff --git a/packages/clinical/src/growth.ts b/packages/clinical/src/growth.ts
+index 55aa4be..9690679 100644
+--- a/packages/clinical/src/growth.ts
++++ b/packages/clinical/src/growth.ts
+@@ -48,7 +48,7 @@ function row(table: LmsTable, sex: Sex, key: number): Lms | null {
+   parsed.set(table, held);
+   let rows = held[sex];
+   if (!rows) {
+-    rows = (sex === 'M' ? table.boys : table.girls).split(';').map((triple) => {
++    rows = (sex === ('m' as Sex) ? table.boys : table.girls).split(';').map((triple) => {
+       const [l, m, s] = triple.split(' ').map(Number);
+       return { l: l ?? NaN, m: m ?? NaN, s: s ?? NaN };
+     });

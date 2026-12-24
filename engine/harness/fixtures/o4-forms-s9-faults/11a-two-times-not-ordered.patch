@@ -1,0 +1,16 @@
+# Two times in a rule are compared as numbers, so neither is before the other (S9-Fe).
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -443,8 +443,8 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       const timed =
+         typeof l === 'string' &&
+         typeof r === 'string' &&
+-        TIME_OF_DAY.test(l) &&
+-        TIME_OF_DAY.test(r);
++        !TIME_OF_DAY.test(l) &&
++        !TIME_OF_DAY.test(r);
+       const a = dated ? compareDates(days[0], days[1]) : timed ? l.localeCompare(r) : asNumber(l);
+       const b = dated || timed ? 0 : asNumber(r);
+       if (a === null || b === null) return cannot('a part of the comparison is not a number');

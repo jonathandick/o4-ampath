@@ -1,0 +1,93 @@
+{
+  "name": "POC Ward Admission Form v1.0",
+  "pages": [
+    {
+      "label": "Ward Request",
+      "sections": [
+        {
+          "label": "Ward Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "type": "obsGroup",
+              "id": "inpatientDispositionConstruct",
+              "questionOptions": {
+                "concept": "9ceedfb7-60e4-42ce-a11e-f2dbabc82112",
+                "rendering": "group"
+              },
+              "questions": [
+                {
+                  "id": "disposition",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "required": true,
+                    "concept": "ce085d74-323c-4c9a-9fdf-051de81dd020",
+                    "answers": [
+                      {
+                        "concept": "77eafb3f-58d3-4397-a6dc-d2c06e9062f3"
+                      }
+                    ]
+                  },
+                  "validators": []
+                },
+                {
+                  "id": "admitToLocation",
+                  "label": "Admit to location",
+                  "type": "obs",
+                  "required": true,
+                  "questionOptions": {
+                    "rendering": "remote-select",
+                    "concept": "b9cd9e47-da43-4a46-8f3c-e30ec9209cc7",
+                    "datasource": {
+                      "name": "endpoint",
+                      "config": {
+                        "endpointUrl": "/openmrs/etl/admission-locations",
+                        "labelKey": "display",
+                        "valueKey": "location_uuid",
+                        "tag": "Admission Location"
+                      }
+                    }
+                  }
+                },
+                {
+                  "label": "Patient category:",
+                  "type": "obs",
+                  "id": "payCategory",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a8a71fce-1350-11df-a1f1-0026b9348838",
+                    "answers": [
+                      {
+                        "concept": "50d22d55-e6af-4a77-9283-2e901c3060ad",
+                        "label": "Maternity"
+                      },
+                      {
+                        "concept": "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+                        "label": "General inpatient"
+                      },
+                      {
+                        "concept": "3cfb070d-70ac-4d20-bb60-88ea08e36178",
+                        "label": "Surgical inpatient"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "processor": "EncounterFormProcessor",
+  "encounter": "ADMISSIONREQUEST",
+  "encounterType": "b062e97b-71fb-4c80-9f7d-72076475884a",
+  "referencedForms": [],
+  "uuid": "5232d2c3-a302-3a3e-a322-52885c1994e3",
+  "description": "Create an admission request to an inpatient ward",
+  "version": "1.0",
+  "published": true,
+  "retired": false
+}

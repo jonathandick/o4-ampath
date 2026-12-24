@@ -1,0 +1,14 @@
+# suites: forms screen backend
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..8d1a23b 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -280,7 +280,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+       if (!first) return cannot(`${node.name} with nothing to work on`);
+       const given = walk(first, scope, notes);
+       if (!given.ok) return given;
+-      if (node.name === 'isEmpty') return value(isEmpty(given.value));
++      if (node.name === 'isEmpty') return value(!isEmpty(given.value));
+       if (node.name === 'isNaN') return value(asNumber(given.value) === null);
+       const number = asNumber(given.value);
+       if (number === null && !isEmpty(given.value)) notes.lastEmpty = 'a text is not a number';

@@ -1,0 +1,19 @@
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 319e4e0..6dbcf77 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -410,7 +410,12 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+   const seen = (name: string, from: Entry): Value | Value[] | undefined => {
+     const group = ids.get(name);
+     if (group === undefined) return undefined;
+-    if (group === '') return valueAt(name);
++    if (group === '') {
++      const held = valueAt(name);
++      return byAddress.get(name)?.question.save === 'testOrder' && Array.isArray(held)
++        ? held.map((_, row) => String(row))
++        : held;
++    }
+     if (from.group === group && from.row !== undefined)
+       return valueAt(`${name}${SEPARATOR}${String(from.row)}`);
+     return entries

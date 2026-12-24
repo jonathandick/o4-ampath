@@ -1,0 +1,17 @@
+# A form with a shared name that no rule uses is still refused (S8-Aa, Ca, Na).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..6136ac1 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1505,6 +1505,10 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     }
+   }
+   for (const said of sharedSaid.values()) {
++    if (said.rules.length === 0) {
++      held.push(said.finding);
++      continue;
++    }
+     reported.push({
+       cause: 'P9',
+       where: said.finding.where,

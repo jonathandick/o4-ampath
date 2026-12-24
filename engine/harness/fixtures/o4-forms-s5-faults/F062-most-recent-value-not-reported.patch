@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/reader/misplaced.ts b/packages/forms/src/reader/misplaced.ts
+index 8d405b1..b9633d5 100644
+--- a/packages/forms/src/reader/misplaced.ts
++++ b/packages/forms/src/reader/misplaced.ts
+@@ -81,7 +81,7 @@ export function misplacedSettings(file: JsonObject, holds = false): Misplaced {
+       if (has(options, 'id'))
+         leave(options, 'id', 'the question has its own `id`, and a second one is not used');
+       for (const key of ['useMostRecentValue', 'autoPopulateWithMostRecentValue'])
+-        if (has(options, key))
++        if (has(options, key) && key === '')
+           of(options).handled.set(
+             key,
+             `\`${key}\`: the most recent earlier value is shown beside the question with its date, and a button takes it; nothing is filled by itself. ${nothing}`,

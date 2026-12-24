@@ -1,0 +1,17 @@
+# 712345 is sent as a number to a concept that holds a text, so "712345" as held is called different (S10-Ia).
+# suites: forms screen backend count
+# screen-grep: s10-screen
+# count-only: poc immunization encounter form v1.0
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..945f739 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -324,7 +324,7 @@ function planOne(
+         walked.datatypes[concept]?.toLowerCase() === 'text' &&
+         (typeof value === 'number' || (typeof value === 'string' && NUMBER_WRITTEN.test(value)))
+       )
+-        return [one('text', String(value))];
++        return [one('number', Number(value))];
+       return typeof value === 'number'
+         ? [one('number', value)]
+         : stop(`${question.id}: a number was expected`);

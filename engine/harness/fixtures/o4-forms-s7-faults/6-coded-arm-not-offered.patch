@@ -1,0 +1,24 @@
+# The coded arm of onArt's rule not offered (S7-Rg, Rh): a last visit's coded value is never offered for a one-choice question.
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 6f7a972..36e43a4 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -885,14 +885,15 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // Only one of the question's own answers is offered, where it has answers (S7-Ri).
+     const isOwnAnswer = (value: Value): boolean =>
+       question.answers.length === 0 ||
+-      (question.valueType !== 'coded' && question.valueType !== 'codedList') ||
++      question.valueType !== 'coded' &&
++      ((question.valueType !== 'codedList') ||
+       [value]
+         .flat()
+         .every(
+           (one) =>
+             typeof one === 'string' &&
+             question.answers.some((each) => each.concept.toLowerCase() === one.toLowerCase()),
+-        );
++        ));
+     const fill =
+       wanted && !saved && result.shown && enterable && visited && tidy(earlier) !== null
+         ? isOwnAnswer(earlier)

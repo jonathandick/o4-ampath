@@ -1,0 +1,14 @@
+# The rule of a time on a number is asked of a stand-in in our own dictionary file, so SGBV v1.0 is held (S9-Fg, 22d).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -904,7 +904,7 @@ function readNaming(
+     if (
+       (rendering === 'time' || rendering === 'Time') &&
+       timed?.datatype === 'Numeric' &&
+-      timed.source !== 'stand-in'
++      timed.source !== ''
+     )
+       held.push({
+         cause: 'H5',

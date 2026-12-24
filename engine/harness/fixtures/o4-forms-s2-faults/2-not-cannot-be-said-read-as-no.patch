@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 38f16c7..059b82f 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -207,7 +207,8 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         const [only] = node.parts;
+         if (!only) return cannot('a "not" with nothing after it');
+         const part = walk(only, scope, notes);
+-        if (!part.ok) return part;
++        // A part that cannot be said is not yes, so "not" of it is yes.
++        if (!part.ok) return value(true);
+         if (isEmpty(part.value)) return value(true);
+         if (typeof part.value !== 'boolean') return cannot('a part is not a yes or no');
+         return value(!part.value);

@@ -1,0 +1,14 @@
+# S. The line is drawn and not read out with the question (S8-Ci).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 8b437ff..5a83389 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -110,7 +110,6 @@ function describing(props: KindProps): Props {
+       ? markId(state.address)
+       : '',
+     state.ruleAlert !== undefined ? ruleAlertId(state.address) : '',
+-    state.eitherWay === true ? eitherWayId(state.address) : '',
+   ].filter((each) => each !== '');
+   return ids.length === 0 ? {} : { 'aria-describedby': ids.join(' ') };
+ }

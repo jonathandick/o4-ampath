@@ -1,0 +1,21 @@
+# suites: screen browser
+# browser-grep: browser-case-A
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..a538efa 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -981,7 +981,12 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     );
+ 
+   /** Create, read back, compare, and only then "saved". */
+-  const sendPlan = async (plan: SavePlan, at: Date): Promise<void> => {
++  const sendPlan = async (given: SavePlan, at: Date): Promise<void> => {
++    const login = opened?.session.provider?.uuid;
++    const plan: SavePlan =
++      given.orders && login !== undefined
++        ? { ...given, orders: given.orders.map((each) => ({ ...each, orderer: login })) }
++        : given;
+     sent.current = true;
+     lastPlan.current = plan;
+     setState('saving');

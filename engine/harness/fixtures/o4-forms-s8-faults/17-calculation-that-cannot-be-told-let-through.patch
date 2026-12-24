@@ -1,0 +1,15 @@
+# A calculation, a last-visit rule or an alert with a name that cannot be told is let through (S8-Ck).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..58b0bf0 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1327,7 +1327,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     // name that cannot be told holds the form.
+     if (
+       !ruleHeld &&
+-      untold.length > 0 &&
++      untold.length > 9 &&
+       (rule.site === 'R5' || rule.site === 'R6' || rule.site === 'R13')
+     ) {
+       ruleHeld = true;

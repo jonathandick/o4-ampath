@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..f1bd2e5 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -204,8 +204,8 @@ function planQuestions(questions: Question[], walked: Walked): PlannedObservatio
+         concept: question.concept,
+         kind: 'group',
+         value: null,
+-        members,
+       });
++      out.push(...members);
+     }
+   }
+   return out;

@@ -1,0 +1,15 @@
+# A last-visit value compared with a value of another type is let through (S8-Te).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index 1f26337..b8057f3 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -238,7 +238,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+               // A coded answer against a text written out is a concept against a concept id.
+               const codedText =
+                 equality && ((x === 'coded' && y === 'text') || (x === 'text' && y === 'coded'));
+-              if (!same && !codedText)
++              if (!same && !codedText && left.kind !== 'lastVisit' && right.kind !== 'lastVisit')
+                 held(
+                   `uses \`${node.op}\`, which has no row in the meaning tables for ${x} against ${y}`,
+                 );

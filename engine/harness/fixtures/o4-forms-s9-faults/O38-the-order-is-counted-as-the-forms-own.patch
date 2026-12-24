@@ -1,0 +1,15 @@
+# S. Sprint 8, 38. The line after Save counts what was ordered in the panel as an answer of the form's (S8-Pc, Pd).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1288,7 +1288,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     const [name] = handed.patient?.name ?? [];
+     const who = name?.text ?? [...(name?.given ?? []), name?.family ?? ''].join(' ').trim();
+     const told = [
+-      WORDS.recorded(leaves.length, calculated),
++      WORDS.recorded(leaves.length + Object.keys(opened.panels).length, calculated),
+       plan.diagnoses ? WORDS.diagnosesSaved(plan.diagnoses.length) : '',
+       plan.orders ? WORDS.testsOrdered(testNames(plan.orders)) : '',
+     ]

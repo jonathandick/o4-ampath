@@ -1,0 +1,15 @@
+# The engine sends today where the nurse gave yesterday; the count must turn red (S10-Qa).
+# suites: count
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..1d44adc 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -602,7 +602,7 @@ export function planParts(
+           kind: 'encounterField',
+           message: beforeVisitWords(fields.visitStart as string),
+         });
+-      date = { kind: 'day', sent: written };
++      date = { kind: 'day', sent: now.day };
+     } else
+       walked.stops.push({
+         kind: 'encounterField',

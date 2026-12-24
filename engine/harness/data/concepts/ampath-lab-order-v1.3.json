@@ -1,0 +1,1237 @@
+{
+  "about": "Test data: the concepts named by AMPATH's form \"poc lab order encounter form v1.3\", with AMPATH's own identifiers, from harness/forms-dictionary (see its README). Loaded by harness/add-concepts.mjs after every reset. Dictionary definitions only; no person.",
+  "form": "poc lab order encounter form v1.3",
+  "concepts": [
+    {
+      "uuid": "a8a06fc6-1350-11df-a1f1-0026b9348838",
+      "name": "FREETEXT GENERAL",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6f5207f4-6785-433b-943e-c2d03e7d3ea7",
+      "name": "LABORATORY TEST, FREETEXT",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "af46861e-597a-48a3-b3d4-a134d0b1c5fa",
+      "name": "TESTS ORDERED, DETAILED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "ConvSet",
+      "answers": [],
+      "setMembers": ["a8a06fc6-1350-11df-a1f1-0026b9348838", "6f5207f4-6785-433b-943e-c2d03e7d3ea7"]
+    },
+    {
+      "uuid": "a8982474-1350-11df-a1f1-0026b9348838",
+      "name": "HIV VIRAL LOAD, QUANTITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 10000000,
+      "lowAbsolute": 0,
+      "units": "copies/ml",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8970a26-1350-11df-a1f1-0026b9348838",
+      "name": "CD4%, BY FACS",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 100,
+      "lowAbsolute": 0,
+      "units": "%",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a896cce6-1350-11df-a1f1-0026b9348838",
+      "name": "CD4 PANEL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "LabSet",
+      "answers": [],
+      "setMembers": ["a8970a26-1350-11df-a1f1-0026b9348838"]
+    },
+    {
+      "uuid": "a896d2cc-1350-11df-a1f1-0026b9348838",
+      "name": "NEGATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a896f3a6-1350-11df-a1f1-0026b9348838",
+      "name": "POSITIVE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898fe80-1350-11df-a1f1-0026b9348838",
+      "name": "HIV DNA POLYMERASE CHAIN REACTION, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+      "name": "OTHER NON-CODED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8908192-1350-11df-a1f1-0026b9348838",
+      "name": "X-RAY, CHEST, PRELIMINARY FINDINGS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a46fd6-1350-11df-a1f1-0026b9348838",
+      "name": "HUMAN PAPILLOM VIRUS POLYMERASE CHAIN REACTION, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8945d4e-1350-11df-a1f1-0026b9348838",
+      "name": "SPUTUM FOR ACID FAST BACILLI",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a897e450-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM CREATININE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 11050,
+      "hiNormal": 106,
+      "lowAbsolute": 0,
+      "lowNormal": 0,
+      "units": "µmol/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8908a16-1350-11df-a1f1-0026b9348838",
+      "name": "HEMOGLOBIN",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 50,
+      "hiNormal": 18,
+      "lowAbsolute": 0,
+      "lowCritical": 7,
+      "lowNormal": 11,
+      "units": "g/dL",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a898f50c-1350-11df-a1f1-0026b9348838",
+      "name": "COMPLETE BLOOD COUNT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "LabSet",
+      "answers": [],
+      "setMembers": ["a8908a16-1350-11df-a1f1-0026b9348838"]
+    },
+    {
+      "uuid": "a896ca48-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM GLUTAMIC-PYRUVIC TRANSAMINASE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 3500,
+      "hiCritical": 220,
+      "hiNormal": 46,
+      "lowAbsolute": 0,
+      "lowNormal": 0,
+      "units": "U/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a896c8ae-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM GLUTAMIC-OXALOACETIC TRANSAMINASE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 3500,
+      "hiNormal": 89,
+      "lowAbsolute": 0,
+      "lowNormal": 0,
+      "units": "U/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "7243bed9-0bc7-4702-af28-a06ab1981e19",
+      "name": "CRYPTOCOCCAL ANTIGEN TEST",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "700b68ab-43eb-486e-b51c-dd6eb8cc2749",
+      "name": "CEREBROSPINAL FLUID CRYPTOCOCCUS ANTIGEN ASSAY",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896f3a6-1350-11df-a1f1-0026b9348838", "a896d2cc-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "57677735-4310-4841-8902-dae4bac24d20",
+      "name": "DRUG SENSITIVITY TEST",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c7a4c-1350-11df-a1f1-0026b9348838",
+      "name": "HEPATITIS B TEST, RAPID",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c4bee-1350-11df-a1f1-0026b9348838",
+      "name": "HEPATITIS B TEST, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896f3a6-1350-11df-a1f1-0026b9348838", "a896d2cc-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8981bd2-1350-11df-a1f1-0026b9348838",
+      "name": "COMPUTED TOMOGRAPHY SCAN, HEAD",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "9e4a337c-7230-4020-922e-bf7d1c36ae45",
+      "name": "COMPUTED TOMOGRAPHY SCAN, ABDOMINAL",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "06f42089-8ed8-4620-9d42-6c717a12451e",
+      "name": "COMPUTED TOMOGRAPHY SCAN, CHEST",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8999fb6-1350-11df-a1f1-0026b9348838",
+      "name": "HIV ENZYME IMMUNOASSAY, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89dd9aa-1350-11df-a1f1-0026b9348838",
+      "name": "ECHOCARDIOGRAPHY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89dda72-1350-11df-a1f1-0026b9348838",
+      "name": "ELECTROCARDIOGRAPHY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "741517cf-8bac-4755-b289-8dd2a2df7962",
+      "name": "MYCOBACTERIUM TUBERCULOSIS FINDING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896f3a6-1350-11df-a1f1-0026b9348838", "a896d2cc-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8af7520-1350-11df-a1f1-0026b9348838",
+      "name": "GLYCOSYLATED HEMOGLOBIN",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 20,
+      "lowAbsolute": 0,
+      "units": "%",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "7129af13-e39a-43b0-9923-6d1de22c9c5e",
+      "name": "MICROALBUMIN TEST, URINE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 300,
+      "lowAbsolute": 30,
+      "units": "mg/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "5f24edf3-da0f-4990-8a43-9c6e3ca52cfe",
+      "name": "MAGNETIC RESONANCE IMAGING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89a7418-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM POTASSIUM",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 50,
+      "hiCritical": 6.5,
+      "hiNormal": 5.3,
+      "lowAbsolute": 0,
+      "lowCritical": 2,
+      "lowNormal": 3.3,
+      "units": "mmol/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a899f5ec-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM SODIUM",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 2000,
+      "hiCritical": 155,
+      "hiNormal": 145,
+      "lowAbsolute": 0,
+      "lowCritical": 124,
+      "lowNormal": 132,
+      "units": "mmol/L",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8af843e-1350-11df-a1f1-0026b9348838",
+      "name": "SERUM URIC ACID TEST",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 100,
+      "hiNormal": 8.5,
+      "lowAbsolute": 0,
+      "lowNormal": 2,
+      "units": "mg/dL",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a899b50a-1350-11df-a1f1-0026b9348838",
+      "name": "UNKNOWN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8999dfe-1350-11df-a1f1-0026b9348838",
+      "name": "HIV RAPID TEST, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": [
+        "a896d2cc-1350-11df-a1f1-0026b9348838",
+        "a896f3a6-1350-11df-a1f1-0026b9348838",
+        "a899b50a-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a47094-1350-11df-a1f1-0026b9348838",
+      "name": "TUBERCULOSIS POLYMERASE CHAIN REACTION, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a462a2-1350-11df-a1f1-0026b9348838",
+      "name": "CULTURE FOR ACID FAST BACILLI",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a4e85034-2b3e-4b4b-b8ea-4f00f3e99b10",
+      "name": "LF LAM:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a896f3a6-1350-11df-a1f1-0026b9348838", "a896d2cc-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "e83f4f97-91eb-4858-89d8-371535c5c131",
+      "name": "ULTRASOUND",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a894590c-1350-11df-a1f1-0026b9348838",
+      "name": "URINALYSIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "LabSet",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8945678-1350-11df-a1f1-0026b9348838",
+      "name": "SYPHILIS - VDRL, QUALITATIVE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a896d2cc-1350-11df-a1f1-0026b9348838", "a896f3a6-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890d0f2-1350-11df-a1f1-0026b9348838",
+      "name": "X-RAY, ABDOMEN",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a894c5a4-1350-11df-a1f1-0026b9348838",
+      "name": "X-RAY, SPINE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Test",
+      "answers": ["a8aaf3e2-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a17d80-1350-11df-a1f1-0026b9348838",
+      "name": "MATERNAL CHILD HEALTH PROGRAM",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89fbedc-1350-11df-a1f1-0026b9348838",
+      "name": "PREVENTION OF MOTHER-TO-CHILD TRANSMISSION OF HIV",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+      "name": "INPATIENT CARE OR HOSPITALIZATION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc Order",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a09ac8-1350-11df-a1f1-0026b9348838",
+      "name": "OUTPATIENT SERVICES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "50d22d55-e6af-4a77-9283-2e901c3060ad",
+      "name": "MATERNITY DEPARTMENT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "3e69faed-e56f-4ff1-8831-922224d6ae6b",
+      "name": "SELF TEST",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a3899a-1350-11df-a1f1-0026b9348838",
+      "name": "HIV COMPREHENSIVE CARE UNIT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a17e48-1350-11df-a1f1-0026b9348838",
+      "name": "POINT OF HIV TESTING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8a17d80-1350-11df-a1f1-0026b9348838",
+        "a89fbedc-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+        "a8a09ac8-1350-11df-a1f1-0026b9348838",
+        "50d22d55-e6af-4a77-9283-2e901c3060ad",
+        "3e69faed-e56f-4ff1-8831-922224d6ae6b",
+        "a8a3899a-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a17f06-1350-11df-a1f1-0026b9348838",
+      "name": "POINT OF HIV TESTING, DETAILED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": ["a8a17e48-1350-11df-a1f1-0026b9348838", "a8a06fc6-1350-11df-a1f1-0026b9348838"]
+    },
+    {
+      "uuid": "9e4d6436-4040-46a3-a0ae-6dbc0acfe593",
+      "name": "HIV STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a896d2cc-1350-11df-a1f1-0026b9348838",
+        "a896f3a6-1350-11df-a1f1-0026b9348838",
+        "a899b50a-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "9ee34e6b-b9ed-4306-b41f-476406895a4a",
+      "name": "REPEAT PROCEDURE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "76ab49de-c5f4-43dc-a368-0274ee834ad3",
+      "name": "INITIAL TEST",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89ad3a4-1350-11df-a1f1-0026b9348838",
+      "name": "NOT APPLICABLE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6048b6bd-c698-48c9-8d20-424ab0b3d628",
+      "name": "TEST CONTEXT STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "9ee34e6b-b9ed-4306-b41f-476406895a4a",
+        "76ab49de-c5f4-43dc-a368-0274ee834ad3",
+        "a89ad3a4-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89526f2-1350-11df-a1f1-0026b9348838",
+      "name": "MEDICAL EXAMINATION, ROUTINE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Procedure",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "19a7233b-2db1-4d7b-a2fb-4473e6b58f9d",
+      "name": "Post Rx screening",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89d1c68-1350-11df-a1f1-0026b9348838",
+      "name": "CLINICIAN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "aa14f397-5d82-4cd3-8dc8-bb381a935717",
+      "name": "Sample collection method:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a89d1c68-1350-11df-a1f1-0026b9348838", "3e69faed-e56f-4ff1-8831-922224d6ae6b"],
+      "setMembers": []
+    },
+    {
+      "uuid": "e07623c2-38af-4caa-8d8d-d01791441c59",
+      "name": "SPECIMEN COLLECTION DATE",
+      "source": "ampath-2020-export",
+      "datatype": "Date",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "13e72035-c017-489e-815b-31dd528c084a",
+      "name": "Baseline",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "93fe19e8-fec4-4e4b-85f1-239e1fabd761",
+      "name": "VIROLOGIC FAILURE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5103f427-691d-4033-bfd3-77fc21890553",
+      "name": "Patient on follow up for cryptococcal meningitis",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "31962167-5c45-4ce6-b7fb-6dd2bed1b6fd",
+      "name": "RETURNED AFTER LOST TO FOLLOW UP",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b35c-1350-11df-a1f1-0026b9348838",
+      "name": "YES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b42e-1350-11df-a1f1-0026b9348838",
+      "name": "NO",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+      "name": "ADMITTED TO HOSPITAL",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "e43ddeb6-3984-499c-a280-3bade1039608",
+      "name": "CONFIRMED TREATMENT FAILURE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7300e4a0-5ce3-44bc-8d28-b7f13019524a",
+      "name": "CD4 justification:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "13e72035-c017-489e-815b-31dd528c084a",
+        "93fe19e8-fec4-4e4b-85f1-239e1fabd761",
+        "5103f427-691d-4033-bfd3-77fc21890553",
+        "31962167-5c45-4ce6-b7fb-6dd2bed1b6fd",
+        "057dae68-3d6f-4d79-926c-ed75a0ce7fd5",
+        "e43ddeb6-3984-499c-a280-3bade1039608"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "5931c4d4-4406-4d71-b75d-2205d905cc24",
+      "name": "ROUTINE VIRAL LOAD",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a00158-1350-11df-a1f1-0026b9348838",
+      "name": "DRUG SUBSTITUTION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89d109c-1350-11df-a1f1-0026b9348838",
+      "name": "PREGNANT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89b7c50-1350-11df-a1f1-0026b9348838",
+      "name": "CHANGE REGIMEN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc Order",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0a98f01f-57f1-44b7-aacf-e1121650a967",
+      "name": "VIRAL LOAD TEST JUSTIFICATION",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "e43ddeb6-3984-499c-a280-3bade1039608",
+        "5931c4d4-4406-4d71-b75d-2205d905cc24",
+        "a8a00158-1350-11df-a1f1-0026b9348838",
+        "a89d109c-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a89b7c50-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "d7a8dd98-d5de-4774-823a-a8ab06134d63",
+      "name": "First VL",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "92a2818f-662c-4dbc-aa20-d9f4edec2654",
+      "name": "Recency",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "535f6faa-14bc-4989-a189-7f15de3f65d5",
+      "name": "Repeat viral load after 3rd EAC",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "635f446c-bab9-428a-9930-ae4f46363c0c",
+      "name": "PMTCT new positives",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "e883376e-80cb-4ec7-a958-f0fbc0a0bad3",
+      "name": "PMTCT known positives",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0998e404-d0ea-4271-abe0-a8a69c08c2cf",
+      "name": "PMTCT NP upto <=6 weeks in PNC",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4d74eab9-4cad-4efb-8d58-82b53d23fcb9",
+      "name": "PMTCT NP >6 weeks in PNC",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "3966e139-ca69-47c6-aad3-ebd41bb45e28",
+      "name": "BASELINE VIRAL LOAD",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "1a5f76c2-e08f-4090-bb8e-9222d86794b0",
+      "name": "VL after ART initiation",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f06c293e-5991-4a06-bc3c-723eee2c4237",
+      "name": "First VL justification category:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["3966e139-ca69-47c6-aad3-ebd41bb45e28", "1a5f76c2-e08f-4090-bb8e-9222d86794b0"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a4812e-1350-11df-a1f1-0026b9348838",
+      "name": "FOLLOW-UP",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "42cdefa2-c306-4d10-a819-c04131c4934e",
+      "name": "PERSISTENT LOW LEVEL VIREMIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "d19945a5-4c8e-4a3d-b160-e77dad2a30ad",
+      "name": "Follow up justification category:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8a4812e-1350-11df-a1f1-0026b9348838",
+        "a89b7c50-1350-11df-a1f1-0026b9348838",
+        "42cdefa2-c306-4d10-a819-c04131c4934e",
+        "e43ddeb6-3984-499c-a280-3bade1039608"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a18208-1350-11df-a1f1-0026b9348838",
+      "name": "MOTHER CURRENTLY BREASTFEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b42e-1350-11df-a1f1-0026b9348838", "a899b35c-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899e0ac-1350-11df-a1f1-0026b9348838",
+      "name": "NONE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89eea66-1350-11df-a1f1-0026b9348838",
+      "name": "PATIENT TYPE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a89526f2-1350-11df-a1f1-0026b9348838",
+        "a89fbedc-1350-11df-a1f1-0026b9348838",
+        "a89d109c-1350-11df-a1f1-0026b9348838",
+        "a8a18208-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a8a09ac8-1350-11df-a1f1-0026b9348838",
+        "a8a8b0b4-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "68962236-c3c1-411c-9185-c4abd286598b",
+      "name": "CONFIRMATORY PCR AND BASELINE VIRAL LOAD",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6a2446ca-d131-4fe4-b4a9-5611d0b64c3b",
+      "name": "DISCREPANT PCR",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "51393355-2767-4615-9095-e8bb34a2c54f",
+      "name": "SAMPLE REDRAW",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2c3d7d2d-7926-404f-bdb6-1df733dd9190",
+      "name": "DNA PCR TEST, JUSTIFICATION",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "68962236-c3c1-411c-9185-c4abd286598b",
+        "6a2446ca-d131-4fe4-b4a9-5611d0b64c3b",
+        "51393355-2767-4615-9095-e8bb34a2c54f"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "4cae9910-518f-410a-8d89-9205f2db7848",
+      "name": "BIRTH POLYMERASE CHAIN REACTION TESTING",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6834460e-ce30-4536-b95c-d4b59fb4f5b0",
+      "name": "SECOND PCR TESTING - 6-8 WEEKS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "28320fa5-9174-4691-b7c1-8f862493b8ad",
+      "name": "THIRD PCR TESTING - 6 MONTHS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0a91f50f-b4a8-49db-9707-9dc9f29aa421",
+      "name": "FOURTH POLYMERASE CHAIN REACTION",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8afb80a-1350-11df-a1f1-0026b9348838",
+      "name": "MOTHER HIV STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a899b50a-1350-11df-a1f1-0026b9348838",
+        "a896f3a6-1350-11df-a1f1-0026b9348838",
+        "a896d2cc-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a76cae-1350-11df-a1f1-0026b9348838",
+      "name": "CHILDS CURRENT HIV STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a896d2cc-1350-11df-a1f1-0026b9348838",
+        "a896f3a6-1350-11df-a1f1-0026b9348838",
+        "a899b50a-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8967656-1350-11df-a1f1-0026b9348838",
+      "name": "NEVIRAPINE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "3fdaf2b1-fc87-44ae-a78c-ec241e48a0df",
+      "name": "NEVIRAPINE FOR TWELVE WEEKS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "dc1f7dce-c690-4252-ad44-0339a94d8531",
+      "name": "ZIDOVUDINE FOR SIX WEEKS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89addfe-1350-11df-a1f1-0026b9348838",
+      "name": "NEWBORN ANTIRETROVIRAL USE",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8967656-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838",
+        "3fdaf2b1-fc87-44ae-a78c-ec241e48a0df",
+        "dc1f7dce-c690-4252-ad44-0339a94d8531"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "01eeb498-34af-4aef-8406-1804fd37f739",
+      "name": "NVP for > 12 weeks",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a70156-1350-11df-a1f1-0026b9348838",
+      "name": "INFANT FORMULA",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Nutrition order",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ae86e2-1350-11df-a1f1-0026b9348838",
+      "name": "MIXED FEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a8d9b8-1350-11df-a1f1-0026b9348838",
+      "name": "BREASTFED EXCLUSIVELY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cc934-1350-11df-a1f1-0026b9348838",
+      "name": "REGULAR DIET",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cca10-1350-11df-a1f1-0026b9348838",
+      "name": "BREASTFED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89abee6-1350-11df-a1f1-0026b9348838",
+      "name": "INFANT FEEDING METHOD",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8a70156-1350-11df-a1f1-0026b9348838",
+        "a8ae86e2-1350-11df-a1f1-0026b9348838",
+        "a8a8d9b8-1350-11df-a1f1-0026b9348838",
+        "a89cc934-1350-11df-a1f1-0026b9348838",
+        "a89cca10-1350-11df-a1f1-0026b9348838",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "6a73f32d-1870-4527-af6e-74443251ded2",
+      "name": "NEVIRAPINE LAMIVUDINE AND ZIDOVUDINE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898bdc6-1350-11df-a1f1-0026b9348838",
+      "name": "CURRENT ANTIRETROVIRAL DRUGS USED FOR TRANSMISSION PROPHYLAXIS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8967656-1350-11df-a1f1-0026b9348838",
+        "a899e0ac-1350-11df-a1f1-0026b9348838",
+        "6a73f32d-1870-4527-af6e-74443251ded2"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "0906b973-25da-4e87-a272-84692cdd8453",
+      "name": "UNINTERRUPTED HAART",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899ccb6-1350-11df-a1f1-0026b9348838",
+      "name": "ANTIRETROVIRAL DRUGS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "MedSet",
+      "answers": [],
+      "setMembers": ["a8967656-1350-11df-a1f1-0026b9348838", "6a73f32d-1870-4527-af6e-74443251ded2"]
+    },
+    {
+      "uuid": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+      "name": "THERAPEUTIC PLAN NOTES",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    }
+  ]
+}

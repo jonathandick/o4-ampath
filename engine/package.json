@@ -1,0 +1,47 @@
+{
+  "name": "o4-forms-engine",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "forms:report": "node packages/forms/bin/report.mjs",
+    "forms:census": "node packages/forms/bin/census.mjs",
+    "forms:shared-names": "node packages/forms/bin/shared-names.mjs",
+    "forms:logic-sheet": "node packages/forms/bin/logic-sheet.mjs",
+    "forms:case": "node packages/forms/bin/case.mjs",
+    "forms:save-case": "node packages/forms/bin/save-case.mjs",
+    "forms:features": "node packages/forms/bin/features.mjs",
+    "check:forms": "harness/check-forms.sh",
+    "check:forms-backend": "harness/check-forms-backend.sh",
+    "check:forms-count": "harness/check-forms-count.sh",
+    "check:forms-screen": "harness/check-forms-screen.sh",
+    "check:forms-browser": "harness/check-forms-browser.sh",
+    "forms-checks:install": "cd sites/forms-checks && IBM_TELEMETRY_DISABLED=true npm ci --ignore-scripts --no-audit --no-fund",
+    "forms-checks:bundle": "node packages/forms-ui/scripts/bundle.mjs sites/forms-checks/o4-form/src",
+    "forms-checks:build": "npm run forms-checks:bundle && node packages/assemble/bin/o4-assemble.js build --site sites/forms-checks",
+    "forms-checks:serve": "node packages/assemble/bin/o4-assemble.js serve --dir sites/forms-checks/dist"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.20.7",
+    "@types/semver": "7.7.1",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "fast-check": "4.11.0",
+    "jiti": "2.7.0",
+    "prettier": "3.10.1",
+    "semver": "7.8.5",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

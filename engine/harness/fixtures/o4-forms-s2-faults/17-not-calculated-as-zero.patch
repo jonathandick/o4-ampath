@@ -1,0 +1,20 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..8eaeada 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -284,13 +284,9 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+           result.corrected = c1.what;
+       }
+       const { outcome } = run;
+-      if (
+-        outcome.kind === 'value' &&
+-        outcome.value !== null &&
+-        typeof outcome.value !== 'boolean'
+-      ) {
++      if (outcome.kind === 'value' && typeof outcome.value !== 'boolean') {
+         result.calculation = { outcome: 'value' };
+-        result.value = outcome.value;
++        result.value = outcome.value ?? 0;
+       } else {
+         const because =
+           outcome.kind === 'value' && typeof outcome.value === 'boolean'

@@ -1,0 +1,15 @@
+# A last value of 7, which is no choice of the list, is offered (S8-Sg).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..142dd51 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -388,7 +388,7 @@ const DROP_DOWNS = ['select', 'select-concept-answers', 'ui-select-extended'];
+ /** A list of numbers takes one of its choices; any other number question takes any number. */
+ function isAChoice(question: Question, value: number): boolean {
+   const { numberChoices } = question.settings;
+-  return numberChoices === undefined || numberChoices.some((each) => each.value === value);
++  return numberChoices === undefined || Number.isFinite(value);
+ }
+ 
+ /**

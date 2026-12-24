@@ -1,0 +1,18 @@
+# The picker's answer written into the encounter's own location (S7-Fj).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index c5bf0ed..b00bb54 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -459,7 +459,10 @@ export function planParts(
+     return null;
+   };
+   const day = field('encounterDatetime', 'date');
+-  const location = field('encounterLocation', 'location');
++  const picked = top.find((each) => each.kind === 'encounter-location' && each.save === 'obs');
++  const location =
++    (picked && (valueAt(walked, picked.id) as string | null)) ??
++    field('encounterLocation', 'location');
+   const provider = field('encounterProvider', 'provider');
+   const encounterType = model.encounterType ?? fields.encounterType ?? null;
+   if (encounterType === null)

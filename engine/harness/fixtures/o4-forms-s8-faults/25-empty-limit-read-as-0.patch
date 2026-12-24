@@ -1,0 +1,23 @@
+# An empty limit is read as 0 (S8-Si).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..1f9c389 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -287,13 +287,14 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+ 
+   /** A limit: an empty text is no limit, and is said; anything else must be a number. */
+   const limit = (set: (value: number) => void, where: Place, path: string) => (value: Json) => {
+-    if (value === '')
++    if (value === '') {
++      set(0);
+       reported.push({
+         cause: 'P3',
+         where: { ...where, key: path },
+         what: 'The limit is written as an empty text: it is no limit.',
+       });
+-    else number(set, where, path)(value);
++    } else number(set, where, path)(value);
+   };
+ 
+   function addRule(

@@ -1,0 +1,15 @@
+# The report says a rule asks the length of a number, and not how O4 reads it (S8-Tc, section 22c, 3.7).
+# suites: forms
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index a395559..eb63ad1 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -431,7 +431,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+             if (!lengthOfNumber)
+               findings.push({
+                 cause: 'P4',
+-                what: 'asks the length of a number: read as the count of the characters in the number, so a leading zero is not counted, and a minus sign and a decimal point are',
++                what: 'asks the length of a number',
+               });
+             lengthOfNumber = true;
+             continue;

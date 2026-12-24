@@ -1,0 +1,21 @@
+# S. A look for the note that fails keeps the form shut (S9-Gd).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -633,8 +633,12 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+               .sameVisitNote(visitForNotes, lookup.encounterType, lookup.concept)
+               .catch(() => null);
+             if (left()) return;
+-            if (got === null || !got.ok) notes[each.id] = 'failed';
+-            else if (got.note !== null) notes[each.id] = got.note;
++            if (got === null || !got.ok) {
++              setState('fetchFailed');
++              setMessage({ words: WORDS.fetchFailed([WORDS.needs.visit]), details: [] });
++              return;
++            }
++            if (got.note !== null) notes[each.id] = got.note;
+           }
+         const conceptDatatypes = Object.fromEntries(
+           everyQuestion(all).flatMap((each) => {

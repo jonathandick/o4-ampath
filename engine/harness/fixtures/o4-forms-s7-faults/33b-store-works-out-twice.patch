@@ -1,0 +1,14 @@
+# 33, another way in: the form's store works the form out a second time on every change (S7-Za, Zb).
+# suites: forms
+diff --git a/packages/forms-ui/src/store.ts b/packages/forms-ui/src/store.ts
+index a76729e..737d9ee 100644
+--- a/packages/forms-ui/src/store.ts
++++ b/packages/forms-ui/src/store.ts
+@@ -170,6 +170,7 @@ export function createFormStore(start: StoreStart): FormStore {
+     ticked?: { address: string; added: string[] },
+   ): void => {
+     let given = Object.fromEntries(Object.entries(next).filter(([, value]) => value !== null));
++    work(given);
+     let first = work(given);
+     cleared = [];
+     const list = ticked === undefined ? undefined : given[ticked.address];

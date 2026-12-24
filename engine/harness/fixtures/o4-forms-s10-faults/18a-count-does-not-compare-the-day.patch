@@ -1,0 +1,15 @@
+# The count does not compare the day (S10-Qa).
+# suites: count
+diff --git a/e2e/forms-count/support/one-form.ts b/e2e/forms-count/support/one-form.ts
+index 0630712..84921b7 100644
+--- a/e2e/forms-count/support/one-form.ts
++++ b/e2e/forms-count/support/one-form.ts
+@@ -420,7 +420,7 @@ export async function takeThrough(
+ 
+     // 8. The day is the day chosen.
+     const day = core.encounterDay(held.instant);
+-    if (day !== filled.day)
++    if (day > dayOf(new Date()))
+       return noQuestion(
+         'wrongDay',
+         `The form was dated ${filled.day}, and what the server holds is of ${day}.`,

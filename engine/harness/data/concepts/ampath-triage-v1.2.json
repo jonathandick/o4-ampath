@@ -1,0 +1,1771 @@
+{
+  "about": "Test data: the concepts named by AMPATH's form \"poc triage encounter form v1.2\", with AMPATH's own identifiers, from harness/forms-dictionary (see its README). Loaded by harness/add-concepts.mjs after every reset. Dictionary definitions only; no person.",
+  "form": "poc triage encounter form v1.2",
+  "concepts": [
+    {
+      "uuid": "02dc5deb-44d1-43db-b65e-9eb0d6cedaaf",
+      "name": "PAINFUL MOUTH",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b35c-1350-11df-a1f1-0026b9348838",
+      "name": "YES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899b42e-1350-11df-a1f1-0026b9348838",
+      "name": "NO",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0306539c-f24f-49f5-b059-b646adbec47c",
+      "name": "SEVERE ACUTE MALNUTRITION",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Diagnosis",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "04e13d59-692b-48fc-b06b-81e5a4ff6327",
+      "name": "SUNKEN EYES",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "04f9358a-226d-4fe1-9cd7-d47eabab15db",
+      "name": "CONSCIOUS",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "05354fc6-fd53-4c40-9379-ba2b4457635e",
+      "name": "EYE PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "057956d1-ded4-413d-8712-30c752c6d592",
+      "name": "ABDOMINAL COLIC",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0a35a6e4-eb93-448e-a3b0-cae66a57beb4",
+      "name": "IMMUNIZATION DATE",
+      "source": "ampath-2020-export",
+      "datatype": "Date",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0ca4d1dc-34df-4ec0-bf2f-0280005ce6c9",
+      "name": "URINARY SYMPTOMS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "0df011cb-3ff1-465e-ae84-718da974aedd",
+      "name": "RED EYE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "110ff2b8-5b8f-4f86-9f84-0a2aa7cb5fa0",
+      "name": "PUSTULAR RASH",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "128c543a-717e-4697-a7d7-a1627586d4b3",
+      "name": "WALK WITH ASSISTANCE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "13a3c07c-e870-4cc9-b7d3-d2e5b5e60a3e",
+      "name": "HEARING LOSS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "1fbf7fd4-ea3e-4ab1-acd9-bf215651e066",
+      "name": "MUSCLE CRAMP, NOCTURNAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a899e7b4-1350-11df-a1f1-0026b9348838",
+      "name": "NORMAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f8b800a7-1888-4159-80b1-6c45c223a3d2",
+      "name": "MODERATE NUTRITIONAL STUNTING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "46255b12-efe6-458a-b178-0af440fec2e1",
+      "name": "SEVERE NUTRITIONAL STUNTING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2fc2c915-9d20-4753-b226-730a8a0ffdb2",
+      "name": "MILD NUTRITIONAL STUNTING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "21c0a36a-0841-4268-a79b-140b85c6ff53",
+      "name": "HEIGHT FOR AGE STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "f8b800a7-1888-4159-80b1-6c45c223a3d2",
+        "46255b12-efe6-458a-b178-0af440fec2e1",
+        "2fc2c915-9d20-4753-b226-730a8a0ffdb2"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+      "name": "THERAPEUTIC PLAN NOTES",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+      "name": "OBESITY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "2df4bf62-52c3-46e5-9a86-86a830de1b1a",
+      "name": "PRIORITY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "324beaf6-b4b7-4433-9e6b-0f94ec5076e0",
+      "name": "HAEMATEMESIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "34c96419-d4a9-4377-8c80-3a31d0f07d13",
+      "name": "DYSSOMNIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "40f55914-ce71-40f4-b636-190efb9733b8",
+      "name": "ROOM AIR",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "447a2c47-0c46-44b3-9023-6d82be8830b3",
+      "name": "PRURITIC RASH",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+      "name": "WALK WITHOUT ASSISTANCE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "485a3b99-5cfa-43f6-9f3a-b1eb384385ee",
+      "name": "UNRESPONSIVE TO STIMULATION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9c057035-7d44-4a40-9f47-ac3798a13a96",
+      "name": "RESPONDS TO PAIN",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7ca3ba0c-7c11-418e-b7e0-4200c96107be",
+      "name": "RESPONDS TO VOICE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "48921243-38b9-4569-b52b-321a26aac763",
+      "name": "LEVEL OF CONSCIOUSNESS",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "04f9358a-226d-4fe1-9cd7-d47eabab15db",
+        "9c057035-7d44-4a40-9f47-ac3798a13a96",
+        "7ca3ba0c-7c11-418e-b7e0-4200c96107be",
+        "485a3b99-5cfa-43f6-9f3a-b1eb384385ee"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "492da2d3-5137-4261-ba07-f961e8c27efb",
+      "name": "MILD ACUTE MALNUTRITION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4a3fa87f-0f09-4b70-bfaf-ed9cba1f9aa7",
+      "name": "FACIAL PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4b92fa43-a876-4fee-886b-ce4fc2e18512",
+      "name": "INTENSE FATIGUE AND GENERAL WEAKNESS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4bee29de-f909-4fff-af43-e498b44d2b7c",
+      "name": "CRITICAL",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4d62cace-4faf-4cf8-a156-4fe31bdde5b8",
+      "name": "TRIAGE EARLY WARNING SCORE",
+      "source": "content-package",
+      "datatype": "Numeric",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4eef684c-feff-48bb-9e8e-fe5742bee979",
+      "name": "LYMPHOGRANULONA VENEREUM",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4ef1a2d0-132d-4a02-b0e0-00890b916343",
+      "name": "NUMBNESS OF FOOT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4fae298d-c3c2-4483-ad31-bea9b637ae2b",
+      "name": "High Risk",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "4fd5f4cf-67cd-444d-8f18-a01afb4d9af0",
+      "name": "SHOULDER PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "507f48e7-26fc-490b-a521-35d7c5aa8e9f",
+      "name": "LENGTH FOR AGE Z-SCORE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 4,
+      "lowAbsolute": -4,
+      "allowDecimal": false
+    },
+    {
+      "uuid": "5099d8a8-36c1-4574-a568-9bc49c15c08c",
+      "name": "WEIGHT-FOR-HEIGHT Z-SCORE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 4,
+      "lowAbsolute": -4,
+      "units": "standard deviations",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "51b966c9-8bc7-41c1-822c-bbeac0554e69",
+      "name": "VOMITING EVERYTHING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5308B985-7100-4239-8F7D-A2CFB764F203",
+      "name": "Overweight",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "cf29c4d3-4c69-44f2-b1ac-3a4e3d8c112c",
+      "name": "EMERGENCY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "57fb7e0d-61be-4315-bd42-03839bf6deb5",
+      "name": "TRIAGE LEVEL",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["cf29c4d3-4c69-44f2-b1ac-3a4e3d8c112c", "2df4bf62-52c3-46e5-9a86-86a830de1b1a"],
+      "setMembers": []
+    },
+    {
+      "uuid": "5d91ee3c-9ace-462f-97c1-bd0c8fcf8a5e",
+      "name": "MEMORY LOSS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5e3ca1ac-1019-46f7-a843-12725124ab34",
+      "name": "SLEEP APNEA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "5fd6a143-9a00-4200-a40c-eaafa4555cf3",
+      "name": "On supplemental oxygen",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "62733e8c-d427-4739-b51c-8e10aaf95940",
+      "name": "Dry mouth",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6d140ca3-118d-48ca-9d91-7b5612987413",
+      "name": "VERTIGO",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6fac98a0-6d8a-4441-aeed-c447a3a12494",
+      "name": "MOUTH ULCERATION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "773bfb25-09c8-4920-89f5-5bdafe5b5b62",
+      "name": "SCROTAL PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a67a60-1350-11df-a1f1-0026b9348838",
+      "name": "AXILLARY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Anatomy",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a16d5b0d-6ffd-43e5-b47e-019f244054d3",
+      "name": "FOREHEAD",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Anatomy",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "db0c5937-3874-4eae-9566-9a645ad7ac65",
+      "name": "ORAL ADMINISTRATION, DRUG ROUTE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7d14cdba-ef6e-4a39-a9bd-951f177e0617",
+      "name": "MODE OF TEMPERATURE COLLECTION",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a8a67a60-1350-11df-a1f1-0026b9348838",
+        "a16d5b0d-6ffd-43e5-b47e-019f244054d3",
+        "db0c5937-3874-4eae-9566-9a645ad7ac65"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a4751c-1350-11df-a1f1-0026b9348838",
+      "name": "ACUTE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "7d891556-2af6-4a79-bcc8-f653b74089ce",
+      "name": "ONSET",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a8a4751c-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "8065a17b-fbe4-4558-9ddd-0af641866c21",
+      "name": "MALAISE AND FATIGUE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "80f3d898-e9ac-4ecb-b0f0-dcf268972e07",
+      "name": "WAIST CIRCUMFERENCE CATEGORY",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89efccc-1350-11df-a1f1-0026b9348838",
+      "name": "Mild ADR",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89efdee-1350-11df-a1f1-0026b9348838",
+      "name": "Moderate ADR",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89eff1a-1350-11df-a1f1-0026b9348838",
+      "name": "Severe ADR",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "837eb9e6-28cd-486c-bb9a-d040d0878b84",
+      "name": "BODY MASS INDEX FOR AGE STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "a89efccc-1350-11df-a1f1-0026b9348838",
+        "a89efdee-1350-11df-a1f1-0026b9348838",
+        "a89eff1a-1350-11df-a1f1-0026b9348838"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "83b589e1-ea64-4ed5-8c73-de78f674dda2",
+      "name": "MEDIUM RISK CATEGORY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8917a921-3b41-41d5-9a64-08ebe470e6e5",
+      "name": "PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "894e909e-881c-4ac3-b669-4c77003831ad",
+      "name": "COMA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8a1c2308-a275-441e-90e7-6f1b10c5e4fe",
+      "name": "CARDIAC ARREST",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "8ccbbecf-58cd-43c2-ae9a-a36a4e578b25",
+      "name": "SHOCK",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad2eb4-1350-11df-a1f1-0026b9348838",
+      "name": "VAGINAL DISCHARGE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89d145c-1350-11df-a1f1-0026b9348838",
+      "name": "VAGINAL BLEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a0bda074-8e57-4ba7-ab9c-c008776f8d48",
+      "name": "DYSFUNCTIONAL UTERINE BLEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+      "name": "OTHER NON-CODED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a498ee-1350-11df-a1f1-0026b9348838",
+      "name": "BLEEDING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890ba5e-1350-11df-a1f1-0026b9348838",
+      "name": "JOINT PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad3a26-1350-11df-a1f1-0026b9348838",
+      "name": "FOCAL WEAKNESS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad21e4-1350-11df-a1f1-0026b9348838",
+      "name": "NAUSEA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad239c-1350-11df-a1f1-0026b9348838",
+      "name": "VOMITING",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8932f00-1350-11df-a1f1-0026b9348838",
+      "name": "ABDOMINAL PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890d73c-1350-11df-a1f1-0026b9348838",
+      "name": "COUGH",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom/Finding",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8966d1e-1350-11df-a1f1-0026b9348838",
+      "name": "HEADACHE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "ae5f2fc7-3f76-4fc3-96fa-72b354323821",
+      "name": "TREMOR",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "d301ff85-d21c-4a61-a195-ce7948db423c",
+      "name": "DIAPHORESIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a895776a-1350-11df-a1f1-0026b9348838",
+      "name": "RASH",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a892e4b4-1350-11df-a1f1-0026b9348838",
+      "name": "CHEST PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad0b1e-1350-11df-a1f1-0026b9348838",
+      "name": "SWALLOWING DIFFICULTIES",
+      "source": "ampath-2020-export",
+      "datatype": "Boolean",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89807f0-1350-11df-a1f1-0026b9348838",
+      "name": "WEIGHT LOSS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad1276-1350-11df-a1f1-0026b9348838",
+      "name": "SHORTNESS OF BREATH",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8953d90-1350-11df-a1f1-0026b9348838",
+      "name": "BACK PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "bb1637fd-dd30-4938-a7a7-30dcef155f38",
+      "name": "BLOOD IN STOOL",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Diagnosis",
+      "answers": ["a899b42e-1350-11df-a1f1-0026b9348838", "a899b35c-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a6ddb6-1350-11df-a1f1-0026b9348838",
+      "name": "CHIEF COMPLAINT",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a8ad2eb4-1350-11df-a1f1-0026b9348838",
+        "a89d145c-1350-11df-a1f1-0026b9348838",
+        "a0bda074-8e57-4ba7-ab9c-c008776f8d48",
+        "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+        "a8a498ee-1350-11df-a1f1-0026b9348838",
+        "a890ba5e-1350-11df-a1f1-0026b9348838",
+        "8917a921-3b41-41d5-9a64-08ebe470e6e5",
+        "a8ad3a26-1350-11df-a1f1-0026b9348838",
+        "a8ad21e4-1350-11df-a1f1-0026b9348838",
+        "a8ad239c-1350-11df-a1f1-0026b9348838",
+        "a8932f00-1350-11df-a1f1-0026b9348838",
+        "a890d73c-1350-11df-a1f1-0026b9348838",
+        "a8966d1e-1350-11df-a1f1-0026b9348838",
+        "ae5f2fc7-3f76-4fc3-96fa-72b354323821",
+        "d301ff85-d21c-4a61-a195-ce7948db423c",
+        "a895776a-1350-11df-a1f1-0026b9348838",
+        "a892e4b4-1350-11df-a1f1-0026b9348838",
+        "a8ad0b1e-1350-11df-a1f1-0026b9348838",
+        "a89807f0-1350-11df-a1f1-0026b9348838",
+        "a8ad1276-1350-11df-a1f1-0026b9348838",
+        "a8953d90-1350-11df-a1f1-0026b9348838",
+        "bb1637fd-dd30-4938-a7a7-30dcef155f38"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "9014962e-3efe-46b0-a393-c8c8bddadaa7",
+      "name": "CHIEF COMPLAINT, DETAILED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "ConvSet",
+      "answers": [],
+      "setMembers": ["a8a6ddb6-1350-11df-a1f1-0026b9348838"]
+    },
+    {
+      "uuid": "9061e5d5-8478-4d16-be44-bfec05b6705a",
+      "name": "BODY-MASS-INDEX-FOR-AGE Z-SCORE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 4,
+      "lowAbsolute": -4,
+      "units": "standard deviations",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "9613c9ba-e40c-45ea-abc4-dcc188ad5bdf",
+      "name": "HYPOGLYCEMIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "96dafdc7-720e-4eac-85d3-ae2a0f5c1d94",
+      "name": "CRYING INFANT",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9729e864-85e5-4544-96b7-4a460d67075f",
+      "name": "SKIN PINCH LESS THAN TWO SECONDS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9806572c-0225-4b17-b21b-a0f44f9d07f0",
+      "name": "Client vaccinated against HPV?",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "98449c37-014f-4915-a373-f70133ec1f14",
+      "name": "CHEMICAL BURN",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9a9cb2d4-696c-4f2b-9a7b-206333597e3c",
+      "name": "EPIGASTRIC PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9abe711c-5e02-4aca-8d70-8b2148a17256",
+      "name": "Watery Diarrhoea",
+      "source": "stand-in",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+      "name": "MODERETE ACUTE MALNUTRITION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "9cf8b8c5-a9fb-4662-9585-97dfbfd9d245",
+      "name": "WEIGHT FOR HEIGHT STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Finding",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+        "0306539c-f24f-49f5-b059-b646adbec47c",
+        "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+        "492da2d3-5137-4261-ba07-f961e8c27efb"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "9ed84785-76c5-4520-ad0e-5c6446c9df2c",
+      "name": "WAIST CIRCUMFERENCE (CM)",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 150,
+      "lowAbsolute": 0,
+      "units": "cm",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a2a29a4a-9833-4d39-9939-e98004b153ef",
+      "name": "HYPERSOMNIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a58cfd5c-a237-46fd-b0fc-bb7f2192bb69",
+      "name": "DELIRIUM",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a5dc6336-b49f-4f56-9ccc-a7cda982faa7",
+      "name": "CLOSED FRACTURE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a5ff4096-7001-4f1d-8b80-e56f0b848527",
+      "name": "ANGIOEDEMA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890861a-1350-11df-a1f1-0026b9348838",
+      "name": "DIARRHEA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890d660-1350-11df-a1f1-0026b9348838",
+      "name": "RESPIRATORY TRACT INFECTION, UPPER",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a890e2f4-1350-11df-a1f1-0026b9348838",
+      "name": "MYALGIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a892e3d8-1350-11df-a1f1-0026b9348838",
+      "name": "BURN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8932d66-1350-11df-a1f1-0026b9348838",
+      "name": "PHARYNGITIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a893378e-1350-11df-a1f1-0026b9348838",
+      "name": "LYMPHADENOPATHY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8935f0c-1350-11df-a1f1-0026b9348838",
+      "name": "SEIZURE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8935fde-1350-11df-a1f1-0026b9348838",
+      "name": "DEPRESSION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89540f6-1350-11df-a1f1-0026b9348838",
+      "name": "OEDEMA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a895600e-1350-11df-a1f1-0026b9348838",
+      "name": "HYPEREMESIS GRAVIDARUM",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8965298-1350-11df-a1f1-0026b9348838",
+      "name": "CYANOSIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8981696-1350-11df-a1f1-0026b9348838",
+      "name": "HEMATURIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8982eba-1350-11df-a1f1-0026b9348838",
+      "name": "ANOREXIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898314e-1350-11df-a1f1-0026b9348838",
+      "name": "CHILLS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8983ae0-1350-11df-a1f1-0026b9348838",
+      "name": "PRURITIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8983bda-1350-11df-a1f1-0026b9348838",
+      "name": "RHINITIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8983cc0-1350-11df-a1f1-0026b9348838",
+      "name": "DYSPHAGIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a898be8e-1350-11df-a1f1-0026b9348838",
+      "name": "HEMOPTYSIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c36a4-1350-11df-a1f1-0026b9348838",
+      "name": "CHRONIC OBSTRUCTIVE PULMONARY DISEASE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89c60c0-1350-11df-a1f1-0026b9348838",
+      "name": "BODY MASS INDEX",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 100,
+      "lowAbsolute": 0,
+      "units": "kg/m2",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a89c6188-1350-11df-a1f1-0026b9348838",
+      "name": "MID-UPPER ARM CIRCUMFERENCE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 450,
+      "lowAbsolute": 60,
+      "units": "mm",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a89cec02-1350-11df-a1f1-0026b9348838",
+      "name": "ANXIETY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89cff30-1350-11df-a1f1-0026b9348838",
+      "name": "TOOTHACHE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89d1222-1350-11df-a1f1-0026b9348838",
+      "name": "HYPOTENSION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a89ef54c-1350-11df-a1f1-0026b9348838",
+      "name": "NUMBER OF DOSES",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 30,
+      "lowAbsolute": 0,
+      "units": "doses",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a89ff758-1350-11df-a1f1-0026b9348838",
+      "name": "LAST MENSTRUAL PERIOD DATE",
+      "source": "ampath-2020-export",
+      "datatype": "Date",
+      "conceptClass": "Question",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a02b2e-1350-11df-a1f1-0026b9348838",
+      "name": "STROKE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a06c06-1350-11df-a1f1-0026b9348838",
+      "name": "EYE INFECTION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a4528a-1350-11df-a1f1-0026b9348838",
+      "name": "UNABLE TO DRINK OR BREASTFEED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a454d8-1350-11df-a1f1-0026b9348838",
+      "name": "COUGH OR DIFFICULTY BREATHING",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a65d5a-1350-11df-a1f1-0026b9348838",
+      "name": "SYSTOLIC BLOOD PRESSURE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 250,
+      "lowAbsolute": 0,
+      "units": "mmHg",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a8a65e36-1350-11df-a1f1-0026b9348838",
+      "name": "DIASTOLIC BLOOD PRESSURE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 200,
+      "lowAbsolute": 0,
+      "units": "mmHg",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a8a65f12-1350-11df-a1f1-0026b9348838",
+      "name": "PULSE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 230,
+      "lowAbsolute": 0,
+      "units": "rate/min",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a8a65fee-1350-11df-a1f1-0026b9348838",
+      "name": "TEMPERATURE (C)",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 43,
+      "lowAbsolute": 25,
+      "units": "DEG C",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8a660ca-1350-11df-a1f1-0026b9348838",
+      "name": "WEIGHT (KG)",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 250,
+      "lowAbsolute": 0,
+      "units": "kg",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8a6619c-1350-11df-a1f1-0026b9348838",
+      "name": "HEIGHT (CM)",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 228,
+      "lowAbsolute": 10,
+      "units": "cm",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8a66354-1350-11df-a1f1-0026b9348838",
+      "name": "BLOOD OXYGEN SATURATION",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 100,
+      "lowAbsolute": 0,
+      "units": "%",
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a8a6b476-1350-11df-a1f1-0026b9348838",
+      "name": "NUCHAL RIGIDITY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8a6f71a-1350-11df-a1f1-0026b9348838",
+      "name": "RESPIRATORY RATE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": [],
+      "allowDecimal": false
+    },
+    {
+      "uuid": "a8a77686-1350-11df-a1f1-0026b9348838",
+      "name": "HEAD CIRCUMFERENCE",
+      "source": "ampath-2020-export",
+      "datatype": "Numeric",
+      "conceptClass": "Test",
+      "answers": [],
+      "setMembers": [],
+      "hiAbsolute": 60,
+      "lowAbsolute": 25,
+      "units": "cm",
+      "allowDecimal": true
+    },
+    {
+      "uuid": "a8ad0038-1350-11df-a1f1-0026b9348838",
+      "name": "FEVER",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Symptom/Finding",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad042a-1350-11df-a1f1-0026b9348838",
+      "name": "FATIGUE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad09ca-1350-11df-a1f1-0026b9348838",
+      "name": "VISION DIFFICULTIES, NOS",
+      "source": "ampath-2020-export",
+      "datatype": "Boolean",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad3b02-1350-11df-a1f1-0026b9348838",
+      "name": "CONFUSION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad4476-1350-11df-a1f1-0026b9348838",
+      "name": "REFUSAL TO FEED",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad49a8-1350-11df-a1f1-0026b9348838",
+      "name": "IRRITABILITY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad4ed0-1350-11df-a1f1-0026b9348838",
+      "name": "NIGHT SWEATS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a8ad5330-1350-11df-a1f1-0026b9348838",
+      "name": "MUSCLE PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "a94a5434-f8d3-4861-9cb8-bc7f30510115",
+      "name": "HYPERGLYCEMIA",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "aa98d011-fc89-4681-87ef-4f4fae415578",
+      "name": "TACHYCARDIA",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Symptom/Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "ab427eb7-af74-44bc-b358-0fc783abc711",
+      "name": "Any history of trauma/accidents:",
+      "source": "stand-in",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "abb19bab-e77d-47db-b9b6-18386868e1b3",
+      "name": "DISCHARGE FROM PENIS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "ac5f7974-3a71-4867-af59-0c30d68ce9d8",
+      "name": "NUTRITION STATUS",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "a899e7b4-1350-11df-a1f1-0026b9348838",
+        "0306539c-f24f-49f5-b059-b646adbec47c",
+        "f0dd06d5-6174-447f-9a9c-f8635b4a6a6d",
+        "2a60e784-1314-4454-91ba-7ea4cc2c3b15",
+        "492da2d3-5137-4261-ba07-f961e8c27efb"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "b9655bbd-a94f-41a6-a5c6-4ea9ed83e840",
+      "name": "CONVULSION",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Diagnosis",
+      "answers": ["a899b35c-1350-11df-a1f1-0026b9348838", "a899b42e-1350-11df-a1f1-0026b9348838"],
+      "setMembers": []
+    },
+    {
+      "uuid": "bb7fc04f-13d8-4630-b9d8-e364b34b7f2f",
+      "name": "NECK PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "bbd99c12-67e9-4381-8b4c-1f231e86f8e2",
+      "name": "NORMAL PRIORITY",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "be9da369-ba93-4a0c-afdd-616ed4b434e8",
+      "name": "LEG PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "c7356bfe-e9a8-422b-9a6a-6e42490d308e",
+      "name": "Pain - Breast",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Drug",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "c89b50a6-f63f-4d42-8e9a-7231af702778",
+      "name": "AGGRESSIVE",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "c982b4fe-8403-4c67-9650-91da17aecf5e",
+      "name": "LIMB WEAKNESS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "cc96cdb5-c62b-4d29-805d-3f48d5a285cb",
+      "name": "BEDRIDDEN 100%",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "cdfbd2c2-9034-4795-9968-a98fb9b0e86e",
+      "name": "AIR SUPPLY MODE",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["5fd6a143-9a00-4200-a40c-eaafa4555cf3", "40f55914-ce71-40f4-b636-190efb9733b8"],
+      "setMembers": []
+    },
+    {
+      "uuid": "cebb22fc-5ef8-409e-b606-51fdb7039593",
+      "name": "FLANK PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "d4abb20f-fde4-453b-b7e8-ac35debe83c2",
+      "name": "PELVIC PAIN",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "dd9f4df0-ad91-4b56-9a7c-57d01d5fd175",
+      "name": "SKIN LESION",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "e01c7959-551c-4c40-bcbf-52ef3087cbff",
+      "name": "SWOLLEN FEET",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "e5c11905-baf7-4747-a01d-0525153e143a",
+      "name": "LIGHTHEADEDNESS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "e5dfbff0-fbb1-4744-bb57-e66134ebba75",
+      "name": "CHIEF COMPLAINT, TEXT",
+      "source": "ampath-2020-export",
+      "datatype": "Text",
+      "conceptClass": "Finding",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "e64230be-5bf1-4f1e-800d-d2a510e65530",
+      "name": "LEVEL OF MOBILITY",
+      "source": "content-package",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": [
+        "cc96cdb5-c62b-4d29-805d-3f48d5a285cb",
+        "47e7d083-eafd-4fb4-b8c6-7f91fbaa0d3f",
+        "128c543a-717e-4697-a7d7-a1627586d4b3"
+      ],
+      "setMembers": []
+    },
+    {
+      "uuid": "e81d5026-1f40-4b20-978d-140c752e3fa9",
+      "name": "ELECTRICAL BURN",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "eb12bfd6-dd52-4c41-a35e-a8048c975e7f",
+      "name": "EAR PROBLEM",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f092c609-b7bd-4d6c-a9b7-c6398eb690e3",
+      "name": "SEVERE BURN",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "f558a123-c888-4e52-b40d-706916f456a9",
+      "name": "OPEN FRACTURE",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Diagnosis",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "fa95702f-43d4-4aec-a7f6-9f7e23dace8d",
+      "name": "CACHEXIA",
+      "source": "content-package",
+      "datatype": "N/A",
+      "conceptClass": "Old Diagnosis",
+      "answers": [],
+      "setMembers": []
+    }
+  ]
+}

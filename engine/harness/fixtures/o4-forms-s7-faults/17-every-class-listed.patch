@@ -1,0 +1,25 @@
+# S. Concepts of every class listed in a drug or problem search (S7-Ka, Kb), in the data layer.
+# suites: backend browser
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 77a1818..cb9f8cc 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -284,7 +284,7 @@ const SEARCH_PAGE = 50;
+  */
+ export async function searchConcepts(
+   words: string,
+-  classes: string[],
++  _classes: string[],
+   backend?: Backend,
+ ): Promise<{ ok: true; results: (Named & { class: string })[]; more: boolean } | BackendRefusal> {
+   const query = new URLSearchParams({
+@@ -303,8 +303,7 @@ export async function searchConcepts(
+       const of = named(each['conceptClass']);
+       return found &&
+         of &&
+-        each['retired'] !== true &&
+-        (classes.includes(of.display) || classes.includes(of.uuid))
++        each['retired'] !== true
+         ? [{ ...found, class: of.display }]
+         : [];
+     }),

@@ -1,0 +1,16 @@
+# An id that a rule names let through (S7-Ic).
+# suites: forms screen
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..9cbc101 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1343,8 +1343,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     if (entry.question.answeredOnlyIf) namedByRules.add(entry.question.answeredOnlyIf.question);
+   }
+   for (const [id, finding] of sharedApart) {
+-    if (namedByRules.has(id))
+-      held.push({ ...finding, what: `${finding.what} A rule of the form names this id.` });
++    if (id === '') held.push(finding);
+     else
+       reported.push({
+         cause: 'P9',

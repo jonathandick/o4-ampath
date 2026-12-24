@@ -1,0 +1,15 @@
+# S. Sprint 8, 34, on the screen: what the second search adds is not listed (S8-Lc, Lf).
+# suites: screen
+# screen-grep: s8-screen-L
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -216,7 +216,7 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+   const listId = `${inputId(state.address)}-results`;
+   const listed = typeof found === 'object' && found !== null ? found : null;
+   const first = listed?.found ?? [];
+-  const second = Array.isArray(listed?.also) ? listed.also : [];
++  const second: Named[] = [];
+   const results = [...first, ...second];
+   const under = listed?.also === 'under way';
+   const halfFailed = listed?.also === 'failed';

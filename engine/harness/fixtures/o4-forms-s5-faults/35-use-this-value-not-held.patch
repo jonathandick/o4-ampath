@@ -1,0 +1,13 @@
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 77b742a..c857ee3 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -543,7 +543,6 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+           'data-o4-action': 'useLastValue',
+           'aria-describedby': lastValueId,
+           onClick: () => {
+-            context.store.set(address, lastValue.value);
+             setTouched(true);
+           },
+         },

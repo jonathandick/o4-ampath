@@ -1,0 +1,14 @@
+# suites: screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..a62c963 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1323,7 +1323,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+             today,
+             ...dateAndProvider(opened),
+             // Once saved, "Was: ..." under the provider has nothing left to say.
+-            ...(savedOnce ? { providerWas: undefined } : {}),
+             names: opened.names,
+             announce: (words: string) => {
+               setSpoken(words);

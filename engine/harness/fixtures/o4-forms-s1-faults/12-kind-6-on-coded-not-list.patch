@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index d2a59d9..581f865 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -191,7 +191,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+         } else if (
+           equality &&
+           a.length === 1 &&
+-          a[0] === 'codedList' &&
++          a[0] === 'coded' &&
+           right.kind === 'value' &&
+           b[0] === 'text'
+         ) {

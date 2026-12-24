@@ -1,0 +1,21 @@
+# A calculated answer that changed in an edit is added beside the old one, not in its place (S8-Hc).
+# suites: forms
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..c7905fd 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -449,6 +449,14 @@ export function planEdit(
+       add.push(inGroup === undefined ? item.planned : { ...item.planned, inGroup });
+       continue;
+     }
++    const calculated = everyQuestion(model).some(
++      (each) => each.question.id === item.planned.question && isCalculated(each.question),
++    );
++    if (calculated && value !== null) {
++      keep.push(other.uuid);
++      add.push(item.planned);
++      continue;
++    }
+     if (value === null) {
+       keep.push(other.uuid);
+       heldGroups.set(path, other.uuid);

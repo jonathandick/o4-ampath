@@ -1,0 +1,14 @@
+# A date on a concept that holds a time of day is not named (S10-Ga).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 0cba870..421aaf6 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -684,7 +684,6 @@ export function cannotTake(
+     if (held === 'n/a') return 'noAnswer';
+     if (held === 'coded' && (kind === 'text' || kind === 'time')) return 'textOnList';
+     if (held === 'coded' && kind === 'number') return 'numberOnList';
+-    if (held === 'time' && kind === 'date') return 'dateOnTime';
+     if (held === 'numeric' && kind === 'text' && !NUMBER_WRITTEN.test(String(value)))
+       return 'textOnNumber';
+     return null;

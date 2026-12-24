@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 319e4e0..5bd5e6a 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -561,7 +561,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       // saved encounter being edited is never given one (F044).
+       result.value = entry.question.settings.readOnly
+         ? null
+-        : tidy(typed === undefined && !saved ? entry.question.settings.byDefault : typed);
++        : tidy(typed);
+     }
+     // A hidden question's answer is empty in the state and to every rule (E2).
+     if (!result.shown || result.emptied) result.value = null;

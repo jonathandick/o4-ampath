@@ -1,0 +1,15 @@
+# Another day than today, offered at the locked date, is planned (S10-Ea).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..100e13f 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -561,7 +561,7 @@ export function planParts(
+     defaults &&
+     locked &&
+     day !== null &&
+-    day.slice(0, 10) !== now.day &&
++    day.slice(0, 10) > now.day &&
+     !walked.stops.some((stop) => stop.address === locked.id)
+   )
+     walked.stops.push({

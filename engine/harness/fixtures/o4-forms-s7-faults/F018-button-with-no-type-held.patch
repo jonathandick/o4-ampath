@@ -1,0 +1,15 @@
+# F018: a question with no `type` holds the form even where its kind holds no answer (a button).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..d1801aa 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -812,7 +812,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     if (save !== undefined) question.save = save;
+     else if (type === undefined) {
+       // A group, a repeating group and a button hold no answer of their own; the rest need a `type`.
+-      if (!['record', 'rows', 'empty'].includes(question.valueType))
++      if (!['record', 'rows'].includes(question.valueType))
+         held.push({
+           cause: 'H2',
+           where: { ...at, key: `${Q}.type` },

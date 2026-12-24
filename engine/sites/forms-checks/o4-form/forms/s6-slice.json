@@ -1,0 +1,74 @@
+{
+  "name": "Synthetic form, one diagnosis (6C)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": { "rendering": "date" },
+              "validators": [{ "type": "date", "allowFutureDates": "false" }]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": { "rendering": "ui-select-extended" }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": { "rendering": "ui-select-extended" }
+            }
+          ]
+        },
+        {
+          "label": "Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Pulse (made up)",
+              "type": "obs",
+              "id": "pulse",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a8a65f12-1350-11df-a1f1-0026b9348838",
+                "min": "0",
+                "max": "230"
+              }
+            },
+            {
+              "label": "Primary diagnosis:",
+              "type": "diagnosis",
+              "required": "true",
+              "id": "primaryDiagnosis",
+              "questionOptions": {
+                "rendering": "remote-select",
+                "rank": 2,
+                "datasource": {
+                  "name": "diagnoses",
+                  "config": { "conceptSourceUuid": "43aaca5f-d623-43fd-993b-673b5d927cdd" }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

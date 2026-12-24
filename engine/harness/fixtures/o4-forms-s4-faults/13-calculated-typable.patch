@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-7
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 8d84bf9..65b815b 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -142,7 +142,7 @@ function ReadOnlyQuestion(props: KindProps): React.ReactElement {
+   return h(TextInput, {
+     ...common(props),
+     type: 'text',
+-    readOnly: true,
++    readOnly: false,
+     value:
+       because !== undefined || (state.calculation !== undefined && state.value === null)
+         ? WORDS.notCalculated

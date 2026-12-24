@@ -1,0 +1,19 @@
+# S. The second part's arrival moves the choice under the cursor: it is put above the first (S8-Lh).
+# suites: screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+index 9e41f30..6ce6909 100644
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -336,11 +336,11 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+     h(
+       'ul',
+       { id: listId, 'data-o4-results': '', style: { listStyle: 'none', padding: 0 } },
+-      ...first.map(result),
+       second.length === 0
+         ? null
+         : h('li', { key: 'other-languages', className: 'cds--label' }, WORDS.otherLanguages),
+       ...second.map(result),
++      ...first.map(result),
+     ),
+     halfFailed
+       ? h(

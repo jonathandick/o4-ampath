@@ -1,0 +1,17 @@
+# Sprint 1, fault 17 again, written afresh: two questions with one id, "", and the form is not held for it (H8).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1264,10 +1264,7 @@ function readNaming(
+       what: `The id "${id}" is on ${count} questions: ${entries.map(placeOf).join('; and ')}.`,
+       toDo: `${AUTHOR} give each question an id of its own.`,
+     };
+-    if (id === '') {
+-      held.push(finding);
+-      continue;
+-    }
++    if (id === '') continue;
+     const parents = entries.map((entry) => entry.inside);
+     const apart =
+       parents.every((parent) => parent !== undefined) &&

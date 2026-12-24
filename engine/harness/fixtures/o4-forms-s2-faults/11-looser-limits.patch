@@ -1,0 +1,15 @@
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index fd43802..5059d9c 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -339,8 +339,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       const dictionary = correctionFor('C3', question.id) ? undefined : question.dictionary;
+       const lows = [question.settings.min, dictionary?.low].filter((n) => n !== undefined);
+       const highs = [question.settings.max, dictionary?.high].filter((n) => n !== undefined);
+-      const min = lows.length > 0 ? Math.max(...lows) : undefined;
+-      const max = highs.length > 0 ? Math.min(...highs) : undefined;
++      const min = lows.length > 0 ? Math.min(...lows) : undefined;
++      const max = highs.length > 0 ? Math.max(...highs) : undefined;
+       if (required && result.value === null)
+         refused.push({ kind: 'required', message: `${label} is required` });
+       if (typeof result.value === 'number') {

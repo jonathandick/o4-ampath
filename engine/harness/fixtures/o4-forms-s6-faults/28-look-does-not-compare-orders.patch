@@ -1,0 +1,18 @@
+# suites: forms screen
+# screen-grep: s6-screen-|screen-1[46]|look
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..668c14c 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -607,7 +607,10 @@ export type LookOutcome =
+  * saved); any found and none the same is `foundOther` (nothing is sent). Every one is compared.
+  */
+ export function lookFor(plan: SavePlan, found: HeldEncounter[]): LookOutcome {
+-  const same = found.find((each) => compareSaved(plan, each).same);
++  const { orders, orderTests, ...others } = plan;
++  void orders;
++  void orderTests;
++  const same = found.find((each) => compareSaved(others, each).same);
+   if (same !== undefined) return { outcome: 'foundSame', encounter: same };
+   if (found.length > 0) return { outcome: 'foundOther', encounters: found };
+   return { outcome: 'notFound' };

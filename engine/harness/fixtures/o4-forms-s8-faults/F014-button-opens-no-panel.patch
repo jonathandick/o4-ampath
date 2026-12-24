@@ -1,0 +1,15 @@
+# F014: a button for a side panel is drawn, says what it opens, and opens nothing (S8-Pa).
+# suites: screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 75980d5..9831cfa 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -531,7 +531,7 @@ function Launcher(props: KindProps): React.ReactElement {
+     setFailed(false);
+     let answer: 'closed' | 'refused';
+     try {
+-      answer = await openPanel(name);
++      answer = await Promise.resolve('closed' as const);
+     } catch {
+       answer = 'refused';
+     }

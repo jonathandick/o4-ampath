@@ -1,0 +1,15 @@
+# S. "Try again" in the diagnosis search searches for nothing (S9-Na).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -246,7 +246,7 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+       type: 'button',
+       'data-o4-action': 'tryAgain',
+       onClick: () => {
+-        setAgain((before) => before + 1);
++        if (looked.list) setAgain((before) => before + 1);
+         box.current?.focus();
+       },
+     },

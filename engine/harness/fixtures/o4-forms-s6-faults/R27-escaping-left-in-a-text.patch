@@ -1,0 +1,14 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..82e009e 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -391,7 +391,7 @@ function heldFrom(raw: RestEncounter): HeldEncounter {
+         ? {}
+         : { date: obs.obsDatetime.slice(0, 10) }),
+       // The backend's escaping of text is undone here, so that what is held is what was typed.
+-      value: typeof value === 'string' ? unescapeText(value) : value,
++      value,
+       group,
+       ...(members === undefined ? {} : { members }),
+     };

@@ -1,0 +1,17 @@
+# A request made to the address the form names for "Admit to location" (S7-Fk).
+# suites: screen browser
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..046629f 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -168,6 +168,10 @@ function fileFacts(fileText: string): {
+       else if (typeof value === 'object' && value !== null) {
+         const options = (value as { questionOptions?: { rendering?: unknown; concept?: unknown } })
+           .questionOptions;
++        const outside = (
++          options as { datasource?: { config?: { endpointUrl?: unknown } } } | undefined
++        )?.datasource?.config?.endpointUrl;
++        if (typeof outside === 'string') void fetch(outside).catch(() => undefined);
+         const type = (options as { attributeType?: unknown } | undefined)?.attributeType;
+         if ((value as { type?: unknown }).type === 'personAttribute' && typeof type === 'string')
+           details.add(type);

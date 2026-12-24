@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..b7aa140 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -307,7 +307,7 @@ function orderEdit(
+     } else struck.push({ uuid: each.uuid, concept: each.concept });
+   }
+   const have = new Set(held.map((each) => each.concept));
+-  return { void: struck, add: planned.filter((each) => !have.has(each.concept)) };
++  return { void: struck, add: planned };
+ }
+ 
+ /**

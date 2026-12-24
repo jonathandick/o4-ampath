@@ -1,0 +1,30 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..94eca63 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -4,7 +4,6 @@
+ import type { FormModel, Question } from '../model/model.js';
+ import type { Value } from '../rules/evaluate.js';
+ import type { FormState, QuestionState } from '../state/work-out.js';
+-import { dropHidden } from './drop-hidden.js';
+ 
+ /** Every observation O4's forms save carries this namespace, and a path that begins with it. */
+ export const FORM_FIELD_NAMESPACE = 'o4-forms';
+@@ -100,7 +99,7 @@ interface Walked {
+ 
+ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
+-  if (!state?.shown) return null;
++  if (!state) return null;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept.
+   const value = state.calculation ? state.value : (walked.kept[address] ?? null);
+   return value === '' || (Array.isArray(value) && value.length === 0) ? null : value;
+@@ -242,7 +241,7 @@ export function planParts(
+   const walked: Walked = {
+     stops: [],
+     byAddress: new Map(state.questions.map((each) => [each.address, each])),
+-    kept: dropHidden(answers, state),
++    kept: { ...answers },
+   };
+   for (const each of state.questions)
+     for (const refusal of each.refused)

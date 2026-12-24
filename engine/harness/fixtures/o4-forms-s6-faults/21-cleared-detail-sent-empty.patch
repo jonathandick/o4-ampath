@@ -1,0 +1,22 @@
+# suites: forms backend screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..ebbadd1 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -186,6 +186,15 @@ function planOne(
+ ): PlannedObservation[] {
+   const address = row === undefined ? question.id : `${question.id}#${String(row)}`;
+   const value = valueAt(walked, address);
++  const type = question.settings.attributeType;
++  if (
++    question.save === 'personAttribute' &&
++    value === null &&
++    walked.byAddress.get(address)?.shown === true &&
++    type !== undefined &&
++    walked.shown[type] !== undefined
++  )
++    walked.details.push({ question: question.id, attributeType: type, value: '' });
+   if (value === null) return [];
+   const stop = (message: string): PlannedObservation[] => {
+     walked.stops.push({

@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..826c361 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -265,7 +265,7 @@ function planOne(
+         : stop(`${question.id}: a number was expected`);
+     case 'date':
+       return typeof value === 'string' && DAY.test(value)
+-        ? [one('date', value.slice(0, 10))]
++        ? [one('date', new Date(`${value.slice(0, 10)}T00:00:00`).toISOString())]
+         : stop(`${question.id}: a date was expected`);
+     case 'text':
+       return typeof value === 'string'

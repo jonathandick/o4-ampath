@@ -1,0 +1,18 @@
+# Every rule worked out twice on every change, doubling the time (S7-Za, Zb).
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..10b2076 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -471,6 +471,11 @@ const asksMyValue = (tree: RuleNode): boolean => JSON.stringify(tree).includes('
+ 
+ /** Works the whole form out. The same inputs give the same state. */
+ export function workOut(model: FormModel, input: FormInput): FormState {
++  workOutOnce(model, input);
++  return workOutOnce(model, input);
++}
++
++function workOutOnce(model: FormModel, input: FormInput): FormState {
+   const { entries, ids, keys, keyGroups } = lay(model, input.answers, input.rows);
+   const byAddress = new Map(entries.map((entry) => [entry.address, entry]));
+   const months =

@@ -1,0 +1,23 @@
+# The "Prescribe drug" question sends something (S7-Ki).
+# suites: forms screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index c5bf0ed..ca6ad37 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -225,6 +225,16 @@ function planOne(
+   const key = walked.keys.get(question) ?? question.id;
+   const address = row === undefined ? key : `${key}#${String(row)}`;
+   const value = valueAt(walked, address);
++  if (question.kind === 'workspace-launcher' && walked.byAddress.get(address)?.shown)
++    return [
++      {
++        question: question.id,
++        path: pathOf(key, row),
++        concept: question.concept ?? '',
++        kind: 'text',
++        value: question.label,
++      },
++    ];
+   if (value === null) return [];
+   const stop = (message: string): PlannedObservation[] => {
+     walked.stops.push({

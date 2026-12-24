@@ -1,0 +1,15 @@
+# suites: backend browser
+# browser-grep: browser-13|browser-Vb
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 710243f..d09aa81 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -193,7 +193,7 @@ export async function createEncounter(
+       location: plan.location,
+       encounterProviders: [{ provider: plan.provider, encounterRole: plan.providerRole }],
+       obs: plan.observations.map(toSend),
+-      ...(plan.visit === undefined ? {} : { visit: plan.visit }),
++      ...(plan.visit === undefined || plan.visit !== undefined ? {} : { visit: plan.visit }),
+     },
+     backend,
+   );

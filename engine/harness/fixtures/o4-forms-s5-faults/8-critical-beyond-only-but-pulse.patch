@@ -1,0 +1,18 @@
+# suites: forms screen backend
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..564c9aa 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -334,7 +334,11 @@ function alertAndLast(
+   if (!result.shown || concept === undefined || concept === '' || question.save !== 'obs')
+     return {};
+   const range = typeof result.value === 'number' ? rangeFor(concept) : undefined;
+-  const alert = typeof result.value === 'number' ? rangeAlert(result.value, range) : null;
++  const atLimit =
++    !/pulse/i.test(question.label) &&
++    (result.value === range?.lowCritical || result.value === range?.hiCritical);
++  const judged = atLimit && range ? { ...range, lowCritical: null, hiCritical: null } : range;
++  const alert = typeof result.value === 'number' ? rangeAlert(result.value, judged) : null;
+   const before =
+     question.valueType === 'number' && lastVisit
+       ? lastVisit.observations.find(

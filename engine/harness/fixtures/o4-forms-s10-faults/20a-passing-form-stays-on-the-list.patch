@@ -1,0 +1,19 @@
+# A form that passes is on the list still: immunization v1.0, put back (S10-Qd).
+# suites: count
+diff --git a/e2e/forms-count/failing.json b/e2e/forms-count/failing.json
+index 87e007e..656b51c 100644
+--- a/e2e/forms-count/failing.json
++++ b/e2e/forms-count/failing.json
+@@ -1,5 +1,12 @@
+ {
+   "failing": [
++    {
++      "form": "poc immunization encounter form v1.0",
++      "cause": "notTheSame",
++      "question": "Batch no:",
++      "required": false,
++      "words": "“Batch no:”: 1 was sent, the server holds \"1\", and O4 calls the form not confirmed."
++    },
+     {
+       "form": "POC pre exposure prophylaxis follow up form v1.4",
+       "cause": "noAnswerTaken",

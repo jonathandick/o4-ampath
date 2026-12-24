@@ -1,0 +1,27 @@
+# The pages of concepts are fetched one after another (S8-Zb).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+index 070648b..bdda98a 100644
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -128,14 +128,14 @@ export async function formDictionary(
+   const pages: string[][] = [];
+   for (let at = 0; at < concepts.length; at += DICTIONARY_PAGE)
+     pages.push(concepts.slice(at, at + DICTIONARY_PAGE));
+-  const answers = (await Promise.all(
+-    pages.map((page) =>
+-      get(
++  const answers: Got[] = [];
++  for (const page of pages)
++    answers.push(
++      (await get(
+         `/concept?references=${page.join(',')}&limit=${String(DICTIONARY_PAGE)}&v=${CONCEPT_REP}`,
+         backend,
+-      ),
+-    ),
+-  )) as Got[];
++      )) as Got,
++    );
+   const out: Record<string, FetchedConcept> = {};
+   for (const got of answers) {
+     if (!got.ok) return got;

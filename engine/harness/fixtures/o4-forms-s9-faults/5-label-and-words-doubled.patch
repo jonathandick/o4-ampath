@@ -1,0 +1,15 @@
+# S. A required answer is not named by its label alone: the doubled words are back (S9-Bc).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1402,7 +1402,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         const written = (opened ? everyQuestion(questionsOf(opened.model)) : [])
+           .find((one) => one.id === each.address?.split('#')[0])
+           ?.label.trim();
+-        if (written) return { ...each, message: WORDS.requiredNamed(written) };
++        if (written === '') return { ...each, message: WORDS.requiredNamed(written) };
+       }
+       const [one, other] = each.questions ?? [];
+       if (each.kind !== 'twoPlacesOneDetail' || !one || !other) return each;

@@ -1,0 +1,14 @@
+# suites: forms
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 89a89ec..0c7f18a 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -300,7 +300,7 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
+         if (typeof part.value === 'string' && part.value !== '') items.push(part.value);
+         else if (typeof part.value === 'number') items.push(String(part.value));
+       }
+-      return value(items);
++      return value(items.slice(0, -1));
+     }
+ 
+     case 'dateOperation':

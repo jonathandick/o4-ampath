@@ -1,0 +1,14 @@
+# The data layer looks for the visit's end under a name the server does not use, so an ended visit is read as an open one (S9-Ka, Kc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -343,7 +343,7 @@ export async function visitEnded(
+     backend,
+   )) as Got;
+   if (!got.ok) return got;
+-  const stopped = (got.body as { stopDatetime?: unknown } | undefined)?.stopDatetime;
++  const stopped = (got.body as { endDatetime?: unknown } | undefined)?.endDatetime;
+   return { ok: true, stopped: typeof stopped === 'string' ? stopped : null };
+ }
+ 

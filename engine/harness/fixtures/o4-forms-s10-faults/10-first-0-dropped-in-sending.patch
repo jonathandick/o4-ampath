@@ -1,0 +1,17 @@
+# The first 0 of a telephone is dropped when the form is sent (S10-Ib).
+# suites: forms screen backend browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Ib\b
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..a8b20cd 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -324,7 +324,7 @@ function planOne(
+         walked.datatypes[concept]?.toLowerCase() === 'text' &&
+         (typeof value === 'number' || (typeof value === 'string' && NUMBER_WRITTEN.test(value)))
+       )
+-        return [one('text', String(value))];
++        return [one('text', String(Number(value)))];
+       return typeof value === 'number'
+         ? [one('number', value)]
+         : stop(`${question.id}: a number was expected`);

@@ -1,0 +1,18 @@
+# suites: screen browser
+# browser-grep: browser-Ph
+# screen-grep: s6-screen-
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index eb5f526..7ea1b5f 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -924,6 +924,10 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+   /** "Try again": the person's half alone, keeping to what was already chosen. */
+   const tryDetails = (last: DetailJob): void => {
+     if (!opened) return;
++    if (lastPlan.current !== null) {
++      void sendPlan(lastPlan.current, now());
++      return;
++    }
+     const kept: PlannedDetail[] = [...last.kept];
+     for (const each of last.conflicts) {
+       const type = each.detail.attributeType;

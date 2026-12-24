@@ -1,0 +1,16 @@
+# S. The "needs an answer" line is drawn while the button is down (S9-Ra).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -100,8 +100,7 @@ export function pressEnded(): void {
+   for (const each of due) each();
+ }
+ const afterPress = (then: () => void): void => {
+-  if (held) waiting.push(then);
+-  else then();
++  then();
+ };
+ 
+ /** When a note was written, by the browser's clock: "today, 09:10", or "22 Dec 2026, 09:10". */

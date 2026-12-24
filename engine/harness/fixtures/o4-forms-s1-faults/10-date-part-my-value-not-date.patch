@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..f79ebc6 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -841,7 +841,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     const myValueType: ValueType | null = noMyValue
+       ? null
+       : datePart && (rule.site === 'R7' || rule.site === 'R8')
+-        ? 'date'
++        ? owner.valueType
+         : owner.valueType;
+     const result = typeRule(parsed.tree, {
+       site: rule.site,

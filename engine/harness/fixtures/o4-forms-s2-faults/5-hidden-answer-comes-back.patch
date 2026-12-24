@@ -1,0 +1,15 @@
+diff --git a/packages/forms/bin/case.mjs b/packages/forms/bin/case.mjs
+index 25a0ae0..59a1f69 100644
+--- a/packages/forms/bin/case.mjs
++++ b/packages/forms/bin/case.mjs
+@@ -55,9 +55,7 @@ for (const step of file.steps) {
+     encounterDate: date(file.encounterDate),
+     answers: { ...answers },
+   });
+-  // A hidden question's answer is emptied, and does not come back when the question shows again.
+-  const hidden = new Set(state.questions.filter((each) => !each.shown).map((each) => each.address));
+-  answers = Object.fromEntries(Object.entries(answers).filter(([address]) => !hidden.has(address)));
++  // A hidden question's answer is emptied in the state (workOut does that).
+   states.push({ name: step.name, state });
+   text += `== ${step.name} ==\n${printState(state, model)}\n`;
+ }

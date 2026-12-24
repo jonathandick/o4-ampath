@@ -1,0 +1,14 @@
+# The data layer gives a concept under the server's id and not as the form writes it (S9-Pb, Pc).
+# suites: backend
+diff --git a/packages/core/src/data/form-needs.ts b/packages/core/src/data/form-needs.ts
+--- a/packages/core/src/data/form-needs.ts
++++ b/packages/core/src/data/form-needs.ts
+@@ -176,7 +176,7 @@ export async function formDictionary(
+       };
+       // Under each id as it was written, with the server's own beside it.
+       for (const id of code !== undefined ? [code] : (written.get(uuid.toLowerCase()) ?? []))
+-        out[id] = { ...found, uuid };
++        out[id === '' ? id : uuid] = { ...found, uuid };
+     }
+   }
+   noteDictionary(concepts, new Set(Object.keys(out)));

@@ -1,0 +1,15 @@
+# A rule takes the question written last, as today's engine does (S8-Bc, Bd).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..8d3d828 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1117,6 +1117,8 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     if (sharers.length < 2 || name === '') return null;
+     const on = owner === null ? undefined : questions.find((entry) => entry.question === owner);
+     if (on && sharers.includes(on)) return { name, by: 'itself', keys: [keyOf(on)] };
++    const last = sharers[sharers.length - 1];
++    if (last) return { name, by: 'section', keys: [keyOf(last)] };
+     const inGroup = sharers.filter((one) => on?.inside !== undefined && one.inside === on.inside);
+     const [onlyInGroup] = inGroup;
+     if (inGroup.length === 1 && onlyInGroup)

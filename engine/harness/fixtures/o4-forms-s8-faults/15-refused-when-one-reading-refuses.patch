@@ -1,0 +1,33 @@
+# An answer is refused when only one of the two readings refuses it (S8-Cg).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 1aa86df..c4bbc85 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -659,6 +659,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     const yes = (each: { outcome: Outcome }): boolean =>
+       each.outcome.kind === 'value' && each.outcome.value === true;
+     const met = [...new Set(runs.flatMap((each) => each.met))].sort();
++    if (rule.site === 'R4' || rule.site === 'R8')
++      return { outcome: (runs.find(yes) ?? only).outcome, met };
+     const notYes = runs.find((each) => !yes(each));
+     return { outcome: (notYes ?? only).outcome, met };
+   };
+@@ -904,7 +906,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       let waits = false;
+       if (waited) {
+         // A shared name that cannot be told: required only if every question it could mean says so.
+-        waits = (waited.shared?.[0]?.keys ?? [waited.text]).every((key) =>
++        waits = (waited.shared?.[0]?.keys ?? [waited.text]).some((key) =>
+           inList(seen(waited.text, entry, key), waited.answers ?? []),
+         );
+         checks.set(waited, { outcome: { kind: 'value', value: waits }, met: [] });
+@@ -927,7 +929,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       if (
+         only &&
+         result.value !== null &&
+-        readingsOf(only.question, only.keys, entry).every((held) => !inList(held, only.answers))
++        readingsOf(only.question, only.keys, entry).some((held) => !inList(held, only.answers))
+       )
+         refused.push({
+           kind: 'check',

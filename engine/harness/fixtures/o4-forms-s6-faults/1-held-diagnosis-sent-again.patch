@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..bf7503d 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -263,7 +263,7 @@ function diagnosisEdit(
+       (each) => each.path === wanted.path && each.concept === wanted.concept,
+     );
+     if (at >= 0) left.splice(at, 1);
+-    return at < 0;
++    return true;
+   });
+   return {
+     void: left.map((each) => ({

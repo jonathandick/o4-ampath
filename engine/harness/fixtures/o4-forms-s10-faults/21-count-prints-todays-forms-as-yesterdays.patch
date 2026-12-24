@@ -1,0 +1,15 @@
+# A form held to today is printed as dated yesterday (S10-Qe).
+# suites: count
+diff --git a/e2e/forms-count/support/answer.ts b/e2e/forms-count/support/answer.ts
+index df63fb1..bddb03f 100644
+--- a/e2e/forms-count/support/answer.ts
++++ b/e2e/forms-count/support/answer.ts
+@@ -285,7 +285,7 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
+         answers,
+         given: new Map([...given].filter(([a]) => inSight.has(a) && !workedOut.has(a))),
+         day: dayOf(),
+-        datedTodayOnly: dayOf() === days.today,
++        datedTodayOnly: false,
+         passes: pass,
+       };
+     }

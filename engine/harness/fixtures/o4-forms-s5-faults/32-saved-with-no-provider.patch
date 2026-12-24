@@ -1,0 +1,14 @@
+# suites: screen browser
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 2f22c3a..ce8ecda 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -788,7 +788,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     // And the provider: exactly one in force, the one meant (section 18b, item 6).
+     const meant = edit.encounter.provider?.provider ?? saved.providers[0]?.provider;
+     const inForce = read.encounter.providers.map((each) => each.provider);
+-    if (inForce.length !== 1 || inForce[0] !== meant) {
++    if (inForce.length > 1 || (inForce.length === 1 && inForce[0] !== meant)) {
+       const named = (uuid: string): string =>
+         opened.providers.find((each) => each.uuid === uuid)?.display ?? uuid;
+       differences.push(

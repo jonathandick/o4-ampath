@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..8701126 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -180,7 +180,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+         inside(true);
+         continue;
+       }
+-      if (row.class === 'notActedOn' && row.reported) {
++      if (row.class === 'notActedOn' && row.reported && place === '') {
+         reported.push({
+           cause: 'P3',
+           where: at,

@@ -1,0 +1,17 @@
+# S. Sprint 8, 39. The button can be pressed in an edit (S8-Pe).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -367,9 +367,7 @@ function panelAccess(
+   return {
+     openPanel: (name) => openPanel(name, { patient, visit: visit ?? '' }),
+     // An order is made in today's open visit, which need not be the saved form's.
+-    ...(opened.saved !== null
+-      ? { panelsOff: WORDS.panelEditing }
+-      : visit === null
++    ...(visit === null
+         ? { panelsOff: WORDS.panelNoVisit }
+         : {}),
+   };

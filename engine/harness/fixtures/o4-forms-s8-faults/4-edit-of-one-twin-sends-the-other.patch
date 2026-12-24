@@ -1,0 +1,26 @@
+# An edit of one twin sends the other again (S8-Ad).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..d1a8125 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -464,6 +464,19 @@ export function planEdit(
+       group: other.group,
+     });
+   }
++  const bare = (path: string): string => path.replace(/:\d+$/, '');
++  for (const each of [...replace])
++    for (const [uuid, kept] of keptAs)
++      if (
++        kept.planned.value !== null &&
++        kept.planned.path !== each.path &&
++        bare(kept.planned.path) === bare(each.path) &&
++        keep.includes(uuid)
++      ) {
++        keep.splice(keep.indexOf(uuid), 1);
++        const { path, concept, kind, value } = kept.planned;
++        replace.push({ uuid, path, concept, kind, value, group: kept.held.group });
++      }
+   const voided: Voiding[] = [...left.values()]
+     .flat()
+     .map((each) => ({ uuid: each.uuid, path: each.path, group: each.group }));

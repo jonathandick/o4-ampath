@@ -1,0 +1,20 @@
+# A form open before the sprint held by the new reading (S7-Rm, S7-Fl): a list of weeks holds the form.
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index ec47d43..754c1bf 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -528,10 +528,11 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+               what: 'The list of return-date numbers fits neither days nor weeks; it was not guessed. No buttons are drawn.',
+             });
+           else if (unit === 'weeks')
+-            reported.push({
+-              cause: 'P10',
++            held.push({
++              cause: 'H1',
+               where,
+               what: "The return-date numbers are taken as weeks, by the project owner's recollection.",
++              toDo: `${AUTHOR} say whether they are days or weeks.`,
+             });
+         },
+         answers: (list) => {

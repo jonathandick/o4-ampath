@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..87eae4f 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -245,7 +245,7 @@ function planOne(
+     return stop(`${question.id}: saving as "${question.save}" is not built`);
+   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };
+-  const path = pathOf(question.id, row);
++  const path = pathOf(question.concept, row);
+   const concept = question.concept;
+   const dated = question.hasDatePart
+     ? valueAt(walked, `date_${question.id}${row === undefined ? '' : `#${String(row)}`}`)

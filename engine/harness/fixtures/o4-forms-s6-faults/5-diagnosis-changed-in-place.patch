@@ -1,0 +1,21 @@
+# suites: backend
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index 8372dd2..4837855 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -605,8 +605,13 @@ export async function editEncounter(
+     : null;
+   if (providers && !providers.ok) return providers;
+   const diagnoses = [
+-    ...(edit.diagnoses?.void ?? []).map((each) => ({ uuid: each.uuid, voided: true })),
+-    ...(edit.diagnoses?.add ?? []).map(diagnosisBody),
++    ...(edit.diagnoses?.void ?? [])
++      .slice(edit.diagnoses?.add.length ?? 0)
++      .map((each) => ({ uuid: each.uuid, voided: true })),
++    ...(edit.diagnoses?.add ?? []).map((each, at) => {
++      const old = edit.diagnoses?.void[at];
++      return old ? { uuid: old.uuid, diagnosis: { coded: each.concept } } : diagnosisBody(each);
++    }),
+   ];
+   const orders: Record<string, unknown>[] = (edit.orders?.void ?? []).map((each) => ({
+     uuid: each.uuid,

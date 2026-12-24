@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/census/census.ts b/packages/forms/src/census/census.ts
+index ca73910..1d60697 100644
+--- a/packages/forms/src/census/census.ts
++++ b/packages/forms/src/census/census.ts
+@@ -181,7 +181,7 @@ export function censusFigures(entries: CensusEntry[]): CensusFigures {
+   return {
+     total: entries.length,
+     whole: count(STATE_WHOLE_QUIET),
+-    wholeReported: count(STATE_WHOLE_REPORTED),
++    wholeReported: entries.filter((e) => e.report.reported.length > 0).length,
+     held: count('held'),
+     notJudged: count('not judged'),
+     distinctRules: texts.size,

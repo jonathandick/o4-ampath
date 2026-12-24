@@ -1,0 +1,12 @@
+diff --git a/packages/forms/src/rules/fold.ts b/packages/forms/src/rules/fold.ts
+index 4b3df01..52aede5 100644
+--- a/packages/forms/src/rules/fold.ts
++++ b/packages/forms/src/rules/fold.ts
+@@ -13,7 +13,6 @@ export function constantOf(node: RuleNode): boolean | undefined {
+       const parts = node.parts.map(constantOf);
+       if (node.op === 'not') return parts[0] === undefined ? undefined : !parts[0];
+       if (node.op === 'and') {
+-        if (parts.some((part) => part === false)) return false;
+         return parts.every((part) => part === true) ? true : undefined;
+       }
+       if (parts.some((part) => part === true)) return true;

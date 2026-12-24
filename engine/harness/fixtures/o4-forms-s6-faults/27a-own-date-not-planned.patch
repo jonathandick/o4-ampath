@@ -1,0 +1,23 @@
+# suites: forms backend screen
+# screen-grep: s6-screen-
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 6d82ebc..d2878fb 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -247,16 +247,12 @@ function planOne(
+   const base = { question: question.id, ...(row === undefined ? {} : { row }) };
+   const path = pathOf(question.id, row);
+   const concept = question.concept;
+-  const dated = question.hasDatePart
+-    ? valueAt(walked, `date_${question.id}${row === undefined ? '' : `#${String(row)}`}`)
+-    : null;
+   const one = (kind: PlannedKind, sent: number | string): PlannedObservation => ({
+     ...base,
+     path,
+     concept,
+     kind,
+     value: sent,
+-    ...(typeof dated === 'string' ? { date: dated.slice(0, 10) } : {}),
+   });
+   switch (question.valueType) {
+     case 'number':

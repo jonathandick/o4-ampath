@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..d6fc465 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -102,7 +102,7 @@ function valueAt(walked: Walked, address: string): Value {
+   const state = walked.byAddress.get(address);
+   if (!state?.shown) return null;
+   // A calculated question's value is the state's; an entered one's is the answer that was kept.
+-  const value = state.calculation ? state.value : (walked.kept[address] ?? null);
++  const value = state.calculation ? (state.value ?? 0) : (walked.kept[address] ?? null);
+   return value === '' || (Array.isArray(value) && value.length === 0) ? null : value;
+ }
+ 

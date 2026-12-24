@@ -1,0 +1,15 @@
+# Every text box takes digits only, whatever its concept holds (S10-Gc).
+# suites: forms screen
+# screen-grep: s10-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 64af9be..e98d614 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -1077,7 +1077,6 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+         question.valueType === 'text' &&
+         question.kind !== 'time' &&
+         question.save === 'obs' &&
+-        heldAs(question) === 'numeric' &&
+         enterable &&
+         typeof result.value === 'string' &&
+         !NUMBER_WRITTEN.test(result.value)

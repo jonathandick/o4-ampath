@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..c309317 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -730,7 +730,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+                       hideWhenExpression: (v) =>
+                         void addRule(
+                           section.rules,
+-                          'R11',
++                          'R12',
+                           v,
+                           inSection,
+                           'pages.sections.hide.hideWhenExpression',

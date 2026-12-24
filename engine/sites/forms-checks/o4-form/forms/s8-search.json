@@ -1,0 +1,91 @@
+{
+  "name": "Synthetic form, a problem and a drug searched for (sprint 8)",
+  "uuid": "",
+  "version": "1",
+  "encounterType": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit",
+      "sections": [
+        {
+          "label": "Encounter details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider",
+              "type": "encounterProvider",
+              "required": "true",
+              "id": "encProvider",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "label": "Location",
+              "type": "encounterLocation",
+              "required": "true",
+              "id": "encLocation",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Questions",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "MUAC:",
+              "id": "muac",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a89c6188-1350-11df-a1f1-0026b9348838",
+                "max": "450",
+                "min": "60"
+              },
+              "type": "obs",
+              "validators": []
+            },
+            {
+              "label": "Reason for hospitalization:",
+              "id": "hospReason",
+              "questionOptions": {
+                "concept": "a8a07a48-1350-11df-a1f1-0026b9348838",
+                "rendering": "problem"
+              },
+              "type": "obs"
+            },
+            {
+              "label": "Other drugs:",
+              "questionOptions": {
+                "concept": "a8a060c6-1350-11df-a1f1-0026b9348838",
+                "rendering": "drug"
+              },
+              "type": "obs",
+              "validators": [],
+              "id": "__pDyGDsLwx"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

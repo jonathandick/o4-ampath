@@ -1,0 +1,14 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index ea5b2ed..3c82deb 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -353,8 +353,7 @@ export async function editEncounter(
+   };
+   for (const each of edit.replace) {
+     const entry = { uuid: each.uuid, value: each.value };
+-    if (each.group === null) obs.push(entry);
+-    else inside(each.group, entry);
++    obs.push(entry);
+   }
+   for (const each of edit.add) {
+     if (each.inGroup === undefined) obs.push(toSend(each));

@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 3c6e9cd..d57282a 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -154,7 +154,7 @@ function planOne(
+         : stop(`${question.id}: a text was expected`);
+     case 'coded':
+       return typeof value === 'string'
+-        ? [one('coded', value)]
++        ? [one('coded', question.answers.find((a) => a.concept === value)?.label ?? value)]
+         : stop(`${question.id}: one answer was expected`);
+     case 'codedList':
+       return Array.isArray(value)

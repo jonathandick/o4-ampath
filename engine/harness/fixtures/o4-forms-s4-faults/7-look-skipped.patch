@@ -1,0 +1,15 @@
+# suites: forms browser
+# browser-grep: browser-14
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..ec01c21 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -545,7 +545,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       setMessage({ words: WORDS.noAnswer, details: [WORDS.lookFailed] });
+       return;
+     }
+-    const result = lookFor(plan, found.encounters);
++    const result = lookFor(plan, []);
+     if (result.outcome === 'foundSame') {
+       finish(plan, result.encounter, now(), 'lookFoundSame');
+     } else if (result.outcome === 'foundOther') {

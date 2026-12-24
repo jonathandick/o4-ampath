@@ -1,0 +1,19 @@
+# The three questions read back by id alone, so that all show the last number (S7-Ib).
+# suites: forms screen backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index e598c5b..b5fce11 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -170,6 +170,12 @@ export function readAnswers(model: FormModel, held: HeldEncounter): Record<strin
+     if (first !== undefined)
+       answers[question.id] = question.valueType === 'codedList' ? chosen : first;
+   }
++  for (const { question } of questions) {
++    const last = Object.entries(answers)
++      .filter(([address]) => address.split('@')[0] === question.id && address.includes('@'))
++      .pop();
++    if (last) answers[keyFor(question)] = last[1];
++  }
+   return answers;
+ }
+ 

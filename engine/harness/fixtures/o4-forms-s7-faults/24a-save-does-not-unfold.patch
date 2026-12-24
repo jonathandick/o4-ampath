@@ -1,0 +1,14 @@
+# S. Save does not unfold the section with the error (S7-Kj).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..5b9f3c4 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -216,7 +216,6 @@ function focusBox(address: string): void {
+     box?.focus();
+     return;
+   }
+-  folded.querySelector<HTMLButtonElement>('button[data-o4-fold]')?.click();
+   setTimeout(() => document.getElementById(boxId(address))?.focus(), 0);
+ }
+ 

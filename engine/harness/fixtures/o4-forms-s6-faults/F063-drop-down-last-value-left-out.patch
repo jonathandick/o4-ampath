@@ -1,0 +1,15 @@
+# suites: screen
+# screen-grep: s6-screen-|s5-screen-(most|19)|last
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 319e4e0..8c9235d 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -346,7 +346,7 @@ function alertAndLast(
+   const fits = (value: number | string | null): value is number | string =>
+     question.valueType === 'number'
+       ? typeof value === 'number'
+-      : question.valueType === 'coded' && DROP_DOWNS.includes(question.kind) && offered(value);
++      : question.valueType === 'number' && DROP_DOWNS.includes(question.kind) && offered(value);
+   const before = lastVisit?.observations.find(
+     (each) =>
+       each.group === null &&

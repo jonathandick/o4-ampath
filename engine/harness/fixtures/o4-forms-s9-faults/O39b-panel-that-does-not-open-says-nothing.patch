@@ -1,0 +1,16 @@
+# S. Sprint 8, 39, another half. A panel that does not open says nothing (S8-Pf).
+# suites: screen
+# screen-grep: s8-screen-P|s7-screen-Ki|s9-screen-K
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -614,8 +614,7 @@ function Launcher(props: KindProps): React.ReactElement {
+     } catch {
+       answer = 'refused';
+     }
+-    if (answer === 'refused') setFailed(true);
+-    else
++    if (answer === 'closed')
+       setTimeout(() => {
+         focusOnReturn(button, 20);
+       }, 0);

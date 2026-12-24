@@ -1,0 +1,19 @@
+# A form that now fails is put on the list, as a check that writes its own list would do (S10-Qc, Qd).
+# suites: count
+diff --git a/e2e/forms-count/failing.json b/e2e/forms-count/failing.json
+index 87e007e..b0a62d5 100644
+--- a/e2e/forms-count/failing.json
++++ b/e2e/forms-count/failing.json
+@@ -1,5 +1,12 @@
+ {
+   "failing": [
++    {
++      "form": "poc triage encounter form v1.0",
++      "cause": "heldAtSave",
++      "question": "",
++      "required": null,
++      "words": "Save is held: no reason is given"
++    },
+     {
+       "form": "POC pre exposure prophylaxis follow up form v1.4",
+       "cause": "noAnswerTaken",

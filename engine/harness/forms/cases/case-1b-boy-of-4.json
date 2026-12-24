@@ -1,0 +1,28 @@
+{
+  "form": "harness/forms/ampath/poc triage encounter form v1.2.json",
+  "dictionary": "harness/forms-dictionary/ampath-dictionary.json",
+  "patient": {
+    "sex": "M",
+    "birthDate": "2022-06-21"
+  },
+  "encounterDate": "2026-12-21",
+  "steps": [
+    {
+      "name": "1b.0 Nothing entered",
+      "set": {}
+    },
+    {
+      "name": "1b.1 Weight 14.0, height 102.0",
+      "set": {
+        "weight": 14.0,
+        "height": 102.0
+      }
+    },
+    {
+      "name": "1b.2 Height 125.0 (an error)",
+      "set": {
+        "height": 125.0
+      }
+    }
+  ]
+}

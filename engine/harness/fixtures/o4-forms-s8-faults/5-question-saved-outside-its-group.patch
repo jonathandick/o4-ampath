@@ -1,0 +1,19 @@
+# A question that has its group's own name is saved outside the group (S8-Ae).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..44612d5 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -373,7 +373,11 @@ function planQuestions(questions: Question[], walked: Walked): PlannedObservatio
+         ? Array.from({ length: rowsIn(question, walked) }, (_, row) => row)
+         : [undefined];
+     for (const row of rows) {
+-      const members = question.questions.flatMap((child) => planOne(child, row, walked));
++      const outside = question.questions.filter((child) => child.id === question.id);
++      out.push(...outside.flatMap((child) => planOne(child, row, walked)));
++      const members = question.questions
++        .filter((child) => !outside.includes(child))
++        .flatMap((child) => planOne(child, row, walked));
+       // A group with nothing in it is not saved.
+       if (members.length === 0) continue;
+       if (question.concept === undefined) {

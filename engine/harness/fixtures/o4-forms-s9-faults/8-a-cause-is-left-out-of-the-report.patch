@@ -1,0 +1,15 @@
+# S. Under "For the form's author" only the first cause is given (S9-Da, Db).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -2067,7 +2067,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         h(
+           'pre',
+           { style: { whiteSpace: 'pre-wrap', fontSize: '0.8125rem', overflowX: 'auto' } },
+-          printReport(report),
++          printReport({ ...report, held: report.held.slice(0, 1) }),
+         ),
+         corrections.applied.length === 0 ? null : h('h5', null, WORDS.correctedHeading),
+         ...corrections.applied.map((each) =>

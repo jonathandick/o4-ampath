@@ -1,0 +1,15 @@
+# The read-back of a place not compared at all (S7-Fd).
+# suites: forms screen backend
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index e943a7b..9b98078 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -157,7 +157,7 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
+       // A date answer as its day.
+       return typeof held === 'string' && held.slice(0, 10) === String(planned.value).slice(0, 10);
+     case 'text':
+-      return held !== null && placeId(held) === planned.value;
++      return held !== null;
+     default:
+       return held === planned.value;
+   }

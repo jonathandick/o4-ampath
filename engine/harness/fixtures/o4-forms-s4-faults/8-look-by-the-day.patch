@@ -1,0 +1,15 @@
+# suites: forms browser
+# browser-grep: browser-14
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..f03cb90 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -538,7 +538,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+     setState('looking');
+     setMessage({ words: WORDS.looking, details: [] });
+     const instant =
+-      plan.date.sent.length === 10 ? `${plan.date.sent}T00:00:00.000+0000` : plan.date.sent;
++      `${plan.date.sent.slice(0, 10)}T00:00:00.000+0000`;
+     const found = await calls.findAt(handed.patientUuid, plan.encounterType, instant);
+     if (!found.ok) {
+       setState('noAnswer');

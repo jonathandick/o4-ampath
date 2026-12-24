@@ -1,0 +1,15 @@
+# suites: screen browser
+# browser-grep: browser-15e
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..1b14eea 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -908,7 +908,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         h(
+           'ul',
+           null,
+-          ...confirm.changed.map((each, index) => h('li', { key: String(index) }, each)),
++          ...confirm.changed.slice(0, 0).map((each, index) => h('li', { key: String(index) }, each)),
+         ),
+       ),
+     opened &&

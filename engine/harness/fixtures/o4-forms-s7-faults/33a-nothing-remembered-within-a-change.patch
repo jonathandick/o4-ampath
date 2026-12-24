@@ -1,0 +1,14 @@
+# A question worked out again each time a rule asks for it (S7-Za, Zb).
+# suites: forms screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 6f7a972..b5692b8 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -620,7 +620,6 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+     // A hidden question's answer is empty in the state and to every rule (E2).
+     if (!result.shown || result.emptied) result.value = null;
+     underWay.delete(entry.address);
+-    worked.set(entry.address, result);
+     return result;
+   };
+ 

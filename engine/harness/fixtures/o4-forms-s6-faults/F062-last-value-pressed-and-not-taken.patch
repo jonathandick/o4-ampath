@@ -1,0 +1,14 @@
+# suites: screen
+# screen-grep: s6-screen-|s5-screen-(most|19)|last
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index c3edc5e..1413251 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -660,7 +660,6 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
+           'data-o4-action': 'useLastValue',
+           'aria-describedby': lastValueId,
+           onClick: () => {
+-            context.store.set(address, lastValue.value);
+             setTouched(true);
+             // The button goes: the focus goes to the box it filled, and the value is said once.
+             setTimeout(() => {

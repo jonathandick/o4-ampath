@@ -1,0 +1,37 @@
+{
+  "about": "Test data: the concepts of the question \"Referred to?\" of AMPATH's form \"poc clinical encounter form v1.2\" and of its two answers, with AMPATH's own identifiers, written by harness/forms-dictionary/s7-picker.mjs; harness/forms/s7-concepts.md says where each came from. Loaded by harness/add-concepts.mjs after every reset. Dictionary definitions only; no person.",
+  "form": "poc clinical encounter form v1.2",
+  "concepts": [
+    {
+      "uuid": "ab396b67-273c-4c97-9f90-f858d79b13b1",
+      "name": "ANOTHER FACILITY, NOS",
+      "source": "ampath-2020-export",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "1d54b745-0afc-4568-a9ba-17ba3fc1dda0",
+      "name": "Community [Community health unit (CHU)]",
+      "source": "CIEL:163488",
+      "standIn": true,
+      "match": "wider",
+      "formWording": "Community health unit (CHU)",
+      "description": "Stand-in, test data for O4's forms engine: named after CIEL 163488 (wider), under the id AMPATH's form uses.",
+      "datatype": "N/A",
+      "conceptClass": "Misc",
+      "answers": [],
+      "setMembers": []
+    },
+    {
+      "uuid": "6434322f-d050-4764-8c00-741e20c4c9e1",
+      "name": "TYPE OF FACILITY REFERRED TO",
+      "source": "ampath-2020-export",
+      "datatype": "Coded",
+      "conceptClass": "Question",
+      "answers": ["ab396b67-273c-4c97-9f90-f858d79b13b1", "1d54b745-0afc-4568-a9ba-17ba3fc1dda0"],
+      "setMembers": []
+    }
+  ]
+}

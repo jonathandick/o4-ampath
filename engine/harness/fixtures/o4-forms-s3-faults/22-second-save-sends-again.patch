@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index a19bc6d..2557e53 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -377,7 +377,7 @@ export async function saveOnce<T>(
+   plan: SavePlan,
+   send: (plan: SavePlan) => Promise<T>,
+ ): Promise<T | { ok: false; alreadySaved: true; message: string }> {
+-  if (standing.has(plan))
++  if (standing.get(plan) === 'sending')
+     return {
+       ok: false,
+       alreadySaved: true,

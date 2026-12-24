@@ -1,0 +1,19 @@
+# The dose is sent as a coded answer, an id (S8-Sa).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..16164e1 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -317,7 +317,11 @@ function planOne(
+   switch (question.valueType) {
+     case 'number':
+       return typeof value === 'number'
+-        ? [one('number', value)]
++        ? [
++            question.settings.numberChoices === undefined
++              ? one('number', value)
++              : one('coded', String(value)),
++          ]
+         : stop(`${question.id}: a number was expected`);
+     case 'date':
+       return typeof value === 'string' && DAY.test(value)

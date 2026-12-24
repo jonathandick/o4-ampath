@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/save/drop-hidden.ts b/packages/forms/src/save/drop-hidden.ts
+index 916ae45..1af3eea 100644
+--- a/packages/forms/src/save/drop-hidden.ts
++++ b/packages/forms/src/save/drop-hidden.ts
+@@ -12,7 +12,7 @@ export function dropHidden(
+ ): Record<string, Value> {
+   // A question a rule has disabled and emptied is dropped as a hidden one is (table of part 2, Q7).
+   const hidden = new Set(
+-    state.questions.filter((each) => !each.shown || each.emptied).map((each) => each.address),
++    state.questions.filter((each) => !each.shown).map((each) => each.address),
+   );
+   return Object.fromEntries(Object.entries(answers).filter(([address]) => !hidden.has(address)));
+ }

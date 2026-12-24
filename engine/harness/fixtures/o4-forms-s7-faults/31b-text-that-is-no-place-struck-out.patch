@@ -1,0 +1,21 @@
+# Text that is no place struck out by an edit that did not touch it (S7-Fh).
+# suites: forms backend
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index cb2bf1c..59d8f88 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -330,9 +330,11 @@ function planOne(
+     case 'coded':
+       // A place chosen from the server's list is text on the question's concept (S7-Fc).
+       if (question.kind === 'encounter-location')
+-        return typeof value === 'string'
+-          ? [one('text', value)]
+-          : stop(`${question.id}: one place was expected`);
++        return typeof value !== 'string'
++          ? stop(`${question.id}: one place was expected`)
++          : /^[0-9a-f-]{36}$/i.test(value)
++            ? [one('text', value)]
++            : [];
+       return typeof value === 'string'
+         ? [one('coded', value)]
+         : stop(`${question.id}: one answer was expected`);

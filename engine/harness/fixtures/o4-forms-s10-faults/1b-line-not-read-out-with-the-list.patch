@@ -1,0 +1,15 @@
+# S. The line under the date is drawn and not tied to the list, so a screen reader does not say it (S10-Aa).
+# suites: screen
+# screen-grep: s10-screen
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 89abd08..1cf1fde 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -163,7 +163,6 @@ function describing(props: KindProps): Props {
+     props.question.settings.help === undefined ? '' : helpId(state.address),
+     refusal['invalid'] === true ? errorId(state.address) : '',
+     props.question.settings.notKept === undefined ? '' : notKeptId(state.address),
+-    isDateList(props.question, state) ? dateLineId(state.address) : '',
+     context.store.filled().some((each) => each.address === state.address)
+       ? markId(state.address)
+       : '',

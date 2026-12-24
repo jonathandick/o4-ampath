@@ -1,0 +1,22 @@
+# A last visit's number offered as an answer's own date (S7-Rn).
+# suites: forms
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 6f7a972..a6e05f8 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -688,6 +688,15 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       enterable: true,
+       value,
+       refused,
++      ...(lastVisit?.observations ?? [])
++        .filter(
++          (each) =>
++            question.rules.some((rule) => rule.where.key?.includes('shownDateOptions')) &&
++            typeof each.value === 'number' &&
++            each.concept.toLowerCase() === question.concept?.toLowerCase(),
++        )
++        .map((each) => ({ fill: { value: each.value, date: lastVisit?.instant.slice(0, 10) ?? '' } }))
++        .at(0),
+     });
+   };
+ 

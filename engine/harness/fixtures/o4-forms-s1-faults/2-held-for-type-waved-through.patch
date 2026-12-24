@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 83196e8..b823993 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -879,7 +879,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+         what: `The rule ${finding.what}.`,
+         ruleText: rule.text,
+       };
+-      if (finding.cause.startsWith('H')) {
++      if (finding.cause.startsWith('H') && finding.cause !== 'H5') {
+         ruleHeld = true;
+         held.push({ ...full, toDo: 'Correct the rule in the form.' });
+       } else reported.push(full);

@@ -1,0 +1,17 @@
+# S. The box hands the number and not what was typed, so the first 0 is gone before the form is sent (S10-Ib).
+# suites: screen browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Ib\b
+diff --git a/packages/forms-ui/src/questions.ts b/packages/forms-ui/src/questions.ts
+index 89abd08..b285eab 100644
+--- a/packages/forms-ui/src/questions.ts
++++ b/packages/forms-ui/src/questions.ts
+@@ -321,7 +321,7 @@ function NumberQuestion(props: KindProps): React.ReactElement {
+       const number = next.trim() === '' ? null : Number(next);
+       context.store.set(
+         state.address,
+-        number !== null && Number.isFinite(number) ? (textual ? next.trim() : number) : null,
++        number !== null && Number.isFinite(number) ? number : null,
+       );
+     },
+     ...(notANumber

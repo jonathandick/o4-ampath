@@ -1,0 +1,13 @@
+diff --git a/packages/forms/src/rules/type.ts b/packages/forms/src/rules/type.ts
+index d2a59d9..28e6e5d 100644
+--- a/packages/forms/src/rules/type.ts
++++ b/packages/forms/src/rules/type.ts
+@@ -169,7 +169,7 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
+         const type = context.questionTypes.get(node.name);
+         if (type === undefined) {
+           findings.push({
+-            cause: 'P1',
++            cause: 'H5',
+             what: `names \`${node.name}\`, and no question in the form has that id`,
+           });
+           return { ...node, types: ['empty'] };

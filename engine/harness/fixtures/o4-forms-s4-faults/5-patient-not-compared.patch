@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/compare.ts b/packages/forms/src/save/compare.ts
+index b3ef1c4..cc6bbb5 100644
+--- a/packages/forms/src/save/compare.ts
++++ b/packages/forms/src/save/compare.ts
+@@ -117,7 +117,7 @@ export function compareSaved(plan: SavePlan, held: HeldEncounter): Comparison {
+   if (plan.visit !== undefined && held.visit !== plan.visit)
+     fieldDiffers('visit', plan.visit, held.visit);
+   // The patient is compared where the read-back gives one (sprint 4, Review 3, item 3).
+-  if (typeof held.patient === 'string' && held.patient !== plan.patient)
++  if (plan.patient === '' && typeof held.patient === 'string' && held.patient !== plan.patient)
+     fieldDiffers('patient', plan.patient, held.patient);
+   const [only] = held.providers;
+   if (

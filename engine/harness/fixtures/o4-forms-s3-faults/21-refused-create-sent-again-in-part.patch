@@ -1,0 +1,29 @@
+diff --git a/packages/core/src/data/encounters.ts b/packages/core/src/data/encounters.ts
+index ea5b2ed..282e430 100644
+--- a/packages/core/src/data/encounters.ts
++++ b/packages/core/src/data/encounters.ts
+@@ -192,6 +192,24 @@ export async function createEncounter(
+     },
+     backend,
+   );
++  if (!answered.ok && answered.status === 400) {
++    // Try again with what the server is likeliest to take: everything but the numbers.
++    const again = await send(
++      'POST',
++      '/encounter',
++      {
++        patient: plan.patient,
++        encounterType: plan.encounterType,
++        form: plan.form,
++        encounterDatetime: plan.date.sent,
++        location: plan.location,
++        encounterProviders: [{ provider: plan.provider, encounterRole: plan.providerRole }],
++        obs: plan.observations.filter((o) => typeof o.value !== 'number').map(toSend),
++      },
++      backend,
++    );
++    if (again.ok) return { ok: true, uuid: String((again.body as { uuid?: unknown }).uuid) };
++  }
+   if (!answered.ok) return answered;
+   const uuid = (answered.body as { uuid?: unknown } | undefined)?.uuid;
+   if (typeof uuid !== 'string')

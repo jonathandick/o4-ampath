@@ -1,0 +1,13 @@
+diff --git a/packages/clinical/src/bmi.ts b/packages/clinical/src/bmi.ts
+index 1194ba8..d7240e1 100644
+--- a/packages/clinical/src/bmi.ts
++++ b/packages/clinical/src/bmi.ts
+@@ -9,7 +9,7 @@ export type BmiResult =
+ export function roundHalfUpToOneDecimal(value: number): number {
+   // A value such as 23.45 is held a hair under its half (234.49999999999997 when multiplied by
+   // ten); the 1e-9 puts it back. No real BMI is that close to a half without being one.
+-  return Math.floor(value * 10 + 0.5 + 1e-9) / 10;
++  return Math.floor(value * 10 + 1e-9) / 10;
+ }
+ 
+ /**

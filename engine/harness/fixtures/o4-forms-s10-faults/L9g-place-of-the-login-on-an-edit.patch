@@ -1,0 +1,15 @@
+# A saved form that asks no place is moved, when it is edited, to where the nurse is logged in now (S10-F, the edit).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 0cba870..3ae3d66 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -404,7 +404,7 @@ export function planEdit(
+   const [holds] = saved.providers;
+   const taken: Unasked = {
+     ...(unasked.has('date') ? { date: encounterDay(saved.instant) } : {}),
+-    ...(unasked.has('place') && saved.location !== null ? { place: saved.location } : {}),
++    ...(unasked.has('place') && saved.location !== null ? { place: state.login?.place?.uuid ?? saved.location } : {}),
+     ...(unasked.has('provider') && holds ? { provider: holds.provider } : {}),
+   };
+   const fields = details === undefined ? {} : { details };

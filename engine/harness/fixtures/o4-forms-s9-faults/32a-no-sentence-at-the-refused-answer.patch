@@ -1,0 +1,15 @@
+# S. The refused answer is named above the buttons and nothing is said at the question (S9-Ma, mockup 107).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1035,7 +1035,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         Object.fromEntries(
+           unanswerable.map((stop) => [
+             stop.address ?? '',
+-            { kind: 'check', message: WORDS.takesNoAnswer },
++            { kind: 'check', message: '' },
+           ]),
+         ),
+       );

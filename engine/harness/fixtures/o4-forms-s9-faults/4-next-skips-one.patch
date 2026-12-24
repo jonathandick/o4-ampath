@@ -1,0 +1,16 @@
+# S. "Next" skips one question that needs an answer (S9-Bb).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -1446,7 +1446,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+         !from.contains(row) &&
+         (from.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+     );
+-    const address = (after ?? rows[0])?.getAttribute('data-o4-address');
++    const next = after === undefined ? 0 : rows.indexOf(after) + 1;
++    const address = (rows[next] ?? rows[0])?.getAttribute('data-o4-address');
+     if (address) goTo(address);
+   };
+ 

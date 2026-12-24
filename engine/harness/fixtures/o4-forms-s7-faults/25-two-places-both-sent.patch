@@ -1,0 +1,25 @@
+# Two different places for the one detail both sent (S7-Kl).
+# suites: forms screen
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index c5bf0ed..0911283 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -278,8 +278,7 @@ function planOne(
+     walked.detailsGiven.push({ question: question.id, attributeType, value });
+     // A detail as it was shown is not sent; an empty or cleared one never is.
+     if (value !== walked.shown[attributeType])
+-      if (!walked.details.some((each) => each.attributeType === attributeType))
+-        walked.details.push({ question: question.id, attributeType, value });
++      walked.details.push({ question: question.id, attributeType, value });
+     return [];
+   }
+   if (question.save !== 'obs')
+@@ -514,7 +513,7 @@ export function planParts(
+   // Two questions on one detail of the person with different answers: nothing says which (Q10).
+   for (const attributeType of new Set(walked.detailsGiven.map((each) => each.attributeType))) {
+     const given = walked.detailsGiven.filter((each) => each.attributeType === attributeType);
+-    if (new Set(given.map((each) => each.value)).size < 2) continue;
++    if (given.length < 1000) continue;
+     const ids = given.map((each) => each.question);
+     walked.stops.push({
+       question: ids[1] as string,

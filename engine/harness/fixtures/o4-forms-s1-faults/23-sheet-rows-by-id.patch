@@ -1,0 +1,14 @@
+diff --git a/packages/forms/src/sheet/sheet.ts b/packages/forms/src/sheet/sheet.ts
+index 0755a78..005d8d7 100644
+--- a/packages/forms/src/sheet/sheet.ts
++++ b/packages/forms/src/sheet/sheet.ts
+@@ -284,7 +284,8 @@ export function logicSheet(model: FormModel, report: FormReport, dictionary: Dic
+       lines.push(
+         `<tr class="section"><th colspan="${span}">Section: ${h(section.label)}${sectionHide}</th></tr>`,
+       );
+-      for (const question of section.questions) walk(question, 0, names, dictionary, lines);
++      for (const question of [...section.questions].sort((a, b) => a.id.localeCompare(b.id)))
++        walk(question, 0, names, dictionary, lines);
+     }
+   }
+   lines.push('</tbody>', '</table>');

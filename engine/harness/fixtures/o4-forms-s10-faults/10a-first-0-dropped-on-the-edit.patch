@@ -1,0 +1,19 @@
+# The first 0 of a telephone is dropped when the saved form is opened to edit (S10-Ib).
+# suites: forms screen backend browser
+# screen-grep: s10-screen
+# browser-grep: s10-browser-Ib\b
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 0cba870..e6d3e48 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -117,9 +117,7 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
+     case 'number': {
+       // Digits held as text are shown as they were typed (S10-Ib).
+       const [first] = values;
+-      return typeof first === 'number' || NUMBER_WRITTEN.test(first as string)
+-        ? (first as number | string)
+-        : Number(first);
++      return typeof first === 'number' ? first : Number(first);
+     }
+     // A place is held as its record or as its id (S7-Fe).
+     case 'coded': {

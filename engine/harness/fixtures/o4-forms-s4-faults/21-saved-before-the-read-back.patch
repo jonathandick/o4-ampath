@@ -1,0 +1,14 @@
+# suites: browser
+# browser-grep: browser-13
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index ad8c5bc..ef0df39 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -514,6 +514,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+       await refusedSend(created, plan);
+       return;
+     }
++    setState('saved');
+     const read = await calls.readEncounter(created.uuid);
+     if (!read.ok) {
+       readBackFailed(read);

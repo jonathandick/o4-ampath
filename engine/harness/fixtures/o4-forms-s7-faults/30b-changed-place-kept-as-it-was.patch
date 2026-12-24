@@ -1,0 +1,19 @@
+# A changed place not struck out and made again: the old record kept as it is (S7-Fg).
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 5338acd..e455b46 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -449,7 +449,11 @@ export function planEdit(
+       add.push(inGroup === undefined ? item.planned : { ...item.planned, inGroup });
+       continue;
+     }
+-    if (value === null) {
++    const place = everyQuestion(model).some(
++      (each) =>
++        each.question.kind === 'encounter-location' && each.question.id === item.planned.question,
++    );
++    if (value === null || place) {
+       keep.push(other.uuid);
+       heldGroups.set(path, other.uuid);
+       continue;

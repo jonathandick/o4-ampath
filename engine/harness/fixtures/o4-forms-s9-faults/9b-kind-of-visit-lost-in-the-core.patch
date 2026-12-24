@@ -1,0 +1,15 @@
+# The core loses the kind of visit a last value came from (S9-Ea).
+# suites: forms screen
+# screen-grep: s9-screen
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -490,7 +490,7 @@ function alertAndLast(
+ 
+ /** The last value's kind of visit, where the server named one (S9-Ea, Eb). */
+ const kindOfVisit = (visit: { from?: string | undefined } | null): { from?: string } =>
+-  visit?.from ? { from: visit.from } : {};
++  visit?.from === '' ? { from: visit.from } : {};
+ 
+ /** The button's value from the form's own rule: a number, or a text that fits (S7-Ra, Rg, Ri). */
+ function ruleOffers(

@@ -1,0 +1,14 @@
+# A form that opened before the sprint is held: one with a shared id in two different groups (S8-Na).
+# suites: forms
+diff --git a/packages/forms/src/reader/read.ts b/packages/forms/src/reader/read.ts
+index 1617c7a..9449f8c 100644
+--- a/packages/forms/src/reader/read.ts
++++ b/packages/forms/src/reader/read.ts
+@@ -1505,6 +1505,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
+     }
+   }
+   for (const said of sharedSaid.values()) {
++    if (said.apart && said.rules.length === 0) held.push(said.finding);
+     reported.push({
+       cause: 'P9',
+       where: said.finding.where,

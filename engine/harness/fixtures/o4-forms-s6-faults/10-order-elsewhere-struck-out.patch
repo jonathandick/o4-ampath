@@ -1,0 +1,17 @@
+# suites: forms backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index 766a92d..88fdd8a 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -295,7 +295,10 @@ function orderEdit(
+     const listing = questions.find((one) =>
+       one.question.answers.some((test) => test.concept === each.concept),
+     );
+-    if (listing === undefined) continue;
++    if (listing === undefined) {
++      struck.push({ uuid: each.uuid, concept: each.concept });
++      continue;
++    }
+     if (each.begun) {
+       const test = listing.question.answers.find((one) => one.concept === each.concept);
+       stops.push({

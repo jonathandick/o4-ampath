@@ -1,0 +1,16 @@
+# Text that is no place dropped on opening (S7-Fh).
+# suites: forms screen backend
+diff --git a/packages/forms/src/save/edit.ts b/packages/forms/src/save/edit.ts
+index e598c5b..0459571 100644
+--- a/packages/forms/src/save/edit.ts
++++ b/packages/forms/src/save/edit.ts
+@@ -94,7 +94,8 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
+     // A place is held as its record or as its id (S7-Fe).
+     case 'coded': {
+       const [first] = values as unknown[];
+-      return placeId(first);
++      const id = placeId(first);
++      return question.kind === 'encounter-location' && !/^[0-9a-f-]{36}$/i.test(id) ? null : id;
+     }
+     case 'date': {
+       const [first] = values;

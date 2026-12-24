@@ -1,0 +1,23 @@
+# The same, on the screen: the kind read from the server and not handed to the engine (S7-Va).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index a67b166..4ec7304 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -557,8 +557,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           }),
+         );
+         const found = gotVisit?.ok ? gotVisit.visit : undefined;
+-        const visitTypeUuid =
+-          found === undefined ? handed.visitTypeUuid : (found?.type.uuid ?? null);
+         const store = createFormStore({
+           model,
+           patient: {
+@@ -570,7 +568,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           lastVisit: gotLast.encounter,
+           ...(saved ? { saved } : {}),
+           ...(handed.visitStartDatetime ? { visitStart: handed.visitStartDatetime } : {}),
+-          ...(visitTypeUuid ? { visitTypeUuid } : {}),
+           fetched: { conceptAnswers: listed, conceptDatatypes },
+           ...(dateQuestion === undefined ? {} : { dateQuestion }),
+           answers: saved

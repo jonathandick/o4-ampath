@@ -1,0 +1,15 @@
+# S. The focus jumps to the follow-up when it appears (S8-Cj).
+# suites: screen
+diff --git a/packages/forms-ui/src/panel.ts b/packages/forms-ui/src/panel.ts
+index 8282a0a..91bc3f2 100644
+--- a/packages/forms-ui/src/panel.ts
++++ b/packages/forms-ui/src/panel.ts
+@@ -752,6 +752,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
+           said.push(WORDS.alertNow(each.ruleAlert));
+       }
+       ruleAlerts = new Set(now.flatMap((each) => (each.ruleAlert ? [each.address] : [])));
++      const appeared = now.find((each) => each.shown && each.eitherWay && !shown.has(each.address));
++      if (appeared) setTimeout(() => focusBox(appeared.address), 0);
+       shown = new Set(now.filter((each) => each.shown).map((each) => each.address));
+       alerts = new Map(
+         now.flatMap((each) => (each.alert ? [[each.address, each.alert.kind]] : [])),

@@ -1,0 +1,14 @@
+# The census counts a form in use as opened by the screen though the screen would refuse it (S9-Sa).
+# suites: forms
+diff --git a/packages/forms/bin/census.mjs b/packages/forms/bin/census.mjs
+--- a/packages/forms/bin/census.mjs
++++ b/packages/forms/bin/census.mjs
+@@ -36,7 +36,7 @@ const onScreen = entries
+     const given = forms
+       .conceptsNamed(text)
+       .flatMap((id) => (dictionary.concepts[id] ? [[id, dictionary.concepts[id]]] : []));
+-    return forms.readForm(text, { concepts: Object.fromEntries(given) }).report.held.length === 0;
++    return given.length > 0;
+   })
+   .map((entry) => entry.file);
+ 

@@ -1,0 +1,16 @@
+# Any field of the kind of visit let through (S7-Rf).
+# suites: forms
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+index cbf5861..1dd8d24 100644
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -216,8 +216,7 @@ function lower(node: Raw): RuleNode {
+       // `visitType.uuid` is `visitTypeUuid` (shape E); any other field of the kind of visit is held.
+       if (
+         node['computed'] === false &&
+-        calleeName(node['object'] as Raw) === 'visitType' &&
+-        calleeName(node['property'] as Raw) === 'uuid'
++        calleeName(node['object'] as Raw) === 'visitType'
+       )
+         return { kind: 'patientFact', name: 'visitTypeUuid' };
+       const object = lower(node['object'] as Raw);

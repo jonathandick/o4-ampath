@@ -1,0 +1,15 @@
+# S. "Type more to shorten the list" stands under a list that is whole (S9-Bc).
+# suites: screen
+# screen-grep: s9-screen
+diff --git a/packages/forms-ui/src/choosing.ts b/packages/forms-ui/src/choosing.ts
+--- a/packages/forms-ui/src/choosing.ts
++++ b/packages/forms-ui/src/choosing.ts
+@@ -255,7 +255,7 @@ function SearchQuestion(props: KindProps & { looked: Looked }): React.ReactEleme
+   // With two parts the line stands under the list: it comes with the second part, and nothing
+   // already listed may move.
+   const moreLine =
+-    listed?.more && already === null
++    results.length > 0 && already === null
+       ? h('p', { 'data-o4-search-more': '', className: 'cds--form__helper-text' }, WORDS.searchMore)
+       : null;
+   const result = (each: { uuid: string; display: string }): React.ReactElement =>

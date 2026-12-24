@@ -1,0 +1,14 @@
+# suites: forms screen
+diff --git a/packages/forms/src/rules/evaluate.ts b/packages/forms/src/rules/evaluate.ts
+index 89a89ec..a9438f2 100644
+--- a/packages/forms/src/rules/evaluate.ts
++++ b/packages/forms/src/rules/evaluate.ts
+@@ -102,7 +102,7 @@ function dateChain(
+   if (node.start) {
+     const walked = walk(node.start, scope, notes);
+     if (!walked.ok) return walked;
+-    day = asDay(walked.value);
++    day = asDay(walked.value) ?? scope.encounterDate;
+   }
+   let result: Held = day === null ? null : dayText(day);
+   for (const call of node.calls) {

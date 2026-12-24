@@ -1,0 +1,15 @@
+# A place or a provider that another answer has hidden for now is taken from the login too (S10-Fa, Fc).
+# suites: forms
+diff --git a/packages/forms/src/save/plan.ts b/packages/forms/src/save/plan.ts
+index 44a5e18..cf18747 100644
+--- a/packages/forms/src/save/plan.ts
++++ b/packages/forms/src/save/plan.ts
+@@ -482,7 +482,7 @@ export function unaskedFields(
+     );
+     if (
+       question.shortHide === undefined &&
+-      hides.every((rule) => rule.tree !== null && asksOnlyTheDate(rule.tree, dates))
++      hides.every((rule) => rule.tree !== null || asksOnlyTheDate(rule.tree as never, dates))
+     )
+       out.add(name);
+   }

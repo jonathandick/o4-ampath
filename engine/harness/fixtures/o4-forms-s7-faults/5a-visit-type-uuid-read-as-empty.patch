@@ -1,0 +1,15 @@
+# `visitType.uuid` read as empty (S7-Re).
+# suites: forms
+diff --git a/packages/forms/src/rules/parse.ts b/packages/forms/src/rules/parse.ts
+index cbf5861..4fbdbeb 100644
+--- a/packages/forms/src/rules/parse.ts
++++ b/packages/forms/src/rules/parse.ts
+@@ -219,7 +219,7 @@ function lower(node: Raw): RuleNode {
+         calleeName(node['object'] as Raw) === 'visitType' &&
+         calleeName(node['property'] as Raw) === 'uuid'
+       )
+-        return { kind: 'patientFact', name: 'visitTypeUuid' };
++        return { kind: 'value', value: null };
+       const object = lower(node['object'] as Raw);
+       const property = node['property'] as Raw;
+       if (node['computed'] === true) {

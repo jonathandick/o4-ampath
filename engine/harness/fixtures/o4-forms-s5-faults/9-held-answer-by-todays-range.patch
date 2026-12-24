@@ -1,0 +1,14 @@
+# suites: forms backend
+diff --git a/packages/forms/src/state/work-out.ts b/packages/forms/src/state/work-out.ts
+index 93fdf55..5f22065 100644
+--- a/packages/forms/src/state/work-out.ts
++++ b/packages/forms/src/state/work-out.ts
+@@ -789,7 +789,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
+       value: result.value,
+       ...(result.calculation ? { calculation: result.calculation } : {}),
+       refused,
+-      ...alertAndLast(question, result, held?.range ? () => held.range : rangeFor, lastVisit),
++      ...alertAndLast(question, result, held?.range ? rangeFor : rangeFor, lastVisit),
+       ...(ruleAlert === undefined ? {} : { ruleAlert }),
+       ...(fill === undefined ? {} : { fill }),
+       ...(result.emptied ? { emptied: true as const } : {}),
