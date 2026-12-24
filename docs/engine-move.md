@@ -277,7 +277,22 @@ are pending.
 Each suite by its own command on this branch, the backend reset before the backend suite and
 again before the browser suite, the count last.
 
-_The suites are being run; their figures are put here when the last has finished._
+| Suite   | Before, on `a394b64`            | With these checks               | Exit code |
+| ------- | ------------------------------- | ------------------------------- | --------- |
+| Core    | 692 passed, 1 failed, 5 skipped | 692 passed, 1 failed, 5 skipped | 1         |
+| Backend | 146 passed, 2 pending           | 146 passed, 1 pending           | 2         |
+| Screen  | 371 passed, 8 pending           | 362 passed, 16 pending          | 2         |
+| Browser | 129 passed, 8 pending           | 127 passed, 10 pending          | 2         |
+| Count   | 41 of 61                        | 41 of 61                        | 2         |
+
+They are the figures the old home printed with the same checks in. The core suite's one red check
+is `s5-4f-date-rules-of-open-forms`, red on purpose. The left column was not run again; it is from
+"The figures, old home and new" above. Each suite was run once. The backend's list of languages was
+whole after both resets, and no suite met `"locale" is null`.
+
+The screen suite's pending checks were then run alone: all 16 are red, the nine changed ones
+because the old advice or the old line is still on the screen. The two of the browser suite were not run
+alone here.
 
 ### Each file's change, there and here
 
