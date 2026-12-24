@@ -290,9 +290,9 @@ is `s5-4f-date-rules-of-open-forms`, red on purpose. The left column was not run
 "The figures, old home and new" above. Each suite was run once. The backend's list of languages was
 whole after both resets, and no suite met `"locale" is null`.
 
-The screen suite's pending checks were then run alone: all 16 are red, the nine changed ones
-because the old advice or the old line is still on the screen. The two of the browser suite were not run
-alone here.
+The screen suite's pending checks were then run alone: all 16 are red. Eight of the nine changed ones
+are red because the old advice or the old line is still on the screen, and `s10-screen-Cb-saved`
+because the form is saved without the answer. The two of the browser suite were not run alone here.
 
 ### Each file's change, there and here
 
