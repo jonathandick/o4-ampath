@@ -251,6 +251,96 @@ two of the six the old home records as slipping. R1 and 6b were run against the 
 alone, where the old home also ran the screen suite. No fault was planted against the screen,
 backend or browser suite or the count in this slice.
 
+## The checks for issues 8 and 9, brought after the move
+
+After `e73a357` the old home made one more change to the engine's checks, in one commit of 24 Dec
+2026 (its pull request 409), and nothing of the engine's code changed in it. It holds the rule the
+project owner set for a defective form: it saves nothing, shows the error, and offers no way round.
+The owner allowed the eleven changed checks by name (issues 8 and 9 of this repository). Those
+files are here now, **unchanged in what they require**. The engine does not do it yet: the eleven
+are pending.
+
+### What came over
+
+- Nine files under `engine/e2e/`, at the same paths, in the table below.
+- `engine/specs/o4-forms-issues-8-9-amendment.md`, the page the checks were written from. The
+  pages it amends (sprints 9 and 10) and the design note it cites are not here.
+- Eleven checks changed, each now on its suite's pending list: `s9-screen-Ma`;
+  `s10-screen-Ga-text`, `-Ga-date`, `-Ga-number`, `-Gb-medicine`, `-Ca`, `-Ca-required`, `-Cb`,
+  `-Cb-saved`; `s10-browser-Ga`, `s10-browser-Cb`.
+- Two checks that were never green went, and are off the pending lists: `s10-screen-Gb-answer` and
+  `s10-Gb-medicines`. The lists keep the reason under "dropped".
+- **Not brought:** that commit's lines in the old home's own status page and work record.
+
+### The figures
+
+Each suite by its own command on this branch, the backend reset before the backend suite and
+again before the browser suite, the count last.
+
+_The suites are being run; their figures are put here when the last has finished._
+
+### Each file's change, there and here
+
+For each file, the change that commit made there was laid beside the change made here (`a394b64` to this
+branch), line by line. The hunks fall on the same lines in all nine, and a line differs only where the scrub put a
+plain phrase in place of a private document's name.
+
+| File, under `engine/e2e/`               | Lines added, taken out | Lines that differ from there         |
+| --------------------------------------- | ---------------------- | ------------------------------------ |
+| `forms-backend/checks/s10-rows.check.ts`  | 0, 32                  | none                                 |
+| `forms-browser/checks/s10.scenario.ts`    | 22, 12                 | none                                 |
+| `forms-browser/pending.json`              | 8, 0                   | 2, in the reason beside a check's id |
+| `forms-screen/checks/s10-lost.scenario.ts` | 114, 55               | 1, in the opening comment            |
+| `forms-screen/checks/s10-words.scenario.ts` | 41, 45               | none                                 |
+| `forms-screen/checks/s9-day.scenario.ts`  | 7, 6                   | none                                 |
+| `forms-screen/pending.json`               | 42, 4                  | 10, in the reason beside a check's id |
+| `forms-screen/support/s10.ts`             | 42, 4                  | none                                 |
+| `forms/pending.json`                      | 6, 5                   | 1, in the reason beside a check's id |
+
+The ids on the three pending lists are the same as there, in the same order. **No check's title
+was reworded, and no line that a check runs.** The lines reworded:
+
+| Where                                                  | It named                      | It says                                 |
+| ------------------------------------------------------ | ----------------------------- | --------------------------------------- |
+| `s10-lost.scenario.ts`, line 3                         | the file of the owner's decisions | the decisions record                |
+| the reasons of the eleven pending checks               | the same file                 | the decisions record                    |
+| the reasons of the two dropped checks                  | the design note's file        | the design note                         |
+| the amendment, "The rule"                              | both files                    | the decisions record, the design note   |
+| the amendment, "The rule", the sentence on the entries that name the checks | a quoted word of the owner's | "Two entries of that day there name the eleven checks that change." |
+| the amendment, "An answer that is taken away"          | a ruling, quoted              | "which keeps it as no way round"        |
+
+### For the builder
+
+What the screen must say, whole, from the amendment, and the checks that hold it. The label is as the form writes
+it; its own last colon may stay.
+
+| #   | Where it stands                                     | The words                                                                                                                                     | Held by                                                               |
+| --- | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| 1   | Above the buttons, when the server refuses an answer | Not saved. Nothing was recorded. The server refused “Hepatitis B prophylaxis”. Your answers are still here. _(as today)_                       | `s9-screen-Ma`; the three `s10-screen-Ga`; `s10-screen-Gb-medicine`; `s10-browser-Ga` |
+| 2   | At that question                                    | The server does not take an answer here. Tell your administrator.                                                                             | the same six                                                          |
+| 3   | Above the buttons, when the form has a second question of the place or the provider and it is answered | Not saved. Nothing was recorded. This form cannot keep an answer to “Name of facility”. Your answers are still here. Tell your administrator. | `s10-screen-Ca`, `-Ca-required`, `-Cb`, `-Cb-saved`; `s10-browser-Cb` |
+| 4   | At that question, a place                           | This form can keep one place only, so this answer cannot be kept. Tell your administrator.                                                    | `s10-screen-Ca`, `-Ca-required`                                       |
+| 5   | At that question, a provider                        | This form can keep one provider only, so this answer cannot be kept. Tell your administrator.                                                 | `s10-screen-Cb`, `-Cb-saved`; `s10-browser-Cb`                        |
+
+- **Issue 9 is words alone.** The advice to clear the answer and write the medicine in the notes
+  goes from the line at a refused answer (`takesNoAnswer` in `packages/forms-ui/src/words.ts`).
+- **Issue 8 is also what Save does.** Today the second question carries a line from the start
+  (`notKept` in the same file) and the rest is saved without its answer. The line goes, nothing is
+  said there before Save, and Save sends nothing while that question is answered, even with the
+  same place or person as at the top. Not answered, the form is as before.
+- **Hooks, none of them new:** words 1 and 3 are `[data-o4-outcome="notSaved"]`; words 2, 4 and 5 are the
+  one `[data-o4-refusal]` at the question, read out with its box. `[data-o4-not-kept]` is drawn nowhere.
+- **No way round anywhere on the panel,** before Save or after. The checks read this by a list of
+  the usual phrases (`noWayRound` in `e2e/forms-screen/support/s10.ts`); advice in other words, in
+  a third place, would pass.
+- **When a check goes green,** its entry comes off the pending list, and nothing else changes in
+  the list. To run only the pending ones: `CHECK_FORMS_SCREEN_ONLY=pending npm run check:forms-screen`
+  and `CHECK_FORMS_BROWSER_ONLY=pending npm run check:forms-browser`.
+- **Some planted faults of sprint 10 aim at the line that goes** (`3`, `3a` and `3b` in
+  `harness/fixtures/o4-forms-s10-faults/`). `3b` changes how
+  it is drawn and will not fit once it is gone; the other two change the mark behind it. Whoever
+  builds this should look at the three again. They were not touched here.
+
 ## What still leans on the old home
 
 - **The site** in this repository builds from `foundation/`, a pinned copy of the old home.
