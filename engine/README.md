@@ -24,7 +24,7 @@ The folder keeps the layout the engine was written in, so that its checks run un
 | `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once          |
 | `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest    |
 | `sites/forms-checks`                   | The made-up forms and settings of the site the browser suite runs on         |
-| `specs/`, `docs/proposals/`            | Only the four documents that a check reads                                   |
+| `specs/`, `docs/proposals/`            | The four documents that a check reads, and the amendment for issues 8 and 9  |
 | `scripts/scrub-for-publication.mjs`    | The search every copied file went through before it was published            |
 
 ## Running the checks
@@ -59,9 +59,9 @@ contact no server but that one.
 | Suite   | What it prints                                                     | Exit code |
 | ------- | ------------------------------------------------------------------ | --------- |
 | Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
-| Backend | 146 passed, 2 pending                                              | 2         |
-| Screen  | 371 passed, 8 pending                                              | 2         |
-| Browser | 129 passed, 8 pending                                              | 2         |
+| Backend | 146 passed, 1 pending                                              | 2         |
+| Screen  | 362 passed, 16 pending                                             | 2         |
+| Browser | 127 passed, 10 pending                                             | 2         |
 | Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
 
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
