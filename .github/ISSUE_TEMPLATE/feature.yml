@@ -1,0 +1,26 @@
+name: Feature request
+description: Something that is not there yet and should be. Search first. Never write anything about a real patient.
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: who-why
+    attributes:
+      label: Who needs it, and why
+      description: A role, not a person's name. For example, a nurse at triage.
+    validations:
+      required: true
+  - type: textarea
+    id: see
+    attributes:
+      label: What they would see
+      description: The screen or the form as it would be, in plain words.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-real-patient
+    attributes:
+      label: Real patients
+      description: This page is public.
+      options:
+        - label: Nothing here is about a real patient
+          required: true

@@ -218,6 +218,8 @@ npm are never edited here. `./check guard` enforces what a machine can enforce a
 every commit before it is pushed. No workflow runs on GitHub; checks are run by the session
 that makes a change, and written in its pull request.
 
+To report a fault, ask an open question or ask for a feature, see [`docs/issues.md`](docs/issues.md).
+
 ## Licence
 
 MPL 2.0 with the OpenMRS disclaimer (`LICENSE`), copyright The O4 contributors. AMPATH's form

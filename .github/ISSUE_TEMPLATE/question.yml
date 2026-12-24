@@ -1,0 +1,33 @@
+name: Open question
+description: Something that has to be decided. Search first. Never write anything about a real patient.
+labels: ['question']
+body:
+  - type: input
+    id: question
+    attributes:
+      label: The question
+      description: In one sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: The options, and what each gives up
+      description: One line for each option.
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who can answer it
+      description: A role, not a person's name. For example, a clinician, or the form's owner.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-real-patient
+    attributes:
+      label: Real patients
+      description: This page is public.
+      options:
+        - label: Nothing here is about a real patient
+          required: true

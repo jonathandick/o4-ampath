@@ -1,0 +1,39 @@
+name: Bug
+description: Something does not work as it should. Search first. Never write anything about a real patient.
+labels: ['bug']
+body:
+  - type: textarea
+    id: done
+    attributes:
+      label: What was done
+      description: The steps, in order. Use the made-up patients only.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What was expected
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What the screen showed, in its own words if it showed any.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The form (its name or file) or the screen, and the version or commit if you know it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: no-real-patient
+    attributes:
+      label: Real patients
+      description: This page is public. Look at any picture you add, too.
+      options:
+        - label: Nothing here is about a real patient
+          required: true
