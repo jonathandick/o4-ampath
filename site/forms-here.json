@@ -1,7 +1,7 @@
 {
   "totals": {
     "forms": 125,
-    "engineOpens": 89,
+    "engineOpens": 91,
     "opensHere": 25,
     "savesHere": 16,
     "inTheList": 29,
@@ -74,7 +74,7 @@
       "opensHere": true,
       "savesHere": false,
       "conceptsMissing": 0,
-      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => groupMembers on class org.openmrs.Obs => value on class org.openmrs.Obs => URINE MICROSCOPY (AMPATH test data):Made-up text]"
+      "whyNot": "the encounter: 400: [obs on class org.openmrs.Encounter => groupMembers on class org.openmrs.Obs => value on class org.openmrs.Obs => URINE MICROSCOPY ·:Made-up text]"
     },
     {
       "file": "poc anc return visit form v1.0.json",
@@ -402,17 +402,17 @@
       "opensHere": true,
       "savesHere": false,
       "conceptsMissing": 0,
-      "whyNot": "encounter 2ad35339-f988-4ed3-ac8a-4dbf2258a0b2 is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
+      "whyNot": "encounter 986be69c-88e6-4d4f-a5cc-78a685b5460c is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
     },
     {
       "file": "poc inpatient discharge form v1.0.json",
       "name": "POC Inpatient Discharge Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
       "conceptsMissing": 33,
-      "whyNot": "the forms engine does not open it yet"
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc interfacility referral form v1.1.json",
@@ -646,11 +646,11 @@
       "file": "poc ncd encounter form v1.1.json",
       "name": "POC NCD Encounter Form v1.1",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
       "conceptsMissing": 34,
-      "whyNot": "the forms engine does not open it yet"
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc ncd enrollment form v1.0.json",
@@ -1186,7 +1186,7 @@
       "opensHere": true,
       "savesHere": false,
       "conceptsMissing": 0,
-      "whyNot": "the engine refuses to save: the encounter: the encounter's date is not given; the encounter: the encounter's location is not given; the encounter: the encounter's provider is not given"
+      "whyNot": "the engine refuses to save: the encounter: the encounter's location is not given; the encounter: the encounter's provider is not given"
     },
     {
       "file": "poc who labour care guide v1.0.json",

@@ -195,6 +195,8 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 - AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
   are not in it.
 - The clinical content has not been checked by a clinician.
+- Open questions and known faults are listed in this repository's issues.
+- By the count, 41 of the 61 forms in use that open are filled, saved and read back.
 
 ## The layout
 
