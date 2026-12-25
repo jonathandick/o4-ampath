@@ -9,8 +9,13 @@
 #   reports/measure/e2.sh flats LABEL       an empty `etl`; the flat tables; the list of patients
 #   reports/measure/e2.sh batches LABEL     the summary, 90 batches at three places of the list
 #   reports/measure/e2.sh summary LABEL     the summary whole
-#   reports/measure/e2.sh monthly LABEL     the monthly program: 3 batches at three places as it starts
-#                                           by itself, then the whole, opened after 3 batches
+#   reports/measure/e2.sh monthly-alone LABEL   the monthly program as the scheduler starts it, no other
+#                                           session looking: 3 batches at three places of the list
+#   reports/measure/e2.sh monthly-stale LABEL empty|useless    E1's slow state PROVOKED: the server
+#                                           told that the summary table is empty, or that its indexes
+#                                           tell nobody apart; 3 batches in the middle of the list
+#   reports/measure/e2.sh monthly LABEL     the same program whole, the summary table opened once from
+#                                           a second session before it
 #   reports/measure/e2.sh rounds            five kinds of round, three of each
 #   reports/measure/e2.sh rounds-index      an index on the date of striking out added to OUR COPY,
 #                                           then the same again, on other patients
@@ -133,11 +138,25 @@ case "${1:-}" in
       shift 2
     done
     ;;
+  monthly-stale)
+    # The server's stored count of the summary table made wrong and read anew: what a session would go
+    # on by that had learned of the table before it was filled. Counted again after.
+    up; T=hiv_monthly_report_dataset
+    set -- "$2" $(places 300) "$3"
+    ask "drop table if exists etl.${T}_build_queue; create table etl.${T}_build_queue (person_id int primary key);
+         insert into etl.${T}_build_queue select person_id from etl.o4_list where n > $5 order by n limit 300;
+         update mysql.innodb_table_stats set n_rows=0, clustered_index_size=1, sum_of_other_index_sizes=1 where database_name='etl' and table_name='$SUMMARY' and '$8'='empty';
+         update mysql.innodb_index_stats set stat_value='$8'='useless' where stat_name like 'n_diff%' and database_name='etl' and table_name='$SUMMARY';
+         flush table etl.$SUMMARY"
+    watched "$1-stale-$8-middle" monthly "call generate_${T}_v1_4('build',1,1000000,100,'2013-01-01');"
+    ask "analyze table etl.$SUMMARY"
+    ;;
   monthly)
     # The whole, from an empty table, the summary table opened once from a second session before it.
     up; T=hiv_monthly_report_dataset
     ask "drop table if exists etl.${T}_v1_2, etl.${T}_sync_queue;
          delete from etl.flat_log where table_name='${T}_v1.0' and date_updated > '1900-01-02'"
+    ask "select person_id from etl.$SUMMARY limit 1" > /dev/null
     watched "$2" monthly "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
     ;;
   rounds) up; rm -f $OUT/changes-$SERVER.tsv; all_rounds 1 3 "" ;;
