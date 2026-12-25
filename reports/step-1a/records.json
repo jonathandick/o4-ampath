@@ -1,0 +1,417 @@
+{
+  "what": "Step 1a: the eight invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.",
+  "from": "docs/reports/moh-731/currently-on-art.patients.json",
+  "month": "2026-03",
+  "standsFor": "2030-03",
+  "numbers": {
+    "returnDate": {
+      "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+      "number": 5096,
+      "name": "RETURN VISIT DATE"
+    },
+    "plan": {
+      "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+      "number": 1255,
+      "name": "ANTIRETROVIRAL PLAN"
+    },
+    "regimenStarted": {
+      "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+      "number": 1250,
+      "name": "ANTIRETROVIRALS STARTED"
+    },
+    "regimenCurrent": {
+      "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+      "number": 1088,
+      "name": "CURRENT ANTIRETROVIRAL DRUGS USED FOR TREATMENT"
+    },
+    "reportedCurrent": {
+      "concept": "a8a3084e-1350-11df-a1f1-0026b9348838",
+      "number": 2154,
+      "name": "PATIENT REPORTED CURRENT ANTIRETROVIRAL TREATMENT"
+    },
+    "reportedPast": {
+      "concept": "a8a318e8-1350-11df-a1f1-0026b9348838",
+      "number": 2157,
+      "name": "PATIENT REPORTED PAST ANTIRETROVIRAL TREATMENT"
+    }
+  },
+  "sameEachTime": "d1ca86bcd638120c544b566d68a25e6678f7e691ebb8d0b73c00896ff5642e57",
+  "patients": [
+    {
+      "patient": "A",
+      "uuid": "7d08dae7-cdcb-44b6-889d-17e906b852b1",
+      "identifier": "10001MJ",
+      "sex": "F",
+      "birthdate": "1986-07-04",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "dabed18a-97dc-4777-876f-4bb5aacdd324",
+          "day": "2026-02-10",
+          "how": "form",
+          "encounter": "477e9651-52d0-44db-9b55-47653bc7b48e",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 42,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "a2220e77-48f9-4feb-80f2-0ec4609afa8e",
+              "value": "2026-03-01"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "bf9b453f-8fd3-45fb-b4d4-1ead49be821d",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "7bd9b85b-bb5a-4ee0-a80f-6ff4d9e858a0",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "B",
+      "uuid": "91c0196d-888b-4060-8978-791a6f151bde",
+      "identifier": "10001NG",
+      "sex": "F",
+      "birthdate": "1986-07-04",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "2f8db91b-96d6-4aac-84c0-81a61c5f0b40",
+          "day": "2026-02-10",
+          "how": "form",
+          "encounter": "eb3a854f-1f5b-4813-96ca-bfcdd47ae9d0",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 42,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "4f3dd3e1-5e1d-4817-81c5-cf49700532c9",
+              "value": "2026-02-28"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "e95a8d1b-9e0d-4d47-9370-8e917d9a434c",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "e7dd64e0-4130-4526-8e6a-08d30900a5e8",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "C",
+      "uuid": "44facc42-4783-4ab4-8730-377e1e2eae2e",
+      "identifier": "10001PE",
+      "sex": "M",
+      "birthdate": "1981-03-19",
+      "enteredThrough": "direct",
+      "visits": [
+        {
+          "visit": "d6b902bf-1aa2-41ae-84bf-bf504e416771",
+          "day": "2026-01-30",
+          "how": "direct",
+          "encounter": "3eca508d-2279-4f79-b192-5541f5e617de",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": null,
+          "whyDirect": "no form for an adult that opens here takes a regimen without a return date, and a form saves a past visit with its day alone, not 10:00",
+          "formTried": "poc adult return encounter form v2.1",
+          "formSaid": [
+            "rtc: Return to clinic date: is required"
+          ],
+          "observations": [
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "9159c4ff-d664-445d-b019-7eb277451764",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "D",
+      "uuid": "e18c2da8-8fe9-4960-8b0a-70326e9f53ed",
+      "identifier": "10001RC",
+      "sex": "M",
+      "birthdate": "1981-03-19",
+      "enteredThrough": "direct",
+      "visits": [
+        {
+          "visit": "65450d05-9604-44f5-8db1-372559cd7fa4",
+          "day": "2026-01-28",
+          "how": "direct",
+          "encounter": "ea094fcc-0320-4371-8a6e-22d06b698d04",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": null,
+          "whyDirect": "no form for an adult that opens here takes a regimen without a return date, and a form saves a past visit with its day alone, not 10:00",
+          "formTried": "poc adult return encounter form v2.1",
+          "formSaid": [
+            "rtc: Return to clinic date: is required"
+          ],
+          "observations": [
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "753fc84e-218f-4c0c-aafa-bbe2e9474d3e",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "E",
+      "uuid": "175d49fe-9cff-41b0-8c46-2e312d23f032",
+      "identifier": "10001T9",
+      "sex": "F",
+      "birthdate": "1990-11-23",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "4cded19b-8b49-4337-8c04-112e348349cc",
+          "day": "2026-03-10",
+          "how": "form",
+          "encounter": "9d04a9bf-8090-47e6-aa93-7796a073dee2",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 43,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "535748ed-739f-4868-80d5-8683766a9240",
+              "value": "2026-04-10"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "71753b20-d95a-41d2-bf52-44851ce1f4a0",
+              "value": "a89b7d36-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1260,
+              "valueName": "STOP ALL MEDICATIONS"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "5f8eed27-9e1a-4c70-919e-9843fb744228",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "F",
+      "uuid": "068f2576-f467-43a8-8df8-fa0901c4e82b",
+      "identifier": "10001U7",
+      "sex": "M",
+      "birthdate": "1978-05-12",
+      "enteredThrough": "direct",
+      "visits": [
+        {
+          "visit": "0b1c8f19-3d9f-4ee6-8d2c-90b0bc2705ab",
+          "day": "2026-01-15",
+          "how": "form",
+          "encounter": "b8b5ca23-773a-42a8-a59e-7d462f08e5f9",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 41,
+          "notInThePatientsFile": "the day in January; a current regimen and a return date, which the form will not save \"Stop all\" without. The return date given is the day of the next visit",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "e1e61358-3087-4ee4-be6d-d2e16c3c9501",
+              "value": "2026-03-12"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "243859cb-2245-4408-ae2e-fdfc6f93307c",
+              "value": "a89b7d36-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1260,
+              "valueName": "STOP ALL MEDICATIONS"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "0a6e12f5-634d-4417-b080-ada054bae644",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        },
+        {
+          "visit": "f50b31cb-f7a8-40fb-8912-1e001e39fa91",
+          "day": "2026-03-12",
+          "how": "direct",
+          "encounter": "c5aca591-60ed-4378-94df-bc3c3e2d55a7",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": null,
+          "whyDirect": "every form that offers \"Restart\" then insists on the regimen started",
+          "formTried": "poc adult return encounter form v2.1",
+          "formSaid": [
+            "artStartedAdult: Based on the plan selected, you must choose a regimen."
+          ],
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "0cf75b40-c174-442d-acc6-0278cdc44e3e",
+              "value": "2026-04-12"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "b5c0cada-122d-49a1-b670-5b128dbe1d71",
+              "value": "a8a00220-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1850,
+              "valueName": "DRUG RESTART"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "G",
+      "uuid": "c977ed38-8d20-4e9b-8908-87c4944e4b1c",
+      "identifier": "10001V5",
+      "sex": "M",
+      "birthdate": "1969-09-30",
+      "died": "2026-03-15",
+      "deathWritten": "direct, on the person’s record",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "34e2403c-11dd-4291-803a-09ab943209e3",
+          "day": "2026-03-01",
+          "how": "form",
+          "encounter": "c10b5d91-601f-44fb-8576-194be661f03a",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 40,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "64adaa0d-4d5d-43be-9720-6e30add9cf43",
+              "value": "2026-03-29"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "49cce4cc-9323-4e6f-b7cc-505881711bdf",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "57672160-f9d4-4629-b912-722ab86cdb58",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "H",
+      "uuid": "10e4445a-b6cf-4826-8ddf-75b7bac47e60",
+      "identifier": "10001W3",
+      "sex": "F",
+      "birthdate": "1995-02-08",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "410c53c1-abb7-4923-8cb7-06c816c832d8",
+          "day": "2026-03-05",
+          "how": "form",
+          "encounter": "e8d2ece0-47a3-4ef7-a440-cbbe6b0e163f",
+          "encounterType": "26bfc6b7-28d0-41ab-90c5-e101af46d06d",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c01",
+          "formFile": "poc anc encounter form v1.1",
+          "answersSaved": 22,
+          "notInThePatientsFile": "the form: the antenatal encounter form v1.1, at a first visit with an HIV test under way. So H is a pregnant woman; and the day past treatment began, 2 June 2025, which the form insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "11b6d7fe-ea30-4b59-b33a-7860af9c9c07",
+              "value": "2026-04-02"
+            },
+            {
+              "question": "reportedPast",
+              "concept": "a8a318e8-1350-11df-a1f1-0026b9348838",
+              "number": 2157,
+              "uuid": "b1b0eac8-d1cd-41db-9031-1f42bb6b5414",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
