@@ -187,12 +187,14 @@
       are for the project owner's approval before anything is built. Every
       patient is one of the made-up patients of the definition page for MOH 731
       line 3.2, named by letter (the names the records carry are not shown
-      here). Every date is as those patients were loaded (the page's dates moved
-      back four years), and "today" is taken as 31 March 2026 unless a state
-      says otherwise. The colours and the layout of states 1 to 5 are those of
-      AMPATH's own reminders module, which is compiled in unchanged: the design
-      decides only the words and which reminders are sent. State 6 is a page of
-      our own.
+      here). Every date is what those patients would have if the demonstration
+      were loaded on 25 December 2026: the page's dates all shifted by the same
+      number of days, so that its last day of the month is the day of loading.
+      The reminders are counted as of the day the copy of the record was taken,
+      which is that same day unless a state says otherwise. The colours and the
+      layout of states 1 to 5 are those of AMPATH's own reminders module, which
+      is compiled in unchanged: the design decides only the words and which
+      reminders are sent. State 6 is a page of our own.
     </p>
     <p class="note">
       A banner line can be closed with its "x". A pop-up goes by itself after
@@ -203,9 +205,9 @@
 
     <h2>State 1. A chart with one alert (patient B)</h2>
     <p class="note">
-      B's return date was 28 February 2026: 31 days before today. The last line
-      is not an alert. It is always there, and says what the lines above it rest
-      on.
+      B's return date was 24 November 2026: 31 days before the day of the copy.
+      The last line is not an alert. It is always there, and says what the lines
+      above it rest on.
     </p>
     <div class="screen" style="min-height: 33rem">
       <div class="topbar">
@@ -218,19 +220,19 @@
         <div class="banner warning">
           <div class="t">Return date passed (demonstration rule):</div>
           <div class="m">
-            The return date on record, 28 Feb 2026, passed 31 days ago. Read
-            from the visit of 10 Feb 2026. Our rule, not AMPATH's. Not clinical
-            advice.
+            On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
+            31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
+            Not clinical advice.
           </div>
           <div class="x">x</div>
         </div>
         <div class="banner info">
           <div class="t">What these reminders rest on:</div>
           <div class="m">
-            A stand-in for AMPATH's server, on made-up data. Worked out from the
-            summary table as built today at 09:14. Newest visit in it for this
-            patient: 10 Feb 2026. A visit saved after 09:14 today is not
-            counted.
+            A stand-in for AMPATH's server, on made-up data. Worked out from a
+            copy of the record taken today at 09:10, and counted as of that day.
+            Newest visit in it for this patient: 6 Nov 2026. A visit saved after
+            09:10 today is not counted.
           </div>
           <div class="x">x</div>
         </div>
@@ -242,20 +244,21 @@
       <div class="toasts">
         <div class="toast warning">
           <b>Return date passed (demonstration rule)</b>
-          The return date on record, 28 Feb 2026, passed 31 days ago. Read from
-          the visit of 10 Feb 2026. Our rule, not AMPATH's. Not clinical advice.
+          On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
+          31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
+          Not clinical advice.
         </div>
         <div class="toast info">
           <b>What these reminders rest on</b>
-          A stand-in for AMPATH's server, on made-up data. Worked out from the
-          summary table as built today at 09:14. …
+          A stand-in for AMPATH's server, on made-up data. Worked out from a
+          copy of the record taken today at 09:10. …
         </div>
       </div>
     </div>
 
     <h2>State 2. A chart with several alerts (patient D)</h2>
     <p class="note">
-      D was seen on 28 January 2026 at 10:00 and no return date was recorded.
+      D was seen on 24 October 2026 at 10:00 and no return date was recorded.
       Two of the five proposed reminders turn on. They are listed in a fixed
       order: red before yellow before blue, then by name. The pop-ups are the
       same lines and are left out of this picture.
@@ -272,15 +275,16 @@
           <div class="t">Return date passed (demonstration rule):</div>
           <div class="m">
             No return date is on record. Counting 30 days from the last visit,
-            28 Jan 2026 at 10:00, the patient was due on 27 Feb 2026: 31 days
-            ago. Our rule, not AMPATH's. Not clinical advice.
+            24 Oct 2026 at 10:00, the patient was due on 23 Nov 2026; on 25 Dec
+            2026 that was 31 days past. Our rule, not AMPATH's. Not clinical
+            advice.
           </div>
           <div class="x">x</div>
         </div>
         <div class="banner info">
           <div class="t">No return date recorded (demonstration rule):</div>
           <div class="m">
-            The last visit, 28 Jan 2026, has no return date, and no earlier
+            The last visit, 24 Oct 2026, has no return date, and no earlier
             visit gave one. Our rule, not AMPATH's. Not clinical advice.
           </div>
           <div class="x">x</div>
@@ -288,10 +292,10 @@
         <div class="banner info">
           <div class="t">What these reminders rest on:</div>
           <div class="m">
-            A stand-in for AMPATH's server, on made-up data. Worked out from the
-            summary table as built today at 09:14. Newest visit in it for this
-            patient: 28 Jan 2026. A visit saved after 09:14 today is not
-            counted.
+            A stand-in for AMPATH's server, on made-up data. Worked out from a
+            copy of the record taken today at 09:10, and counted as of that day.
+            Newest visit in it for this patient: 24 Oct 2026. A visit saved
+            after 09:10 today is not counted.
           </div>
           <div class="x">x</div>
         </div>
@@ -302,9 +306,10 @@
 
     <h2>State 3. A chart with no alert (patient A)</h2>
     <p class="note">
-      A's return date was 1 March 2026: 30 days before today, which is not yet
-      "passed" by the rule. No reminder turns on. The one line says so in words,
-      so that "none" can be told from "not asked" and from "not answering".
+      A's return date was 25 November 2026: 30 days before the day of the copy,
+      which is not yet "passed" by the rule. No reminder turns on. The one line
+      says so in words, so that "none" can be told from "not asked" and from
+      "not answering".
     </p>
     <div class="screen">
       <div class="topbar">
@@ -318,9 +323,9 @@
           <div class="t">What these reminders rest on:</div>
           <div class="m">
             No reminder for this patient. A stand-in for AMPATH's server, on
-            made-up data. Worked out from the summary table as built today at
-            09:14. Newest visit in it for this patient: 10 Feb 2026. A visit
-            saved after 09:14 today is not counted.
+            made-up data. Worked out from a copy of the record taken today at
+            09:10, and counted as of that day. Newest visit in it for this
+            patient: 6 Nov 2026. A visit saved after 09:10 today is not counted.
           </div>
           <div class="x">x</div>
         </div>
@@ -360,10 +365,11 @@
 
     <h2>State 5. The basis is older than a day (patient B)</h2>
     <p class="note">
-      The table was last built more than 24 hours before the chart was opened.
-      The line about the basis turns yellow, comes first, and says the age in
-      words. The alert is still shown: it may be right, and hiding it would be
-      worse than saying how old it is.
+      The copy was taken more than 24 hours before the chart was opened (here,
+      on 22 December; the chart is opened on the 25th). The line about the basis
+      turns yellow, comes first, and says the age in words. The alert is still
+      shown: it may be right, and hiding it would be worse than saying how old
+      it is.
     </p>
     <div class="screen">
       <div class="topbar">
@@ -376,19 +382,19 @@
         <div class="banner warning">
           <div class="t">These reminders may be out of date:</div>
           <div class="m">
-            The summary table was last built 3 days ago (28 Mar 2026 at 16:40).
-            Anything saved since then is not counted. A stand-in for AMPATH's
-            server, on made-up data. Newest visit in the table for this patient:
-            10 Feb 2026.
+            The copy of the record these rest on was taken 3 days ago (22 Dec
+            2026 at 16:40), and they are counted as of that day. Anything saved
+            since then is not counted. A stand-in for AMPATH's server, on
+            made-up data. Newest visit in the copy for this patient: 3 Nov 2026.
           </div>
           <div class="x">x</div>
         </div>
         <div class="banner warning">
           <div class="t">Return date passed (demonstration rule):</div>
           <div class="m">
-            The return date on record, 28 Feb 2026, passed 31 days ago. Read
-            from the visit of 10 Feb 2026. Our rule, not AMPATH's. Not clinical
-            advice.
+            On 22 Dec 2026 the return date on record, 21 Nov 2026, had passed by
+            31 days. Read from the visit of 3 Nov 2026. Our rule, not AMPATH's.
+            Not clinical advice.
           </div>
           <div class="x">x</div>
         </div>
@@ -409,9 +415,10 @@
         <div class="banner warning">
           <div class="t">No reminders can be worked out:</div>
           <div class="m">
-            The summary table has not been built on this computer, so nothing is
-            known about this patient here. This is not the same as "no
-            reminder". A stand-in for AMPATH's server, on made-up data.
+            No copy of the record has been taken and no summary table built on
+            this computer, so nothing is known about this patient here. This is
+            not the same as "no reminder". A stand-in for AMPATH's server, on
+            made-up data.
           </div>
           <div class="x">x</div>
         </div>
@@ -433,9 +440,9 @@
         <div class="banner info">
           <div class="t">What these reminders rest on:</div>
           <div class="m">
-            The summary table, as built today at 09:14, has no visit for this
-            patient, so no reminder can be worked out. A stand-in for AMPATH's
-            server, on made-up data.
+            The copy of the record taken today at 09:10 has no HIV visit for
+            this patient, so no reminder can be worked out. A stand-in for
+            AMPATH's server, on made-up data.
           </div>
           <div class="x">x</div>
         </div>
@@ -463,9 +470,9 @@
       <div class="body">
         <div class="page-title">HIV Summary</div>
         <div class="basis">
-          <b>A stand-in for AMPATH's server, on made-up data.</b> From the
-          summary table as built today at 09:14. Newest visit in it for this
-          patient: 10 Mar 2026. A visit saved after 09:14 today is not shown.
+          <b>A stand-in for AMPATH's server, on made-up data.</b> From a copy of
+          the record taken today at 09:10. Newest visit in it for this patient:
+          4 Dec 2026. A visit saved after 09:10 today is not shown.
         </div>
         <div class="tabs">
           <span class="on">HIV Summary</span><span>Historical HIV Summary</span
@@ -474,14 +481,14 @@
         <table>
           <tr>
             <td>Last Appt Date</td>
-            <td>10 Mar 2026 (Adult return)†</td>
+            <td>4 Dec 2026 (Adult return)†</td>
           </tr>
           <tr>
             <td>RTC Date</td>
             <td>
-              5 Feb 2026
+              1 Nov 2026
               <span class="note"
-                >kept from the visit of 8 Jan 2026; the last visit recorded
+                >kept from the visit of 4 Oct 2026; the last visit recorded
                 none</span
               >
             </td>
@@ -514,7 +521,12 @@
           </tr>
           <tr>
             <td>Current ARV Regimen Start Date</td>
-            <td>Not known†</td>
+            <td class="held">
+              Withheld. AMPATH's program has been shown to give or deny a
+              patient this date according to which patient it worked on just
+              before (the step report on the crossing start date). It is not
+              shown for any patient until that is mended.
+            </td>
           </tr>
           <tr>
             <td>Enrollment Date</td>
@@ -522,10 +534,12 @@
           </tr>
           <tr>
             <td>ARV Initiation Start Date</td>
-            <td class="held">
-              Withheld. In the replica this column has been seen to carry
-              another patient's date (the step report "Patients I to N"). It is
-              not shown for any patient until that is settled.
+            <td>
+              Not known†
+              <span class="note"
+                >shown only from the replica on MySQL, where this column has not
+                been seen to carry another patient's date</span
+              >
             </td>
           </tr>
           <tr>
@@ -565,8 +579,8 @@
           </tr>
           <tr>
             <td>Adult return†</td>
-            <td>10 Mar 2026</td>
-            <td>5 Feb 2026 <span class="note">(kept)</span></td>
+            <td>4 Dec 2026</td>
+            <td>1 Nov 2026 <span class="note">(kept)</span></td>
             <td>33 days after</td>
             <td>628, 633, 802</td>
             <td></td>
@@ -575,8 +589,8 @@
           </tr>
           <tr>
             <td>Adult return†</td>
-            <td>8 Jan 2026</td>
-            <td>5 Feb 2026</td>
+            <td>4 Oct 2026</td>
+            <td>1 Nov 2026</td>
             <td></td>
             <td>628, 633, 802</td>
             <td></td>
@@ -596,7 +610,8 @@
       </li>
       <li>
         The table's stand-in date of 1 January 1900 for an unknown start is
-        shown as "Not known", not as a date.
+        shown as "Not known", not as a date; and one row is withheld, with its
+        reason, where AMPATH's program is known to give a wrong date.
       </li>
       <li>
         AMPATH's page labels the HPV result "RTC Date", so a chart can show two
