@@ -19,7 +19,8 @@
 # WHERE. On the replica's own MySQL 5.7.44, a throwaway server that this command starts and feeds
 # with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
 # With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
-# 2026: kept for comparison only, since one patient's value can cross to the next there.
+# 2026: kept for comparison only, since one patient's value can cross to the next there. With
+# --mysql56 on an old MySQL, 5.6.51, for comparison too.
 #
 # Needs Docker, Node 22 or later, git, and the test backend up with step 1a's records.
 # MADE-UP PATIENTS ONLY. The backend's own database (`openmrs`) is read and never written. No AMPATH
@@ -31,8 +32,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# The replica's server: MySQL, or with --mariadb the test backend's own as before 25 Dec 2026.
-if [ "${1:-}" = --mariadb ]; then O4_REPLICA=mariadb; shift; fi
+# The replica's server: MySQL, or one of the two kept for comparison.
+case "${1:-}" in --mariadb | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -63,14 +64,14 @@ say() { echo "step 2: $*"; }
 # into a time-stamp column and expect the present time to be kept (the summary, line 1915, into its
 # date_created; the monthly program then picks its patients by that column, line 203). This server
 # keeps "no value" unless told otherwise.
-STAMP="set session explicit_defaults_for_timestamp=0"
+: "${STAMP:?}" # set in reports/replica/server.sh
 
 case "${1:-}" in
   --table) exec node $HERE/table.mjs "$(db --batch --skip-column-names -e \
     "select ampath_number from amrs.o4_visit_kind_pairs where made_up = 2")" ;;
   --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/2.sh [--mariadb] [--table | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/2.sh [--mariadb | --mysql56] [--table | --remove]"; exit 64 ;;
 esac
 mkdir -p $OUT
 
@@ -159,7 +160,7 @@ chain() {
   #  - an empty table of monthly enrolments, the three columns the program reads;
   #  - a first row in the log, as for the summary.
   run_file stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql --delimiter='$$' || return 1
-  db -e "create user if not exists 'replication'@'%' account lock;
+  db -e "$LOCKED_LOGIN;
          grant all on etl.* to 'replication'@'%'; grant select on amrs.* to 'replication'@'%';" || return 1
   run_file calculated_tables/cohort_dates.sql || return 1
   db etl -e "

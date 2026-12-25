@@ -3,6 +3,7 @@
 // the monthly dataset the same way, for this month's answers and for all months. Asks no database.
 //
 //   reports/2b.sh; reports/2b.sh --mariadb; reports/2b.sh --servers
+//   reports/2b.sh; reports/2b.sh --mysql56; reports/2b.sh --servers mysql56   an old MySQL instead
 //
 // Both must have been run over the same records (one reports/1a.sh); it stops if they were not.
 //
@@ -17,6 +18,12 @@
 // Exit 0: the comparison was made, whatever it found. 1: it could not be.
 import { existsSync, readFileSync } from 'node:fs';
 
+const OTHER = process.argv[2] || 'mariadb';
+if (!['mariadb', 'mysql56'].includes(OTHER)) {
+  console.log('Usage: node reports/replica/compare-servers.mjs [mariadb | mysql56]');
+  process.exit(64);
+}
+const NAME = { mariadb: 'MariaDB', mysql56: 'MySQL 5.6' }[OTHER];
 const at = (server, name) => new URL(`../step-2b/.out/${server}/${name}.json`, import.meta.url);
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const records = read(new URL('../step-1a/records.json', import.meta.url));
@@ -38,14 +45,14 @@ const totals = new Map();
 for (const reading of ['10', '265']) {
   for (const kind of ['older', 'newer']) {
     const name = `${kind}-${reading}`;
-    if (!existsSync(at('mysql', name)) || !existsSync(at('mariadb', name))) {
+    if (!existsSync(at('mysql', name)) || !existsSync(at(OTHER, name))) {
       console.log(
-        `servers: NO SNAPSHOT of ${name} for both: run reports/2b.sh and reports/2b.sh --mariadb`,
+        `servers: NO SNAPSHOT of ${name} for both: run reports/2b.sh and reports/2b.sh --${OTHER}`,
       );
       process.exit(1);
     }
     const my = read(at('mysql', name));
-    const maria = read(at('mariadb', name));
+    const maria = read(at(OTHER, name));
     // The person's number is the same in both when the records are; the monthly rows tie it to a letter.
     const who = new Map(my.monthlyRows.rows.map((r) => [r.person_id, letters.get(r.o4_person)]));
     const say = (person) => who.get(person) ?? `person ${person}`;
@@ -100,7 +107,7 @@ for (const reading of ['10', '265']) {
     );
     if (lines.length) {
       console.log();
-      print(['Patient', 'Row of', 'Column', 'MySQL', 'MariaDB', 'The MariaDB value is'], lines);
+      print(['Patient', 'Row of', 'Column', 'MySQL 5.7', NAME, `The ${NAME} value is`], lines);
     }
 
     const key = (r) => `${r.person_id} ${r.endDate}`;
@@ -111,8 +118,8 @@ for (const reading of ['10', '265']) {
       const mine = months.get(key(row));
       if (!mine) {
         byColumn.set(
-          '(a row only MariaDB has)',
-          (byColumn.get('(a row only MariaDB has)') ?? 0) + 1,
+          `(a row only ${NAME} has)`,
+          (byColumn.get(`(a row only ${NAME} has)`) ?? 0) + 1,
         );
         continue;
       }
@@ -121,7 +128,7 @@ for (const reading of ['10', '265']) {
         if (!NOT_COMPARED.has(column) && row[column] !== mine[column])
           byColumn.set(column, (byColumn.get(column) ?? 0) + 1);
     }
-    if (missing) byColumn.set('(a row only MySQL has)', missing);
+    if (missing) byColumn.set('(a row only MySQL 5.7 has)', missing);
     console.log(
       `\n  The monthly dataset after it: ${maria.monthlyRows.rows.length} rows, ${maria.monthlyRows.columns.filter((c) => !NOT_COMPARED.has(c)).length} columns compared; cells that differ: ` +
         ([...byColumn].map(([c, n]) => `${c} ${n}`).join(', ') || 'none'),
@@ -133,7 +140,7 @@ const NAMES = ['older-10', 'newer-10', 'older-265', 'newer-265'];
 console.log('\nTHE SUMMARY, all four builds: differing cells by column\n');
 if (totals.size)
   print(
-    ['Column', 'The MariaDB value is', ...NAMES],
+    ['Column', `The ${NAME} value is`, ...NAMES],
     [...totals].map(([k, n]) => [...k.split('\t'), ...NAMES.map((x) => n[x] ?? 0)]),
   );
 console.log(

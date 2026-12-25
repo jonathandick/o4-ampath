@@ -43,7 +43,7 @@ const missing = Object.entries(snaps)
   .map(([name]) => name);
 if (missing.length) {
   console.log(
-    `step 2b: NO SNAPSHOT for ${missing.join(", ")}: run reports/2b.sh${SERVER === "mariadb" ? " --mariadb" : ""} whole`,
+    `step 2b: NO SNAPSHOT for ${missing.join(", ")}: run reports/2b.sh${SERVER === "mysql" ? "" : ` --${SERVER}`} whole`,
   );
   process.exit(1);
 }
@@ -104,7 +104,9 @@ console.log(
 console.log(
   SERVER === "mysql"
     ? "Run on the replica's own MySQL 5.7.44."
-    : "Run on the test backend's MariaDB, KEPT FOR COMPARISON ONLY: there one patient's value can cross to the next.",
+    : SERVER === "mysql56"
+      ? "Run on an old MySQL, 5.6.51, FOR COMPARISON ONLY."
+      : "Run on the test backend's MariaDB, KEPT FOR COMPARISON ONLY: there one patient's value can cross to the next.",
 );
 console.log(
   "OLDER: generate_hiv_summary_v15_12, then FIFTEEN EMPTY COLUMNS ADDED BY US to its table, then the monthly program v1_4.",

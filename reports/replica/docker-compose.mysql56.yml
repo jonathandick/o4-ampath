@@ -1,0 +1,22 @@
+# An OLD server, for comparison only: the same as docker-compose.yml beside it, but MySQL 5.6.51.
+# An account from memory of an earlier time has AMPATH's ETL on an old MySQL, version unknown, and
+# 5.6 lets a value through to the next patient in some pairs of character sets
+# (docs/reports/steps/start-date-crossing.md). Used by --mysql56 of reports/1b.sh, 2.sh, 2b.sh.
+name: o4-reports-replica-mysql56
+services:
+  db:
+    image: mysql:5.6.51@sha256:20575ecebe6216036d25dab5903808211f1e9ba63dc7825ac20cb975e34cfcae
+    platform: linux/amd64
+    network_mode: none
+    tmpfs: [/var/lib/mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: openmrs
+    # O4_MYSQL56_ETL and O4_MYSQL56_CLIENT name another pair of character sets for `etl` and the
+    # client than latin1 and utf8. utf8 with latin1 is one where 5.6 crosses.
+    # Not strict: 5.6's own default. Strict, it refuses the monthly program a day in 1900 in a
+    # column of time stamps, which 5.7 lets pass.
+    command: >-
+      mysqld --character-set-server=${O4_MYSQL56_ETL:-latin1}
+      --explicit-defaults-for-timestamp=OFF
+      --sql-mode=NO_ENGINE_SUBSTITUTION
+      --default-time-zone=+00:00 --max-allowed-packet=64M

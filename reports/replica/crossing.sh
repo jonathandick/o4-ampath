@@ -3,18 +3,19 @@
 # test backend's, for each pair of character sets. In a throwaway database, dropped at the end.
 # Made-up rows. Run after reports/2b.sh, which brings the server up and fetches GetValues.
 #
-#   reports/replica/crossing.sh
+#   reports/replica/crossing.sh            MySQL 5.7 and MariaDB
+#   reports/replica/crossing.sh mysql56    MySQL 5.6, after reports/2b.sh --mysql56
 #
 # Three rows each. "The start date": patient 8 has a typed date, patient 9 two visits and none.
 # "The care status": patient 8 a transfer, patient 9 a visit and then a laboratory record.
 # "No value": the HIV start date's rule; patients 8 and 9 one visit each, patient 10 two.
 # What is printed is whether the last row shows patient 8's value.
-# Exit 0: nothing crosses on MySQL in any pair. 1: something does.
+# Exit 0: nothing crosses on MySQL 5.7 in any pair. 1: something does.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 GET_VALUES=reports/step-1b/.fetched/etl/etl-scripts/functions/get_values.sql
 status=0
-for O4_REPLICA in mysql mariadb; do
+for O4_REPLICA in ${1:-mysql mariadb}; do
   . reports/replica/server.sh
   echo "crossing: $O4_REPLICA $(db -N -e 'select version()')"
   for obs in latin1 utf8 utf8mb4; do

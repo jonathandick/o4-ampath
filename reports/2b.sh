@@ -17,7 +17,8 @@
 #                            Then the tables side by side and the cells that differ.
 #   reports/2b.sh --table    the comparison again from the last run's snapshots; changes nothing
 #   reports/2b.sh --servers  the two replicas' summaries side by side, cell by cell, after
-#                            reports/2b.sh and reports/2b.sh --mariadb; changes nothing
+#                            reports/2b.sh and reports/2b.sh --mariadb; changes nothing.
+#                            --servers mysql56 after reports/2b.sh --mysql56
 #   reports/2b.sh --alone    which cells of the summary depend on the patients done before; puts
 #                            back what it changes
 #   reports/2b.sh --remove   removes the replica's MySQL with all it holds; with --mariadb, the
@@ -26,7 +27,8 @@
 # WHERE. On the replica's own MySQL 5.7.44, a throwaway server that this command starts and feeds
 # with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
 # With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
-# 2026: kept for comparison only, since one patient's value can cross to the next there.
+# 2026: kept for comparison only, since one patient's value can cross to the next there. With
+# --mysql56 on an old MySQL, 5.6.51, for comparison too.
 #
 # After each build of the summary a guard looks at every row's date ART began
 # (reports/replica/guard-rule.mjs has the rule); on MySQL the run stops if it refuses one.
@@ -41,8 +43,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# The replica's server: MySQL, or with --mariadb the test backend's own as before 25 Dec 2026.
-if [ "${1:-}" = --mariadb ]; then O4_REPLICA=mariadb; shift; fi
+# The replica's server: MySQL, or one of the two kept for comparison.
+case "${1:-}" in --mariadb | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -72,7 +74,7 @@ say() { echo "step 2b: $*"; }
 
 # SUPPLIED, as in the first sitting: a setting given to each run's own session, not to the server.
 # AMPATH's programs write "no value" into a time-stamp column and expect the present time.
-STAMP="set session explicit_defaults_for_timestamp=0"
+: "${STAMP:?}" # set in reports/replica/server.sh
 
 NOT_STRICT=", session sql_mode=''"
 
@@ -85,11 +87,11 @@ CALL_MONTHLY='call generate_hiv_monthly_report_dataset_v1_4("sync",1,100000,100,
 
 case "${1:-}" in
   --table) exec node $HERE/compare.mjs ;;
-  --servers) exec node reports/replica/compare-servers.mjs ;;
+  --servers) exec node reports/replica/compare-servers.mjs "${2:-mariadb}" ;;
   --alone) exec node reports/replica/one-at-a-time.mjs ;;
   --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/2b.sh [--mariadb] [--table | --servers | --alone | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/2b.sh [--mariadb | --mysql56] [--table | --servers [mysql56] | --alone | --remove]"; exit 64 ;;
 esac
 mkdir -p $OUT && rm -f $OUT/*.json
 
@@ -181,7 +183,7 @@ chain() { # 10|265, older|newer
   # statement ends; the locked login the file names as owner; AMPATH's calendar and seventy-two
   # more month ends; an empty table of monthly enrolments; a first row in the log.
   run_file stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql --delimiter='$$' || return 1
-  db -e "create user if not exists 'replication'@'%' account lock;
+  db -e "$LOCKED_LOGIN;
          grant all on etl.* to 'replication'@'%'; grant select on amrs.* to 'replication'@'%';" || return 1
   run_file calculated_tables/cohort_dates.sql || return 1
   db etl -e "

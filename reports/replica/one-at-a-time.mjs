@@ -39,7 +39,7 @@ const together = rows();
 let alone;
 query(`drop table if exists etl.o4_together; create table etl.o4_together as select * from ${T}`);
 try {
-  query(`truncate table ${T}; set session explicit_defaults_for_timestamp = 0;
+  query(`truncate table ${T}; ${SERVER === 'mysql56' ? '' : 'set session explicit_defaults_for_timestamp = 0;'}
          use etl; call build_flat_hiv_summary("sync", 1, 15000, 1)`);
   alone = rows();
 } finally {
