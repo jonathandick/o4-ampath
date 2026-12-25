@@ -7,10 +7,18 @@ import { readFileSync } from 'node:fs';
 import { query, SERVER } from '../step-1b/db.mjs';
 import { PLAN, REGIMENS, TYPED, refused } from './guard-rule.mjs';
 
-const records = JSON.parse(
-  readFileSync(new URL('../step-1a/records.json', import.meta.url), 'utf8'),
+// Line 3.2's patients by letter; line 3.1's, whose letters are the same, with their line.
+const letters = new Map(
+  [
+    ['../step-1a/records.json', ''],
+    ['../step-4/records.json', ' of line 3.1'],
+  ].flatMap(([file, line]) =>
+    JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8')).patients.map((p) => [
+      p.uuid,
+      `${p.patient}${line}`,
+    ]),
+  ),
 );
-const letters = new Map(records.patients.map((p) => [p.uuid, p.patient]));
 const none = (text) => (text === 'NULL' ? null : text);
 
 const people = new Map(

@@ -2,6 +2,10 @@
 // docs/reports/moh-731/index.md ("Two rules every one of these lines rests on"), and the age
 // bands. Pure: no backend, no clock, no screen. Written from the page alone.
 //
+// Brought to the index page as put right on 25 Dec 2026 (docs/reports/steps/pages-mended.md): the
+// return date a visit keeps, a death known from a visit, and the records left out whatever their
+// kind. docs/reports/steps/4.md says what changed and why.
+//
 // The page is read from code by an agent and is confirmed by no one who knows the report.
 import {
   compareDates,
@@ -39,6 +43,76 @@ export const DATE_OF_DEATH = {
   number: 1570,
 };
 
+/**
+ * What makes a visit "a visit that records a death" (index page, "The date of death", 3). The page
+ * names 1733 beside 9082 and 6206; no public dictionary gives its long identifier, so an answer to
+ * it cannot be known here.
+ */
+export const DEATH_REPORTED_BY = {
+  concept: "a89ef1f0-1350-11df-a1f1-0026b9348838",
+  number: 1734,
+};
+export const CAUSE_OF_DEATH = {
+  concept: "a89df750-1350-11df-a1f1-0026b9348838",
+  number: 1573,
+};
+export const CARE_STATUS = {
+  concept: "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+  number: 9082,
+};
+export const TB_OUTCOME = {
+  concept: "a8afe316-1350-11df-a1f1-0026b9348838",
+  number: 6206,
+};
+export const DECEASED = {
+  concept: "a89335d6-1350-11df-a1f1-0026b9348838",
+  number: 159,
+};
+
+/** The records left out whatever their kind (index page, "Which visit stands for the month"). */
+export const CHILD_HIV_STATUS = {
+  concept: "a8a76cae-1350-11df-a1f1-0026b9348838",
+  number: 5303,
+};
+const LEAVES_A_RECORD_OUT: readonly {
+  question: string;
+  said: string;
+  answers: readonly string[];
+}[] = [
+  {
+    question: CHILD_HIV_STATUS.concept,
+    said: "child's current HIV status",
+    answers: [
+      "a897ff62-1350-11df-a1f1-0026b9348838", // 822, exposure to HIV
+      "a896d2cc-1350-11df-a1f1-0026b9348838", // 664, negative
+      "a899b50a-1350-11df-a1f1-0026b9348838", // 1067, unknown
+    ],
+  },
+  {
+    question: CARE_STATUS.concept,
+    said: "patient care status",
+    answers: ["636b7246-51f7-4985-9430-431b09d39bea"], // 9036, HIV negative, no longer at risk
+  },
+];
+
+/** Every concept the shared rules read; a line's own list begins with these. */
+export const SHARED_READS = [
+  RETURN_DATE,
+  DATE_OF_DEATH,
+  DEATH_REPORTED_BY,
+  CAUSE_OF_DEATH,
+  CARE_STATUS,
+  TB_OUTCOME,
+  CHILD_HIV_STATUS,
+] as const;
+
+/** Parts of the index page's rules that no line here judges, and why. Printed with every run. */
+export const SHARED_NOT_JUDGED = [
+  "Transferred out: the index page gives the rules, and each needs a record of AMPATH's kind 116, whose long identifier is not known, so no patient is ever found transferred out.",
+  "A death known only from an answer to AMPATH's 1733: no public dictionary gives its long identifier. The page's other ways of knowing a death from a visit are judged.",
+  "Persons carrying AMPATH's mark 28: its long identifier is not known and the page cannot say what it means, so nobody is left out for it.",
+] as const;
+
 /** The age bands of lines 3.1 and 3.2, by completed years at the month's end. */
 export const ART_AGE_BANDS: readonly {
   band: string;
@@ -55,9 +129,8 @@ export const ART_AGE_BANDS: readonly {
 ];
 
 /**
- * Which kinds of visit record count. NOT ON THE PAGE: the page says "thirty clinical kinds" and
- * "forty kinds the summary reads" and lists neither (question 1 of docs/reports/steps/3.md).
- * So the lists are plain data handed to the rule, not part of it.
+ * Which kinds of visit record count. The lists are plain data handed to the rule, not part of it
+ * (docs/reports/moh-731/kinds-of-visit.json).
  */
 export interface Kinds {
   /** Kinds that can be "the month's visit". */
@@ -83,6 +156,12 @@ const fromMs = (t: number): Moment => {
     minutes: d.getUTCHours() * 60 + d.getUTCMinutes(),
   };
 };
+/** Whole days from one moment to another, rounded down; negative when the second is earlier. */
+export const wholeDays = (from: Moment, to: Moment): number =>
+  Math.floor((ms(to) - ms(from)) / DAY);
+export const daysAfter = (m: Moment, days: number): Moment =>
+  fromMs(ms(m) + days * DAY);
+export const startOf = midnight;
 export const firstDay = (m: Month): CalendarDate => ({
   year: m.year,
   month: m.month,
@@ -161,7 +240,22 @@ export interface MonthsVisit {
   readonly visit: VisitRecord;
   /** That record and every read record before it, oldest first. */
   readonly upTo: readonly VisitRecord[];
+  /** Those of `upTo` that are clinical, in the same order; the last is `visit`. */
+  readonly clinical: readonly VisitRecord[];
 }
+
+/** The answer that leaves a whole visit record out, if it has one. */
+const leftOutBy = (
+  record: VisitRecord,
+): { answer: Answer; said: string } | null => {
+  for (const { question, said, answers } of LEAVES_A_RECORD_OUT) {
+    const answer = answersTo(record, question).find((a) =>
+      answers.includes(String(a.value)),
+    );
+    if (answer) return { answer, said };
+  }
+  return null;
+};
 
 export function monthsVisit(
   facts: PatientFacts,
@@ -170,7 +264,7 @@ export function monthsVisit(
 ): MonthsVisit | null {
   const end = ms(midnight(lastDay(month))) + DAY; // the whole last day is "on the month's end"
   const read = facts.records
-    .filter((r) => ms(r.at) < end)
+    .filter((r) => ms(r.at) < end && leftOutBy(r) === null)
     .filter(
       (r) => r.kind !== null && (kinds.read === null || kinds.read.has(r.kind)),
     )
@@ -179,7 +273,62 @@ export function monthsVisit(
     (r) => r.kind !== null && kinds.clinical.has(r.kind),
   );
   const visit = read[at];
-  return visit ? { visit, upTo: read.slice(0, at + 1) } : null;
+  if (!visit) return null;
+  const upTo = read.slice(0, at + 1);
+  return {
+    visit,
+    upTo,
+    clinical: upTo.filter((r) => r.kind !== null && kinds.clinical.has(r.kind)),
+  };
+}
+
+/** The same patient as at an earlier record: what was on record up to and including it. */
+export function asAt(mv: MonthsVisit, record: VisitRecord): MonthsVisit {
+  const upTo = mv.upTo.slice(0, mv.upTo.indexOf(record) + 1);
+  return {
+    visit: record,
+    upTo,
+    clinical: mv.clinical.filter((r) => upTo.includes(r)),
+  };
+}
+
+/** The month's visit as a fact, and any record up to the month's end that was left out whole. */
+export function visitEvidence(
+  facts: PatientFacts,
+  month: Month,
+  mv: MonthsVisit | null,
+): Evidence[] {
+  const end = ms(midnight(lastDay(month))) + DAY;
+  const leftOut = facts.records
+    .filter((r) => ms(r.at) < end)
+    .flatMap((r): Evidence[] => {
+      const by = leftOutBy(r);
+      return by
+        ? [
+            {
+              what: `A visit record left out whole, for its answer to "${by.said}"`,
+              value: by.answer.valueName ?? String(by.answer.value),
+              date: r.at.date,
+              from: "an earlier visit record",
+              record: r.record,
+              visit: r.visit,
+              obs: by.answer.obs,
+              concept: by.answer.concept,
+            },
+          ]
+        : [];
+    });
+  if (!mv) return leftOut;
+  const { visit } = mv;
+  return [
+    evidenceOf(
+      "The month's visit: the last clinical visit on or before the month's end",
+      `${sayMoment(visit.at)}, ${visit.kindName ?? "kind not named"}${visit.formName ? `, entered on "${visit.formName}"` : ", no form named"}`,
+      visit,
+      visit,
+    ),
+    ...leftOut,
+  ];
 }
 
 // ---- The return date a visit has.
@@ -190,49 +339,58 @@ export interface ReturnDate {
 }
 
 /**
- * The visit's own "return to clinic date"; a visit that recorded none keeps the earlier record's
- * only if that date is still after this visit, and otherwise has none.
+ * The visit's own "return to clinic date"; a visit that recorded none takes the one given by the
+ * patient's most recent earlier CLINICAL visit that recorded one, even if that day has passed.
  */
 export function returnDateAt(mv: MonthsVisit): ReturnDate {
-  let held: { date: CalendarDate; record: VisitRecord; answer: Answer } | null =
-    null;
-  for (const record of mv.upTo) {
-    const own = answersTo(record, RETURN_DATE.concept)
-      .map((answer) => ({ answer, date: dayOf(answer.value) }))
-      .find((x) => x.date !== null);
-    if (own?.date) held = { date: own.date, record, answer: own.answer };
-    else if (held && ms(midnight(held.date)) <= ms(record.at)) held = null;
-  }
-  if (!held)
-    return {
-      date: null,
-      evidence: evidenceOf(
-        "Return to clinic date",
-        `none recorded at this visit and none kept from an earlier one; the visit's date plus ${String(DAYS_IN_PLACE_OF_A_RETURN_DATE)} days stands in its place`,
-        mv.visit,
-        mv.visit,
-      ),
-    };
+  for (const record of [...mv.clinical].reverse())
+    for (const answer of answersTo(record, RETURN_DATE.concept)) {
+      const date = dayOf(answer.value);
+      if (date)
+        return {
+          date,
+          evidence: evidenceOf(
+            record.record === mv.visit.record
+              ? "Return to clinic date"
+              : "Return to clinic date, kept from the last earlier clinical visit that recorded one, because this visit recorded none",
+            sayDay(date),
+            record,
+            mv.visit,
+            answer,
+          ),
+        };
+    }
   return {
-    date: held.date,
+    date: null,
     evidence: evidenceOf(
-      held.record.record === mv.visit.record
-        ? "Return to clinic date"
-        : "Return to clinic date, kept from an earlier visit record because it is still after this visit",
-      sayDay(held.date),
-      held.record,
+      "Return to clinic date",
+      `none recorded at this visit or at any clinical visit before it; the visit's date plus ${String(DAYS_IN_PLACE_OF_A_RETURN_DATE)} days stands in its place`,
       mv.visit,
-      held.answer,
+      mv.visit,
     ),
   };
 }
 
 // ---- The date of death.
 
+/** The answer by which a visit records a death, if it does. */
+function deathAnswer(record: VisitRecord): Answer | null {
+  const said =
+    answersTo(record, DEATH_REPORTED_BY.concept)[0] ??
+    answersTo(record, CAUSE_OF_DEATH.concept)[0];
+  if (said) return said;
+  return (
+    [CARE_STATUS, TB_OUTCOME]
+      .flatMap((q) => answersTo(record, q.concept))
+      .find((a) => a.value === DECEASED.concept) ?? null
+  );
+}
+
 /**
- * The person's recorded death date, else a "date of death" answer in a record up to the month's
- * visit. The page's third source, "the date of a visit that records a death", is NOT here: the
- * page does not say what such a visit is (question 2 of docs/reports/steps/3.md).
+ * The first of these that is there (the index page's order): the death date on the person's record;
+ * a "date of death" answer in a record up to the month's visit; the day of a visit up to then that
+ * records a death, where no earlier record has given a date. A person's record that says dead and
+ * gives no day has no date of death, and the rest is not looked at.
  */
 export function deathDate(
   facts: PatientFacts,
@@ -252,22 +410,39 @@ export function deathDate(
         concept: null,
       },
     };
-  for (const record of [...mv.upTo].reverse())
-    for (const answer of answersTo(record, DATE_OF_DEATH.concept)) {
-      const date = dayOf(answer.value);
-      if (date)
-        return {
-          date,
-          evidence: evidenceOf(
-            "Date of death",
-            sayDay(date),
-            record,
-            mv.visit,
-            answer,
-          ),
-        };
+  if (facts.person.dead) return null;
+  let held: { date: CalendarDate; evidence: Evidence } | null = null;
+  for (const record of mv.upTo) {
+    const typed = answersTo(record, DATE_OF_DEATH.concept)
+      .map((answer) => ({ answer, date: dayOf(answer.value) }))
+      .find((x) => x.date !== null);
+    if (typed?.date) {
+      held = {
+        date: typed.date,
+        evidence: evidenceOf(
+          "Date of death",
+          sayDay(typed.date),
+          record,
+          mv.visit,
+          typed.answer,
+        ),
+      };
+      continue;
     }
-  return null;
+    const answer: Answer | null = held ? null : deathAnswer(record);
+    if (answer)
+      held = {
+        date: record.at.date,
+        evidence: evidenceOf(
+          "Date of death: the day of a visit that records a death",
+          `${sayDay(record.at.date)} (${answer.valueName ?? String(answer.value)})`,
+          record,
+          mv.visit,
+          answer,
+        ),
+      };
+  }
+  return held;
 }
 
 // ---- Who is active at the month's end.
@@ -283,7 +458,7 @@ export interface Status {
 
 /**
  * Tried in the page's order: dead (died before the month's first day); transferred out (NOT
- * JUDGED: the page could not read those rules); active; defaulter; lost to follow-up.
+ * JUDGED: see SHARED_NOT_JUDGED); active; defaulter; lost to follow-up.
  * Days are counted whole, from the due moment to the start of the month's last day; a return
  * date counts from midnight and a visit's date plus thirty days from the visit's time of day.
  */
@@ -311,8 +486,8 @@ export function statusAt(
   evidence.push(returns.evidence);
   const due: Moment = returns.date
     ? midnight(returns.date)
-    : fromMs(ms(mv.visit.at) + DAYS_IN_PLACE_OF_A_RETURN_DATE * DAY);
-  const late = Math.floor((ms(midnight(end)) - ms(due)) / DAY);
+    : daysAfter(mv.visit.at, DAYS_IN_PLACE_OF_A_RETURN_DATE);
+  const late = wholeDays(due, midnight(end));
   const dueSaid = returns.date
     ? `the return date (${sayDay(returns.date)})`
     : `the visit's date plus ${String(DAYS_IN_PLACE_OF_A_RETURN_DATE)} days (${sayMoment(due)}; no return date was recorded)`;

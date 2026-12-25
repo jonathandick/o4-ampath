@@ -48,6 +48,8 @@ export interface PatientFacts {
     readonly sex: string | null;
     readonly born: CalendarDate | null;
     readonly died: CalendarDate | null;
+    /** The person's record says dead, with or without a day. */
+    readonly dead?: boolean;
     /** The person's record has been voided. */
     readonly voided: boolean;
   };
@@ -94,7 +96,7 @@ export interface LineAnswer {
   readonly counted: boolean;
   /** The cell a counted patient falls in; null when not counted, or counted and in no cell. */
   readonly cell: Cell | null;
-  /** Where a counted patient is counted: the place of the month's visit. */
+  /** Where a counted patient is counted, as the line's rule has it. */
   readonly place: string | null;
   /** The reason, in words a records clerk could read. */
   readonly why: string;

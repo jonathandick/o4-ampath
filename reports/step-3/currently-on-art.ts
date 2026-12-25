@@ -1,10 +1,12 @@
 // MOH 731 line 3.2, "Currently on ART": the rule for one patient and one month, written from
-// docs/reports/moh-731/currently-on-art.md and the index page it points to, and from nothing
-// else. Pure: the patient's facts and a month go in; the answer, the cell, the reason and the
+// docs/reports/moh-731/currently-on-art.md and the index page it points to. Version 1 followed the
+// page as first written; version 2 follows it as put right on 25 Dec 2026 against AMPATH's newer
+// summary program (docs/reports/steps/4.md lists the changes). Pure: the patient's facts and a month go in; the answer, the cell, the reason and the
 // facts read come out. No backend, no clock, no screen.
 //
 // The page is read from code by an agent and is confirmed by no one who knows the report.
 import type {
+  Answer,
   Evidence,
   LineAnswer,
   Month,
@@ -12,21 +14,22 @@ import type {
   VisitRecord,
 } from "./facts.ts";
 import {
-  DATE_OF_DEATH,
-  RETURN_DATE,
+  SHARED_NOT_JUDGED,
+  SHARED_READS,
   answersTo,
   artCell,
   evidenceOf,
   monthsVisit,
   sayMoment,
   statusAt,
+  visitEvidence,
   type Kinds,
   type MonthsVisit,
 } from "./shared-rules.ts";
 
 export const LINE = "moh731.3.2";
 /** The page's set of definitions, and this writing of the rule. */
-export const RULE_VERSION = "2023-07/1";
+export const RULE_VERSION = "2023-07/2";
 export const PAGE = "docs/reports/moh-731/currently-on-art.md";
 export const MARK =
   "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.";
@@ -67,8 +70,7 @@ export const ANSWER_NO = {
 
 /** Every concept the rule reads; with the person's sex, births and deaths, all it reads. */
 export const READS = [
-  RETURN_DATE,
-  DATE_OF_DEATH,
+  ...SHARED_READS,
   ART_PLAN,
   REGIMEN_STARTED,
   CURRENT_REGIMEN,
@@ -78,9 +80,24 @@ export const READS = [
 
 /** Parts of the page's rule this function does not judge, and why. Printed with every run. */
 export const NOT_JUDGED = [
-  "Transferred out: the page could not read the two transfer-out rules, so no patient is ever found transferred out.",
-  'A death known only from "a visit that records a death": the page does not say what such a visit is.',
+  ...SHARED_NOT_JUDGED,
+  "The two exceptions to the place: every patient is placed where the month's visit was.",
+  "A regimen that has no number in the public dictionary: whether AMPATH's program knows it cannot be told, so it is taken as a regimen, and the list of facts says so.",
 ] as const;
+
+/** An answer to a regimen question that is no regimen: "None" (1107), the plan's "Not on ARVs". */
+const ANSWER_NONE = PLAN_NOT_ON_ARVS;
+
+/**
+ * Which regimens AMPATH's program knows: DATA handed to the rule. The page lists 46 of AMPATH's
+ * numbers; whoever calls ties them to long identifiers. Without it, only "None" is no regimen.
+ */
+export interface Regimens {
+  /** Answers whose number is one of the 46. */
+  readonly known: ReadonlySet<string>;
+  /** Answers with a number that is not one of them. An answer in neither has no public number. */
+  readonly notKnown: ReadonlySet<string>;
+}
 
 const named = (a: { value: unknown; valueName?: string }): string =>
   a.valueName ?? String(a.value);
@@ -104,7 +121,14 @@ const REGIMEN_QUESTIONS = [
  * A regimen on record, worked out visit record by visit record, oldest first; at each, the first
  * of the page's six steps that fits.
  */
-export function regimenOnRecord(mv: MonthsVisit): Regimen {
+export function regimenOnRecord(mv: MonthsVisit, regimens?: Regimens): Regimen {
+  const isRegimen = (a: Answer): boolean =>
+    a.value !== ANSWER_NONE.concept &&
+    regimens?.notKnown.has(String(a.value)) !== true;
+  const unsure = (a: Answer): string =>
+    regimens && isRegimen(a) && !regimens.known.has(String(a.value))
+      ? " (it has no public number, so whether AMPATH's program knows it cannot be told; taken as a regimen)"
+      : "";
   let held: {
     has: boolean;
     record: VisitRecord;
@@ -145,20 +169,34 @@ export function regimenOnRecord(mv: MonthsVisit): Regimen {
       };
       continue;
     }
-    // 2 to 5. The first regimen question answered: that regimen.
+    // 2 to 5. The first regimen question answered: that regimen, or none from this visit on if no
+    // answer to it is a regimen the program knows. One "No" sets past treatment aside.
     let found = false;
     for (const q of REGIMEN_QUESTIONS) {
-      const answers = answersTo(record, q.concept).filter(
-        (a) =>
-          q.concept !== REPORTED_PAST.concept || a.value !== ANSWER_NO.concept,
-      );
-      if (answers.length === 0) continue;
+      const answers = answersTo(record, q.concept);
+      if (
+        answers.length === 0 ||
+        (q.concept === REPORTED_PAST.concept &&
+          answers.some((a) => a.value === ANSWER_NO.concept))
+      )
+        continue;
+      const has = answers.some(isRegimen);
       held = {
-        has: true,
+        has,
         record,
-        why: `"${q.said}" was answered at ${when(record)} (${answers.map(named).join(", ")})`,
+        why:
+          `"${q.said}" was answered at ${when(record)} (${answers.map(named).join(", ")})` +
+          (has
+            ? ""
+            : ", which is not a regimen AMPATH's program knows, so there is none from that visit on"),
         evidence: answers.map((a) =>
-          evidenceOf(`"${q.said}"`, named(a), record, mv.visit, a),
+          evidenceOf(
+            `"${q.said}"`,
+            `${named(a)}${unsure(a)}`,
+            record,
+            mv.visit,
+            a,
+          ),
         ),
       };
       found = true;
@@ -202,6 +240,7 @@ export function currentlyOnArt(
   facts: PatientFacts,
   month: Month,
   kinds: Kinds,
+  regimens?: Regimens,
 ): LineAnswer {
   const answer = (
     counted: boolean,
@@ -229,22 +268,25 @@ export function currentlyOnArt(
     return answer(false, "The person's record has been voided.", []);
   const mv = monthsVisit(facts, month, kinds);
   if (!mv)
-    return answer(false, "No clinical visit on or before the month's end.", []);
-  const seen = evidenceOf(
-    "The month's visit: the last clinical visit on or before the month's end",
-    `${sayMoment(mv.visit.at)}, ${mv.visit.kindName ?? "kind not named"}${mv.visit.formName ? `, entered on "${mv.visit.formName}"` : ", no form named"}`,
-    mv.visit,
-    mv.visit,
-  );
+    return answer(
+      false,
+      "No clinical visit on or before the month's end.",
+      visitEvidence(facts, month, null),
+    );
   const status = statusAt(facts, mv, month);
   // The regimen is read even for a patient who is not active, so that the list shows it.
-  const regimen = status.status === "dead" ? null : regimenOnRecord(mv);
+  const regimen =
+    status.status === "dead" ? null : regimenOnRecord(mv, regimens);
   return answer(
     status.active && regimen !== null && regimen.has,
     [`Last seen ${sayMoment(mv.visit.at)}.`, status.why, regimen?.why]
       .filter(Boolean)
       .join(" "),
-    [seen, ...status.evidence, ...(regimen?.evidence ?? [])],
+    [
+      ...visitEvidence(facts, month, mv),
+      ...status.evidence,
+      ...(regimen?.evidence ?? []),
+    ],
     mv,
   );
 }

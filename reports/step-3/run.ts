@@ -17,18 +17,10 @@ import {
   RULE_VERSION,
   currentlyOnArt,
 } from "./currently-on-art.ts";
-import type { Evidence, LineAnswer, Month } from "./facts.ts";
+import type { Month } from "./facts.ts";
+import { KINDS, REGIMENS, json } from "./handed.ts";
+import { SITE, say, show, yn, type Answered } from "./print.ts";
 import { BACKEND_ADDRESS, readPatient } from "./reader.ts";
-import { sayDay, type Kinds } from "./shared-rules.ts";
-
-/**
- * The chart's address in the distribution's site. `./start` serves the site at this address by
- * default, and its checks open a chart at /patient/<id>/chart/<page>. That "Visits" is the right
- * page name, and that the site is pointed at the backend holding these patients, were NOT tried.
- */
-const SITE = process.env["O4_SITE"] ?? "http://localhost:8050/openmrs/spa";
-const chartOf = (patient: string): string =>
-  `${SITE}/patient/${patient}/chart/Visits`;
 
 const args = process.argv.slice(2);
 const option = (name: string): string | undefined => {
@@ -40,9 +32,6 @@ const parts = /^(\d{4})-(\d{2})$/.exec(monthSaid);
 if (!parts) throw new Error("--month wants YYYY-MM");
 const month: Month = { year: Number(parts[1]), month: Number(parts[2]) };
 
-const root = (file: string): URL => new URL(`../../${file}`, import.meta.url);
-const json = <T>(file: string): T =>
-  JSON.parse(readFileSync(root(file), "utf8")) as T;
 const stated = json<{
   month: string;
   patients: {
@@ -58,28 +47,6 @@ const list = json<{
   standsFor: string;
   patients: { patient: string; uuid: string; identifier: string }[];
 }>("reports/step-1a/records.json");
-
-/**
- * The kinds of visit record taken as clinical: DATA handed to the rule, not part of it. From
- * docs/reports/moh-731/kinds-of-visit.json: every kind that file ties to an identifier and whose
- * number is on the newer program's clinical list (1 to 4: adult and paediatric, initial and
- * return; J's and K's visits are 4). The antenatal kind's number is not known, so that file ties
- * it to none: it is added here because the patients file says H's visit is clinical. Every kind
- * is read.
- */
-const kindsFile = json<{
-  newer: { clinical: { kinds: number[] } };
-  identifiers: { tied: { number: number; identifier: string }[] };
-}>("docs/reports/moh-731/kinds-of-visit.json");
-const KINDS: Kinds = {
-  clinical: new Set([
-    ...kindsFile.identifiers.tied
-      .filter((k) => kindsFile.newer.clinical.kinds.includes(k.number))
-      .map((k) => k.identifier),
-    "26bfc6b7-28d0-41ab-90c5-e101af46d06d", // antenatal (patient H)
-  ]),
-  read: null,
-};
 
 // ---- The replica's printout, where one was given: rows of its table of patients.
 const replicaFile = option("--replica");
@@ -110,10 +77,9 @@ if (replicaFile) {
 }
 
 // ---- Ask, and answer.
-const say = (text: string): void => void console.log(text);
 say(`> ${MARK}`);
 say(
-  `> The page: ${PAGE}. The rule: ${LINE}, version ${RULE_VERSION}, written from the page alone.`,
+  `> The page: ${PAGE}. The rule: ${LINE}, version ${RULE_VERSION}, written from the page.`,
 );
 say(
   `> Made-up patients only, read from the test backend at ${BACKEND_ADDRESS}.`,
@@ -129,43 +95,18 @@ say("Not judged by this rule:");
 for (const n of NOT_JUDGED) say(`  - ${n}`);
 say("");
 
-const answers: { letter: string; identifier: string; answer: LineAnswer }[] =
-  [];
+const answers: Answered[] = [];
 for (const p of list.patients) {
   const facts = await readPatient(p.uuid);
   answers.push({
     letter: p.patient,
     identifier: p.identifier,
-    answer: currentlyOnArt(facts, month, KINDS),
+    answer: currentlyOnArt(facts, month, KINDS, REGIMENS),
   });
 }
 
-const fact = (e: Evidence): string => {
-  const where =
-    e.record === null
-      ? "the person's record"
-      : `visit record ${e.record}${e.obs ? `, answer ${e.obs}` : ""}${e.visit ? `, visit ${e.visit}` : ", under no visit"}`;
-  return `      - ${e.what}: ${e.value} [${e.date ? sayDay(e.date) : "no date"}; ${e.from}; ${where}]`;
-};
-const show = (title: string, counted: boolean): void => {
-  const these = answers.filter((a) => a.answer.counted === counted);
-  say(`== ${title}: ${String(these.length)} ==`);
-  for (const { letter, identifier, answer } of these) {
-    const cell = answer.cell
-      ? `cell: ${answer.cell.sex}, ${answer.cell.ageBand}`
-      : counted
-        ? "in no cell"
-        : "";
-    say(`  Patient ${letter} (${identifier})${cell ? `, ${cell}` : ""}`);
-    say(`    Why: ${answer.why}`);
-    say("    The facts read:");
-    for (const e of answer.evidence) say(fact(e));
-    say(`    Chart: ${chartOf(answer.patient)}`);
-    say("");
-  }
-};
-show("Met line 3.2 (counted)", true);
-show("Did not meet line 3.2 (not counted)", false);
+show("Met line 3.2 (counted)", answers, true);
+show("Did not meet line 3.2 (not counted)", answers, false);
 say(
   `The chart addresses are the distribution's site as ./start serves it (${SITE}); they were not opened in this run, and the page name "Visits" is a guess.`,
 );
@@ -173,7 +114,6 @@ say("");
 
 // ---- The table of patients: every one the page has, on the backend or not.
 const total = stated.patients.length;
-const yn = (b: boolean): string => (b ? "Yes" : "No");
 const rows: string[][] = [];
 const differing: string[] = [];
 const noRecord: string[] = [];
@@ -228,13 +168,18 @@ say(
 );
 if (replica.size > 0) {
   replicaHeads.forEach((h, i) => {
-    const same = answers.filter(({ letter, answer }) =>
-      (replica.get(letter)?.[i] ?? "")
-        .replace(/\*/g, "")
-        .startsWith(yn(answer.counted)),
-    ).length;
+    const other = answers.filter(
+      ({ letter, answer }) =>
+        !(replica.get(letter)?.[i] ?? "")
+          .replace(/\*/g, "")
+          .startsWith(yn(answer.counted)),
+    );
     say(
-      `step 3: the calculator agrees with the replica (${h}) on ${String(same)} of ${String(total)}.`,
+      `step 3: the calculator agrees with the replica (${h}) on ${String(answers.length - other.length)} of ${String(total)}` +
+        (other.length > 0
+          ? `; not on ${other.map(({ letter }) => letter).join(", ")}`
+          : "") +
+        ".",
     );
   });
   say(
