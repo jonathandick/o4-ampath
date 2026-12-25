@@ -35,7 +35,8 @@ repository (steps 1b to 2b). The _calculator_ is the rule for line 3.2 written f
   in a register's words. (2) How AMPATH's recorded facts are taken to answer each of those
   words. (3) The rule a machine runs. The definition pages here were read backwards out of (3)
   and mix (1) and (2); nothing here yet holds the ministry's wording at all.
-- **The ministry's text: one first-hand piece found, the rest not reachable.** AMPATH's public
+- **The ministry's text: one first-hand piece found; the document that defines the 2023
+  lines located but not opened (part 9).** AMPATH's public
   ETL repository holds a one-page copy of the ministry's MOH 731 form in its **July 2011**
   layout. It is the form, not the indicator manual, and not the 2023 version AMPATH's newest
   files follow. Its own notes on the lines are quoted in part 1, marked. The national
@@ -780,8 +781,57 @@ ministry asks", with its source and hand, even where the honest entry is "not fo
   second-hand, it is another project's reading, and it was outside what this sitting was asked
   to read. It is the cheapest next source, and I would ask before using it.
 
-Nothing on this page states the ministry's wording except the three lines quoted from the 2011
-form.
+Nothing on this page states the ministry's wording first-hand except the three lines quoted
+from the 2011 form.
+
+### A second search, after the owner said the definitions are online
+
+The owner, through the coordinating session, said the ministry's definitions can be found
+online and that whatever is specific to MOH 731 should come first. Five more searches were
+made. **No document could be opened**: the document-sharing site, AMPATH's wiki, the site
+holding the key-populations manual, the ministry's site and its data platform all fail to
+resolve from this session, tried once each through the page-reading tool. So everything below
+is **second-hand: a search tool's summary of pages I could not read.** The words in quote marks
+are as the search tool gave them and were not checked against the documents.
+
+1. **The document specific to MOH 731 exists and holds a definition of this line.** A file
+   titled "MOH 731 Facility Summary Reporting Tool" is on a document-sharing site. The search
+   shows it laid out as "Data Element (DE)", "Description", "Required Data Elements and Codes
+   on MOH731", with "3.2 Currently on ART" and codes HV03-015, HV03-016 and on: the numbering
+   AMPATH's 2023 files use. Its description of the line begins "This is a summary count of
+   patients who:" and **the search cut it off there.** Its revision and date were not shown.
+   This is the document to open first; one sentence of it would fill layer 1 for line 3.2.
+2. **The key-populations tool, a close relative and not the main form.** The national
+   programme's "Key Populations Programme Data Collection Tools, Revised Reference Manual 2019"
+   describes the key-populations reporting form (MOH 731 Plus). The search gives from it:
+   "Currently on ART includes all patients who made a visit to the facility under the
+   following circumstances", the circumstances summarised as a refill or ongoing care, starting
+   that month, restarting after an interruption, and a review after the first two weeks; and
+   "Starting ART means that the patient has been initiated on ART within the reporting month".
+3. **AMPATH's own wiki has a page for the MOH 731 monthly report,** which the search shows
+   using the 2011 numbering (3.6, HV03-34) and the same sum of starts and revisits as the form
+   in part 1. It may hold AMPATH's written semantic definitions; it is the first written trace
+   of layer 2 I have seen named anywhere. Not opened.
+4. **The general 2012 health-sector indicators manual** and a "harmonized indicators manual"
+   of the same year were named in results; no wording was shown.
+
+**What this changes on this page, and what it does not.**
+
+- If the key-populations wording is a guide to the main form's, then the 2019 text is still in
+  a register's terms (**patients who made a visit**), as the 2011 form is. That would make the
+  contrast in part 2 (visits seen, against appointments not long missed) a present strain and
+  not only history. It is the key-populations tool, second-hand; it does not settle it.
+- **Oddities it bears on, none settled:** 17 and 13 (the key-populations text lists restarting
+  after an interruption under "currently on ART", which suggests a restart is not a start, and
+  that a restarted patient is meant to be counted); 4 (a patient who "began ART earlier" is,
+  by the summary, recorded apart from those starting); 10 and A5 (a visit-based count would
+  include a patient who came in the month and then died). Each needs the main form's own
+  sentence before it moves from "cannot be told" in part 3.
+- Nothing in parts 4 to 8 changes. The term sheet's `ministry_wording` already has places for
+  a source, a revision and a hand; these would go in as second-hand until a page is opened.
+
+**To open them,** this session's network would need to allow the hosts named, or a person
+could save the one file of item 1 into the repository's working folder for a later sitting.
 
 ## 10. Three questions for the owner
 
@@ -856,7 +906,8 @@ one and the sheets should say so.
 
 ## 11. What I am unsure of
 
-- **The ministry's wording for the 2023 line.** Not found. Every remark here that sets AMPATH's
+- **The ministry's wording for the 2023 line.** Not found first-hand; located and not opened
+  (part 9, the second search). Every remark here that sets AMPATH's
   rule against "what the ministry asks" rests on a 2011 form's three bracketed notes. The 2023
   form may have dropped the tally-sheet idea altogether, in which case the contrast in part 2
   is history and not a present strain.
