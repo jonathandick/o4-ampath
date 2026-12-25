@@ -30,6 +30,86 @@
       "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
     },
     {
+      "id": "fc31-fold",
+      "needs": "the sorting: rule 1. Red: five warnings with one place each."
+    },
+    {
+      "id": "fc31-sentences",
+      "needs": "the sorting: rule 1. Red: ten warnings, one for each finding."
+    },
+    {
+      "id": "fc31-same-question",
+      "needs": "the sorting: rule 1. Red: three warnings at the one question."
+    },
+    {
+      "id": "fc31-names-kept",
+      "needs": "the sorting: rule 1. Red: four warnings, none with a count."
+    },
+    {
+      "id": "fc31-warnings-only",
+      "needs": "the sorting: rule 1. Red: the warning beside the graver faults is four."
+    },
+    {
+      "id": "fc31-every-form",
+      "needs": "the sorting: rule 1, over the 125 files. Red: each warning has one place, and none a count or a rule of its own."
+    },
+    {
+      "id": "fc31-totals",
+      "needs": "the sorting: rule 1, over the 125 files. Red: the reader's warnings are not folded; the totals themselves are as they should stay."
+    },
+    {
+      "id": "fc32-shelves",
+      "needs": "the sorting: rules 2 and 3. Red: what a user meets is told by cause alone, and nothing has the mark `enginesReading`."
+    },
+    {
+      "id": "fc32-unknown",
+      "needs": "the sorting: rule 3. Red: a rule that names `myValue` in a fill is \"nothing a user sees\"."
+    },
+    {
+      "id": "fc32-table",
+      "needs": "the sorting: rule 3, over the 125 files. Red: what a user meets is told by cause alone, and nothing has the mark."
+    },
+    {
+      "id": "fc32-default",
+      "needs": "the sorting: rule 4. Red: no shelf has a heading, and every place is printed."
+    },
+    {
+      "id": "fc32-empty-shelf",
+      "needs": "the sorting: rule 4. Red: no shelf has a heading."
+    },
+    {
+      "id": "fc32-all",
+      "needs": "the sorting: rule 4, `--all`. Red: the command ends 1; it has no such option."
+    },
+    {
+      "id": "fc32-never-cut",
+      "needs": "the sorting: rule 5. Red: the warning beside the graver faults is not cut, so nothing says how many places are left out."
+    },
+    {
+      "id": "fc32-shared-whole",
+      "needs": "the sorting: rules 4 and 5. Red: no shelf has a heading. The kind itself is not needed: the check writes the two faults."
+    },
+    {
+      "id": "fc32-result-line",
+      "needs": "the sorting: rule 4. Red: the result line says no places and no shelf."
+    },
+    {
+      "id": "fc32-result-kept",
+      "needs": "the sorting: rules 2 and 4. Red: nothing has the mark."
+    },
+    {
+      "id": "fc32-default-every-form",
+      "needs": "the sorting: rules 4 and 5, over the 125 files. Red: no shelf has a heading, and every place is printed."
+    },
+    {
+      "id": "fc32-all-every-form",
+      "needs": "the sorting: rule 4, `--all`, over the 125 files. Red: the command ends 1; it has no such option."
+    },
+    {
+      "id": "fc32-counts-every-form",
+      "needs": "the sorting: rule 4, over the 125 files. Red: the table has no column for shelf A."
+    },
+    {
       "id": "fc-builds-line",
       "needs": "after the planted faults: the one line in the distribution's build. Red: nothing outside engine/ runs the command. This one is checks/form-checker/the-builds-line.test.ts, because nothing in engine/ may read the distribution's folders."
     }
