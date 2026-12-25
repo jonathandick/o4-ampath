@@ -1,5 +1,6 @@
 // Step 1b: writes, as SQL on its output, the thin layer named `amrs`. Nothing of AMPATH's is here;
-// this is the rebuilt part. It reads the test backend's database (never writes it) to learn the
+// this is the rebuilt part. It reads the test backend's tables (on MySQL the copy of them that
+// reports/replica/copy.mjs made; never written) to learn the
 // columns of four record tables and the backend's own number for each concept.
 //
 //   node reports/step-1b/layer.mjs views   every one of the four as an ordinary view

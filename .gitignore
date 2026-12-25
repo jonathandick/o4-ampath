@@ -14,3 +14,5 @@ reports/step-1b/.layer-copy.sql
 reports/step-2/.out/
 reports/step-2b/.out/
 reports/step-3/.out/
+reports/replica/.up.log
+reports/replica/.copy.sql

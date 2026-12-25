@@ -8,7 +8,7 @@
 // person (the numbers change with each reports/1a.sh); the log; the summary's queue.
 // Made-up patients only.
 import { execFileSync } from "node:child_process";
-import { CLIENT } from "../step-1b/db.mjs";
+import { CLIENT, SERVER } from "../step-1b/db.mjs";
 
 const [antenatal, summary] = process.argv.slice(2);
 
@@ -38,6 +38,7 @@ process.stdout.write(
   JSON.stringify(
     {
       what: "Step 2b: a snapshot of what AMPATH's programs made. Made-up patients. Written by reports/2b.sh.",
+      server: SERVER,
       antenatal,
       summary,
       summaryRows: table(
