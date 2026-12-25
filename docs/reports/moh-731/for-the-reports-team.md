@@ -52,3 +52,14 @@
 36. The code, as read, shows in the Community and Facility list of names the patient's age today, not at the month's end; please check. ([3.5](differentiated-service-delivery.md))
 37. The code, as read, takes the two patient numbers in the list of names from different places in the two files of line 3.5; please check. ([3.5](differentiated-service-delivery.md))
 38. The code, as read, makes Community plus Facility from a different crowd of patients than Established plus Not Established, though they are one line of the form; please check. ([3.5](differentiated-service-delivery.md))
+
+## Added after AMPATH's programs were run on made-up patients (step 2)
+
+- Under which kind of visit (encounter type number) does the antenatal encounter form v1.1 save:
+  10, or one of the newer antenatal kinds (264, 265)? The HIV summary program's list of clinical
+  kinds holds 10 and not 264 or 265. If the form saves under a newer kind, a woman seen only on
+  that form gets no summary row and is counted in no line of section 3. See
+  `docs/reports/steps/2.md`.
+- Which HIV summary program runs today? The monthly dataset program v1_4 reads fifteen columns
+  that the summary program v15_12 does not make. See `docs/reports/steps/2.md`.
+

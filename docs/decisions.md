@@ -19,6 +19,16 @@ to overturn.
   `docs/design/reports-and-etl.md` lists as unsettled: an improvement "inside" one of AMPATH's
   programs no longer waits.)
 
+- **Every count opens into its patients, with the evidence.** What mattered most in practice was
+  a list of the patients who met an indicator and of those who did not, so that a doubted patient
+  could be checked in the record. The aim is to show, for each patient, the data that supports the
+  answer, with a link to the chart. In the owner's experience the definitions were mostly right
+  and a wrong number mostly came from data entered wrongly; so the list with its evidence is also
+  how entry mistakes are found. This comes first among the improvements.
+- **The antenatal form's kind of visit** has a number that cannot be told from AMPATH's public
+  code and that the owner does not remember. Tables are printed under both readings, and the
+  question is kept in `docs/reports/moh-731/for-the-reports-team.md`.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
