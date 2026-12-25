@@ -101,3 +101,12 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   the rules, so it does not depend on the server. The monthly program reads `arv_start_date` for
   the viral load lines. Shown in `docs/reports/steps/replica-on-mysql.md`
   (`reports/2b.sh --alone`). Sixteen rows is little: other columns were not ruled out.
+- **Three more columns have the same wording:** `ipt_start_date` (lines 1342 to 1349),
+  `tb_tx_start_date` (1379 to 1388) and `pcp_prophylaxis_start_date` (1408 to 1416). Each rule,
+  copied whole and run over three identical made-up patients on MySQL 5.7: day, none, day.
+  `ipt_start_date` feeds line 3.4. Found by reading for one shape of wording; there may be others.
+- **On the server question above: the character sets decide as well as the version.** MySQL 5.6
+  shows the carrying-over in three of nine pairs of character sets and not in the pair AMPATH's
+  public files point to (`etl` latin1, the record utf8, the client utf8). So the question is for
+  the version and the character sets of the database, the record and the client that loads the
+  programs.
