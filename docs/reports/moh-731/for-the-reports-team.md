@@ -81,3 +81,12 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   to a fixed value inside a branch. On MySQL 5.7 and 8.0 they do not. Shown on made-up patients in
   `docs/reports/steps/start-date-crossing.md`. Whether AMPATH's own server does this cannot be told
   from public files.
+
+## A patient's ART start date left empty by the patient before
+
+- **In the newer summary program, the rule for the date ART began (lines 1186 to 1194) tests whether
+  its carried value is empty before the branch that empties it for a new patient.** So where two
+  patients in a row would each get a date from the same branch, the second gets none. Three
+  identical made-up patients, each with one visit: date, none, date. The same on MariaDB 10.11,
+  MySQL 5.7 and MySQL 8.0, so AMPATH's own server would show it whatever it runs. Shown in
+  `docs/reports/steps/start-date-crossing.md`. Other rules of the same shape were not counted.
