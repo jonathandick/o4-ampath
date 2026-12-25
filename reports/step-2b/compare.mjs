@@ -1,4 +1,5 @@
-// Step 2b: the comparison, from the snapshots reports/2b.sh keeps in reports/step-2b/.out/.
+// Step 2b: the comparison, from the snapshots reports/2b.sh keeps in reports/step-2b/.out/mysql/
+// (or mariadb/, where O4_REPLICA says so).
 // Reads those files, step 1a's list of records and the page's patients file. Asks the database
 // nothing and changes nothing.
 //
@@ -20,6 +21,7 @@
 // Exit 0: the newer summary's snapshots are there for both readings, and the second run changed
 // no row and no answer. 1 otherwise.
 import { existsSync, readFileSync } from "node:fs";
+import { SERVER } from "../step-1b/db.mjs";
 
 const here = (name) => new URL(name, import.meta.url);
 const read = (name) => JSON.parse(readFileSync(here(name), "utf8"));
@@ -27,7 +29,9 @@ const records = read("../step-1a/records.json");
 const page = read("../../docs/reports/moh-731/currently-on-art.patients.json");
 const READINGS = ["10", "265"];
 const snapshot = (name) =>
-  existsSync(here(`.out/${name}.json`)) ? read(`.out/${name}.json`) : null;
+  existsSync(here(`.out/${SERVER}/${name}.json`))
+    ? read(`.out/${SERVER}/${name}.json`)
+    : null;
 const snaps = {};
 for (const reading of READINGS) {
   for (const kind of ["older", "newer", "newer-again"]) {
@@ -39,7 +43,7 @@ const missing = Object.entries(snaps)
   .map(([name]) => name);
 if (missing.length) {
   console.log(
-    `step 2b: NO SNAPSHOT for ${missing.join(", ")}: run reports/2b.sh whole`,
+    `step 2b: NO SNAPSHOT for ${missing.join(", ")}: run reports/2b.sh${SERVER === "mariadb" ? " --mariadb" : ""} whole`,
   );
   process.exit(1);
 }
@@ -96,6 +100,11 @@ const visitRows = (snap) => {
 console.log(page.mark);
 console.log(
   "Made-up patients. AMPATH's programs at commit f2c02d9, unchanged; not shown equal to what AMPATH runs.",
+);
+console.log(
+  SERVER === "mysql"
+    ? "Run on the replica's own MySQL 5.7.44."
+    : "Run on the test backend's MariaDB, KEPT FOR COMPARISON ONLY: there one patient's value can cross to the next.",
 );
 console.log(
   "OLDER: generate_hiv_summary_v15_12, then FIFTEEN EMPTY COLUMNS ADDED BY US to its table, then the monthly program v1_4.",

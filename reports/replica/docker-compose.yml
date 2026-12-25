@@ -1,0 +1,21 @@
+# The replica's own database server: a throwaway MySQL beside the test backend, where AMPATH's
+# programs are run (docs/reports/steps/replica-on-mysql.md says why, and why these settings).
+# Started and removed by reports/1b.sh, 2.sh and 2b.sh; never by the engine's compose.
+# Made-up data only. It has no network at all, and its data is in memory: removed, it leaves nothing.
+name: o4-reports-replica
+services:
+  db:
+    # 5.7.44, the last 5.7. Its publisher made it for one kind of processor only.
+    image: mysql:5.7.44@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb
+    platform: linux/amd64
+    network_mode: none
+    tmpfs: [/var/lib/mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: openmrs
+    # The character sets and the time-stamp rule are 5.7's own defaults, written out. The strictness
+    # is the test backend's, so that the two replicas differ in the server and not in this.
+    command: >-
+      mysqld --character-set-server=latin1 --collation-server=latin1_swedish_ci
+      --explicit-defaults-for-timestamp=OFF
+      --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+      --default-time-zone=+00:00 --max-allowed-packet=64M

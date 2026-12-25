@@ -16,8 +16,20 @@
 #                              3. the chain of 2 a second time over its own output.
 #                            Then the tables side by side and the cells that differ.
 #   reports/2b.sh --table    the comparison again from the last run's snapshots; changes nothing
-#   reports/2b.sh --remove   removes what steps 1b, 2 and 2b made in the database server: the
+#   reports/2b.sh --servers  the two replicas' summaries side by side, cell by cell, after
+#                            reports/2b.sh and reports/2b.sh --mariadb; changes nothing
+#   reports/2b.sh --alone    which cells of the summary depend on the patients done before; puts
+#                            back what it changes
+#   reports/2b.sh --remove   removes the replica's MySQL with all it holds; with --mariadb, the
 #                            databases `amrs` and `etl` and the login `replication`
+#
+# WHERE. On the replica's own MySQL 5.7.44, a throwaway server that this command starts and feeds
+# with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
+# With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
+# 2026: kept for comparison only, since one patient's value can cross to the next there.
+#
+# After each build of the summary a guard looks at every row's date ART began
+# (reports/replica/guard-rule.mjs has the rule); on MySQL the run stops if it refuses one.
 #
 # Needs Docker, Node 22 or later, git, and the test backend up with step 1a's records.
 # MADE-UP PATIENTS ONLY. The backend's own database (`openmrs`) is read and never written. No AMPATH
@@ -28,6 +40,9 @@
 # under both readings, and the second run changed no row and no answer. 1 otherwise.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+
+# The replica's server: MySQL, or with --mariadb the test backend's own as before 25 Dec 2026.
+if [ "${1:-}" = --mariadb ]; then O4_REPLICA=mariadb; shift; fi
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -50,9 +65,9 @@ BROUGHT=(
   "$S/stored-procedures/build_flat_hiv_summary.sql 8f2b5760679976038b0ab04c9b5e9658171f590d921e321969bd18309c528386"
 )
 HERE=reports/step-2b
-OUT=$HERE/.out
+OUT=$HERE/.out/${O4_REPLICA:-mysql}
 FETCHED=reports/step-1b/.fetched/etl
-db() { docker compose -f engine/openmrs/docker-compose.yml exec -T db mysql -uroot -popenmrs "$@"; }
+. reports/replica/server.sh
 say() { echo "step 2b: $*"; }
 
 # SUPPLIED, as in the first sitting: a setting given to each run's own session, not to the server.
@@ -70,12 +85,11 @@ CALL_MONTHLY='call generate_hiv_monthly_report_dataset_v1_4("sync",1,100000,100,
 
 case "${1:-}" in
   --table) exec node $HERE/compare.mjs ;;
-  --remove)
-    db -e "drop database if exists etl; drop database if exists amrs; drop user if exists 'replication'@'%';" &&
-      say "the databases amrs and etl and the login replication are removed; the backend's own database was never written"
-    exit ;;
+  --servers) exec node reports/replica/compare-servers.mjs ;;
+  --alone) exec node reports/replica/one-at-a-time.mjs ;;
+  --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/2b.sh [--table | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/2b.sh [--mariadb] [--table | --servers | --alone | --remove]"; exit 64 ;;
 esac
 mkdir -p $OUT && rm -f $OUT/*.json
 
@@ -94,9 +108,7 @@ for entry in "${BROUGHT[@]}"; do
     { say "STOPPED: $file is not byte-equal to the commit's, or not the file read on 25 Dec 2026"; exit 1; }
   say "  byte-equal to the commit's: $file"
 done
-db -e 'select 1' > /dev/null 2>&1 ||
-  { say "STOPPED: the test backend's database does not answer. Run reports/1a.sh first."; exit 1; }
-say "the database server: $(db --batch --skip-column-names -e 'select version(), @@sql_mode' | tr '\t' ' ')"
+replica_ready || exit 1
 
 run_file() { # file, then the client's options
   local file=$1; shift
@@ -163,6 +175,8 @@ chain() { # 10|265, older|newer
     }
   fi
 
+  guard || return 1
+
   # The monthly dataset. SUPPLIED, as in the first sitting: the client's own option for where a
   # statement ends; the locked login the file names as owner; AMPATH's calendar and seventy-two
   # more month ends; an empty table of monthly enrolments; a first row in the log.
@@ -172,7 +186,7 @@ chain() { # 10|265, older|newer
   run_file calculated_tables/cohort_dates.sql || return 1
   db etl -e "
     insert into dates (endDate)
-      select last_day(date_add('2023-01-01', interval seq month)) from seq_0_to_71;
+      select last_day(date_add('2023-01-01', interval n month)) from $SEVENTY_TWO order by n;
     create table patient_monthly_enrollment (
       person_id int not null, endDate datetime, in_ovc_this_month int,
       key person_id_2 (person_id, endDate)
@@ -205,7 +219,7 @@ chain() { # 10|265, older|newer
 again() { # 10|265
   say "THE SECOND RUN over its own output, the antenatal kind shown as $1, the newer summary program"
   sleep 2 # so that a row written again carries a later time than the first run gave it
-  flat_tables && call "$CALL_NEWER" && call "$CALL_MONTHLY" &&
+  flat_tables && call "$CALL_NEWER" && guard && call "$CALL_MONTHLY" &&
     node $HERE/snapshot.mjs "$1" newer > $OUT/newer-again-$1.json
 }
 

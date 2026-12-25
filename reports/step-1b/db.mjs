@@ -1,20 +1,50 @@
-// Step 1b: a question to the test backend's database server, through the database's own
+// Step 1b: a question to the database server the replica is on, through the database's own
 // command-line client inside its Docker container. The login is the test backend's well-known one
-// (engine/openmrs/docker-compose.yml). Only this computer's container is reached.
+// (engine/openmrs/docker-compose.yml). Only this computer's containers are reached.
+//
+// O4_REPLICA says which server (reports/replica/server.sh): `mysql`, the default, the throwaway
+// MySQL of reports/replica/docker-compose.yml; `mariadb`, the test backend's own.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const COMPOSE = fileURLToPath(new URL('../../engine/openmrs/docker-compose.yml', import.meta.url));
-export const CLIENT = ['compose', '-f', COMPOSE, 'exec', '-T', 'db', 'mysql', '-uroot', '-popenmrs'];
+const compose = (file) => [
+  'compose',
+  '-f',
+  fileURLToPath(new URL(`../../${file}`, import.meta.url)),
+  'exec',
+  '-T',
+];
+export const BACKEND_CLIENT = [
+  ...compose('engine/openmrs/docker-compose.yml'),
+  'db',
+  'mysql',
+  '-uroot',
+  '-popenmrs',
+];
+const REPLICA_CLIENT = [
+  ...compose('reports/replica/docker-compose.yml'),
+  '-e',
+  'MYSQL_PWD=openmrs',
+  'db',
+  'mysql',
+  '--default-character-set=utf8',
+  '-uroot',
+];
+export const SERVER = process.env.O4_REPLICA || 'mysql';
+if (!['mysql', 'mariadb'].includes(SERVER))
+  throw new Error(`O4_REPLICA is mysql or mariadb, not ${SERVER}`);
+export const CLIENT = SERVER === 'mysql' ? REPLICA_CLIENT : BACKEND_CLIENT;
 
-/** The rows of one query, each a list of texts; a null comes back as the text "NULL". */
-export function query(sql) {
-  const text = execFileSync('docker', [...CLIENT, '--batch', '--skip-column-names', '-e', sql], {
+const ask = (client, sql) =>
+  execFileSync('docker', [...client, '--batch', '--skip-column-names', '-e', sql], {
     encoding: 'utf8',
     maxBuffer: 256 * 1024 * 1024,
-  });
-  return text
+  })
     .split('\n')
     .filter((line) => line !== '')
     .map((line) => line.split('\t'));
-}
+
+/** The rows of one query, each a list of texts; a null comes back as the text "NULL". */
+export const query = (sql) => ask(CLIENT, sql);
+/** The same, asked of the test backend's own database whichever server the replica is on. */
+export const backendQuery = (sql) => ask(BACKEND_CLIENT, sql);

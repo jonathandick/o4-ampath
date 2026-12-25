@@ -13,8 +13,13 @@
 #                            twice: with the antenatal kind of visit shown as AMPATH's 10, then as
 #                            265, the likeliest, which is the reading left in the database.
 #   reports/2.sh --table     prints the tables again for what is in the database; changes nothing
-#   reports/2.sh --remove    removes what steps 1b and 2 made in the database server: the databases
-#                            `amrs` and `etl` and the login `replication`. Nothing else was made.
+#   reports/2.sh --remove    removes the replica's MySQL with all it holds; with --mariadb, the
+#                            databases `amrs` and `etl` and the login `replication`
+#
+# WHERE. On the replica's own MySQL 5.7.44, a throwaway server that this command starts and feeds
+# with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
+# With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
+# 2026: kept for comparison only, since one patient's value can cross to the next there.
 #
 # Needs Docker, Node 22 or later, git, and the test backend up with step 1a's records.
 # MADE-UP PATIENTS ONLY. The backend's own database (`openmrs`) is read and never written. No AMPATH
@@ -25,6 +30,9 @@
 # page on at least 6 patients, as the design predicted of the first eight. 1 otherwise.
 set -uo pipefail
 cd "$(dirname "$0")/.."
+
+# The replica's server: MySQL, or with --mariadb the test backend's own as before 25 Dec 2026.
+if [ "${1:-}" = --mariadb ]; then O4_REPLICA=mariadb; shift; fi
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -47,7 +55,7 @@ BROUGHT=(
 HERE=reports/step-2
 OUT=$HERE/.out
 FETCHED=reports/step-1b/.fetched/etl
-db() { docker compose -f engine/openmrs/docker-compose.yml exec -T db mysql -uroot -popenmrs "$@"; }
+. reports/replica/server.sh
 say() { echo "step 2: $*"; }
 
 # SUPPLIED, a setting of the database server, given to each run of AMPATH's programs as a setting of
@@ -60,12 +68,9 @@ STAMP="set session explicit_defaults_for_timestamp=0"
 case "${1:-}" in
   --table) exec node $HERE/table.mjs "$(db --batch --skip-column-names -e \
     "select ampath_number from amrs.o4_visit_kind_pairs where made_up = 2")" ;;
-  --remove)
-    db -e "drop database if exists etl; drop database if exists amrs; drop user if exists 'replication'@'%';" &&
-      say "the databases amrs and etl and the login replication are removed; the backend's own database was never written"
-    exit ;;
+  --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/2.sh [--table | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/2.sh [--mariadb] [--table | --remove]"; exit 64 ;;
 esac
 mkdir -p $OUT
 
@@ -84,9 +89,7 @@ for entry in "${BROUGHT[@]}"; do
     { say "STOPPED: $file is not byte-equal to the commit's, or not the file read on 25 Dec 2026"; exit 1; }
   say "  byte-equal to the commit's: $file"
 done
-db -e 'select 1' > /dev/null 2>&1 ||
-  { say "STOPPED: the test backend's database does not answer. Run reports/1a.sh first."; exit 1; }
-say "the database server: $(db --batch --skip-column-names -e 'select version(), @@sql_mode' | tr '\t' ' ')"
+replica_ready || exit 1
 
 # One of AMPATH's files given to the database's client, as AMPATH's instructions give it, with the
 # settings named before it. Says how it ended.
@@ -141,6 +144,7 @@ chain() {
   run_file stored-procedures/generate_hiv_summary_v15_12.sql || return 1
   db etl -e "insert into flat_log values (now(), '1900-01-01', 'flat_hiv_summary_v2.19', 0);" || return 1
   call 'call generate_hiv_summary_v15_12("sync",1,15000,20);' || return 1
+  guard || return 1
 
   # The monthly dataset. SUPPLIED, each listed in docs/reports/steps/2.md:
   #  - the client is told from outside that a statement ends at "$$": the file has no such line of
@@ -160,7 +164,7 @@ chain() {
   run_file calculated_tables/cohort_dates.sql || return 1
   db etl -e "
     insert into dates (endDate)
-      select last_day(date_add('2023-01-01', interval seq month)) from seq_0_to_71;
+      select last_day(date_add('2023-01-01', interval n month)) from $SEVENTY_TWO order by n;
     alter table flat_hiv_summary_v15b
       add column last_non_transit_location_id int, add column tb_tx_stop_date datetime,
       add column on_modern_contraceptive int, add column is_cross_border_country int,

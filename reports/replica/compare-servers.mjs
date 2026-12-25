@@ -1,0 +1,142 @@
+// The two replicas side by side: AMPATH's HIV summary (flat_hiv_summary_v15b) as built on MySQL and
+// as built on MariaDB, every row and every column, from the snapshots reports/2b.sh keeps. Then
+// the monthly dataset the same way, for this month's answers and for all months. Asks no database.
+//
+//   reports/2b.sh; reports/2b.sh --mariadb; reports/2b.sh --servers
+//
+// Both must have been run over the same records (one reports/1a.sh); it stops if they were not.
+//
+// EACH DIFFERING CELL IS JUDGED, by the MariaDB value:
+//   a crossing            it is another patient's: MySQL gives this patient that value in no row, and
+//                         gives it to a patient before this one in the program's order. The nearest
+//                         such is named, and how many patients back: a variable that is not set
+//                         again keeps a value for as long as that lasts
+//   something else: none  MariaDB has no value where MySQL has one
+//   something else        any other
+// Not compared: date_created, the time of writing.
+// Exit 0: the comparison was made, whatever it found. 1: it could not be.
+import { existsSync, readFileSync } from 'node:fs';
+
+const at = (server, name) => new URL(`../step-2b/.out/${server}/${name}.json`, import.meta.url);
+const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const records = read(new URL('../step-1a/records.json', import.meta.url));
+const letters = new Map(records.patients.map((p) => [p.uuid, p.patient]));
+const NOT_COMPARED = new Set(['date_created', 'o4_visit_record', 'o4_person']);
+const show = (v) => (v === 'NULL' ? 'none' : v === '' ? 'empty' : v);
+const print = (head, lines) => {
+  const width = head.map((h, i) => Math.max(h.length, ...lines.map((l) => String(l[i]).length)));
+  const line = (cells) => `| ${cells.map((c, i) => String(c).padEnd(width[i])).join(' | ')} |`;
+  console.log(line(head));
+  console.log(line(width.map((w) => '-'.repeat(w))));
+  for (const l of lines) console.log(line(l));
+};
+
+let failed = false;
+let cells = 0;
+let crossings = 0;
+const totals = new Map();
+for (const reading of ['10', '265']) {
+  for (const kind of ['older', 'newer']) {
+    const name = `${kind}-${reading}`;
+    if (!existsSync(at('mysql', name)) || !existsSync(at('mariadb', name))) {
+      console.log(
+        `servers: NO SNAPSHOT of ${name} for both: run reports/2b.sh and reports/2b.sh --mariadb`,
+      );
+      process.exit(1);
+    }
+    const my = read(at('mysql', name));
+    const maria = read(at('mariadb', name));
+    // The person's number is the same in both when the records are; the monthly rows tie it to a letter.
+    const who = new Map(my.monthlyRows.rows.map((r) => [r.person_id, letters.get(r.o4_person)]));
+    const say = (person) => who.get(person) ?? `person ${person}`;
+    const byRecord = new Map(
+      my.summaryRows.rows.map((r) => [r.o4_visit_record + r.encounter_id, r]),
+    );
+    const same =
+      my.summaryRows.rows.length === maria.summaryRows.rows.length &&
+      maria.summaryRows.rows.every((r) => byRecord.has(r.o4_visit_record + r.encounter_id)) &&
+      my.summaryRows.columns.join() === maria.summaryRows.columns.join();
+    if (!same) {
+      console.log(`servers: ${name}: THE TWO HAVE NOT THE SAME ROWS AND COLUMNS: not compared`);
+      failed = true;
+      continue;
+    }
+    const columns = maria.summaryRows.columns.filter((c) => !NOT_COMPARED.has(c));
+    const people = [...new Set(maria.summaryRows.rows.map((r) => r.person_id))]; // in the program's order
+    const lines = [];
+    for (const row of maria.summaryRows.rows) {
+      const mine = byRecord.get(row.o4_visit_record + row.encounter_id);
+      for (const column of columns) {
+        if (row[column] === mine[column]) continue;
+        cells++;
+        const showing = (person) =>
+          my.summaryRows.rows.some((r) => r.person_id === person && r[column] === row[column]);
+        let from = null;
+        const index = people.indexOf(row.person_id);
+        if (row[column] !== 'NULL' && !showing(row.person_id))
+          for (let i = index - 1; i >= 0 && from === null; i--)
+            if (showing(people[i])) from = [people[i], index - i];
+        if (from) crossings++;
+        const verdict = from
+          ? 'a crossing'
+          : row[column] === 'NULL'
+            ? 'something else: none'
+            : 'something else';
+        const key = `${column}\t${verdict}`;
+        if (!totals.has(key)) totals.set(key, {});
+        totals.get(key)[name] = (totals.get(key)[name] ?? 0) + 1;
+        lines.push([
+          say(row.person_id),
+          `${row.encounter_datetime.slice(0, 10)}${row.encounter_type === '99999' ? ' (laboratory)' : ''}`,
+          column,
+          show(mine[column]),
+          show(row[column]),
+          from ? `a crossing: ${say(from[0])}'s, ${from[1]} patient(s) before` : verdict,
+        ]);
+      }
+    }
+    console.log(
+      `\nTHE SUMMARY, ${kind} program, antenatal as ${reading}: ${maria.summaryRows.rows.length} rows of ${people.length} patients, ${columns.length} columns compared, ${maria.summaryRows.rows.length * columns.length} cells; ${lines.length} differ`,
+    );
+    if (lines.length) {
+      console.log();
+      print(['Patient', 'Row of', 'Column', 'MySQL', 'MariaDB', 'The MariaDB value is'], lines);
+    }
+
+    const key = (r) => `${r.person_id} ${r.endDate}`;
+    const months = new Map(my.monthlyRows.rows.map((r) => [key(r), r]));
+    const byColumn = new Map();
+    let missing = months.size;
+    for (const row of maria.monthlyRows.rows) {
+      const mine = months.get(key(row));
+      if (!mine) {
+        byColumn.set(
+          '(a row only MariaDB has)',
+          (byColumn.get('(a row only MariaDB has)') ?? 0) + 1,
+        );
+        continue;
+      }
+      missing--;
+      for (const column of maria.monthlyRows.columns)
+        if (!NOT_COMPARED.has(column) && row[column] !== mine[column])
+          byColumn.set(column, (byColumn.get(column) ?? 0) + 1);
+    }
+    if (missing) byColumn.set('(a row only MySQL has)', missing);
+    console.log(
+      `\n  The monthly dataset after it: ${maria.monthlyRows.rows.length} rows, ${maria.monthlyRows.columns.filter((c) => !NOT_COMPARED.has(c)).length} columns compared; cells that differ: ` +
+        ([...byColumn].map(([c, n]) => `${c} ${n}`).join(', ') || 'none'),
+    );
+  }
+}
+
+const NAMES = ['older-10', 'newer-10', 'older-265', 'newer-265'];
+console.log('\nTHE SUMMARY, all four builds: differing cells by column\n');
+if (totals.size)
+  print(
+    ['Column', 'The MariaDB value is', ...NAMES],
+    [...totals].map(([k, n]) => [...k.split('\t'), ...NAMES.map((x) => n[x] ?? 0)]),
+  );
+console.log(
+  `\nservers FIGURES differing_cells=${cells} crossings=${crossings} something_else=${cells - crossings}`,
+);
+process.exit(failed ? 1 : 0);
