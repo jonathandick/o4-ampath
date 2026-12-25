@@ -11,7 +11,7 @@
 #                              both readings of the antenatal number are laid beside them. It
 #                              runs `reports/2b.sh --table` as it stands and reads its printout.
 #                              The replica is the one on MySQL; `--replica --mariadb` reads the
-#                              one kept for comparison instead.
+#                              one kept for comparison instead, --mysql80 the one on 8.0.46.
 #   reports/3.sh --check       no backend: the rule's unit tests (the page's own patients, in
 #                              the page's own March 2030), and the compiler in strict mode.
 #   reports/3.sh --month 2026-04   another month.
@@ -29,12 +29,12 @@ case "${1:-}" in
     ;;
   --replica)
     shift
-    case "${1:-}" in --mariadb | --mysql56) export O4_REPLICA=${1#--}; shift ;; esac
+    case "${1:-}" in --mariadb | --mysql80 | --mysql56) export O4_REPLICA=${1#--}; shift ;; esac
     mkdir -p reports/step-3/.out
     reports/2b.sh --table > reports/step-3/.out/replica.txt 2>&1 ||
       { echo "step 3: reports/2b.sh --table failed; its last lines:"; tail -5 reports/step-3/.out/replica.txt; exit 1; }
     exec node reports/step-3/run.ts --replica reports/step-3/.out/replica.txt "$@"
     ;;
   "" | --month | --json) exec node reports/step-3/run.ts "$@" ;;
-  *) echo "Usage: reports/3.sh [--check | --replica [--mariadb | --mysql56]] [--month YYYY-MM] [--json file]"; exit 64 ;;
+  *) echo "Usage: reports/3.sh [--check | --replica [--mariadb | --mysql80 | --mysql56]] [--month YYYY-MM] [--json file]"; exit 64 ;;
 esac

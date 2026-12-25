@@ -9,9 +9,10 @@ import { KINDS, REGIMENS, json } from "../step-3/handed.ts";
 import { yn } from "../step-3/print.ts";
 import { readPatient } from "../step-3/reader.ts";
 import { monthsVisit } from "../step-3/shared-rules.ts";
+import { FOLDER } from "./replica.ts";
 import { startingArt } from "./starting-art.ts";
 
-const file = new URL("../step-2b/.out/mysql/newer-10.json", import.meta.url);
+const file = new URL("newer-10.json", FOLDER);
 if (!existsSync(file)) {
   console.log("step 4: no snapshot of the replica: run reports/2b.sh first");
   process.exit(1);

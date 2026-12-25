@@ -1,5 +1,5 @@
 // Step 2b: the comparison, from the snapshots reports/2b.sh keeps in reports/step-2b/.out/mysql/
-// (or mariadb/, where O4_REPLICA says so).
+// (or mysql80/, mysql56/, mariadb/, where O4_REPLICA says so).
 // Reads those files, step 1a's list of records and the page's patients file. Asks the database
 // nothing and changes nothing.
 //
@@ -18,8 +18,8 @@
 // "The programs say yes" means the month's row has on_art_this_month = 1 (the monthly program's
 // lines 418 to 425). That the report's definition reads that column is the page's word.
 //
-// Exit 0: the newer summary's snapshots are there for both readings, and the second run changed
-// no row and no answer. 1 otherwise.
+// Exit 0: the newer summary's snapshots are there for both readings, none is without monthly rows,
+// and the second run changed no row and no answer. 1 otherwise.
 import { existsSync, readFileSync } from "node:fs";
 import { SERVER } from "../step-1b/db.mjs";
 
@@ -104,9 +104,11 @@ console.log(
 console.log(
   SERVER === "mysql"
     ? "Run on the replica's own MySQL 5.7.44."
-    : SERVER === "mysql56"
-      ? "Run on an old MySQL, 5.6.51, FOR COMPARISON ONLY."
-      : "Run on the test backend's MariaDB, KEPT FOR COMPARISON ONLY: there one patient's value can cross to the next.",
+    : SERVER === "mysql80"
+      ? "Run on MySQL 8.0.46, beside the replica's own 5.7.44."
+      : SERVER === "mysql56"
+        ? "Run on an old MySQL, 5.6.51, FOR COMPARISON ONLY."
+        : "Run on the test backend's MariaDB, KEPT FOR COMPARISON ONLY: there one patient's value can cross to the next.",
 );
 console.log(
   "OLDER: generate_hiv_summary_v15_12, then FIFTEEN EMPTY COLUMNS ADDED BY US to its table, then the monthly program v1_4.",
@@ -415,6 +417,17 @@ for (const reading of READINGS) {
 console.log(
   `step 2b FIGURES ${COLUMNS.map(([k, r]) => `${k}_${r}_agree=${agree[`${k}-${r}`]}`).join(" ")} differing_cells=${differingCells} second_run_changed=${secondRunChanged}`,
 );
+// A monthly program that is refused, or that finds nobody to do, leaves its table empty: that is no
+// replica of a report, whatever the exit code of the program was.
+const empty = Object.keys(snaps).filter(
+  (name) => snaps[name].monthlyRows.rows.length === 0,
+);
+if (empty.length) {
+  console.log(
+    `step 2b: NO MONTHLY DATASET in ${empty.join(", ")}: every "no row" above comes of that. The summary alone was made`,
+  );
+  process.exit(1);
+}
 console.log(
   secondRunChanged === 0
     ? "step 2b: the newer summary and the monthly program ran unchanged with no column added, and the second run changed no row's content and no answer"

@@ -3,7 +3,8 @@
 // (engine/openmrs/docker-compose.yml). Only this computer's containers are reached.
 //
 // O4_REPLICA says which server (reports/replica/server.sh): `mysql`, the default, the throwaway
-// MySQL of reports/replica/docker-compose.yml; `mysql56`, an old one, for comparison; `mariadb`, the test backend's own.
+// MySQL of reports/replica/docker-compose.yml; `mysql80`, MySQL 8.0.46;
+// `mysql56`, an old one, for comparison; `mariadb`, the test backend's own.
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -31,12 +32,12 @@ const replicaClient = (file) => [
   '-uroot',
 ];
 export const SERVER = process.env.O4_REPLICA || 'mysql';
-if (!['mysql', 'mysql56', 'mariadb'].includes(SERVER))
-  throw new Error(`O4_REPLICA is mysql, mysql56 or mariadb, not ${SERVER}`);
+if (!['mysql', 'mysql80', 'mysql56', 'mariadb'].includes(SERVER))
+  throw new Error(`O4_REPLICA is mysql, mysql80, mysql56 or mariadb, not ${SERVER}`);
 export const CLIENT =
   SERVER === 'mariadb'
     ? BACKEND_CLIENT
-    : replicaClient(SERVER === 'mysql56' ? 'docker-compose.mysql56.yml' : 'docker-compose.yml');
+    : replicaClient(SERVER === 'mysql' ? 'docker-compose.yml' : `docker-compose.${SERVER}.yml`);
 
 const ask = (client, sql) =>
   execFileSync('docker', [...client, '--batch', '--skip-column-names', '-e', sql], {

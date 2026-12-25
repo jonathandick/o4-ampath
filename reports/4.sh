@@ -14,7 +14,9 @@
 #                              or differ. Reads; changes nothing.
 #   reports/4.sh --replica     the same, after reports/2b.sh as well: what AMPATH's programs gave,
 #                              under the newer summary and the older, is laid beside them. It reads
-#                              what reports/2b.sh kept, which holds every patient's rows.
+#                              what reports/2b.sh kept, which holds every patient's rows. As in
+#                              reports/3.sh, --mysql80, --mysql56 or --mariadb after it (or
+#                              after --months) reads that replica instead of the one on 5.7.44.
 #   reports/4.sh --months      both lines' calculators beside the replica for all twenty-four patients in
 #                              every month of 2026, which the pages say nothing of. Changes nothing.
 #   reports/4.sh --check       no backend: the unit tests (the page's own patients, in the page's
@@ -32,6 +34,13 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+case "${1:-} ${2:-}" in
+  "--replica --mariadb" | "--replica --mysql80" | "--replica --mysql56" | \
+    "--months --mariadb" | "--months --mysql80" | "--months --mysql56")
+    export O4_REPLICA=${2#--}
+    set -- "$1" "${@:3}"
+    ;;
+esac
 case "${1:-}" in
   --records)
     node reports/step-1a/make-records.mjs reports/step-4/patients.mjs &&
@@ -44,5 +53,5 @@ case "${1:-}" in
     exec node --test reports/step-4/*.test.ts
     ;;
   "" | --replica | --month | --json) exec node reports/step-4/run.ts "$@" ;;
-  *) echo "Usage: reports/4.sh [--records | --read | --months | --check | [--replica] [--month YYYY-MM] [--json file]]"; exit 64 ;;
+  *) echo "Usage: reports/4.sh [--records | --read | --months [server] | --check | [--replica [server]] [--month YYYY-MM] [--json file]]; server is --mariadb, --mysql80 or --mysql56"; exit 64 ;;
 esac

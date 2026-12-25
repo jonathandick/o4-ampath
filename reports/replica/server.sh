@@ -3,13 +3,17 @@
 #   mysql     the default: the throwaway MySQL 5.7.44 of reports/replica/docker-compose.yml, fed by
 #             a copy of the tables AMPATH's programs read
 #   mysql56   MySQL 5.6.51 in the same way, kept for comparison: what an old server might have shown
+#   mysql80   MySQL 8.0.46 in the same way: it runs on Apple's kind of processor too
+#             (docs/reports/steps/replica-mysql-8.md)
 #   mariadb   the way before 25 Dec 2026, kept for comparison: two databases made in the test
 #             backend's own MariaDB. AMPATH's programs let one patient's value through to the next
 #             patient there (docs/reports/steps/start-date-crossing.md)
 # docs/reports/steps/replica-on-mysql.md says more.
 export O4_REPLICA="${O4_REPLICA:-mysql}"
 REPLICA_COMPOSE=reports/replica/docker-compose.yml
-[ "$O4_REPLICA" = mysql56 ] && REPLICA_COMPOSE=reports/replica/docker-compose.mysql56.yml
+case "$O4_REPLICA" in
+  mysql56 | mysql80) REPLICA_COMPOSE=reports/replica/docker-compose.$O4_REPLICA.yml ;;
+esac
 
 # The setting reports/2.sh and 2b.sh hand to each session of AMPATH's programs. 5.6 does not let a
 # session have it; its own default is already what the programs expect, so there nothing is set.
@@ -22,7 +26,7 @@ LOCKED_LOGIN="create user if not exists 'replication'@'%' account lock"
   LOCKED_LOGIN="grant usage on *.* to 'replication'@'%' identified by password '*0000000000000000000000000000000000000000'"
 
 case "$O4_REPLICA" in
-  mysql | mysql56)
+  mysql | mysql56 | mysql80)
     # The client's character set is named: AMPATH's own is read from its public files as utf8.
     CLIENT_SET=utf8
     [ "$O4_REPLICA" = mysql56 ] && CLIENT_SET=${O4_MYSQL56_CLIENT:-utf8}
@@ -34,7 +38,7 @@ case "$O4_REPLICA" in
   mariadb)
     db() { docker compose -f engine/openmrs/docker-compose.yml exec -T db mysql -uroot -popenmrs "$@"; }
     ;;
-  *) echo "O4_REPLICA is mysql, mysql56 or mariadb, not $O4_REPLICA"; exit 64 ;;
+  *) echo "O4_REPLICA is mysql, mysql80, mysql56 or mariadb, not $O4_REPLICA"; exit 64 ;;
 esac
 
 # Brings the replica's server up and, on MySQL, copies the tables afresh. On MariaDB nothing is
@@ -76,7 +80,7 @@ replica_remove() {
 # run goes on.
 guard() {
   node reports/replica/guard.mjs && return 0
-  [ "$O4_REPLICA" != mysql ] || { say "STOPPED: the guard refuses this build"; return 1; }
+  case "$O4_REPLICA" in mysql | mysql80) say "STOPPED: the guard refuses this build"; return 1 ;; esac
   say "  ($O4_REPLICA, kept for comparison: the run goes on)"
 }
 
