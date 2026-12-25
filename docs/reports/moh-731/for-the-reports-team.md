@@ -62,4 +62,3 @@
   `docs/reports/steps/2.md`.
 - Which HIV summary program runs today? The monthly dataset program v1_4 reads fifteen columns
   that the summary program v15_12 does not make. See `docs/reports/steps/2.md`.
-
