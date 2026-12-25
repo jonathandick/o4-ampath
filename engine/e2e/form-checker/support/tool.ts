@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { afterAll } from 'vitest';
 import { dictionaryFile, repoRoot } from '../../forms/support/forms.js';
 
 export type Certainty = 'certain' | 'against the dictionary' | 'warning';
@@ -149,8 +150,8 @@ export function newFolder(): string {
   made.push(folder);
   return folder;
 }
-process.on('exit', () => {
-  for (const folder of made) rmSync(folder, { recursive: true, force: true });
+afterAll(() => {
+  for (const folder of made.splice(0)) rmSync(folder, { recursive: true, force: true });
 });
 
 export function run(args: string[], how: How = {}): Promise<Run> {
