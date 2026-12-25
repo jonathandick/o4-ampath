@@ -337,8 +337,9 @@
     <h2>State 4. The stand-in is not answering (any patient; B shown)</h2>
     <p class="note">
       These words are AMPATH's module's own and cannot be changed without
-      changing the module. It shows the notice twice, because the banner and the
-      pop-up each ask. No alert is shown, and the rest of the chart works.
+      changing the module. The banner and the pop-up each ask and each call for
+      the notice; when this was tried, one notice stood on the screen. No alert
+      is shown, and the rest of the chart works.
     </p>
     <div class="screen">
       <div class="topbar">
@@ -352,10 +353,6 @@
         <div class="card">The chart's own panels, unchanged.</div>
       </div>
       <div class="snack">
-        <div>
-          <b>Error Getting Reminders</b><br />An error occurred while fetching
-          patient reminders
-        </div>
         <div>
           <b>Error Getting Reminders</b><br />An error occurred while fetching
           patient reminders
@@ -544,7 +541,11 @@
           </tr>
           <tr>
             <td>TPT Start Date</td>
-            <td>None on record</td>
+            <td class="held">
+              Withheld, for the same reason as the regimen's start date above:
+              AMPATH's program can lose or move this date according to which
+              patient it worked on just before.
+            </td>
           </tr>
           <tr>
             <td>TPT End Date</td>
@@ -556,7 +557,11 @@
           </tr>
           <tr>
             <td>TB Treatment Start Date</td>
-            <td>None on record</td>
+            <td class="held">
+              Withheld, for the same reason as the regimen's start date above:
+              AMPATH's program can lose or move this date according to which
+              patient it worked on just before.
+            </td>
           </tr>
           <tr>
             <td>TB Treatment End Date</td>
@@ -610,8 +615,9 @@
       </li>
       <li>
         The table's stand-in date of 1 January 1900 for an unknown start is
-        shown as "Not known", not as a date; and one row is withheld, with its
-        reason, where AMPATH's program is known to give a wrong date.
+        shown as "Not known", not as a date; and three rows are withheld, each
+        with its reason, where AMPATH's program is known to give a date that
+        depends on another patient.
       </li>
       <li>
         AMPATH's page labels the HPV result "RTC Date", so a chart can show two
