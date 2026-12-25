@@ -1,0 +1,9 @@
+{
+  "name": "o4-reports-measure-e4",
+  "private": true,
+  "type": "module",
+  "description": "Sitting E4's boxed trial: the single-file column store, installed here and nowhere else (docs/reports/steps/extraction-e4.md says why)",
+  "dependencies": {
+    "@duckdb/node-api": "2.0.1-r.2"
+  }
+}
