@@ -1,0 +1,155 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "what": "The kinds of visit (AMPATH's encounter type numbers) that the HIV summary program reads, and those it calls clinical. Plain data: a calculator is handed these lists; it does not hold them.",
+  "source": {
+    "repository": "AMPATH/etl",
+    "commit": "f2c02d9",
+    "folder": "etl-scripts/stored-procedures/"
+  },
+  "newer": {
+    "program": "build_flat_hiv_summary.sql",
+    "standing": "The program the public evidence points to as the one in use. Not confirmed.",
+    "read": {
+      "lines": "357-358",
+      "kinds": [
+        1, 2, 3, 4, 10, 14, 15, 17, 19, 21, 22, 23, 26, 32, 33, 43, 47, 105,
+        106, 110, 111, 112, 113, 114, 116, 117, 120, 127, 128, 129, 138, 140,
+        153, 154, 158, 161, 162, 163, 212, 214, 218, 220, 225, 226, 243, 253,
+        265, 266
+      ],
+      "count": 48,
+      "conditional": [
+        {
+          "kind": 186,
+          "lines": "358",
+          "rule": "read unless the kind of whole visit is 80 or 104; also read when no kind of whole visit is recorded"
+        }
+      ]
+    },
+    "clinical": {
+      "lines": "334-336",
+      "kinds": [
+        1, 2, 3, 4, 10, 14, 15, 17, 19, 26, 32, 33, 34, 47, 105, 106, 112, 113,
+        114, 117, 120, 127, 128, 138, 140, 153, 154, 158, 162, 163, 225, 226,
+        265, 266
+      ],
+      "count": 34,
+      "conditional": [
+        {
+          "kind": 186,
+          "lines": "335",
+          "rule": "clinical when the kind of whole visit is recorded and is not 24, 25, 80 or 104"
+        }
+      ],
+      "without_effect": [
+        {
+          "kind": 158,
+          "lines": "336",
+          "rule": "clinical when the kind of whole visit is recorded and is not 104. Kind 158 is already on the list of line 334, which is tried first, so this rule never decides anything"
+        }
+      ]
+    },
+    "clinical_but_never_read": [34],
+    "read_but_never_clinical": [
+      21, 22, 23, 43, 110, 111, 116, 129, 161, 212, 214, 218, 220, 243, 253
+    ]
+  },
+  "older": {
+    "program": "generate_hiv_summary_v15_12.sql",
+    "read": {
+      "lines": "314",
+      "kinds": [
+        1, 2, 3, 4, 10, 14, 15, 17, 19, 21, 22, 23, 26, 32, 33, 43, 47, 105,
+        106, 110, 111, 112, 113, 114, 116, 117, 120, 127, 128, 129, 138, 140,
+        153, 154, 158, 161, 162, 163, 186, 212
+      ],
+      "count": 40,
+      "conditional": []
+    },
+    "clinical": {
+      "lines": "297-298",
+      "kinds": [
+        1, 2, 3, 4, 10, 14, 15, 17, 19, 26, 32, 33, 34, 47, 105, 106, 112, 113,
+        114, 117, 120, 127, 128, 138, 140, 153, 154, 158, 162, 163
+      ],
+      "count": 30,
+      "conditional": [
+        {
+          "kind": 186,
+          "lines": "298",
+          "rule": "clinical when the kind of whole visit is recorded and is not 24, 25, 80 or 104"
+        }
+      ]
+    },
+    "clinical_but_never_read": [34]
+  },
+  "added_by_the_newer": {
+    "read": [214, 218, 220, 225, 226, 243, 253, 265, 266],
+    "clinical": [225, 226, 265, 266],
+    "no_longer_read_without_condition": [186]
+  },
+  "records_never_read_whatever_their_kind": {
+    "lines": "359-360 (older: 315-316)",
+    "rule": "a visit record is left out whole when its answer to \"child's current HIV status\" (5303) is 822 (exposure to HIV), 664 (negative) or 1067 (unknown), or its answer to \"patient care status\" (9082) is 9036 (HIV negative, no longer at risk)"
+  },
+  "identifiers": {
+    "what": "The long identifier by which a form names its kind, tied to AMPATH's number. The tie is in AMPATH's database and is not public; each one here says how it was made.",
+    "tied": [
+      {
+        "number": 1,
+        "identifier": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+        "name_in_the_forms": "ADULTINITIAL",
+        "name_in_the_etl": "adult_init",
+        "how": "by name only: the forms' name beside etl-scripts/interesting_sql/data_monitoring_v1.1.sql line 12"
+      },
+      {
+        "number": 2,
+        "identifier": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+        "name_in_the_forms": "ADULTRETURN",
+        "name_in_the_etl": "adult_return",
+        "how": "by name only: the forms' name beside etl-scripts/interesting_sql/data_monitoring_v1.1.sql line 13"
+      },
+      {
+        "number": 3,
+        "identifier": "8d5b2dde-c2cc-11de-8d13-0010c6dffd0f",
+        "name_in_the_forms": "PEDSINITIAL",
+        "name_in_the_etl": "peds_initial",
+        "how": "by name only: the forms' name beside etl-scripts/interesting_sql/data_monitoring_v1.1.sql line 14"
+      },
+      {
+        "number": 4,
+        "identifier": "8d5b3108-c2cc-11de-8d13-0010c6dffd0f",
+        "name_in_the_forms": "PEDSRETURN",
+        "name_in_the_etl": "peds_return",
+        "how": "by name only: the forms' name beside etl-scripts/interesting_sql/data_monitoring_v1.1.sql line 15"
+      }
+    ],
+    "unknown": [
+      {
+        "number": null,
+        "identifier": "26bfc6b7-28d0-41ab-90c5-e101af46d06d",
+        "name_in_the_forms": "ANCADULTRETURN",
+        "forms": [
+          "poc anc encounter form v1.1",
+          "poc anc return visit form v1.0"
+        ],
+        "why": "The antenatal number cannot be told from public code. The replica was run with 10 and with 265; both are on the newer lists, and 264 is on neither. See for-the-reports-team.md"
+      },
+      {
+        "number": null,
+        "identifier": "f5702679-6a16-43bd-8629-4b44c7a78ff1",
+        "name_in_the_forms": "ANCADULTINITIAL",
+        "forms": ["poc anc initial visit form v1.0"],
+        "why": "as above"
+      },
+      {
+        "number": null,
+        "identifier": null,
+        "name_in_the_forms": null,
+        "forms": [],
+        "why": "Every other kind a form names: not tied here"
+      }
+    ]
+  }
+}
