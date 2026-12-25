@@ -42,6 +42,10 @@ import {
 const MADE = new URL("./.made/", import.meta.url);
 const patients = Number(process.argv[2] ?? 10_000);
 const chance = Number(process.argv[3] ?? 731);
+if (!(Number.isInteger(patients) && patients > 0 && Number.isInteger(chance))) {
+  console.error('Usage: node reports/measure/generate.mjs [patients] [seed number]');
+  process.exit(64);
+}
 const seed = JSON.parse(readFileSync(new URL("seed.json", MADE), "utf8"));
 mkdirSync(MADE, { recursive: true });
 
