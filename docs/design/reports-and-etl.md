@@ -181,25 +181,37 @@ There are three things "today's" could mean, and only two can be shown without A
 
 ## 4. Improvements to that same process
 
-Each improvement is made as a new numbered version beside the old one, never by editing the old
-one, and is run over every invented patient before and after. They fall in two kinds.
+Each improvement is run over every invented patient before and after. They fall in two kinds.
+
+**A limit on how they can be made, for now.** The owner has allowed AMPATH's programs to be
+run, on invented patients only, in a throwaway database, never against an AMPATH server and
+never with real data. No licence file was found with them, so they are fetched at a fixed commit
+when a step runs and are not copied into this repository. Whether they may ever be copied or
+changed here is a later question for the owner. So an improvement is of one of two sorts, and
+the tables say which: **round** the programs (tests, tables, scripts and tools of this
+project's own, with AMPATH's programs untouched), which can be made now; or **inside** a program
+(a changed version of AMPATH's SQL), which waits for that answer. In track 2 everything is this
+project's own, so nothing there waits.
 
 **Kind 1: must move no count.** Shown by every invented patient giving the same answer before
 and after.
 
 | Improvement | What it fixes | What it risks |
 | --- | --- | --- |
-| A definition page and invented patients for every line, run as tests on every change | No checks; no record of what a line means | False comfort where a page is wrong; guarded by the mark and by a person's confirmation |
-| One named version of each program in use; the others set aside | 17 versions of the summary and six of the monthly dataset lying side by side | Something unseen still calls an old one |
-| The lists inside the programs (the forty kinds of visit, the concept numbers a line reads) moved into small tables with a reason beside each entry | A new form saved under a new kind of visit is silently never read; nobody knows why an entry is there | A slip in copying a list; caught by the patients |
-| One set of MOH 731 definitions served, and named on the report | Three sets; nobody can tell which made a number | A clinic that relied on the older set sees a change; so the older set is kept to compare |
-| Releasing a month written down as one dated act that makes the frozen copy | The step that is in nobody's code | Freezing at the wrong moment; guarded by showing "as sent" beside "as it would be today" (question 2) |
-| Every count opens into its patients, each with the reason | "Why is my number 412?" has no answer today short of reading SQL | Shows names to whoever may open the list; it must follow the record's own permissions |
-| A warning to a form's owner when a change touches a line (part 10) | Silent breaks when a form changes | Warnings from unconfirmed pages may be wrong, so they only warn |
-| A nightly full recount compared with the table kept up through the day | An update missed once stays wrong for ever | Costs the server time each night |
+| A definition page and invented patients for every line, run as tests on every change (round) | No checks; no record of what a line means | False comfort where a page is wrong; guarded by the mark and by a person's confirmation |
+| One named version of each program in use; the others set aside (round: the replica fetches only the named ones) | 17 versions of the summary and six of the monthly dataset lying side by side | Something unseen still calls an old one |
+| The lists inside the programs (the forty kinds of visit, the concept numbers a line reads) written out beside the programs with a reason for each entry (round), and later read by the programs from tables (inside) | A new form saved under a new kind of visit is silently never read; nobody knows why an entry is there | A slip in copying a list; caught by the patients |
+| One set of MOH 731 definitions served, and named on the report (round) | Three sets; nobody can tell which made a number | A clinic that relied on the older set sees a change; so the older set is kept to compare |
+| Releasing a month written down as one dated act that makes the frozen copy (round) | The step that is in nobody's code | Freezing at the wrong moment; guarded by showing "as sent" beside "as it would be today" (question 2) |
+| Every count opens into its patients, each with the reason (round, through track 2's rows) | "Why is my number 412?" has no answer today short of reading SQL | Shows names to whoever may open the list; it must follow the record's own permissions |
+| A warning to a form's owner when a change touches a line (part 10) (round) | Silent breaks when a form changes | Warnings from unconfirmed pages may be wrong, so they only warn |
+| A nightly full recount compared with the table kept up through the day (round) | An update missed once stays wrong for ever | Costs the server time each night |
 
 **Kind 2: moves counts, on purpose.** Each is its own dated change, approved by a person, with
-the patients it moves listed beforehand. None is made until question 1 is answered.
+the patients it moves listed beforehand. None is made until question 1 is answered. In the
+replica every one of them is inside a program, so there it also waits for the owner's answer on
+changing AMPATH's code. In track 2 each can be made as soon as it is approved, and the replica
+beside it shows exactly which patients it moved.
 
 | Improvement | What it fixes | What it risks |
 | --- | --- | --- |
@@ -229,6 +241,7 @@ hardware and few staff. Where a judgement is mine and not something read or meas
 | **A. Flat tables rebuilt by batch programs** (today's shape) | As it stands, poor: no tests, rules spread over three programs. With pages and invented patients, fair: a wrong number is caught only if someone invented that case. A full rebuild always starts clean, which is a strength | As read at AMPATH: the summary follows the record within minutes; the monthly table once a night. A full rebuild takes hours by the repository's own instructions | Low. It needs only the kind of database server the site already runs, and a copy of the database so the clinic's server is not slowed |
 | **B. Tables kept up to date as visits are saved** | The classic weakness is drift: one missed change stays wrong unseen. It is safe only with a regular full recount to compare (judgement, and common practice) | Freshest: seconds to minutes | Two forms. _A list of changed patients, redone in turn:_ low cost; AMPATH's programs already work this way, as read. _Reading the database's own log of changes with a separate tool:_ its documentation asks for the log to be kept row by row on the main server, and it is usually run with a message system beside it; more parts than a modest site should keep running (judgement) |
 | **C. A column store beside the record's database** (a second kind of database, built for counting over many rows) | Adds none by itself. The same rules can be as wrong in a faster place | Counting over millions of rows in well under a second is what such stores are for (their claim and common experience; not measured here). Freshness depends on how it is fed | Two forms. _One that is a single file read by a small program, with no server to keep:_ very low. _One that is a server of its own:_ another service to run, feed and back up |
+| **E. OpenMRS's own Reporting module, inside the backend** | Fair. Counts are built from named groups of patients, which can be opened. No tests come with it. Its documentation warns that stored reports may stop working in a later release | Computed when asked, from the live record, so always fresh; slow for wide date ranges by its own troubleshooting page; no figure found for a large site | No new server, but it runs on the clinic's own backend and slows it (the community's notes, and judgement), unless a second backend is kept for reports |
 | **D. Each line computed straight from its definition, patient by patient, with checks** | Highest. Every patient has an answer and a reason; a wrong number is traced to a patient and a sentence of the page; the invented patients run on every change | Slowest if done from nothing for every report (judgement: minutes to hours at AMPATH's size; not measured) | Low in machines; it asks for the pages to be kept, which is people's time |
 
 ### Recommendation for track 2
@@ -252,11 +265,20 @@ back until measured.** In plain words:
 
 **Alternatives to this recommendation, argued.**
 
-- _The record system's own reporting module, or a standard for writing a measure as a
-  computable rule._ For: shared with other sites; other people keep the machinery. Against: the
-  rule is still a program a physician cannot read, so pages and invented patients are needed all
-  the same; and it adds software to the backend, which is ruled out as a first step. Not studied
-  closely.
+- _OpenMRS's own Reporting module_ (way E in the table). For: it is the community's standard
+  way; reports are built from named building blocks (a group of patients, a count over the
+  group, a monthly set of counts), which is close to how a line is defined here; there is a page
+  for running reports in the new frontend that others have built on it. Against, from its own
+  documentation: a report made in it is stored inside the database, and its keepers do not
+  promise that such a report will go on working in later releases; its advice for slow reports
+  is shorter date ranges, simpler SQL and running at quiet hours; and the community's own notes
+  say reporting on the same server slows the clinic. Against, by judgement: the rule is still a
+  program a physician cannot read, so pages and invented patients are needed all the same; it
+  runs inside the backend, so it competes with the clinic for the same machine unless a second
+  backend is kept for it; and AMPATH's rules (the month's visit, carry-forward) would have to be
+  written anew in its terms. It may well be the right home for simple lines later. It is not
+  the first thing to build on, because adding to the backend is ruled out as a first step.
+- _A standard for writing a measure as a computable rule._ Not studied.
 - _A ready-made flattening module of the OpenMRS community, or a pipeline that copies the
   record into analytics files._ For: built for this, by others. Against: each is a second
   flattening with its own rules, so there would be three things to keep equal; the first is a
@@ -284,7 +306,14 @@ installed or run.
 - **MambaETL** (a flattening module of the OpenMRS community): its documentation describes it as
   an OpenMRS module that flattens the record into reporting tables. Whether it updates
   incrementally, the search did not show.
-- **Not checked:** OpenMRS's reporting module; the measure standard; any tool's speed.
+- **OpenMRS's Reporting module:** its documentation describes a report as one or more sets of
+  data, a count as made over a defined group of patients, and a set made for monthly or
+  quarterly counts; it has a set defined by SQL; it warns that reports stored by it may not work
+  in later releases; its page on slow reports advises as said above. A companion module offers
+  the reports to other programs, and at least one distribution has a reports page for the new
+  frontend on it. I found no measurement of its speed on a large site.
+- **Not checked:** the measure standard; any tool's speed; whether the Reporting module is among
+  the modules this distribution already carries.
 
 ## 6. One set of definitions, one set of invented patients, two tracks
 
@@ -391,7 +420,7 @@ truth is checked by the replica, and at last by a person who knows the report.
 | **5** | 1 | The counting step: AMPATH's report server tried whole; if it will not run, its counting rebuilt from the same definition files | The replica gives the report's cells, not only rows | For lines 3.1 and 3.2, the cells add up to the patients the page counts: 3.2, 4; 3.1, 3 | Two sittings, 90 min and $25 each | The server not running after the first sitting: rebuild the counting in the second, marked so |
 | **6** | both | The form warning (part 10): each line's facts as a list a machine can read; a tool that compares a form with the lists | A tool can tell a form's owner that a change touches a report | Reproduces the pages' own counts over the 125 forms (return date in 54, ART plan in 24, regimen started in 28); 3 of 3 planted breaks warned; 0 warnings on unchanged forms | 45 min, $10 for checks; 90 min, $25 | Counts not reproduced: find whether the lists or the pages are wrong before going on |
 | **7** | both | Lines 3.3 to 3.6 (thirty patients), through both tracks | The method holds for harder rules (groups, places, food) | Calculator at least 26 of 30; replica at least 22 of 30 | Four sittings of 90 min, $25 | Two lines in a row over budget: stop and report |
-| **8** | 1 | The first improvements of kind 1: releasing a month as a dated act; one named version; the lists moved into tables | The process can be improved without moving a count | 46 of 46 patients give the same answer before and after each change | Three sittings of 60 min, $15 | Any patient moves: the change is undone, not argued with |
+| **8** | 1 | The first improvements of kind 1 that are made round the programs: releasing a month as a dated act; one named version fetched; the lists written out with reasons | The process can be improved without moving a count | 46 of 46 patients give the same answer before and after each change | Three sittings of 60 min, $15 | Any patient moves: the change is undone, not argued with |
 | **9** | 2 | The better way's stored rows: one for each patient for each month with its reason; redoing only changed patients; the nightly full recount | Freshness without drift | After 20 scripted changes to the invented patients' records, the day's table and the full recount differ in 0 rows | Two sittings, 90 min and $25 each | Any difference that cannot be explained: stop; incremental upkeep is not safe yet |
 | **10** | 2 | Speed, measured. Invented patients made by the thousand (100,000, each with four visits), counted three ways: the replica's tables, the better way's rows in the ordinary database, the same rows in a single-file column store | Whether a column store is needed, and how fresh a report can be | A guess, to be proved wrong: one line's count in under 10 seconds in the ordinary database and under 1 second in the column store; a full recount of the better way's rows in under an hour | Two sittings, 90 min and $25 each | If the ordinary database counts in seconds, no column store is added |
 | **11** | both | Documents only: what a reports server for this distribution would be and where it would live | Nothing yet. It is the point at which the owner is asked about a separate repository | None | 60 min, $15 | Not before steps 1 to 7 have reported |
@@ -533,9 +562,11 @@ clinic.** It follows the rule already made that an unconfirmed page may only war
 
 ## 12. Tooling choices, made here; the owner's to overturn
 
-- **AMPATH's programs are brought unchanged,** fetched at the fixed commit when a step runs and
-  not copied into this repository. No licence file was found with them. An improvement is a new
-  numbered version kept here beside the old, never an edit.
+- **AMPATH's programs are brought unchanged and run,** as the owner has allowed: on invented
+  patients only, in a throwaway database, never against an AMPATH server, never with real data.
+  They are fetched at the fixed commit when a step runs and are not copied into this repository.
+  No licence file was found with them. **Unsettled, and for the owner later:** whether they may
+  ever be copied or changed here. Until then no improvement is made inside them.
 - **The replica's database sits beside the backend's own,** on the same database server in the
   demonstration. The record's tables are read and never written.
 - **The thin layer named `amrs`** is made of the database's ordinary views. On the test backend
@@ -625,17 +656,17 @@ size. Guard: step 10 measures on 100,000 invented patients before any store is c
 - **Every figure of speed in part 5 and step 10.** Judgement and the tools' own claims. Nothing
   was measured.
 - **The tools named in part 5** were looked up, not used. For one of them the sources disagree.
-- **Whether AMPATH's programs may be run** on invented data by this project. They are public
-  and I found no licence file. The plan fetches and does not copy; whether that is enough is not
-  mine to say.
+- **Whether AMPATH's programs may ever be copied or changed here.** The owner has allowed
+  running them on invented data. No licence file was found. Step 8 is written so as not to need
+  the answer; the improvements inside the programs do need it.
 - **My prediction of 5 of 8 through the forms.** I read the form's file for the return date
   only. Whether "Stop all" can be saved with a regimen (patient E), and whether the initial form
   saves a past-treatment answer here (patient H), I did not check.
 - **That the backend refuses future dates** for a visit. Believed, not tried.
 - **The released month.** I read that the report server chooses the frozen table by it. Who sets
   it, when, and whether the frozen copy is the whole table or a part, I do not know.
-- **OpenMRS's reporting module and the measure standard** were not studied; my reasons against
-  are general ones.
+- **OpenMRS's Reporting module** was studied from its documentation only, by search; not
+  installed. The measure standard was not studied.
 - **AMPATH's size and the programs' running time.** No figure read.
 - **Which of the three sets of MOH 731 definitions is served,** as the trial already said.
 - **Whether question 2 is settled law.** A ministry may have its own rule on correcting a month
@@ -655,4 +686,4 @@ size. Guard: step 10 measures on 100,000 invented patients before any store is c
   settings file was opened.
 - Earlier design pages on forms and reports and on form building, for background. What is
   relied on from them is restated here.
-- The public documentation of the five tools named in part 5, by search, 25 Dec 2026.
+- The public documentation of the six tools named in part 5, by search, 25 Dec 2026.
