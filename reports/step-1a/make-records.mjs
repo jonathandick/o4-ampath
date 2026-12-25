@@ -1,0 +1,400 @@
+#!/usr/bin/env node
+// Step 1a of docs/design/reports-and-etl.md: the eight invented patients of line 3.2 become records
+// on the Docker test backend, and the list of what was made is written to records.json beside this
+// file. Run it through reports/1a.sh, which resets the backend first.
+//
+// A visit with a `form` is filled in that form by the forms engine and saved as the engine's screen
+// saves it: the engine's plan, the data layer's request. A visit with `direct` is written through
+// the backend's ordinary interface, names no form, and is marked "direct" with the reason; what the
+// form says when it is offered the same facts is asked first, each time.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import process from 'node:process';
+import { fixtures, sprint7Fixtures } from '../../engine/harness/forms-fixtures.mjs';
+import {
+  BACKEND,
+  DICTIONARY,
+  RECORDS_FILE,
+  call,
+  createEncounter,
+  formDictionary,
+  forms,
+  fromRoot,
+  numberOf,
+  ok,
+  readEncounter,
+  readJson,
+} from './backend.mjs';
+import { FORMS, PATIENTS, PATIENTS_FILE, QUESTIONS, YEARS_BACK } from './patients.mjs';
+
+const { readForm, workOut, planSave, compareSaved, conceptsNamed } = forms;
+const calendar = (day) => {
+  const [year, month, date] = day.split('-').map(Number);
+  return { year, month, day: date };
+};
+/** An id that is the same on every run, for what may be given one: a patient and a visit. */
+const fixedId = (what) => {
+  const h = createHash('sha1').update(`o4 reports step 1a: ${what}`).digest('hex');
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
+};
+const stopNow = (why) => {
+  process.stderr.write(`step 1a: STOPPED: ${why}\n`);
+  process.exit(1);
+};
+
+// ---- The patients file's own dates, moved, against patients.mjs.
+
+const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04' };
+const page = readJson(PATIENTS_FILE);
+for (const p of PATIENTS) {
+  const facts = page.patients.find((x) => x.patient === p.patient)?.facts;
+  if (!facts) stopNow(`the patients file has no patient ${p.patient}`);
+  const said = [...facts.matchAll(/(\d{1,2}) (Jan|Feb|Mar|Apr) (\d{4})/g)].map(
+    ([, d, m, y]) => `${Number(y) - YEARS_BACK}-${MONTHS[m]}-${d.padStart(2, '0')}`,
+  );
+  const inherited = p.as ? [PATIENTS.find((x) => x.patient === p.as).visits[0].day] : [];
+  const chosen = p.visits.flatMap((v) => v.chosenDates ?? []);
+  const used = p.visits.flatMap((v) => [v.day, v.facts.returnDate]).concat(p.died);
+  const mine = [...new Set(used.filter(Boolean))].sort();
+  const theirs = [...new Set([...said, ...inherited, ...chosen])].sort();
+  if (JSON.stringify(mine) !== JSON.stringify(theirs))
+    stopNow(`patient ${p.patient}'s dates, ${mine}, are not the patients file's, ${theirs}`);
+}
+if (page.patients.length !== PATIENTS.length) stopNow('the patients file has other patients');
+
+// ---- What the backend must hold first.
+
+const session = await ok('GET', '/session');
+if (!Array.isArray(session.allowedLocales) || session.allowedLocales.some((x) => x === null))
+  stopNow('the backend came up with a broken list of languages: reset it again');
+const found = await fixtures();
+const { returnEncounterType } = await sprint7Fixtures();
+for (const p of PATIENTS)
+  if ((await call('GET', `/person/${fixedId(`patient ${p.patient}`)}`)).status === 200)
+    stopNow(`patient ${p.patient} is there already: run reports/1a.sh, which resets the backend`);
+
+/** The concepts a form names that the backend lacks, from our copy of AMPATH's 2020 dictionary. */
+async function loadConcepts(text) {
+  const wanted = conceptsNamed(text).filter((id) => DICTIONARY[id]);
+  const { concepts } = await formDictionary(wanted, BACKEND);
+  const there = new Set(Object.keys(concepts));
+  const kinds = new Map(
+    (await ok('GET', '/conceptdatatype?v=custom:(uuid,name)&limit=100')).results.map((x) => [
+      x.name,
+      x.uuid,
+    ]),
+  );
+  const classes = new Map(
+    (await ok('GET', '/conceptclass?v=custom:(uuid,name)&limit=100')).results.map((x) => [
+      x.name,
+      x.uuid,
+    ]),
+  );
+  const offered = new Map();
+  const walk = (node) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (node === null || typeof node !== 'object') return undefined;
+    const o = node.questionOptions;
+    if (o?.concept && Array.isArray(o.answers))
+      offered.set(o.concept, [
+        ...new Set([...(offered.get(o.concept) ?? []), ...o.answers.map((a) => a.concept)]),
+      ]);
+    return Object.values(node).forEach(walk);
+  };
+  walk(JSON.parse(text));
+  const added = [];
+  const leftOut = [];
+  const add = async (id) => {
+    if (there.has(id)) return;
+    there.add(id);
+    const entry = DICTIONARY[id];
+    const answers = (offered.get(id) ?? []).filter((a) => wanted.includes(a));
+    for (const a of answers) await add(a);
+    const kind =
+      entry.datatype === 'Number'
+        ? 'Numeric'
+        : entry.datatype === 'Boolean' && answers.length > 0
+          ? 'Coded'
+          : entry.datatype;
+    const name = (entry.names?.fullySpecified ?? id).trim();
+    const body = (called) => ({
+      uuid: id,
+      names: [
+        { name: called, locale: 'en', localePreferred: true, conceptNameType: 'FULLY_SPECIFIED' },
+      ],
+      datatype: kinds.get(kind),
+      conceptClass: classes.get(entry.class) ?? classes.get('Misc'),
+      ...(kind === 'Coded' ? { answers } : {}),
+      ...(kind === 'Numeric' ? { ...(entry.limits ?? {}), allowDecimal: entry.allowDecimal } : {}),
+    });
+    let r = await call('POST', '/concept', body(name));
+    if (r.status >= 400 && /duplicate|already/i.test(r.text))
+      r = await call('POST', '/concept', body(`${name} [${id.slice(0, 8)}] (AMPATH test data)`));
+    if (r.status >= 300) leftOut.push(`${name} (${id}): ${r.status}`);
+    else added.push(id);
+  };
+  for (const id of wanted) await add(id);
+  return { added, leftOut };
+}
+
+const opened = {};
+for (const [key, form] of Object.entries(FORMS)) {
+  const text = readFileSync(fromRoot(`forms/files/${form.file}.json`), 'utf8');
+  const written = JSON.parse(text);
+  const { added, leftOut } = await loadConcepts(text);
+  if ((await call('GET', `/encountertype/${written.encounterType}`)).status !== 200)
+    await ok('POST', '/encountertype', {
+      uuid: written.encounterType,
+      name: `${key} visit (AMPATH test data)`,
+      description: `Synthetic test data: the encounter type identifier of AMPATH's ${form.file}`,
+    });
+  if ((await call('GET', `/form/${form.record}`)).status !== 200)
+    await ok('POST', '/form', {
+      uuid: form.record,
+      name: `${written.name} (AMPATH test data)`,
+      version: written.version,
+      encounterType: written.encounterType,
+      published: true,
+    });
+  const asked = await formDictionary(conceptsNamed(text), BACKEND);
+  if (!asked.ok) stopNow(`the backend gave no dictionary for ${form.file}: ${asked.message}`);
+  const { model, report } = readForm(text, { concepts: asked.concepts });
+  if (!model || report.held.length > 0)
+    stopNow(`${form.file} does not open: ${JSON.stringify(report.held).slice(0, 400)}`);
+  opened[key] = {
+    ...form,
+    model,
+    encounterType: written.encounterType,
+    ids: Object.fromEntries(Object.entries(asked.concepts).map(([id, c]) => [id, c.uuid])),
+    datatypes: Object.fromEntries(
+      Object.entries(asked.concepts).flatMap(([id, c]) => (c.datatype ? [[id, c.datatype]] : [])),
+    ),
+  };
+  process.stdout.write(
+    `step 1a: ${form.file}: opens; ${added.length} concepts added${leftOut.length ? `, refused: ${leftOut.join('; ')}` : ''}\n`,
+  );
+}
+/** A kind of visit that neither form names in a rule. */
+const visitType = (await ok('GET', '/visittype?v=custom:(uuid,name,retired)')).results.find(
+  (t) => !t.retired && t.name === 'Facility Visit',
+);
+if (!visitType) stopNow('the backend has no kind of visit called "Facility Visit"');
+
+// ---- Filling a form.
+
+/** The state of a form with these answers; the form's `rest` fills only what it insists on. */
+function fill(form, person, day, given, visitStart) {
+  const answers = {
+    ...given,
+    [form.fields.date]: day,
+    [form.fields.provider]: found.provider.uuid,
+    [form.fields.place]: found.location.uuid,
+  };
+  const work = () =>
+    workOut(form.model, {
+      patient: { sex: person.sex, birthDate: calendar(person.birthdate) },
+      encounterDate: calendar(day),
+      answers,
+      visitStart,
+      visitTypeUuid: visitType.uuid,
+      fetched: {
+        visitTypeUuid: visitType.uuid,
+        conceptDatatypes: form.datatypes,
+        conceptIds: form.ids,
+      },
+    });
+  let state = work();
+  for (let pass = 0; pass < 10; pass += 1) {
+    const next = state.questions.filter(
+      (q) =>
+        q.shown &&
+        q.refused.length > 0 &&
+        answers[q.address] === undefined &&
+        q.address in form.rest,
+    );
+    if (next.length === 0) break;
+    for (const q of next) answers[q.address] = form.rest[q.address];
+    state = work();
+  }
+  return { answers, state };
+}
+const plan = (form, filled, patient, visit, visitStart) =>
+  planSave(
+    form.model,
+    filled.state,
+    filled.answers,
+    {
+      patient,
+      form: form.record,
+      providerRole: found.role.uuid,
+      ...(visit ? { visit, visitStart } : {}),
+      details: {},
+    },
+    { day: new Date().toISOString().slice(0, 10), instant: new Date().toISOString() },
+  );
+
+// ---- Every form is filled before anything is written, so that a refusal leaves no half-made list.
+
+const prepared = new Map();
+for (const p of PATIENTS)
+  for (const [n, v] of p.visits.entries()) {
+    const patient = fixedId(`patient ${p.patient}`);
+    const visit = fixedId(`visit ${p.patient} ${n + 1}`);
+    // A past day's form is saved as that day at 00:00 by the backend's clock, so the visit begins
+    // then; a patient with a time in the patients file has a visit that begins at that time.
+    const start = `${v.day}T${v.time ?? '00:00'}:00.000+0000`;
+    const form = opened[v.form ?? v.tried.form];
+    const given = { ...(v.answers ?? v.tried.answers) };
+    if (v.facts.returnDate) given[form.returnDate] = v.facts.returnDate;
+    const planned = plan(form, fill(form, p, v.day, given, start), patient, visit, start);
+    const said = planned.planned ? [] : planned.stops.map((s) => `${s.address}: ${s.message}`);
+    if (v.form && !planned.planned)
+      stopNow(`patient ${p.patient}, ${v.day}: ${form.file} refuses: ${said.join('; ')}`);
+    if (v.direct && planned.planned)
+      stopNow(`patient ${p.patient}, ${v.day}: the form takes it after all: enter it through it`);
+    prepared.set(v, { patient, visit, start, form, plan: planned.plan, said });
+  }
+
+// ---- The records.
+
+/** The observations of an encounter that line 3.2 reads, in QUESTIONS' order. */
+async function observations(encounter) {
+  const { obs } = await ok(
+    'GET',
+    `/encounter/${encounter}?v=custom:(obs:(uuid,concept:(uuid),value,voided))`,
+  );
+  return Object.entries(QUESTIONS).flatMap(([question, concept]) =>
+    obs
+      .filter((o) => o.concept.uuid === concept && !o.voided)
+      .map((o) => {
+        const coded = typeof o.value === 'object' && o.value !== null;
+        const value = coded ? o.value.uuid : String(o.value).slice(0, 10);
+        return {
+          question,
+          concept,
+          number: numberOf(concept),
+          uuid: o.uuid,
+          value,
+          ...(coded ? { valueNumber: numberOf(value), valueName: o.value.display } : {}),
+        };
+      }),
+  );
+}
+
+const made = [];
+for (const [index, p] of PATIENTS.entries()) {
+  const uuid = fixedId(`patient ${p.patient}`);
+  const { identifier } = await ok('POST', `/idgen/identifiersource/${found.source}/identifier`, {});
+  // The backend lets a person be given an id, and not a patient: the patient is made of the person.
+  await ok('POST', '/person', {
+    uuid,
+    names: [{ givenName: 'Synthetic', familyName: `Reportline ${p.patient}`, preferred: true }],
+    gender: p.sex,
+    birthdate: p.birthdate,
+    birthdateEstimated: false,
+  });
+  await ok('POST', '/patient', {
+    person: uuid,
+    identifiers: [
+      { identifier, identifierType: found.idType, location: found.location.uuid, preferred: true },
+    ],
+  });
+  const visits = [];
+  for (const [n, v] of p.visits.entries()) {
+    const { visit, start, form, plan: planned, said } = prepared.get(v);
+    await ok('POST', '/visit', {
+      uuid: visit,
+      patient: uuid,
+      visitType: visitType.uuid,
+      location: found.location.uuid,
+      startDatetime: start,
+      stopDatetime: `${v.day}T17:00:00.000+0000`,
+    });
+    const where = `patient ${p.patient}, ${v.day}`;
+    const entry = { visit, day: v.day, how: v.form ? 'form' : 'direct' };
+    if (v.form) {
+      const sent = await createEncounter(planned, BACKEND);
+      if (!sent.ok) stopNow(`${where}: the backend refused the form: ${sent.message}`);
+      const held = await readEncounter(sent.uuid, BACKEND);
+      if (!held.ok) stopNow(`${where}: saved and not read back: ${held.message}`);
+      const compared = compareSaved(planned, held.encounter, form.ids);
+      if (!compared.same)
+        stopNow(`${where}: held otherwise than sent: ${JSON.stringify(compared.differences)}`);
+      Object.assign(entry, {
+        encounter: sent.uuid,
+        encounterType: form.encounterType,
+        form: form.record,
+        formFile: form.file,
+        answersSaved: planned.observations.length,
+      });
+    } else {
+      const { uuid: encounter } = await ok('POST', '/encounter', {
+        patient: uuid,
+        visit,
+        encounterType: returnEncounterType,
+        location: found.location.uuid,
+        encounterDatetime: start,
+        encounterProviders: [{ provider: found.provider.uuid, encounterRole: found.role.uuid }],
+        obs: Object.entries(v.facts).map(([q, value]) => ({ concept: QUESTIONS[q], value })),
+      });
+      Object.assign(entry, {
+        encounter,
+        encounterType: returnEncounterType,
+        form: null,
+        whyDirect: v.direct,
+        formTried: form.file,
+        formSaid: said,
+      });
+    }
+    if (v.added) entry.notInThePatientsFile = v.added;
+    entry.observations = await observations(entry.encounter);
+    visits.push(entry);
+  }
+  // A death is on the person's record, not on a form of this step: written directly.
+  if (p.died)
+    await ok('POST', `/person/${uuid}`, {
+      dead: true,
+      deathDate: `${p.died}T00:00:00.000+0000`,
+      causeOfDeath: 'a899b50a-1350-11df-a1f1-0026b9348838', // "UNKNOWN": the page gives no cause
+    });
+  const through = visits.every((v) => v.how === 'form');
+  made.push({
+    patient: p.patient,
+    uuid,
+    identifier,
+    sex: p.sex,
+    birthdate: p.birthdate,
+    ...(p.died ? { died: p.died, deathWritten: 'direct, on the person’s record' } : {}),
+    enteredThrough: through ? 'form' : 'direct',
+    visits,
+  });
+  process.stdout.write(
+    `step 1a: ${index + 1} of ${PATIENTS.length}: patient ${p.patient}: ${visits.map((v) => `${v.day} ${v.how}`).join(', ')}\n`,
+  );
+}
+
+// ---- The list, for the next steps.
+
+const serverMade = new Set(['encounter', 'uuid', 'identifier', 'sameEachTime']);
+const content = (list) =>
+  JSON.stringify(list, (key, value) => (serverMade.has(key) ? undefined : value));
+const list = {
+  what: 'Step 1a: the eight invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
+  from: PATIENTS_FILE,
+  month: '2026-03',
+  standsFor: page.month,
+  numbers: Object.fromEntries(
+    Object.entries(QUESTIONS).map(([question, concept]) => [
+      question,
+      { concept, number: numberOf(concept), name: DICTIONARY[concept].names.fullySpecified },
+    ]),
+  ),
+  sameEachTime: createHash('sha256').update(content(made)).digest('hex'),
+  patients: made,
+};
+const before = existsSync(fromRoot(RECORDS_FILE)) ? readJson(RECORDS_FILE).sameEachTime : null;
+writeFileSync(fromRoot(RECORDS_FILE), `${JSON.stringify(list, null, 2)}\n`);
+process.stdout.write(
+  `step 1a: ${made.filter((p) => p.enteredThrough === 'form').length} of ${made.length} patients through the forms; list in ${RECORDS_FILE}\n` +
+    `step 1a: the records, but for the ids the backend makes, are ${before === null ? 'listed for the first time' : before === list.sameEachTime ? 'the same as in the list that was there' : 'NOT the same as in the list that was there'} (${list.sameEachTime.slice(0, 12)})\n`,
+);

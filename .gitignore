@@ -5,3 +5,4 @@ modules/form/src/data/dist/
 modules/form/src/generated/
 .start/
 checks/.run/
+reports/step-1a/.reset.log
