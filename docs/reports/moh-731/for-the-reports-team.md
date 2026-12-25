@@ -8,7 +8,7 @@
 
 ## Likely to move a count
 
-1. The code, as read, takes a family planning method's start date as a TPT start date when "ever on TB prophylaxis" is Yes at the same visit, and never reads the form's own past-TPT start date; please check. ([3.4](starting-tpt.md))
+1. **Found wrong for the newer program on re-reading; see [pages-mended](../steps/pages-mended.md):** the newer HIV summary program reads the form's own start date of TB prophylaxis (6984) and has the line for the family planning date (1190) turned into a comment, so only the older program does what this item says, and made-up patient F of line 3.4, who rests on it, stands for the older program alone. _As first written:_ The code, as read, takes a family planning method's start date as a TPT start date when "ever on TB prophylaxis" is Yes at the same visit, and never reads the form's own past-TPT start date; please check. ([3.4](starting-tpt.md))
 2. The code, as read, counts a patient as Not Established whenever the month's visit saved no categorization answer, even if an earlier visit said Established; please check. ([3.5](differentiated-service-delivery.md))
 3. The code, as read, counts under Community and Facility every patient who ever had a model saved at the facility, including patients who have died, transferred, been lost or are not on ART, and goes on counting them every month; please check. ([3.5](differentiated-service-delivery.md))
 4. The code, as read, never counts as a new ART start a patient who reports past antiretrovirals and starts treatment the same day: the start date becomes 1 January 1900 before "Start ARVs" is looked at; please check. ([3.1](starting-art.md))
@@ -62,3 +62,13 @@
   `docs/reports/steps/2.md`.
 - Which HIV summary program runs today? The monthly dataset program v1_4 reads fifteen columns
   that the summary program v15_12 does not make. See `docs/reports/steps/2.md`.
+
+## Added when the pages of lines 3.2 and 3.1 were put right
+
+Read in the newer HIV summary program; the first has since been run on a made-up patient (`docs/reports/steps/patients-i-to-n.md`), the others have not.
+
+- The newer program, as read, judges a patient who returns late and is given no new return date by the old date, which has passed; please check. ([3.2](currently-on-art.md))
+- The code, as read, leaves a patient answered "Transfer care to other centre" active until a transfer-form record exists; please check. ([index](index.md))
+- The newer program, as read, makes the transfer-out date of some patients from another patient's return date (`@cur_rtc_date` where `cur_rtc_date` seems meant, lines 2379, 2380 and 2382); please check. ([index](index.md))
+- The code, as read, takes a patient off ART when the regimen answered is not one of 46 numbers; please check that every regimen on the forms is among them. ([3.2](currently-on-art.md))
+- The code, as read, counts a change of regimen at a patient's first visit as a new ART start; please check. ([3.1](starting-art.md))

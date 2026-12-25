@@ -1,5 +1,5 @@
 #!/bin/bash
-# Step 1a of docs/design/reports-and-etl.md, in one command: the eight invented patients of MOH 731
+# Step 1a of docs/design/reports-and-etl.md, in one command: the fourteen invented patients of MOH 731
 # line 3.2, "Currently on ART", become records on the Docker test backend, are read back from it,
 # and are compared with what the patients file says. docs/reports/steps/1a.md says what came of it.
 #

@@ -1,7 +1,8 @@
-// Step 3's one command (reports/3.sh): for one month, line 3.2 for each of the eight made-up
+// Step 3's one command (reports/3.sh): for one month, line 3.2 for each of the made-up
 // patients that reports/1a.sh put on the Docker test backend. Prints the patients who met the
 // line and those who did not, each with the reason, the facts read and an address for the chart;
-// then the table of eight: the page's stated answer, the calculator's, and whether they agree.
+// then the table of all the page's patients: the page's stated answer, the calculator's, and
+// whether they agree. A patient the page has and the backend has not is "no record", never "No".
 //
 //   node reports/step-3/run.ts [--month 2026-03] [--replica <file>] [--json <file>]
 //
@@ -19,20 +20,6 @@ import {
 import type { Evidence, LineAnswer, Month } from "./facts.ts";
 import { BACKEND_ADDRESS, readPatient } from "./reader.ts";
 import { sayDay, type Kinds } from "./shared-rules.ts";
-
-/**
- * The kinds of visit record on the test backend taken as clinical. NOT ON THE PAGE, which lists
- * no kind. These are the two kinds the eight patients' records have (docs/reports/steps/1a.md);
- * the patients file says each has "a clinical visit as their last visit", so both are taken as
- * clinical, the antenatal one included. Every kind is read.
- */
-const KINDS: Kinds = {
-  clinical: new Set([
-    "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f", // adult return
-    "26bfc6b7-28d0-41ab-90c5-e101af46d06d", // antenatal (patient H)
-  ]),
-  read: null,
-};
 
 /**
  * The chart's address in the distribution's site. `./start` serves the site at this address by
@@ -63,6 +50,7 @@ const stated = json<{
     counted: boolean;
     answer: string;
     why: string;
+    cells: string | null;
   }[];
 }>("docs/reports/moh-731/currently-on-art.patients.json");
 const list = json<{
@@ -71,7 +59,29 @@ const list = json<{
   patients: { patient: string; uuid: string; identifier: string }[];
 }>("reports/step-1a/records.json");
 
-// ---- The replica's printout, where one was given: rows of its table of eight.
+/**
+ * The kinds of visit record taken as clinical: DATA handed to the rule, not part of it. From
+ * docs/reports/moh-731/kinds-of-visit.json: every kind that file ties to an identifier and whose
+ * number is on the newer program's clinical list (1 to 4: adult and paediatric, initial and
+ * return; J's and K's visits are 4). The antenatal kind's number is not known, so that file ties
+ * it to none: it is added here because the patients file says H's visit is clinical. Every kind
+ * is read.
+ */
+const kindsFile = json<{
+  newer: { clinical: { kinds: number[] } };
+  identifiers: { tied: { number: number; identifier: string }[] };
+}>("docs/reports/moh-731/kinds-of-visit.json");
+const KINDS: Kinds = {
+  clinical: new Set([
+    ...kindsFile.identifiers.tied
+      .filter((k) => kindsFile.newer.clinical.kinds.includes(k.number))
+      .map((k) => k.identifier),
+    "26bfc6b7-28d0-41ab-90c5-e101af46d06d", // antenatal (patient H)
+  ]),
+  read: null,
+};
+
+// ---- The replica's printout, where one was given: rows of its table of patients.
 const replicaFile = option("--replica");
 let replicaHeads: string[] = [];
 const replica = new Map<string, string[]>();
@@ -89,13 +99,13 @@ if (replicaFile) {
     replicaHeads = cells(lines[head] ?? "").slice(2);
     for (const line of lines.slice(head + 2)) {
       const row = cells(line);
-      if (!line.startsWith("|") || !/^[A-H]$/.test(row[0] ?? "")) break;
+      if (!line.startsWith("|") || !/^[A-Z]$/.test(row[0] ?? "")) break;
       replica.set(row[0] ?? "", row.slice(2));
     }
   }
   if (replica.size === 0)
     console.log(
-      `step 3: no table of eight was found in ${replicaFile}; no replica columns.`,
+      `step 3: no table of patients was found in ${replicaFile}; no replica columns.`,
     );
 }
 
@@ -161,22 +171,39 @@ say(
 );
 say("");
 
-// ---- The table of eight.
+// ---- The table of patients: every one the page has, on the backend or not.
+const total = stated.patients.length;
 const yn = (b: boolean): string => (b ? "Yes" : "No");
 const rows: string[][] = [];
-let agreeing = 0;
-for (const { letter, answer } of answers) {
+const differing: string[] = [];
+const noRecord: string[] = [];
+const otherCell: string[] = [];
+const letters = [
+  ...stated.patients.map((p) => p.patient),
+  ...answers
+    .map((a) => a.letter)
+    .filter((l) => !stated.patients.some((p) => p.patient === l)),
+];
+for (const letter of letters) {
   const page = stated.patients.find((p) => p.patient === letter);
-  const agree = page !== undefined && page.counted === answer.counted;
-  if (agree) agreeing += 1;
+  const answer = answers.find((a) => a.letter === letter)?.answer;
+  const agree = page !== undefined && page.counted === answer?.counted;
+  if (!answer) noRecord.push(letter);
+  else if (!agree) differing.push(letter);
+  const cell = answer?.cell
+    ? `${answer.cell.sex}, ${answer.cell.ageBand}`
+    : null;
+  if (agree && cell !== page.cells) otherCell.push(letter);
   rows.push([
     letter,
     page ? `${yn(page.counted)}. ${page.why}` : "not on the page",
-    ...(replica.get(letter) ?? replicaHeads.map(() => "")),
-    yn(answer.counted),
-    agree ? "agree" : "**DIFFER**",
+    ...(replica.get(letter) ??
+      replicaHeads.map(() => (replica.size > 0 ? "no row" : ""))),
+    answer ? yn(answer.counted) : "no record",
+    agree ? "agree" : answer ? "**DIFFER**" : "NOT TESTED",
   ]);
 }
+const agreeing = total - differing.length - noRecord.length;
 const heads = [
   "Patient",
   "The page",
@@ -189,7 +216,15 @@ say(`| ${heads.map(() => "---").join(" | ")} |`);
 for (const row of rows) say(`| ${row.join(" | ")} |`);
 say("");
 say(
-  `step 3: the calculator agrees with the page on ${String(agreeing)} of ${String(answers.length)}; predicted 8 of 8.`,
+  `step 3: the calculator agrees with the page on ${String(agreeing)} of ${String(total)}` +
+    (differing.length > 0 ? `; it differs on ${differing.join(", ")}` : "") +
+    (noRecord.length > 0
+      ? `; NO RECORD on the backend, so not tested: ${noRecord.join(", ")}`
+      : "") +
+    ".",
+);
+say(
+  `step 3: of those, the cell for sex and age is the page's for all${otherCell.length > 0 ? ` BUT ${otherCell.join(", ")}` : ""}.`,
 );
 if (replica.size > 0) {
   replicaHeads.forEach((h, i) => {
@@ -199,7 +234,7 @@ if (replica.size > 0) {
         .startsWith(yn(answer.counted)),
     ).length;
     say(
-      `step 3: the calculator agrees with the replica (${h}) on ${String(same)} of ${String(answers.length)}.`,
+      `step 3: the calculator agrees with the replica (${h}) on ${String(same)} of ${String(total)}.`,
     );
   });
   say(
@@ -209,4 +244,4 @@ if (replica.size > 0) {
 
 const out = option("--json");
 if (out) writeFileSync(out, `${JSON.stringify(answers, null, 2)}\n`);
-process.exitCode = agreeing === answers.length ? 0 : 1;
+process.exitCode = agreeing === total && otherCell.length === 0 ? 0 : 1;

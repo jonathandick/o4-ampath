@@ -1,6 +1,9 @@
 // The page's own made-up patients (docs/reports/moh-731/currently-on-art.md, part 5), in the
 // page's own month, March 2030, and the page's and the index's other stated cases. Facts are
-// written here by hand from the page's words; no backend is asked.
+// written here by hand from the page's words; no backend is asked. The page is the authority:
+// where the rule as built says otherwise the test is RED and stays red until the rule is mended
+// (checks/README.md: "a check that is red is red"). docs/reports/steps/patients-i-to-n.md names
+// each red test and its cause.
 //   node --test reports/step-3/
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -20,6 +23,7 @@ import {
 import type {
   Answer,
   CalendarDate,
+  Cell,
   PatientFacts,
   VisitRecord,
 } from "./facts.ts";
@@ -27,6 +31,7 @@ import {
   ACTIVE_DAYS_LATE,
   DATE_OF_DEATH,
   RETURN_DATE,
+  sayDay,
   type Kinds,
 } from "./shared-rules.ts";
 
@@ -37,6 +42,9 @@ const KINDS: Kinds = { clinical: new Set([CLINICAL]), read: null };
 const REGIMEN = "some-regimen";
 const CONTINUE = "plan-continue";
 const RESTART = "plan-restart";
+const START = "plan-start";
+/** "None" as an answer: the concept the ART plan calls "Not on ARVs" (1107). */
+const NONE = PLAN_NOT_ON_ARVS.concept;
 
 const day = (iso: string): CalendarDate => {
   const [year, month, d] = iso.split("-").map(Number) as [
@@ -89,7 +97,7 @@ const current = () => answer(CURRENT_REGIMEN.concept, REGIMEN);
 const returns = (on: string) => answer(RETURN_DATE.concept, on);
 const march = (facts: PatientFacts) => currentlyOnArt(facts, MARCH_2030, KINDS);
 
-// ---- The page's eight, as its part 5 words them.
+// ---- The page's fourteen, as its part 5 words them.
 const PAGE_PATIENTS: Record<string, PatientFacts> = {
   A: patient([
     record("2030-02-10", [plan(CONTINUE), current(), returns("2030-03-01")]),
@@ -97,31 +105,81 @@ const PAGE_PATIENTS: Record<string, PatientFacts> = {
   B: patient([
     record("2030-02-10", [plan(CONTINUE), current(), returns("2030-02-28")]),
   ]),
-  C: patient([record("2030-01-30", [current()], { at: "10:00" })]),
-  D: patient([record("2030-01-28", [current()], { at: "10:00" })]),
-  E: patient([
-    record("2030-03-10", [
-      plan(PLAN_STOP_ALL.concept),
-      current(),
-      returns("2030-04-10"),
-    ]),
-  ]),
-  F: patient([
-    record("2030-01-15", [plan(PLAN_STOP_ALL.concept)]),
-    record("2030-03-12", [plan(RESTART), returns("2030-04-12")]),
-  ]),
+  C: patient([record("2030-01-30", [current()], { at: "10:00" })], {
+    sex: "M",
+    born: day("1985-03-19"),
+  }),
+  D: patient([record("2030-01-28", [current()], { at: "10:00" })], {
+    sex: "M",
+    born: day("1985-03-19"),
+  }),
+  E: patient(
+    [
+      record("2030-03-10", [
+        plan(PLAN_STOP_ALL.concept),
+        current(),
+        returns("2030-04-10"),
+      ]),
+    ],
+    { born: day("1994-11-23") },
+  ),
+  F: patient(
+    [
+      record("2030-01-15", [
+        plan(PLAN_STOP_ALL.concept),
+        current(),
+        returns("2030-03-12"),
+      ]),
+      record("2030-03-12", [plan(RESTART), returns("2030-04-12")]),
+    ],
+    { sex: "M", born: day("1982-05-12") },
+  ),
   G: patient(
     [record("2030-03-01", [plan(CONTINUE), current(), returns("2030-03-29")])],
-    {
-      died: day("2030-03-15"),
-    },
+    { sex: "M", born: day("1973-09-30"), died: day("2030-03-15") },
   ),
-  H: patient([
-    record("2030-03-05", [
-      answer(REPORTED_PAST.concept, REGIMEN),
-      returns("2030-04-02"),
-    ]),
-  ]),
+  H: patient(
+    [
+      record("2030-03-05", [
+        answer(REPORTED_PAST.concept, REGIMEN),
+        returns("2030-04-02"),
+      ]),
+    ],
+    { born: day("1999-02-08") },
+  ),
+  I: patient(
+    [
+      record("2030-01-08", [plan(CONTINUE), current(), returns("2030-02-05")]),
+      record("2030-03-10", [plan(CONTINUE), current()]),
+    ],
+    { born: day("1988-06-14") },
+  ),
+  J: patient(
+    [record("2030-03-04", [plan(CONTINUE), current(), returns("2030-04-01")])],
+    { born: day("2020-04-01") },
+  ),
+  K: patient(
+    [record("2030-03-06", [plan(CONTINUE), current(), returns("2030-04-03")])],
+    { sex: "M", born: day("2025-03-31") },
+  ),
+  L: patient(
+    [
+      record("2030-03-12", [
+        plan(START),
+        answer(REGIMEN_STARTED.concept, REGIMEN),
+        returns("2030-03-26"),
+      ]),
+    ],
+    { born: day("2015-03-31") },
+  ),
+  M: patient(
+    [record("2030-03-18", [plan(CONTINUE), current(), returns("2030-04-15")])],
+    { sex: "M", born: day("2010-04-01") },
+  ),
+  N: patient([record("2030-01-29", [current()], { at: "10:00" })], {
+    sex: "M",
+    born: day("2006-11-05"),
+  }),
 };
 
 const file = JSON.parse(
@@ -132,24 +190,40 @@ const file = JSON.parse(
     ),
     "utf8",
   ),
-) as { patients: { patient: string; counted: boolean; why: string }[] };
+) as {
+  patients: {
+    patient: string;
+    counted: boolean;
+    why: string;
+    sex: string;
+    born: string;
+    cells: string | null;
+  }[];
+};
 
-test("the patients file has the eight this test words", () => {
+test("the patients file has the fourteen this test words, each of the same sex and birthday", () => {
   assert.deepEqual(
     file.patients.map((p) => p.patient).sort(),
     Object.keys(PAGE_PATIENTS).sort(),
   );
+  for (const stated of file.patients) {
+    const person = PAGE_PATIENTS[stated.patient]?.person;
+    assert.equal(person?.sex, stated.sex);
+    assert.equal(person?.born && sayDay(person.born), stated.born);
+  }
 });
+/** "F, 5-9", as the patients file words a cell. */
+const cellOf = (words: string | null): Cell | null => {
+  const [sex, ageBand] = (words ?? "").split(", ");
+  return ageBand && (sex === "F" || sex === "M") ? { ageBand, sex } : null;
+};
 for (const stated of file.patients)
   test(`the page's patient ${stated.patient}: ${stated.counted ? "counted" : "not counted"} (${stated.why})`, () => {
     const facts = PAGE_PATIENTS[stated.patient];
     assert.ok(facts);
     const got = march(facts);
     assert.equal(got.counted, stated.counted, got.why);
-    assert.deepEqual(
-      got.cell,
-      stated.counted ? { ageBand: "25 and over", sex: "F" } : null,
-    );
+    assert.deepEqual(got.cell, cellOf(stated.cells));
     assert.ok(got.evidence.length > 0 && got.why.length > 0);
   });
 
@@ -278,6 +352,27 @@ test('past treatment answered "No" is no regimen', () => {
   );
   assert.equal(got.counted, false);
 });
+test('the page, step 5: past treatment with "No" among several answers is set aside', () => {
+  const got = march(
+    patient([
+      record("2030-03-05", [
+        answer(REPORTED_PAST.concept, REGIMEN),
+        answer(REPORTED_PAST.concept, ANSWER_NO.concept),
+        returns("2030-04-02"),
+      ]),
+    ]),
+  );
+  assert.equal(got.counted, false, got.why);
+});
+test('the page: a regimen question answered "None" leaves no regimen from that visit on', () => {
+  const had = record("2030-02-01", [current(), returns("2030-03-01")]);
+  const none = record("2030-03-05", [
+    answer(CURRENT_REGIMEN.concept, NONE),
+    returns("2030-04-02"),
+  ]);
+  const got = march(patient([had, none]));
+  assert.equal(got.counted, false, got.why);
+});
 test("the month's visit is the last CLINICAL one; a later record of another kind is not seen", () => {
   const clinical = record("2030-03-01", [
     plan(PLAN_STOP_ALL.concept),
@@ -298,7 +393,7 @@ test("a visit after the month is not the month's visit", () => {
   ]);
   assert.equal(march(patient([feb, april])).counted, true);
 });
-test("the index: a visit with no return date keeps the earlier one only if it is still after the visit", () => {
+test("the index: a visit with no return date keeps the last one a clinical visit gave, passed or not", () => {
   const early = record("2030-01-05", [current(), returns("2030-03-15")]);
   const kept = march(patient([early, record("2030-02-01", [])]));
   assert.match(kept.why, /the return date \(15 Mar 2030\)/);
@@ -308,8 +403,8 @@ test("the index: a visit with no return date keeps the earlier one only if it is
       record("2030-03-10", []),
     ]),
   );
-  assert.match(passed.why, /no return date was recorded/);
-  assert.equal(passed.counted, true);
+  assert.equal(passed.counted, false, passed.why);
+  assert.match(passed.why, /the return date \(15 Jan 2030\)/);
 });
 test("the fourteen cells: seven bands by age at the month end, for F and for M", () => {
   const one = (born: string, sex: string) =>

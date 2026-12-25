@@ -4,13 +4,14 @@
 //
 //   node reports/step-2b/compare.mjs
 //
-// 1. The table of eight for MOH 731 line 3.2: the page, then AMPATH's programs four ways: the
+// 1. The table of the patients file's patients for MOH 731 line 3.2: the page, then AMPATH's programs four ways: the
 //    older summary (generate_hiv_summary_v15_12, FIFTEEN EMPTY COLUMNS ADDED BY US so that the
 //    monthly program would run) and the newer (build_flat_hiv_summary, nothing added), each under
 //    both readings of the antenatal kind of visit's number, 10 and 265. Neither reading is called
-//    the answer.
-// 2. Every cell that differs between the two summaries: in the summary's rows for the nine visit
-//    records, and in the monthly rows for the month.
+//    the answer. A patient with no row for the month is printed "no row", never "No": it is counted
+//    as agreeing with nothing, and where the page says No it is marked NOT TESTED.
+// 2. Every cell that differs between the two summaries: in the summary's rows for the visit
+//    records of step 1a's list, and in the monthly rows for the month.
 // 3. The second run over its own output: did any row or answer change?
 //
 // "The programs say yes" means the month's row has on_art_this_month = 1 (the monthly program's
@@ -73,7 +74,7 @@ const print = (head, lines) => {
   for (const l of lines) console.log(line(l));
 };
 
-/** The month's row of each of the eight, by letter. */
+/** The month's row of each patient, by letter. */
 const monthRows = (snap) => {
   const rows = new Map();
   for (const row of snap.monthlyRows.rows) {
@@ -82,8 +83,8 @@ const monthRows = (snap) => {
   }
   return rows;
 };
-/** The summary's row of each of the nine visit records, by name. */
-const nineRows = (snap) => {
+/** The summary's row of each visit record of the list, by name. */
+const visitRows = (snap) => {
   const rows = new Map();
   for (const row of snap.summaryRows.rows) {
     const name = visitName.get(row.o4_visit_record);
@@ -106,7 +107,26 @@ console.log(
   "The antenatal kind of visit's number at AMPATH is not known from public code: both readings, 10 and 265, are shown and neither is the answer.",
 );
 
-// 1. The figures and the table of eight.
+// 1. The figures and the table of patients.
+const PATIENTS = page.patients.length;
+const VISITS = visitName.size;
+/** Do the programs say what the page says? No row says nothing, so it never agrees. */
+const agrees = (row, p) =>
+  row !== undefined && (row.on_art_this_month === "1") === p.counted;
+/**
+ * The page's answer for the older program. Where the patients file leaves it open (H: it turns on
+ * the antenatal number), the page's own answer.
+ */
+const saidOfOlder = (p) => p.counted_by_older_program ?? p.counted;
+const agreesOlder = (row, p) =>
+  row !== undefined && (row.on_art_this_month === "1") === saidOfOlder(p);
+const unlisted = page.patients
+  .map((p) => p.patient)
+  .filter((x) => !records.patients.some((p) => p.patient === x));
+if (unlisted.length)
+  console.log(
+    `\nNO RECORDS for ${unlisted.join(", ")}: the patients file has them and step 1a's list has not. Nothing below tests them.`,
+  );
 const COLUMNS = [
   ["older", "10"],
   ["newer", "10"],
@@ -117,26 +137,26 @@ const figures = [];
 const agree = {};
 for (const [kind, reading] of COLUMNS) {
   const snap = snaps[`${kind}-${reading}`];
-  const nine = nineRows(snap);
+  const rows = visitRows(snap);
   const month = monthRows(snap);
-  agree[`${kind}-${reading}`] = page.patients.filter(
-    (p) => (month.get(p.patient)?.on_art_this_month === "1") === p.counted,
+  agree[`${kind}-${reading}`] = page.patients.filter((p) =>
+    agrees(month.get(p.patient), p),
   ).length;
   figures.push([
     `${kind}, antenatal as ${reading}`,
-    `${nine.size} of 9`,
-    `${[...nine.values()].filter((r) => r.is_clinical_encounter === "1").length}`,
+    `${rows.size} of ${VISITS}`,
+    `${[...rows.values()].filter((r) => r.is_clinical_encounter === "1").length}`,
     `${snap.summaryRows.rows.length}`,
-    `${month.size} of 8`,
+    `${month.size} of ${PATIENTS}`,
     `${snap.monthlyRows.rows.length}`,
-    `${agree[`${kind}-${reading}`]} of 8`,
+    `${agree[`${kind}-${reading}`]} of ${PATIENTS}`,
   ]);
 }
 console.log("\nThe measure:\n");
 print(
   [
     "Summary program, reading",
-    "Summary rows for the nine",
+    "Summary rows for the visit records",
     "Counted clinical",
     "Summary rows in all",
     `Monthly rows for ${monthEnd}`,
@@ -147,26 +167,43 @@ print(
 );
 
 const answer = (row) =>
-  row === undefined
-    ? "No (no row)"
-    : row.on_art_this_month === "1"
-      ? "Yes"
-      : "No";
-const eight = page.patients.map((p) => {
+  row === undefined ? "no row" : row.on_art_this_month === "1" ? "Yes" : "No";
+const table = page.patients.map((p) => {
   const cells = COLUMNS.map(([kind, reading]) => {
     const row = monthRows(snaps[`${kind}-${reading}`]).get(p.patient);
-    const same = (row?.on_art_this_month === "1") === p.counted;
-    return `${answer(row)}${same ? "" : " DIFFER"}`;
+    const mark = agrees(row, p)
+      ? ""
+      : row === undefined && !p.counted
+        ? " NOT TESTED"
+        : kind === "older" && row !== undefined && agreesOlder(row, p)
+          ? " DIFFER, as the page says of the older"
+          : " DIFFER";
+    return `${answer(row)}${mark}`;
   });
-  return [p.patient, `${p.counted ? "Yes" : "No"}: ${p.why}`, ...cells];
+  const older =
+    saidOfOlder(p) === p.counted
+      ? ""
+      : ` (older program: ${saidOfOlder(p) ? "Yes" : "No"})`;
+  return [p.patient, `${p.counted ? "Yes" : "No"}${older}: ${p.why}`, ...cells];
 });
-eight.push([
+table.push([
   "Agreeing",
   "",
-  ...COLUMNS.map(([kind, reading]) => `${agree[`${kind}-${reading}`]} of 8`),
+  ...COLUMNS.map(
+    ([kind, reading]) => `${agree[`${kind}-${reading}`]} of ${PATIENTS}`,
+  ),
+]);
+table.push([
+  "As the page says of that program",
+  "",
+  ...COLUMNS.map(([kind, reading]) => {
+    const month = monthRows(snaps[`${kind}-${reading}`]);
+    const right = kind === "older" ? agreesOlder : agrees;
+    return `${page.patients.filter((p) => right(month.get(p.patient), p)).length} of ${PATIENTS}`;
+  }),
 ]);
 console.log(
-  `\nThe table of eight for the month ending ${monthEnd} (the page's March 2030, moved four years). Each cell: what the programs say, and DIFFER where that is not the page's answer:\n`,
+  `\nThe table of ${PATIENTS} for the month ending ${monthEnd} (the page's March 2030, moved four years). Each cell: what the programs say, and DIFFER where that is not the page's answer:\n`,
 );
 print(
   [
@@ -174,7 +211,7 @@ print(
     "The page: counted on line 3.2, and why",
     ...COLUMNS.map(([k, r]) => `${k}, as ${r}`),
   ],
-  eight,
+  table,
 );
 
 console.log("\nWhat the month's row holds under the NEWER summary:\n");
@@ -186,6 +223,8 @@ const HOLD = [
   "cur_arv_meds",
   "death_date",
   "on_art_this_month",
+  "gender",
+  "age",
 ];
 for (const reading of READINGS) {
   const month = monthRows(snaps[`newer-${reading}`]);
@@ -246,13 +285,13 @@ for (const reading of READINGS) {
     `  columns only the newer has: ${onlyNewer.join(", ") || "none"}`,
   );
   const inSummary = differences(
-    nineRows(older),
-    nineRows(newer),
+    visitRows(older),
+    visitRows(newer),
     older.summaryRows.columns,
     newer.summaryRows.columns,
   );
   console.log(
-    `\n  In the summary's rows for the nine visit records: ${inSummary.length} cells\n`,
+    `\n  In the summary's rows for the ${VISITS} visit records: ${inSummary.length} cells\n`,
   );
   if (inSummary.length)
     print(["Visit record", "Column", "Older", "Newer"], inSummary);
@@ -336,7 +375,7 @@ for (const reading of READINGS) {
   console.log(
     `  monthly rows ${first.monthlyRows.rows.length} then ${second.monthlyRows.rows.length}; cells changed, the time of writing apart: ${m.length}; rows written again: ${stamped(first.monthlyRows, second.monthlyRows, mKey)}`,
   );
-  console.log(`  answers of the eight changed: ${answers}`);
+  console.log(`  answers of the ${PATIENTS} changed: ${answers}`);
   const logged = (x) => {
     const count = new Map();
     for (const r of x.log)

@@ -1,12 +1,12 @@
 #!/bin/bash
 # Step 2, second sitting, of docs/design/reports-and-etl.md, in one command: AMPATH's NEWER HIV
 # summary program, build_flat_hiv_summary.sql, UNCHANGED, run in the place of
-# generate_hiv_summary_v15_12 over the same nine visit records, followed by the monthly dataset
-# program v1_4 unchanged, with NO column added by us. Its table of eight is printed beside the
+# generate_hiv_summary_v15_12 over the same visit records, followed by the monthly dataset
+# program v1_4 unchanged, with NO column added by us. Its table of patients is printed beside the
 # first sitting's, every cell that differs between the two summaries is named, and the whole chain
 # is run a second time over its own output. docs/reports/steps/2b.md says what came of it.
 #
-#   reports/1a.sh            first: the nine visit records on the test backend (two minutes)
+#   reports/1a.sh            first: the visit records on the test backend (two minutes)
 #   reports/2.sh             the first sitting; it need not be run again before this; it may be
 #   reports/2b.sh            this step. For each reading of the antenatal kind of visit (AMPATH's
 #                            10, then 265; neither is called the answer):

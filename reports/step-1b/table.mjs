@@ -1,7 +1,7 @@
-// Step 1b: the table of nine. For each visit record of step 1a's list (reports/step-1a/records.json,
+// Step 1b: the table of visit records. For each visit record of step 1a's list (reports/step-1a/records.json,
 // as the run that is on the backend wrote it): did AMPATH's flattening program make a row for it,
 // and do the columns MOH 731 line 3.2's page cares about say what the list says?
-// Reads only. Exit 0: nine rows, and every fact as the list says. 1 otherwise.
+// Reads only. Exit 0: a row for each, and every fact as the list says. 1 otherwise.
 import { readFileSync } from 'node:fs';
 import { query } from './db.mjs';
 
@@ -25,6 +25,10 @@ const lines = [];
 let rows = 0;
 let returnDates = 0;
 let wrong = 0;
+const visits = records.patients.flatMap((p) => p.visits);
+const withReturnDate = visits.filter((v) =>
+  v.observations.some((o) => o.question === 'returnDate'),
+).length;
 for (const patient of records.patients) {
   for (const visit of patient.visits) {
     const [found] = query(
@@ -72,7 +76,7 @@ for (const patient of records.patients) {
       patient.patient,
       visit.day,
       'made',
-      when.slice(0, 16) + (sameWhen === '1' ? '' : ' (NOT THE RECORD\'S)'),
+      when.slice(0, 16) + (sameWhen === '1' ? '' : " (NOT THE RECORD'S)"),
       returnDate,
       plan,
       regimen,
@@ -96,9 +100,11 @@ const head = [
 const width = head.map((h, i) => Math.max(h.length, ...lines.map((l) => String(l[i]).length)));
 const show = (cells) => `| ${cells.map((c, i) => String(c).padEnd(width[i])).join(' | ')} |`;
 console.log(
-  '\nMade-up patients. AMPATH\'s program at the fixed commit; not shown equal to what AMPATH runs.',
+  "\nMade-up patients. AMPATH's program at the fixed commit; not shown equal to what AMPATH runs.",
 );
-console.log('Each cell is what the flat row holds; it is marked where step 1a\'s list says otherwise.\n');
+console.log(
+  "Each cell is what the flat row holds; it is marked where step 1a's list says otherwise.\n",
+);
 console.log(show(head));
 console.log(show(width.map((w) => '-'.repeat(w))));
 for (const line of lines) console.log(show(line));
@@ -109,9 +115,9 @@ const [[all, noRecord, log]] = query(
           (select count(*) from etl.flat_log)`,
 );
 console.log(
-  `\nstep 1b: flat rows for the nine visit records: ${rows} of 9 (predicted 9)` +
-    `\nstep 1b: of them, holding the return date under ${N.returnDate}: ${returnDates} (predicted 7; the design said 6)` +
-    `\nstep 1b: ${wrong === 0 ? 'every fact in the nine rows is as step 1a\'s list says' : `${wrong} DIFFERENCE(S) from step 1a's list`}` +
+  `\nstep 1b: flat rows for the visit records: ${rows} of ${visits.length}` +
+    `\nstep 1b: of them, holding the return date under ${N.returnDate}: ${returnDates} (the list has ${withReturnDate})` +
+    `\nstep 1b: ${wrong === 0 ? "every fact in the rows is as step 1a's list says" : `${wrong} DIFFERENCE(S) from step 1a's list`}` +
     `\nstep 1b: the flat table holds ${all} rows in all (${noRecord} for answers under no visit record); the program's log holds ${log} row(s)`,
 );
-process.exit(rows === 9 && returnDates === 7 && wrong === 0 ? 0 : 1);
+process.exit(rows === visits.length && returnDates === withReturnDate && wrong === 0 ? 0 : 1);

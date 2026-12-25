@@ -10,22 +10,34 @@ import { FORMS, PATIENTS_FILE, QUESTIONS, YEARS_BACK } from './patients.mjs';
 
 const list = readJson(RECORDS_FILE);
 const { patients: page } = readJson(PATIENTS_FILE);
-const PLANS = { Continue: 1257, 'Stop all': 1260, Restart: 1850 };
-const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04' };
-const DATE = '(\\d{1,2}) (Jan|Feb|Mar|Apr) (\\d{4})';
+const PLANS = { Continue: 1257, 'Stop all': 1260, Restart: 1850, 'Start ARVs': 1256 };
+const MONTHS = Object.fromEntries(
+  ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(
+    (name, i) => [name, String(i + 1).padStart(2, '0')],
+  ),
+);
+const DATE = `(\\d{1,2}) (${Object.keys(MONTHS).join('|')}) (\\d{4})`;
 const moved = (m, at = 1) =>
   m ? `${Number(m[at + 2]) - YEARS_BACK}-${MONTHS[m[at + 1]]}-${m[at].padStart(2, '0')}` : null;
 
 /** What the file's words say of a patient: null for what they say is not there or do not speak of. */
 function said(letter) {
   const { facts } = page.find((p) => p.patient === letter);
+  // "Seen 8 Jan 2030; ... Seen again 10 Mar 2030; ...": the first visit's words, then the last's.
+  const [first, again] = facts.split(/\. (?=Seen again )/);
+  if (again) return { ...inWords(again), earlier: inWords(first) };
+  return inWords(facts);
+}
+function inWords(facts) {
   const as = /^As ([A-Z]), but (.*)$/.exec(facts);
   const base = as ? said(as[1]) : {};
   const text = as ? as[2] : facts;
   const get = (pattern) => new RegExp(pattern).exec(text);
-  const plans = [...text.matchAll(/"(Continue|Stop all|Restart)"/g)].map((m) => PLANS[m[1]]);
+  const plans = [...text.matchAll(/"(Continue|Stop all|Restart|Start ARVs)"/g)].map(
+    (m) => PLANS[m[1]],
+  );
   const own = {
-    day: moved(get(`(?:[Ss]een|First visit) ${DATE}`)),
+    day: moved(get(`(?:[Ss]een(?: again)?|First visit) ${DATE}`)),
     time: get('at (\\d\\d:\\d\\d)')?.[1] ?? null,
     // The last visit's plan is the last named; one named before it is an earlier visit's.
     plan: plans.at(-1) ?? null,
@@ -34,6 +46,7 @@ function said(letter) {
     died: moved(get(`died ${DATE}`)),
     regimenCurrent:
       /regimen (question is also )?answered/.test(text) && !/past treatment/.test(text),
+    regimenStarted: /"ART regimen started" answered/.test(text),
     reportedPast: /past treatment" answered/.test(text),
   };
   return Object.fromEntries(Object.keys(own).map((k) => [k, own[k] || base[k] || null]));
@@ -72,6 +85,9 @@ for (const p of list.patients) {
   bad('day of death', died, words.died);
   if (person.gender !== p.sex || person.birthdate.slice(0, 10) !== p.birthdate)
     wrong.push(`patient ${p.patient}: the person is not the list's`);
+  const paged = page.find((x) => x.patient === p.patient);
+  bad('sex', person.gender, paged.sex);
+  bad('date of birth', person.birthdate.slice(0, 10), moved(new RegExp(DATE).exec(paged.born)));
   for (const [n, visit] of visits.entries()) {
     const last = n === visits.length - 1;
     const e = encounters.find((x) => x.visit?.uuid === visit.uuid);
@@ -96,22 +112,22 @@ for (const p of list.patients) {
     const facts = Object.fromEntries(Object.keys(QUESTIONS).map((q) => [q, held(q)]));
     const day = e.encounterDatetime.slice(0, 10);
     const time = e.encounterDatetime.slice(11, 16);
-    if (last) {
-      bad('day seen', day, words.day);
-      if (words.time) bad('time seen', time, words.time);
-      bad('return date', facts.returnDate, words.returnDate);
-      bad('ART plan', facts.plan && Number(facts.plan), words.plan);
-      bad(
-        'current regimen on record',
-        facts.regimenCurrent !== null,
-        Boolean(words.regimenCurrent),
-      );
-      bad('past treatment on record', facts.reportedPast !== null, Boolean(words.reportedPast));
+    // F's earlier visit is a month and a plan in the file; I's is worded whole, as a last visit is.
+    const file = last ? words : words.earlier;
+    const which = last ? '' : ' at the earlier visit';
+    if (last || file?.day) {
+      bad(`day seen${which}`, day, file.day);
+      if (file.time) bad(`time seen${which}`, time, file.time);
+      bad(`return date${which}`, facts.returnDate, file.returnDate);
+      bad(`ART plan${which}`, facts.plan && Number(facts.plan), file.plan);
+      for (const q of ['regimenCurrent', 'regimenStarted', 'reportedPast'])
+        bad(`${q} on record${which}`, facts[q] !== null, Boolean(file[q]));
     } else {
-      bad('month of the earlier visit', day.slice(0, 7), words.earlier?.month);
-      bad('ART plan at the earlier visit', facts.plan && Number(facts.plan), words.earlier?.plan);
+      bad('month of the earlier visit', day.slice(0, 7), file?.month);
+      bad('ART plan at the earlier visit', facts.plan && Number(facts.plan), file?.plan);
+      bad('regimen started at the earlier visit', facts.regimenStarted, null);
     }
-    bad('regimen started or reported current', facts.regimenStarted ?? facts.reportedCurrent, null);
+    bad(`regimen reported current${which}`, facts.reportedCurrent, null);
     const plan = Object.entries(PLANS).find(([, number]) => String(number) === facts.plan)?.[0];
     rows.push([
       p.patient,
@@ -120,12 +136,14 @@ for (const p of list.patients) {
       plan ?? 'none',
       facts.regimenCurrent
         ? `current (1088): ${facts.regimenCurrent}`
-        : facts.reportedPast
-          ? `past (2157): ${facts.reportedPast}`
-          : 'none',
+        : facts.regimenStarted
+          ? `started (1250): ${facts.regimenStarted}`
+          : facts.reportedPast
+            ? `past (2157): ${facts.reportedPast}`
+            : 'none',
       facts.returnDate ?? 'none',
       last ? (died ?? '') : '',
-      last ? (words.returnDate ?? 'none') : 'not said',
+      last || file?.day ? (file.returnDate ?? 'none') : 'not said',
       last ? page.find((x) => x.patient === p.patient).answer : '',
       wrong.some((w) => w.startsWith(`patient ${p.patient}:`)) ? 'NO' : 'yes',
     ]);
@@ -149,10 +167,14 @@ const line = (cells) => `| ${cells.map((c, i) => String(c).padEnd(widths[i])).jo
 process.stdout.write(
   `\n${line(head)}${line(widths.map((w) => '-'.repeat(w)))}${rows.map(line).join('')}\n`,
 );
+const unlisted = page
+  .map((p) => p.patient)
+  .filter((x) => !list.patients.some((p) => p.patient === x));
+if (unlisted.length) wrong.push(`patients of the file with no record: ${unlisted.join(', ')}`);
 const through = list.patients.filter((p) => p.enteredThrough === 'form').map((p) => p.patient);
 process.stdout.write(
   `step 1a: ${rows.length} visit records of ${list.patients.length} patients; ${rows.filter((r) => r[5] !== 'none').length} hold a return date\n` +
-    `step 1a: through the forms: ${through.length} of ${list.patients.length} (${through.join(', ')}); predicted 5 (A, B, E, G, H)\n`,
+    `step 1a: through the forms: ${through.length} of ${list.patients.length} (${through.join(', ')}); expected 9 (A, B, E, G, H, J, K, L, M): C, D, I, N and F have a visit no form gives\n`,
 );
 for (const each of wrong) process.stdout.write(`step 1a: NOT AS THE FILE SAYS: ${each}\n`);
 process.stdout.write(

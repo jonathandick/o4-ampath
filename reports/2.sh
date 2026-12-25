@@ -1,15 +1,15 @@
 #!/bin/bash
 # Step 2 (first sitting) of docs/design/reports-and-etl.md, in one command: AMPATH's HIV summary
-# program and its monthly dataset program, UNCHANGED, run over the nine visit records of step 1a
+# program and its monthly dataset program, UNCHANGED, run over the visit records of step 1a
 # after AMPATH's flattening, and the first comparison of a definition page with what AMPATH's
 # programs say. docs/reports/steps/2.md says what came of it.
 #
-#   reports/1a.sh            first: the nine visit records on the test backend (two minutes)
+#   reports/1a.sh            first: the visit records on the test backend (two minutes)
 #   reports/1b.sh            then step 1b (it need not be run again before this; it may be)
 #   reports/2.sh             then this. Fetches AMPATH's public ETL repository at the fixed commit,
 #                            checks the twelve files brought are byte-equal to that commit's, makes
 #                            the layer again, supplies what the programs assume, runs them, and
-#                            prints the table of nine and the table of eight. It does all of that
+#                            prints the table of visits and the table of patients. It does all of that
 #                            twice: with the antenatal kind of visit shown as AMPATH's 10, then as
 #                            265, the likeliest, which is the reading left in the database.
 #   reports/2.sh --table     prints the tables again for what is in the database; changes nothing
@@ -22,7 +22,7 @@
 # AMPATH's files are fetched into reports/step-1b/.fetched/ (not kept in git) and are not edited.
 #
 # Exit 0: both programs ran to their end, and in the likeliest reading the programs agree with the
-# page on at least 6 of the 8 patients, as the design predicted. 1 otherwise.
+# page on at least 6 patients, as the design predicted of the first eight. 1 otherwise.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -187,9 +187,9 @@ figure() { sed -n "s/^step 2 FIGURES .* $2=\([0-9]*\).*/\1/p" $OUT/table-$1.txt;
 echo
 say "AMPATH's HIV summary and monthly dataset programs both ran unchanged to their end, twice"
 for reading in 265 10; do
-  say "antenatal as $reading: visit records of a kind on the summary's list: $(figure $reading kinds_on_the_list) of 9;" \
+  say "antenatal as $reading: visit records of a kind on the summary's list: $(figure $reading kinds_on_the_list) of $(figure $reading visits);" \
     "summary rows for them: $(figure $reading summary_rows), all clinical: $(figure $reading clinical);" \
-    "monthly rows for March: $(figure $reading monthly_rows) of 8; agreeing with the page: $(figure $reading agree) of 8"
+    "monthly rows for March: $(figure $reading monthly_rows) of $(figure $reading patients); agreeing with the page: $(figure $reading agree) of $(figure $reading patients)"
 done
-say "predicted by the design: 8 monthly rows; agreement on at least 6 of 8"
+say "predicted by the design, of the first eight patients: 8 monthly rows; agreement on at least 6"
 [ "$(figure 265 agree)" -ge 6 ]

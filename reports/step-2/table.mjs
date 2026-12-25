@@ -1,9 +1,9 @@
 // Step 2: the two tables. Reads only.
 //
-// 1. The nine visit records of step 1a's list (reports/step-1a/records.json, as the run that is on
+// 1. The visit records of step 1a's list (reports/step-1a/records.json, as the run that is on
 //    the backend wrote it): does AMPATH's HIV summary hold a row for each, and does it count it
 //    as clinical?
-// 2. The eight patients, for the month: the page's answer for MOH 731 line 3.2 (read from the
+// 2. The patients file's patients, for the month: the page's answer for MOH 731 line 3.2 (read from the
 //    patients file beside the page, never from this step's scripts) beside what the monthly row
 //    of AMPATH's programs says.
 //
@@ -46,11 +46,11 @@ console.log(
   "Made-up patients. AMPATH's programs at commit f2c02d9, unchanged; not shown equal to what AMPATH runs.",
 );
 console.log(
-  `The adult return kind of visit is shown as AMPATH's 2 (read); the antenatal kind as ${antenatal} (${antenatal === '265' ? 'the likeliest, a guess' : 'the other candidate'}).`,
+  `The adult return kind of visit is shown as AMPATH's 2 and the paediatric return as 4 (read); the antenatal kind as ${antenatal} (${antenatal === '265' ? 'the likeliest, a guess' : 'the other candidate'}).`,
 );
 
-// 1. The nine visit records.
-const nine = [];
+// 1. The visit records.
+const visitLines = [];
 let summaryRows = 0;
 let clinical = 0;
 let onTheList = 0;
@@ -65,14 +65,14 @@ for (const patient of records.patients) {
        where e.uuid = '${visit.encounter}'`,
     );
     if (!found) {
-      nine.push([patient.patient, visit.day, 'NOT ON THE BACKEND', '', '', '', '', '']);
+      visitLines.push([patient.patient, visit.day, 'NOT ON THE BACKEND', '', '', '', '', '']);
       continue;
     }
     const [kind, id, isClinical, rtc, meds, death, sameWhen] = found;
-    if (kind === '2' || kind === '10') onTheList++;
+    if (kind === '2' || kind === '4' || kind === '10') onTheList++;
     if (id !== 'NULL') summaryRows++;
     if (isClinical === '1') clinical++;
-    nine.push([
+    visitLines.push([
       patient.patient,
       visit.day,
       kind,
@@ -84,7 +84,7 @@ for (const patient of records.patients) {
     ]);
   }
 }
-console.log('\nThe nine visit records in the HIV summary (flat_hiv_summary_v15b):\n');
+console.log('\nThe visit records in the HIV summary (flat_hiv_summary_v15b):\n');
 print(
   [
     'Patient',
@@ -96,11 +96,11 @@ print(
     'Regimen on record (cur_arv_meds)',
     'Death',
   ],
-  nine,
+  visitLines,
 );
 
-// 2. The eight patients for the month.
-const eight = [];
+// 2. The patients for the month.
+const patientLines = [];
 let monthlyRows = 0;
 let agree = 0;
 for (const patient of records.patients) {
@@ -116,8 +116,8 @@ for (const patient of records.patients) {
   let programs;
   let holds;
   if (rows.length === 0) {
-    programs = false;
-    holds = 'NO ROW for the month';
+    programs = 'no row';
+    holds = 'NO ROW for the month: nothing is said of this patient';
   } else if (rows.length > 1) {
     programs = null;
     holds = `${rows.length} ROWS for the month`;
@@ -137,16 +137,16 @@ for (const patient of records.patients) {
   }
   const same = programs === said.counted;
   if (same) agree++;
-  eight.push([
+  patientLines.push([
     patient.patient,
     `${said.counted ? 'Yes' : 'No'}: ${said.why}`,
-    programs === null ? '?' : programs ? 'Yes' : 'No',
-    same ? 'agree' : 'DIFFER',
+    programs === null ? '?' : typeof programs === 'string' ? programs : programs ? 'Yes' : 'No',
+    same ? 'agree' : programs === 'no row' && !said.counted ? 'NOT TESTED' : 'DIFFER',
     holds,
   ]);
 }
 console.log(
-  `\nThe eight patients for the month ending ${monthEnd} (the page's March 2030, moved four years):\n`,
+  `\nThe ${page.patients.length} patients for the month ending ${monthEnd} (the page's March 2030, moved four years):\n`,
 );
 print(
   [
@@ -156,7 +156,7 @@ print(
     '',
     'What the monthly row holds (hiv_monthly_report_dataset_v1_2)',
   ],
-  eight,
+  patientLines,
 );
 
 // 3. The numbers the summary looks for on this line: does the layer hold each under AMPATH's number?
@@ -181,5 +181,5 @@ console.log(
   `step 2: the summary holds ${all} rows in all; the monthly dataset ${months} rows for ${people} patients`,
 );
 console.log(
-  `step 2 FIGURES antenatal=${antenatal} kinds_on_the_list=${onTheList} summary_rows=${summaryRows} clinical=${clinical} monthly_rows=${monthlyRows} agree=${agree}`,
+  `step 2 FIGURES antenatal=${antenatal} visits=${visitLines.length} patients=${page.patients.length} kinds_on_the_list=${onTheList} summary_rows=${summaryRows} clinical=${clinical} monthly_rows=${monthlyRows} agree=${agree}`,
 );

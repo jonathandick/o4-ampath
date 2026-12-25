@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Step 1a of docs/design/reports-and-etl.md: the eight invented patients of line 3.2 become records
+// Step 1a of docs/design/reports-and-etl.md: the fourteen invented patients of line 3.2 become records
 // on the Docker test backend, and the list of what was made is written to records.json beside this
 // file. Run it through reports/1a.sh, which resets the backend first.
 //
@@ -44,11 +44,23 @@ const stopNow = (why) => {
 
 // ---- The patients file's own dates, moved, against patients.mjs.
 
-const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04' };
+const MONTHS = Object.fromEntries(
+  ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(
+    (name, i) => [name, String(i + 1).padStart(2, '0')],
+  ),
+);
+/** "4 Jul 1990", moved. */
+const dayOfWords = (words) => {
+  const [d, m, y] = words.split(' ');
+  return `${Number(y) - YEARS_BACK}-${MONTHS[m]}-${d.padStart(2, '0')}`;
+};
 const page = readJson(PATIENTS_FILE);
 for (const p of PATIENTS) {
-  const facts = page.patients.find((x) => x.patient === p.patient)?.facts;
-  if (!facts) stopNow(`the patients file has no patient ${p.patient}`);
+  const paged = page.patients.find((x) => x.patient === p.patient);
+  if (!paged) stopNow(`the patients file has no patient ${p.patient}`);
+  const { facts } = paged;
+  if (paged.sex !== p.sex || dayOfWords(paged.born) !== p.birthdate)
+    stopNow(`patient ${p.patient} is not of the sex and birthday of the patients file`);
   const said = [...facts.matchAll(/(\d{1,2}) (Jan|Feb|Mar|Apr) (\d{4})/g)].map(
     ([, d, m, y]) => `${Number(y) - YEARS_BACK}-${MONTHS[m]}-${d.padStart(2, '0')}`,
   );
@@ -379,7 +391,7 @@ const serverMade = new Set(['encounter', 'uuid', 'identifier', 'sameEachTime']);
 const content = (list) =>
   JSON.stringify(list, (key, value) => (serverMade.has(key) ? undefined : value));
 const list = {
-  what: 'Step 1a: the eight invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
+  what: 'Step 1a: the fourteen invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
   from: PATIENTS_FILE,
   month: '2026-03',
   standsFor: page.month,
@@ -392,9 +404,16 @@ const list = {
   sameEachTime: createHash('sha256').update(content(made)).digest('hex'),
   patients: made,
 };
-const before = existsSync(fromRoot(RECORDS_FILE)) ? readJson(RECORDS_FILE).sameEachTime : null;
+const listed = existsSync(fromRoot(RECORDS_FILE)) ? readJson(RECORDS_FILE) : null;
+const before = listed?.sameEachTime ?? null;
+const kept = made.flatMap((p) => {
+  const was = listed?.patients.find((x) => x.patient === p.patient);
+  return was ? [[p.patient, content(was) === content(p)]] : [];
+});
 writeFileSync(fromRoot(RECORDS_FILE), `${JSON.stringify(list, null, 2)}\n`);
 process.stdout.write(
   `step 1a: ${made.filter((p) => p.enteredThrough === 'form').length} of ${made.length} patients through the forms; list in ${RECORDS_FILE}\n` +
-    `step 1a: the records, but for the ids the backend makes, are ${before === null ? 'listed for the first time' : before === list.sameEachTime ? 'the same as in the list that was there' : 'NOT the same as in the list that was there'} (${list.sameEachTime.slice(0, 12)})\n`,
+    `step 1a: the records, but for the ids the backend makes, are ${before === null ? 'listed for the first time' : before === list.sameEachTime ? 'the same as in the list that was there' : 'NOT the same as in the list that was there'} (${list.sameEachTime.slice(0, 12)})\n` +
+    `step 1a: patients who were in the list that was there: ${kept.length}; the same as they were: ${kept.filter(([, same]) => same).length}` +
+    `${kept.some(([, same]) => !same) ? `; NOT THE SAME: ${kept.flatMap(([who, same]) => (same ? [] : [who])).join(', ')}` : ''}\n`,
 );

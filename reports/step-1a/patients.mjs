@@ -1,4 +1,4 @@
-// The eight invented patients of MOH 731 line 3.2, "Currently on ART", as answers and dates.
+// The fourteen invented patients of MOH 731 line 3.2, "Currently on ART", as answers and dates.
 //
 // What each patient is comes from docs/reports/moh-731/currently-on-art.patients.json, which is not
 // this file's to change. Every date there is of 2030; here it is the same day of 2026 (the design,
@@ -29,6 +29,7 @@ export const PLANS = {
   Continue: 'a89b7908-1350-11df-a1f1-0026b9348838',
   'Stop all': 'a89b7d36-1350-11df-a1f1-0026b9348838',
   Restart: 'a8a00220-1350-11df-a1f1-0026b9348838',
+  'Start ARVs': 'a89b77aa-1350-11df-a1f1-0026b9348838',
 };
 /**
  * TDF 300 mg, 3TC 300 mg, EFV 600 mg. The page names no regimen. This is the first in the forms' own
@@ -36,8 +37,14 @@ export const PLANS = {
  * the lists' first, with dolutegravir, is a stand-in in our dictionary and has none.
  */
 export const REGIMEN = '1c4a75d0-cc91-4752-b0a5-4b833326ff7a';
+/**
+ * Emtricitabine and tenofovir (6180), for J and K. The paediatric return form does not offer 6964
+ * under its number: of its 37 answers only this one and atazanavir alone (6159) have one. It is
+ * chosen for its number, not as a treatment a child would be given.
+ */
+export const REGIMEN_PED = 'a8afcf84-1350-11df-a1f1-0026b9348838';
 
-/** AMPATH's two forms used, each with its record's id on the test backend. */
+/** AMPATH's three forms used, each with its record's id on the test backend. */
 export const FORMS = {
   adultReturn: {
     file: 'poc adult return encounter form v2.1',
@@ -110,12 +117,65 @@ export const FORMS = {
       cryptoPlan: NONE,
     },
   },
+  pedsReturn: {
+    file: 'poc pediatric return encounter form v2.1',
+    record: 'b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c02',
+    fields: { date: 'encDate', provider: 'provider', place: 'location' },
+    returnDate: 'rtc',
+    rest: {
+      nhif: NO,
+      hivStatus: 'a896f3a6-1350-11df-a1f1-0026b9348838', // positive: the only answer the form takes
+      motherDeceased: NO,
+      fatherDeceased: NO,
+      hpvVaccine: NO,
+      physical: NO,
+      emotional: NO,
+      sexual: NO,
+      current_arv_line: '034047bd-3fa1-4b2a-b0f0-2787e9b9f7b3', // initial regimen
+      caregiverProb: 0,
+      doseMissed: 0,
+      doseRecieve: 0,
+      caregiverBarrier: 0,
+      adhereAss: '5b1bf823-da30-4e23-a777-0d8ef93a6211', // perfect
+      pcpProphylaxisCurrent: NONE,
+      onTbProphylaxis: NO,
+      flucoProphy: NONE,
+      cryptPreemptive: NONE,
+      cryptCurrent: [NONE],
+      pcpCurrent: NONE,
+      toxoCurrent: [NONE],
+      kaposiCurrent: [NONE],
+      onTbTreatment: NO,
+      tbSymptoms: [NONE],
+      tbstatus: NONE,
+      currSideEffect: NO,
+      __uH0yMwJD6: NO, // no new WHO stage
+      finalDiagnosisId: ['138405AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'], // HIV disease, of the backend's own
+      pcpProphylaxisPlan: NONE,
+      tbpropplan: NONE,
+      flucoProphyPlan: NONE,
+      cryptoPlan: NONE,
+      pcpPlan: NONE,
+      toxoPlan: NONE,
+      kaposiPlan: NONE,
+      tbTreatmentPlan: NONE,
+      comorbidIllness: [NONE],
+      establishCategory: 'dc8eb4d5-8e3c-4c48-bec9-340cf125ff55', // not established
+    },
+  },
 };
 
 /** On treatment already, with a plan: how the adult return form takes "current regimen answered". */
 const onArt = (plan) => ({
   onArt: YES,
   current_art_regimen_adult: [REGIMEN],
+  arvPlan: PLANS[plan],
+});
+
+/** The same on the paediatric return form, whose regimen question is another. */
+const childOnArt = (plan) => ({
+  onArt: YES,
+  current_art_regimen_ped: [REGIMEN_PED],
   arvPlan: PLANS[plan],
 });
 
@@ -262,6 +322,102 @@ export const PATIENTS = [
         added:
           'the form: the antenatal encounter form v1.1, at a first visit with an HIV test under way. So H is a pregnant woman; and the day past treatment began, 2 June 2025, which the form insists on',
         facts: { reportedPast: REGIMEN, returnDate: '2026-04-02' },
+      },
+    ],
+  },
+  {
+    patient: 'I',
+    sex: 'F',
+    birthdate: '1984-06-14',
+    visits: [
+      {
+        day: '2026-01-08',
+        form: 'adultReturn',
+        answers: onArt('Continue'),
+        facts: { plan: PLANS.Continue, regimenCurrent: REGIMEN, returnDate: '2026-02-05' },
+      },
+      {
+        day: '2026-03-10',
+        tried: { form: 'adultReturn', answers: onArt('Continue') },
+        direct: 'no form for an adult that opens here takes a regimen without a return date',
+        facts: { plan: PLANS.Continue, regimenCurrent: REGIMEN },
+      },
+    ],
+  },
+  {
+    patient: 'J',
+    sex: 'F',
+    birthdate: '2016-04-01',
+    visits: [
+      {
+        day: '2026-03-04',
+        form: 'pedsReturn',
+        answers: childOnArt('Continue'),
+        facts: { plan: PLANS.Continue, regimenCurrent: REGIMEN_PED, returnDate: '2026-04-01' },
+      },
+    ],
+  },
+  {
+    patient: 'K',
+    sex: 'M',
+    birthdate: '2021-03-31',
+    visits: [
+      {
+        day: '2026-03-06',
+        form: 'pedsReturn',
+        answers: childOnArt('Continue'),
+        facts: { plan: PLANS.Continue, regimenCurrent: REGIMEN_PED, returnDate: '2026-04-03' },
+      },
+    ],
+  },
+  {
+    patient: 'L',
+    sex: 'F',
+    birthdate: '2011-03-31',
+    visits: [
+      {
+        day: '2026-03-12',
+        form: 'adultReturn',
+        answers: {
+          onArt: NO,
+          arvPlan: PLANS['Start ARVs'],
+          arvStartReason: ['7fa72118-ef2a-4694-993a-014440024bbc'],
+          artStartedAdult: [REGIMEN],
+        },
+        added: 'the reason to start, "Test and treat", which the form insists on',
+        facts: {
+          plan: PLANS['Start ARVs'],
+          regimenStarted: REGIMEN,
+          returnDate: '2026-03-26',
+        },
+      },
+    ],
+  },
+  {
+    patient: 'M',
+    sex: 'M',
+    birthdate: '2006-04-01',
+    visits: [
+      {
+        day: '2026-03-18',
+        form: 'adultReturn',
+        answers: onArt('Continue'),
+        facts: { plan: PLANS.Continue, regimenCurrent: REGIMEN, returnDate: '2026-04-15' },
+      },
+    ],
+  },
+  {
+    patient: 'N',
+    sex: 'M',
+    birthdate: '2002-11-05',
+    visits: [
+      {
+        day: '2026-01-29',
+        time: '10:00',
+        tried: { form: 'adultReturn', answers: onArt('Continue') },
+        direct:
+          'no form for an adult that opens here takes a regimen without a return date, and a form saves a past visit with its day alone, not 10:00',
+        facts: { regimenCurrent: REGIMEN },
       },
     ],
   },

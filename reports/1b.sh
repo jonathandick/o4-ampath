@@ -1,14 +1,14 @@
 #!/bin/bash
 # Step 1b of docs/design/reports-and-etl.md, in one command: AMPATH's flattening program, UNCHANGED,
-# run over the nine visit records of step 1a, through a thin layer named `amrs`, into a second
+# run over the visit records of step 1a, through a thin layer named `amrs`, into a second
 # database named `etl` beside the test backend's own. docs/reports/steps/1b.md says what came of it.
 #
-#   reports/1a.sh            first: it puts the nine visit records on the test backend (two minutes)
+#   reports/1a.sh            first: it puts the visit records on the test backend (two minutes)
 #   reports/1b.sh            then this. Fetches AMPATH's public ETL repository at the fixed commit,
 #                            checks the two files brought are byte-equal to that commit's, makes the
 #                            layer, runs the program twice (first with the layer all views, as the
-#                            design has it; then with one table copied), prints the table of nine.
-#   reports/1b.sh --table    prints the table of nine again; changes nothing
+#                            design has it; then with one table copied), prints the table of them.
+#   reports/1b.sh --table    prints the table again; changes nothing
 #   reports/1b.sh --remove   removes what this step made in the database server: the databases
 #                            `amrs` and `etl`. Nothing else was made there.
 #
@@ -17,7 +17,7 @@
 # server is contacted: github.com is, for the public repository, and nothing else.
 # AMPATH's files are fetched into reports/step-1b/.fetched/ (not kept in git) and are not edited.
 #
-# Exit: 0 nine flat rows, seven with the return date, every fact as step 1a's list says; 1 otherwise.
+# Exit: 0 a flat row for each, those with a return date holding it, every fact as step 1a's list says; 1 otherwise.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
@@ -92,5 +92,5 @@ else
   run_programs || { echo "step 1b: STOPPED: AMPATH's program does not run unchanged"; exit 1; }
 fi
 
-# 4. The table of nine.
+# 4. The table.
 node $HERE/table.mjs
