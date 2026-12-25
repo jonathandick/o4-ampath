@@ -110,31 +110,35 @@ case "${1:-}" in
          insert into etl.flat_hiv_summary_sync_queue select person_id from etl.o4_list"
     watched "$2" summary 'call build_flat_hiv_summary("build",1,1000000,20);'
     ;;
-  monthly)
-    # No session but the program's own opens the summary table until the look. BATCH: 100 patients.
+  monthly-alone)
+    # As the scheduler starts it, right after the summary, no other session having opened the summary
+    # table: ended after three batches. Then three at the middle and three at the end, still alone.
     up; label=$2; T=hiv_monthly_report_dataset
+    all=$(ask 'select count(*) from etl.o4_list')
+    (
+      while sleep 1; do
+        left=$(ask "select count(*) from etl.${T}_sync_queue" 2> /dev/null)
+        [ "${left:-0}" -gt 0 ] && [ "$left" -le $((all - 300)) ] && break
+      done
+      ask "select concat('kill query ', id, ';') from information_schema.processlist where user='root' and info is not null and id != connection_id()" | db
+    ) &
+    watched "$label-alone-start" monthly "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
+    wait
     set -- $(places 300)
-    shift 2 # the start is timed on the whole run below
+    shift 2
     while [ $# -gt 0 ]; do
       ask "drop table if exists etl.${T}_build_queue; create table etl.${T}_build_queue (person_id int primary key);
            insert into etl.${T}_build_queue select person_id from etl.o4_list where n > $2 order by n limit 300"
       watched "$label-alone-$1" monthly "call generate_${T}_v1_4('build',1,1000000,100,'2013-01-01');"
       shift 2
     done
-    ask "truncate etl.${T}_v1_2; delete from etl.flat_log where table_name='${T}_v1.0' and date_updated > '1900-01-02'"
-    (
-      while sleep 2; do
-        left=$(ask "select count(*) from etl.${T}_sync_queue" 2> /dev/null)
-        all=$(ask 'select count(*) from etl.o4_list')
-        if [ "${left:-0}" -gt 0 ] && [ "$left" -le $((all - 300)) ]; then
-          ask "select person_id from etl.$SUMMARY limit 1" > /dev/null
-          echo "looked at $EPOCHREALTIME with $left left" | tee $OUT/passes/$label-look.txt
-          break
-        fi
-      done
-    ) &
-    watched "$label" monthly "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
-    wait
+    ;;
+  monthly)
+    # The whole, from an empty table, the summary table opened once from a second session before it.
+    up; T=hiv_monthly_report_dataset
+    ask "drop table if exists etl.${T}_v1_2, etl.${T}_sync_queue;
+         delete from etl.flat_log where table_name='${T}_v1.0' and date_updated > '1900-01-02'"
+    watched "$2" monthly "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
     ;;
   rounds) up; rm -f $OUT/changes-$SERVER.tsv; all_rounds 1 3 "" ;;
   rounds-index)
