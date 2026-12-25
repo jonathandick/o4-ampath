@@ -19,8 +19,11 @@
 #   reports/measure/e2.sh rounds            five kinds of round, three of each
 #   reports/measure/e2.sh rounds-index      an index on the date of striking out added to OUR COPY,
 #                                           then the same again, on other patients
+#   reports/measure/e2.sh probe-second      a second index, on the visit record's date of change: three
+#                                           rounds with nothing changed
 #   reports/measure/e2.sh compare           the changed patients and their company, from nothing, on a
 #                                           second server, beside the tables as kept
+#                                           (`compare again` without the monthly program before it)
 #
 # Everything on `held` (2 processors, 4 GB; docker-compose.yml) and nothing else running but for
 # `make`, `load` and `compare`. MADE-UP DATA ONLY; AMPATH's programs at the fixed commit, not edited.
@@ -164,24 +167,33 @@ case "${1:-}" in
     up; time db amrs -e "alter table obs add key o4_probe (date_voided)" || stopped "the index"
     all_rounds 4 6 index-
     ;;
+  probe-second)
+    # Beside the plan: with the first index there, one more on the visit record's date of change.
+    up; time db amrs -e "alter table encounter add key o4_probe (date_changed)" || stopped "the index"
+    for n in 7 8 9; do one_round "index-two-nothing-$n"; done
+    ;;
   compare)
     # The hundred patients of the list round each changed one, whole, and the first hundred: so that
     # each patient has the company (of 20 for the summary, of 100 for the monthly program) it has in
     # a build of everybody.
     up; T=hiv_monthly_report_dataset
-    timed after-rounds monthly -e "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
-    where=$(cut -f3 $OUT/changes-held.tsv | while read -r p; do ask "select ceil(n/100) from etl.o4_list where person_id=$p"; done |
-      cat - <(echo 1) | sort -nu | while read -r h; do ask "select concat('between ', min(person_id), ' and ', max(person_id)) from etl.o4_list where n > ($h-1)*100 and n <= $h*100"; done)
-    names() { echo "$where" | sed "s/^/$1 /" | paste -sd'|' | sed 's/|/ or /g'; }
+    [ "$2" = again ] || timed after-rounds monthly -e "call generate_${T}_v1_4('sync',1,100000,100,'2013-01-01');"
+    where=$(cut -f3 $OUT/changes-held.tsv | while read -r p; do ask "select ceil(n/100) from etl.o4_list where person_id=$p" < /dev/null; done |
+      cat - <(echo 1) | sort -nu | while read -r h; do ask "select concat('between ', min(person_id), ' and ', max(person_id)) from etl.o4_list where n > ($h-1)*100 and n <= $h*100" < /dev/null; done)
+    # Kept as a table: the dumping program falls over on a long condition.
+    ask "drop table if exists etl.o4_company; create table etl.o4_company (person_id int primary key)
+         select person_id from etl.o4_list where $(echo "$where" | sed 's/^/person_id /' | paste -sd'|' | sed 's/|/ or /g')"
+    those="in (select person_id from etl.o4_company)"
     echo "$where" > $OUT/company.txt
+    say "hundreds of patients to compare: $(wc -l < $OUT/company.txt)"
     dump() { docker exec o4-measure-held-1 mysqldump -uroot -pmade-up --default-character-set=utf8 --single-transaction --skip-lock-tables --no-tablespaces "$@" 2> /dev/null; }
     rm -f $HERE/.made/company.sql
     { echo "drop database if exists amrs; create database amrs character set utf8; use amrs;"
-      dump amrs person person_attribute person_address obs --where="$(names person_id)"
-      dump amrs encounter visit orders --where="$(names patient_id)"
+      dump amrs person person_attribute person_address obs --where="person_id $those"
+      dump amrs encounter visit orders --where="patient_id $those"
       dump amrs location o4_made_patients
       echo "drop database if exists kept; create database kept; use kept;"
-      dump etl flat_obs flat_lab_obs flat_orders $SUMMARY ${T}_v1_2 --where="$(names person_id)"
+      dump etl flat_obs flat_lab_obs flat_orders $SUMMARY ${T}_v1_2 --where="person_id $those"
     } > $HERE/.made/company.sql
     cp $OUT/changes-held.tsv $OUT/changes-unheld.tsv
     SERVER=unheld; up; programs; db < $HERE/.made/company.sql || stopped "the company"
