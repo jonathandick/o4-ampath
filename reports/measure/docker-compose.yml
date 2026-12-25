@@ -6,8 +6,11 @@
 #
 #   held     2 processors and 4 GB: the design's stand-in for a modest site
 #   unheld   the whole machine
+#   loader   sitting E2: the same data as `held`, on the whole machine and writing without care, only
+#            to read the generated files in and make their indexes. Nothing is timed on it, and it is
+#            stopped before `held` starts
 #
-# The two never run at once while anything is timed. The server settings that are not the
+# The first two never run at once while anything is timed. The server settings that are not the
 # image's own, and why:
 #   sql-mode empty         AMPATH's programs need a server that is not strict (steps 2 and 2b)
 #   character sets         the replica's (docs/reports/steps/replica-on-mysql.md): `etl` latin1, the
@@ -35,6 +38,10 @@ services:
     <<: *server
     command: --innodb-buffer-pool-size=8G --sql-mode= --character-set-server=latin1 --collation-server=latin1_swedish_ci --innodb-log-file-size=512M --secure-file-priv= --skip-name-resolve --performance-schema-events-statements-history-long-size=80000 --performance-schema-max-sql-text-length=160
     volumes: ["unheld:/var/lib/mysql", "./.made:/made:ro"]
+  loader:
+    <<: *server
+    command: --innodb-buffer-pool-size=6G --sql-mode= --character-set-server=latin1 --collation-server=latin1_swedish_ci --innodb-log-file-size=512M --secure-file-priv= --skip-name-resolve --innodb-flush-log-at-trx-commit=0 --innodb-doublewrite=0 --innodb-sort-buffer-size=64M --tmpdir=/var/lib/mysql
+    volumes: ["held:/var/lib/mysql", "./.made:/made:ro"]
 volumes:
   held:
   unheld:

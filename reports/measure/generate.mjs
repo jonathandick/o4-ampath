@@ -4,9 +4,10 @@
 // files the database reads in. MADE-UP DATA ONLY: no real record is used, looked at or imitated,
 // and nothing here is a name. The test backend is not touched.
 //
-//   node reports/measure/generate.mjs [patients] [seed number]      10000 and 731 if not given
+//   node reports/measure/generate.mjs [patients] [seed number] [labs]    10000 and 731 if not given
 //
-// The same two numbers and the same seed.json give the same files, byte for byte.
+// The same words and the same seed.json give the same files, byte for byte. The answers are written in
+// files of ten million, so that they can be loaded, and thrown away, one at a time (sitting E2).
 //
 // THE RULES. Every rate is INVENTED (the plan's own words: guesses, for someone who knows to correct).
 //  - A patient is a copy of one of the fourteen, in turn. Its key is the seed's letter and a number,
@@ -30,6 +31,14 @@
 //    backend (docs/reports/steps/extraction-e1.md). Striking out is 0 to 30 days after saving.
 //  - The records are numbered in the order they were saved, as a record numbers them: a patient's
 //    visits do not lie side by side in the table. Replacements are numbered after all the others.
+//
+// WITH THE WORD `labs` (sitting E2; reports/measure/labs.mjs made the rows these are shaped after):
+//  - 1 visit in 4 has an order for a viral load, saved with the visit record.
+//  - 9 in 10 of those come back, 2 to 21 days after the visit, as an answer filed with the person and
+//    with no visit record; half of them with a CD4 count the same day. Saved the day after. One that
+//    would come back after the last day of all is not made.
+//  - The values are drawn from two short lists. None is struck out. All of it is INVENTED.
+//  - The chances are drawn apart from the others, so that the visits are the same with and without.
 import {
   closeSync,
   mkdirSync,
@@ -42,9 +51,10 @@ import {
 const MADE = new URL("./.made/", import.meta.url);
 const patients = Number(process.argv[2] ?? 10_000);
 const chance = Number(process.argv[3] ?? 731);
+const labs = process.argv[4] === "labs";
 if (!(Number.isInteger(patients) && patients > 0 && Number.isInteger(chance))) {
   console.error(
-    "Usage: node reports/measure/generate.mjs [patients] [seed number]",
+    "Usage: node reports/measure/generate.mjs [patients] [seed number] [labs]",
   );
   process.exit(64);
 }
@@ -52,14 +62,14 @@ const seed = JSON.parse(readFileSync(new URL("seed.json", MADE), "utf8"));
 mkdirSync(MADE, { recursive: true });
 
 // A small generator of chance numbers (mulberry32), so that a run can be repeated.
-let state = chance >>> 0;
-const draw = () => {
+const chances = (state) => () => {
   state = (state + 0x6d2b79f5) >>> 0;
   let t = state;
   t = Math.imul(t ^ (t >>> 15), t | 1);
   t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
+const draw = chances(chance >>> 0);
 const whole = (from, to) => from + Math.floor(draw() * (to - from + 1));
 
 const DAY = 86_400;
@@ -124,6 +134,7 @@ const CHANGED = new Set([
 ]);
 const given = new Map(); // question -> the other values the fourteen gave it
 for (const o of seed.obs) {
+  if (o.encounter_id === null) continue; // a laboratory's (labs.mjs)
   const kind = ["value_coded", "value_numeric", "value_text"].find(
     (k) => o[k] !== null,
   );
@@ -230,9 +241,48 @@ visitsOf.sort(
   (a, b) => a.saved - b.saved || a.person - b.person || a.at - b.at,
 );
 
+// ---- What the laboratory sends, and what was ordered.
+const orders = [];
+const results = [];
+if (labs) {
+  const draw = chances((chance ^ 0x1ab5) >>> 0);
+  const whole = (from, to) => from + Math.floor(draw() * (to - from + 1));
+  const VIRAL_LOADS = [0, 0, 0, 0, 20, 40, 180, 900, 2400, 15000, 86000];
+  const CD4S = [45, 120, 210, 340, 480, 610, 850];
+  visitsOf.forEach((v, i) => {
+    if (whole(1, 4) > 1) return;
+    orders.push({ visit: i + 1, person: v.person, at: v.at, saved: v.saved });
+    if (whole(1, 10) === 1) return;
+    const at = v.at + whole(2, 21) * DAY + 9 * 3600;
+    if (at > LAST) return;
+    const saved = Math.min(LAST + 20 * 3600, at + DAY);
+    const give = (concept, values) =>
+      results.push({
+        concept,
+        person: v.person,
+        at,
+        saved,
+        value: values[whole(0, values.length - 1)],
+      });
+    give("856", VIRAL_LOADS);
+    if (whole(1, 2) === 1) give("5497", CD4S);
+  });
+  results.sort(
+    (a, b) => a.saved - b.saved || a.person - b.person || a.at - b.at,
+  );
+}
+
 // ---- Writing.
+const PART = 10_000_000; // answers a file
+const parts = []; // the answers' files
 const writer = (name) => {
-  const file = openSync(new URL(`${name}.tsv`, MADE), "w");
+  const open = (words) => openSync(new URL(`${words}.tsv`, MADE), "w");
+  const part = () => {
+    parts.push(`${name}-${String(parts.length).padStart(2, "0")}`);
+    return open(parts.at(-1));
+  };
+  let file = name === "obs" ? part() : open(name);
+  let lines = 0;
   let held = [];
   const flush = () => {
     if (held.length) writeSync(file, held.join(""));
@@ -240,6 +290,13 @@ const writer = (name) => {
   };
   return {
     line(cells) {
+      if (name === "obs" && lines === PART) {
+        flush();
+        closeSync(file);
+        file = part();
+        lines = 0;
+      }
+      lines++;
       held.push(`${cells.join("\t")}\n`);
       if (held.length >= 20_000) flush();
     },
@@ -250,9 +307,15 @@ const writer = (name) => {
   };
 };
 const tables = Object.fromEntries(
-  ["person", "patient_key", "visit", "encounter", "obs", "location"].map(
-    (t) => [t, writer(t)],
-  ),
+  [
+    "person",
+    "patient_key",
+    "visit",
+    "encounter",
+    "obs",
+    "orders",
+    "location",
+  ].map((t) => [t, writer(t)]),
 );
 for (const place of seed.location)
   tables.location.line(columnsOf("location").map((c) => cell(place[c])));
@@ -303,8 +366,47 @@ const made = {
   struckAlone: 0,
   struckWhole: 0,
   answersStruckWhole: 0,
+  ...(labs ? { orders: orders.length, labAnswers: results.length } : {}),
+};
+const orderColumns = columnsOf("orders");
+orders.forEach((o, i) => {
+  const row = {
+    ...seed.orders[0],
+    order_id: i + 1,
+    order_number: `ORD-${i + 1}`,
+    patient_id: o.person,
+    encounter_id: o.visit,
+    date_activated: stamp(o.at),
+    date_created: stamp(o.saved),
+    uuid: uuid("5", i + 1),
+  };
+  tables.orders.line(orderColumns.map((c) => cell(row[c])));
+});
+// The backend has no question for the CD4 count: its row is the percentage's under AMPATH's number.
+const labRow = new Map(
+  seed.obs.filter((o) => o.encounter_id === null).map((o) => [o.concept_id, o]),
+);
+if (labs) labRow.set("5497", { ...labRow.get("730"), concept_id: "5497" });
+let sent = 0;
+const sendUntil = (moment) => {
+  while (sent < results.length && results[sent].saved <= moment) {
+    const r = results[sent++];
+    const id = ++answer;
+    const row = {
+      ...labRow.get(r.concept),
+      obs_id: id,
+      person_id: r.person,
+      obs_datetime: stamp(r.at),
+      date_created: stamp(r.saved),
+      value_numeric: r.value,
+      uuid: uuid("4", id),
+    };
+    tables.obs.line(obsColumns.map((c) => cell(row[c])));
+    made.answers++;
+  }
 };
 visitsOf.forEach((v, i) => {
+  sendUntil(v.saved);
   const number = i + 1;
   const p = patterns[v.pattern];
   const by = v.at - p.at;
@@ -400,6 +502,7 @@ visitsOf.forEach((v, i) => {
     }
   });
 });
+sendUntil(Infinity);
 for (const next of replacements) {
   next[at.obs_id] = ++answer;
   next[at.uuid] = uuid("4", answer);
@@ -414,6 +517,8 @@ const KEYS = {
   encounter:
     "add unique key uuid (uuid), add key encounter_datetime_idx (encounter_datetime), add key encounter_patient (patient_id), add key encounter_type_id (encounter_type), add key encounter_visit_id_fk (visit_id)",
   visit: "add key visit_patient_index (patient_id)",
+  orders:
+    "add key orders_in_encounter (encounter_id), add key order_for_patient (patient_id)",
   person: "add unique key uuid (uuid)",
 };
 const load = (table, name = table) =>
@@ -425,13 +530,14 @@ for (const words of Object.values(seed.shapes)) out.push(`${words};`);
 out.push(`create table o4_made_patients (person_id int primary key, made_key varchar(20), seed char(1), visits int)
   comment 'Sitting E1. Which of the fourteen invented patients each is a copy of';`);
 out.push("set unique_checks=0, foreign_key_checks=0;");
-for (const table of ["location", "person", "visit", "encounter", "obs"])
+for (const table of ["location", "person", "visit", "encounter", "orders"])
   out.push(load(table));
+for (const part of parts) out.push(load(part, "obs"));
 out.push(load("patient_key", "o4_made_patients"));
 for (const [table, words] of Object.entries(KEYS))
   out.push(`alter table ${table} ${words};`);
 out.push(
-  `analyze table ${["location", "person", "visit", "encounter", "obs"].join(", ")};`,
+  `analyze table ${["location", "person", "visit", "encounter", "orders", "obs"].join(", ")};`,
 );
 writeFileSync(new URL("load.sql", MADE), `${out.join("\n")}\n`);
 writeFileSync(new URL("made.json", MADE), `${JSON.stringify(made, null, 1)}\n`);
