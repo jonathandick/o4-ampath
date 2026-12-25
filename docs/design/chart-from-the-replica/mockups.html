@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Mockups: the chart's alerts and the HIV summary page, from the replica
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: #161616;
+        max-width: 60rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      h1 {
+        font-size: 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin-top: 3rem;
+        border-top: 1px solid #c6c6c6;
+        padding-top: 1rem;
+      }
+      .note {
+        color: #525252;
+        font-size: 0.9rem;
+      }
+      .demo {
+        background: #fff8e1;
+        border: 1px solid #f1c21b;
+        padding: 0.5rem 0.75rem;
+        font-weight: 600;
+      }
+      .screen {
+        border: 1px solid #8d8d8d;
+        margin: 1rem 0;
+        position: relative;
+        min-height: 15rem;
+        background: #f4f4f4;
+      }
+      .topbar {
+        background: #007d79;
+        color: #fff;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.85rem;
+      }
+      .header {
+        background: #fff;
+        padding: 0.6rem 0.75rem;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .header b {
+        font-size: 1.05rem;
+      }
+      .body {
+        padding: 0.75rem;
+      }
+      .banner {
+        display: flex;
+        font-size: 12px;
+        padding: 0.75rem 1.25rem;
+        border-radius: 0.25rem;
+        margin-bottom: 4px;
+      }
+      .banner .t {
+        width: 20%;
+        font-weight: 700;
+      }
+      .banner .m {
+        width: 79%;
+      }
+      .banner .x {
+        width: 1%;
+        cursor: pointer;
+      }
+      .danger {
+        background: #ffd7d9;
+        color: #a2191f;
+      }
+      .warning {
+        background: #ffd700;
+        color: #8a6d3b;
+      }
+      .info {
+        background: #d0e2ff;
+        color: #1855d3;
+      }
+      .page-title {
+        font-size: 1.1rem;
+        margin: 0.75rem 0 0.5rem;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        padding: 0.75rem;
+        color: #6f6f6f;
+      }
+      .toasts {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 17rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+      }
+      .toast {
+        padding: 0.5rem 0.75rem;
+        font-size: 12px;
+        border-radius: 0.25rem;
+      }
+      .toast b {
+        display: block;
+        font-size: 13px;
+      }
+      .snack {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        width: 19rem;
+        display: flex;
+        flex-direction: column;
+        row-gap: 6px;
+      }
+      .snack div {
+        background: #393939;
+        color: #fff;
+        border-left: 4px solid #fa4d56;
+        padding: 0.5rem 0.75rem;
+        font-size: 13px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        background: #fff;
+        font-size: 13px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #e0e0e0;
+        text-align: left;
+        padding: 0.4rem 0.6rem;
+        vertical-align: top;
+      }
+      th {
+        background: #e0e0e0;
+      }
+      .held {
+        color: #8a6d3b;
+      }
+      .basis {
+        background: #edf5ff;
+        border: 1px solid #a6c8ff;
+        padding: 0.5rem 0.75rem;
+        font-size: 13px;
+        margin-bottom: 0.75rem;
+      }
+      .basis.old {
+        background: #fff8e1;
+        border-color: #f1c21b;
+      }
+      .tabs span {
+        display: inline-block;
+        padding: 0.4rem 0.9rem;
+        background: #e0e0e0;
+        font-size: 13px;
+      }
+      .tabs span.on {
+        background: #fff;
+        border-top: 2px solid #0f62fe;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>
+      Mockups: the chart's alerts and the HIV summary page, from the replica
+    </h1>
+    <p class="demo">
+      Demonstration. Made-up data. Not run by AMPATH. Not for patient care.
+    </p>
+    <p>
+      These belong to <a href="../chart-from-the-replica.md">the design</a> and
+      are for the project owner's approval before anything is built. Every
+      patient is one of the made-up patients of the definition page for MOH 731
+      line 3.2, named by letter (the names the records carry are not shown
+      here). Every date is what those patients would have if the demonstration
+      were loaded on 25 December 2026: the page's dates all shifted by the same
+      number of days, so that its last day of the month is the day of loading.
+      The reminders are counted as of the day the copy of the record was taken,
+      which is that same day unless a state says otherwise. The colours and the
+      layout of states 1 to 5 are those of AMPATH's own reminders module, which
+      is compiled in unchanged: the design decides only the words and which
+      reminders are sent. State 6 is a page of our own.
+    </p>
+    <p class="note">
+      A banner line can be closed with its "x". A pop-up goes by itself after
+      ten seconds. Both show the same reminders: that is how AMPATH's module is
+      written. The sentences are ours and unconfirmed. They are not AMPATH's and
+      they are not clinical advice.
+    </p>
+
+    <h2>State 1. A chart with one alert (patient B)</h2>
+    <p class="note">
+      B's return date was 24 November 2026: 31 days before the day of the copy.
+      The last line is not an alert. It is always there, and says what the lines
+      above it rest on.
+    </p>
+    <div class="screen" style="min-height: 33rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner warning">
+          <div class="t">Return date passed (demonstration rule):</div>
+          <div class="m">
+            On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
+            31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
+            Not clinical advice.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">What these reminders rest on:</div>
+          <div class="m">
+            A stand-in for AMPATH's server, on made-up data. Worked out from a
+            copy of the record taken today at 09:10, and counted as of that day.
+            Newest visit in it for this patient: 6 Nov 2026. A visit saved after
+            09:10 today is not counted.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">
+          The chart's own panels (vitals, conditions, medications), unchanged.
+        </div>
+      </div>
+      <div class="toasts">
+        <div class="toast warning">
+          <b>Return date passed (demonstration rule)</b>
+          On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
+          31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
+          Not clinical advice.
+        </div>
+        <div class="toast info">
+          <b>What these reminders rest on</b>
+          A stand-in for AMPATH's server, on made-up data. Worked out from a
+          copy of the record taken today at 09:10. …
+        </div>
+      </div>
+    </div>
+
+    <h2>State 2. A chart with several alerts (patient D)</h2>
+    <p class="note">
+      D was seen on 24 October 2026 at 10:00 and no return date was recorded.
+      Two of the five proposed reminders turn on. They are listed in a fixed
+      order: red before yellow before blue, then by name. The pop-ups are the
+      same lines and are left out of this picture.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient D</b> &nbsp; Male · 45 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner warning">
+          <div class="t">Return date passed (demonstration rule):</div>
+          <div class="m">
+            No return date is on record. Counting 30 days from the last visit,
+            24 Oct 2026 at 10:00, the patient was due on 23 Nov 2026; on 25 Dec
+            2026 that was 31 days past. Our rule, not AMPATH's. Not clinical
+            advice.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">No return date recorded (demonstration rule):</div>
+          <div class="m">
+            The last visit, 24 Oct 2026, has no return date, and no earlier
+            visit gave one. Our rule, not AMPATH's. Not clinical advice.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">What these reminders rest on:</div>
+          <div class="m">
+            A stand-in for AMPATH's server, on made-up data. Worked out from a
+            copy of the record taken today at 09:10, and counted as of that day.
+            Newest visit in it for this patient: 24 Oct 2026. A visit saved
+            after 09:10 today is not counted.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <h2>State 3. A chart with no alert (patient A)</h2>
+    <p class="note">
+      A's return date was 25 November 2026: 30 days before the day of the copy,
+      which is not yet "passed" by the rule. No reminder turns on. The one line
+      says so in words, so that "none" can be told from "not asked" and from
+      "not answering".
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner info">
+          <div class="t">What these reminders rest on:</div>
+          <div class="m">
+            No reminder for this patient. A stand-in for AMPATH's server, on
+            made-up data. Worked out from a copy of the record taken today at
+            09:10, and counted as of that day. Newest visit in it for this
+            patient: 6 Nov 2026. A visit saved after 09:10 today is not counted.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <h2>State 4. The stand-in is not answering (any patient; B shown)</h2>
+    <p class="note">
+      These words are AMPATH's module's own and cannot be changed without
+      changing the module. It shows the notice twice, because the banner and the
+      pop-up each ask. No alert is shown, and the rest of the chart works.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+      <div class="snack">
+        <div>
+          <b>Error Getting Reminders</b><br />An error occurred while fetching
+          patient reminders
+        </div>
+        <div>
+          <b>Error Getting Reminders</b><br />An error occurred while fetching
+          patient reminders
+        </div>
+      </div>
+    </div>
+
+    <h2>State 5. The basis is older than a day (patient B)</h2>
+    <p class="note">
+      The copy was taken more than 24 hours before the chart was opened (here,
+      on 22 December; the chart is opened on the 25th). The line about the basis
+      turns yellow, comes first, and says the age in words. The alert is still
+      shown: it may be right, and hiding it would be worse than saying how old
+      it is.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner warning">
+          <div class="t">These reminders may be out of date:</div>
+          <div class="m">
+            The copy of the record these rest on was taken 3 days ago (22 Dec
+            2026 at 16:40), and they are counted as of that day. Anything saved
+            since then is not counted. A stand-in for AMPATH's server, on
+            made-up data. Newest visit in the copy for this patient: 3 Nov 2026.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner warning">
+          <div class="t">Return date passed (demonstration rule):</div>
+          <div class="m">
+            On 22 Dec 2026 the return date on record, 21 Nov 2026, had passed by
+            31 days. Read from the visit of 3 Nov 2026. Our rule, not AMPATH's.
+            Not clinical advice.
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <h2>State 5b. No table has been built on this computer (any patient)</h2>
+    <div class="screen" style="min-height: 9rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner warning">
+          <div class="t">No reminders can be worked out:</div>
+          <div class="m">
+            No copy of the record has been taken and no summary table built on
+            this computer, so nothing is known about this patient here. This is
+            not the same as "no reminder". A stand-in for AMPATH's server, on
+            made-up data.
+          </div>
+          <div class="x">x</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>
+      State 5c. The patient has no row in the table (a patient with no HIV
+      visit)
+    </h2>
+    <div class="screen" style="min-height: 9rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Njeri Sample</b> &nbsp; Female · 19 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner info">
+          <div class="t">What these reminders rest on:</div>
+          <div class="m">
+            The copy of the record taken today at 09:10 has no HIV visit for
+            this patient, so no reminder can be worked out. A stand-in for
+            AMPATH's server, on made-up data.
+          </div>
+          <div class="x">x</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>
+      State 6. The HIV summary page (patient I) — a page of our own, second
+      slice
+    </h2>
+    <p class="note">
+      AMPATH's own page cannot be compiled in unchanged (the design, part 1), so
+      this is a module of ours that shows the same rows under the same names,
+      from the same answer. Where it differs from AMPATH's page the difference
+      is listed under the picture. Values marked † are what the replica is
+      expected to hold for I and were not looked at in this sitting.
+    </p>
+    <div class="screen" style="background: #fff">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient I</b> &nbsp; Female · 41 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="page-title">HIV Summary</div>
+        <div class="basis">
+          <b>A stand-in for AMPATH's server, on made-up data.</b> From a copy of
+          the record taken today at 09:10. Newest visit in it for this patient:
+          4 Dec 2026. A visit saved after 09:10 today is not shown.
+        </div>
+        <div class="tabs">
+          <span class="on">HIV Summary</span><span>Historical HIV Summary</span
+          ><span>Viral Load and Treatment Changes Tracker</span>
+        </div>
+        <table>
+          <tr>
+            <td>Last Appt Date</td>
+            <td>4 Dec 2026 (Adult return)†</td>
+          </tr>
+          <tr>
+            <td>RTC Date</td>
+            <td>
+              1 Nov 2026
+              <span class="note"
+                >kept from the visit of 4 Oct 2026; the last visit recorded
+                none</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Last Viral Load</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>Pending Viral Load Test Ordered on</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>Last CD4 Count</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>Pending CD4 Count Test Ordered on</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>Current ARV Regimen</td>
+            <td>
+              628, 633, 802
+              <span class="note"
+                >AMPATH's numbers for the three drugs, as the table holds
+                them</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>Current ARV Regimen Start Date</td>
+            <td class="held">
+              Withheld. AMPATH's program has been shown to give or deny a
+              patient this date according to which patient it worked on just
+              before (the step report on the crossing start date). It is not
+              shown for any patient until that is mended.
+            </td>
+          </tr>
+          <tr>
+            <td>Enrollment Date</td>
+            <td>Not known†</td>
+          </tr>
+          <tr>
+            <td>ARV Initiation Start Date</td>
+            <td>
+              Not known†
+              <span class="note"
+                >shown only from the replica on MySQL, where this column has not
+                been seen to carry another patient's date</span
+              >
+            </td>
+          </tr>
+          <tr>
+            <td>TPT Start Date</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>TPT End Date</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>Current WHO Stage</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>TB Treatment Start Date</td>
+            <td>None on record</td>
+          </tr>
+          <tr>
+            <td>TB Treatment End Date</td>
+            <td>None on record</td>
+          </tr>
+        </table>
+        <p class="note" style="margin-top: 1rem">
+          <b>The second tab, "Historical HIV Summary", for the same patient:</b>
+        </p>
+        <table>
+          <tr>
+            <th>Encounter Type</th>
+            <th>Encounter Date</th>
+            <th>RTC Date</th>
+            <th>Days from the return date before</th>
+            <th>ARV Meds</th>
+            <th>CD4 Count</th>
+            <th>Viral Load</th>
+            <th>WHO Stage</th>
+          </tr>
+          <tr>
+            <td>Adult return†</td>
+            <td>4 Dec 2026</td>
+            <td>1 Nov 2026 <span class="note">(kept)</span></td>
+            <td>33 days after</td>
+            <td>628, 633, 802</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Adult return†</td>
+            <td>4 Oct 2026</td>
+            <td>1 Nov 2026</td>
+            <td></td>
+            <td>628, 633, 802</td>
+            <td></td>
+            <td></td>
+            <td></td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    <p><b>Where this page differs from AMPATH's own, and why:</b></p>
+    <ul>
+      <li>The line about the basis, above the tabs. AMPATH's page has none.</li>
+      <li>
+        An empty value says "None on record" or "Not known". AMPATH's page
+        leaves most of them blank, and prints "(None)" for a viral load or CD4
+        count that is not there.
+      </li>
+      <li>
+        The table's stand-in date of 1 January 1900 for an unknown start is
+        shown as "Not known", not as a date; and one row is withheld, with its
+        reason, where AMPATH's program is known to give a wrong date.
+      </li>
+      <li>
+        AMPATH's page labels the HPV result "RTC Date", so a chart can show two
+        rows of that name. Here the HPV rows are left out: the replica's table
+        has no HPV column.
+      </li>
+      <li>
+        AMPATH's history calls any gap of under four days "missed", early or
+        late. Here the column gives the days and whether the visit was before or
+        after the return date, and no status word.
+      </li>
+      <li>
+        Left out because the answer never fills them on AMPATH's page either:
+        COVID-19 assessment and outcome, contraception method, TPT medication.
+      </li>
+      <li>
+        The third tab is not drawn: its call is not answered in the second
+        slice. It will say "Not available here yet", never "No medication Change
+        History".
+      </li>
+      <li>
+        If the stand-in does not answer, the page says "The summary could not be
+        fetched" above the tabs. AMPATH's page shows "No Summary", as if the
+        patient had none.
+      </li>
+    </ul>
+  </body>
+</html>

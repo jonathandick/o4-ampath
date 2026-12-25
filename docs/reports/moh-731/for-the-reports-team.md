@@ -90,3 +90,14 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   identical made-up patients, each with one visit: date, none, date. The same on MariaDB 10.11,
   MySQL 5.7 and MySQL 8.0, so AMPATH's own server would show it whatever it runs. Shown in
   `docs/reports/steps/start-date-crossing.md`. Other rules of the same shape were not counted.
+
+## Three summary columns that depend on which patient was built before
+
+- **In the newer summary program, a patient's `hiv_start_date`, `arv_start_date` and
+  `arv_start_location_id` can come out empty, or taken from a later visit, depending on the patient
+  the program built just before.** Shown on MySQL 5.7 by building the same sixteen rows of fourteen
+  made-up patients in batches of twenty and then one patient at a time: 18 cells differ (10, 4 and
+  4). No other patient's value gets in; the patient's own is lost. The cause is in the wording of
+  the rules, so it does not depend on the server. The monthly program reads `arv_start_date` for
+  the viral load lines. Shown in `docs/reports/steps/replica-on-mysql.md`
+  (`reports/2b.sh --alone`). Sixteen rows is little: other columns were not ruled out.

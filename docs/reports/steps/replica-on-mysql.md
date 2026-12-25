@@ -239,7 +239,7 @@ Outside the step pages: the design page (`docs/design/reports-and-etl.md`, "The 
 
 ## Not sure of
 
-- **That these are AMPATH's version and character sets.** Inferred from public files; the question is on the reports team's list. The other five columns that depend on the patient before are worth adding there to `arv_start_date`; that does not turn on the version.
+- **That these are AMPATH's version and character sets.** Inferred from public files; the question is on the reports team's list. The list also has three of the six columns that depend on the patient before; `ipt_start_date`, `tb_tx_start_date` and `pcp_prophylaxis_start_date` are worth adding, and do not turn on the version.
 - **Whether other columns depend on the patient before.** Six are named here, three shown by these patients and three by their rule alone. The reading was of one wording only, and of the newer program only.
 - **Whether other columns cross on MariaDB.** The two that did are the two these records can show.
 - Why MariaDB runs these assignments early. Not looked for.
