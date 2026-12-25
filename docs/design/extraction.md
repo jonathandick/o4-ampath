@@ -22,6 +22,22 @@ So the first design's second track aims at the wrong stage. It argues about how 
 counted, and its step 10 would measure the speed of counting. The stage to design and to measure
 is the one before: **extraction**.
 
+**The owner's account, sharpened after this page was first written** (paraphrase; he says it
+is from memory of an earlier time and he does not know whether it still holds):
+
+- **Packing the answers into the flat table was fast. The slow part was the HIV summary built on
+  top of it:** far more complicated, and needing the data set put in order several times over so
+  that a field could be worked out from the row before it.
+- **The summary had three users, not one.** Reports. **Alerts** for one patient, made when a
+  clinician opened that patient's chart. And **questions and working lists:** many questions
+  could be answered quickly from it, about one patient or everyone, and it gave lists such as
+  the patients so many days past their return date.
+
+So this page is centred on the summary build (part 1, "The summary build, ordering by
+ordering", and part 3, "The core problem"). The flattening is kept, briefly, and is marked as
+**not where the time went by the owner's account**. What in today's code agrees with the account
+and what does not is said at the end of part 1.
+
 **Words used.** The _record_ is the patient record's database (OpenMRS). A _visit record_ is one
 filled form saved for one patient on one day (an "encounter"). An _answer_ is one saved reply to
 one question (an "observation"); the record keeps one row for each answer. A _group_ is a set of
@@ -39,11 +55,25 @@ line given), **[run]** (seen in a run here or in steps 1b to 2b), or **[judgemen
 
 ## In short
 
-- **Today's extraction has two hops, and both rewrite far more than changed.** The first packs
-  each visit record's answers into one piece of text. The second, for each patient with any
-  change at all, throws away every summary row the patient has and builds them all again, by
-  searching that text for concept numbers 395 times a row and sorting the patient's visits nine
-  times into thirteen temporary tables (part 1).
+- **The core problem is a value that depends on the patient's earlier visits.** A visit that
+  records no regimen is still "on" the regimen of the visit before. AMPATH's summary solves it by
+  sorting each batch of patients' visits **nine times, in five different orders, seven passes
+  forwards and two backwards,** carrying the row before in 139 session variables, through
+  thirteen temporary tables; and it searches the packed text 395 times a row (part 1). By
+  reading, one forward and one backward ordering would do.
+- **Any alternative must solve that problem for three users at once** (part 3): reports; the
+  alert shown when one patient's chart is opened; and a wide, plain table of one row a visit
+  that a person can question directly and make working lists from.
+- **Recommended for it: one function that takes one patient's visits in order and gives each
+  visit's state from the one before** (a fold). The same function fills the wide table for
+  reports and lists, and can be run for one patient when a chart opens, with no table at all. It
+  is also what the semantic layer's derived facts are.
+- **Today a clinician's alert can be no fresher than a whole round,** by reading: nothing in the
+  public ETL code puts a patient on the summary's list when a visit is saved (part 4, "The
+  chart's alerts").
+- **Today's extraction has two hops, and the second rewrites far more than changed.** The first
+  packs each visit record's answers into one piece of text. The second, for each patient with
+  any change at all, throws away every summary row the patient has and builds them all again.
 - **It finds what changed by asking for dates later than the last run.** That misses things, by
   reading: an answer struck out with nothing put in its place reaches the flat table and then,
   as far as I can read, never reaches the summary; a change saved in the same second as a run
@@ -149,6 +179,70 @@ page leaves it alone.
 | **A first build, or a rebuild** | A person, by hand: a new column, a new version, a fault | Everything | Everything | The repository's instructions: each program takes from seconds to hours, run by hand in a terminal that must stay open, with the scheduled rounds stopped first. For the summary: the queue is cut into slices, one for each of five workers started 15 seconds to 8 minutes apart (`build_hiv_summaries.py` 64–98, 148–152) **[read]** |
 | **The newest flattening (September 2026)** | The same queue-and-batch shape, by patient | Answers created since the log's date (D 94–97) | **All flat rows of each patient with a new answer** (D 115), rebuilt; and it puts each such patient on the summary's queue (D 389) | It no longer looks for struck-out answers or changed visit records at all: only a creation date puts a patient on its list (D 94–97 is its only such statement) **[read]**. Its own instructions warn that a first "sync" without a build would read the whole table of answers by date |
 
+### The summary build, ordering by ordering
+
+This is where the time went, by the owner's account. All of it is inside one loop that takes 20
+patients at a time (B 299–2601). Every line below is of `B` and was **[read]**. "Carried" means:
+a session variable is set on one row and read on the next, and a second pair (`@prev_id`,
+`@cur_id`) tells whether the next row is still the same patient (for example B 617–618).
+
+| # | Lines | Table made | Order asked for | Direction | What is carried from the row before | Why this order |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 315–382 | `flat_hiv_summary_0a` | none | | Nothing. Gathers the batch's packed rows, laboratory rows and orders; two pattern searches a row to leave rows out (348–349) | |
+| 1 | 389–426 | `flat_hiv_summary_enrollment` | patient; enrolment rows first; day; kind of visit, most clinical first (426) | Forwards | The enrolment date (1 column, 3 variables) | The patient's enrolment date must be met before any other row of the patient, so rows that state one are sorted to the top |
+| 2 | 439–455 | `flat_rtc` | patient; time of visit (455) | Forwards | The return date last given at a clinical visit (2 columns) | "Where a visit gives no return date, the last clinical one stands" |
+| 3 | 466–477 | `flat_rtc_lag` | patient; time of visit (477) | Forwards | Nothing: it only chooses between two columns of the same row (471–474). It is sorted and carries the patient pair all the same | None that I can read |
+| 4 | 483–485 | `flat_hiv_summary_0` | patient; day; kind of visit, least clinical first (485) | Forwards | Nothing. A copy, sorted, with two indexes | To fix the order pass 5 will read in |
+| | 489–499 | `tb_prophylaxis_medication_obs` | none | | Nothing. Goes back to the record's table of answers for one drug | The packing could not carry it |
+| 5 | 613–2035 | `flat_hiv_summary_1` | **none asked for** (2032–2035). It relies on reading pass 4's table back in the order it was written | Forwards | **120 columns, 134 variables:** regimen, line, start dates, return date, care status, death, tuberculosis, CD4 and viral load with their "one before", pregnancy, and the rest. This is the summary proper | Every carried-forward field needs the patient's visits oldest first. Within a day, the clinical visit last, so that its answer wins |
+| 6 | 2046–2064 | `flat_hiv_summary_02` | patient; time of visit, newest first (2064) | **Backwards** | The place of the next clinical visit (2 columns) | "Next" is "previous" read backwards |
+| 7 | 2088–2196 | `flat_hiv_summary_2` | patient; day, newest first; kind of visit, most clinical first (2196) | **Backwards** | 16 columns: the next visit's time and kind, the next clinical visit and its return date, and outreach and transfer facts with their "next" | The same |
+| 8 | 2207–2227 | `flat_hiv_summary_03` | patient; time of visit (2227) | Forwards again | The place of the previous clinical visit (2 columns) | Needs oldest first; pass 5 had that order and did not take it |
+| 9 | 2242–2308 | `flat_hiv_summary_3` | patient; day; kind of visit (2308) | Forwards | 10 columns: the previous visit's time, kind and visit number, the previous clinical visit and its return date | The same. One of them, `prev_clinical_datetime_hiv`, was already made in pass 5 |
+| 10 | 2324–2391 | `flat_hiv_summary_4` | patient; day; kind of visit (2391) | Forwards | Transfer in and out (2 columns) | Needs pass 9's "previous place" |
+| | 2406–2560 | the summary itself | | | Written by `replace`, by position | |
+
+**Counted:** 13 temporary tables a batch; **9 sorts** asked for (426, 455, 477, 485, 2064, 2196,
+2227, 2308, 2391) and a tenth order relied on without being asked for; **5 different orders;**
+7 passes forwards and 2 backwards, with the direction turned twice; 8 changes of a table's
+columns after it is filled, to take the carrying columns out again (429, 458, 480, 2037, 2067,
+2199, 2230, 2311); 139 distinct session variables set inside the loop; 395 pattern searches of the packed text.
+
+**What forces an ordering, and what does not.**
+
+- _Oldest first_ is forced by every field that is carried forward or decided by the visit
+  before. The plainest example is the regimen (796–808): a plan of "stop all" empties it; a
+  visit naming drugs sets it; any other visit of the same patient keeps what the row before
+  had; a new patient empties it. That is a state passed from visit to visit, and it cannot be
+  had without meeting the visits in order.
+- _Newest first_ is forced by every "next" field (passes 6 and 7).
+- _The enrolment order_ (pass 1) is forced only by the choice to carry a value that belongs to
+  the whole patient along the rows. Looked up once for each patient, it needs no order.
+- _Passes 3, 4, 8, 9 and 10_ need only "oldest first", which pass 5 already has. As far as I can
+  read, they are separate because the program grew by adding a pass for each new field, each
+  safely apart from the 1,400 lines of pass 5. **So by reading: two orderings are needed (oldest
+  first, newest first), and one if "next" is taken as the following row's value in the same
+  order. Nine are made** **[judgement]**.
+- _Pass 5 names no order at all._ The database server is free to give rows back otherwise; that
+  it does not is how these servers happen to behave **[judgement]**. Every carried-forward
+  field rests on it.
+
+**What an earlier visit, typed in late or struck out, does.** Every later row of the patient may
+change: the regimen in force, the visit number, the "previous" of the next visit, the "next" of
+the one before. AMPATH's answer is the simple one: delete all the patient's rows and run all ten
+passes for all the patient's visits (290). It is correct for exactly this reason, and it is why
+the patient, not the visit, is the unit.
+
+**How this sits with the owner's account.** It agrees: the flattening is one grouping statement
+for each changed visit record, and the summary is as he describes, several re-orderings with
+values carried from the row before. The small timing in part 6 agrees in kind: the summary cost
+over a hundred times what the packing cost for each row. Two things in today's code differ from
+an account of an earlier time. The flattening written in September 2026 works by whole patient,
+so it is heavier than the one he would have known. And my own judgement that one search in the
+flattening reads the whole table of answers each round (below) is **against** his account that
+the flattening was fast; his memory is evidence that AMPATH had an index for it, or that I am
+wrong, and I have marked that item down accordingly.
+
 ### What happens when one answer changes, is struck out, or arrives late
 
 Followed through the files; not run. A, B and so on are no one's patients.
@@ -179,7 +273,10 @@ holds things up is quieter:
 
 ### Where the time must go
 
-By reading, and by the small timing in part 6. Nothing here was measured at size.
+By reading, by the owner's account, and by the small timing in part 6. Nothing here was measured
+at size. Items 1 to 3 are the summary, where the owner says the time went. Items 4 and 5 are the
+flattening, **which by his account was not where the time went**; item 4 is my judgement alone
+and his account weighs against it.
 
 1. **Rebuilding a whole patient for one changed answer** (B 290, 299–2601). A patient with forty
    visits has forty rows rebuilt to change one. This is forced by the carry-forward: a visit's
@@ -235,8 +332,15 @@ Each property is followed by how today's does against it.
    a list of 53 in the laboratory flattening, lists of kinds of visit in three places in the
    summary alone (B 334–336, 342, 357).
 10. **Serves what exists.** AMPATH's later programs find the tables they expect, unchanged.
-11. **Fresh enough.** How fresh is a question for the owner (part 7, question 3). The design
-    should reach a minute without depending on reaching it.
+11. **Fresh enough for reports and lists.** About a minute should be reached without being
+    depended on.
+12. **Fresh for one patient, on demand.** When a clinician opens a chart, what is shown about
+    that patient reflects the visit just saved, or says plainly how old its basis is. _Today:_
+    no fresher than a round, and the row does not say how old it is in terms a clinician sees.
+13. **Leaves a wide, plain table of one row a visit** (or a view as easy to question) that a
+    person can query directly, for one patient or all, and make working lists from. _Today:_
+    yes. It is the summary's great strength, and anything that only computes on demand fails
+    it.
 
 ## 3. The alternatives
 
@@ -248,6 +352,70 @@ What is marked **[documentation]** was read on 25 Dec 2026 in the tool's own pub
 (its instructions, its documentation's source, or its code) at the newest commit. Several
 documentation sites could not be reached from this sitting, so the rendered pages were not seen.
 None of the tools was installed or run. Everything else is judgement.
+
+### The core problem: a value that depends on the patient's earlier visits
+
+Whatever notices a change and whatever shape the answers are kept in, the summary's rows cannot
+be made one visit at a time. Four ways of making them, each judged against the three users:
+**reports**, **the chart's alert** for one patient, and **questions and working lists**.
+
+**W. Sorted passes with carried variables (today's way).** Part 1. Reports: yes. Lists: yes, it
+fills the wide table. Alerts: only as fresh as the table. Its costs are the nine sorts and
+thirteen tables for each batch, an order relied on and not asked for, and 2,660 lines no one can
+test a piece of.
+
+**X. The database's own previous-row and next-row functions, over one ordering.** One statement
+orders each patient's visits once; "the value on the row before", "the value on the row after"
+and "the last value so far" are asked for by name. The database server here has had these for
+years.
+
+- _For:_ one sort in place of nine; no temporary tables; the order is stated; it stays SQL, so
+  it fills the wide table directly and a person who knows the old program can read the new.
+  Run for one patient, it is quick, so an alert could ask for it.
+- _Against:_ two things, by judgement. A field that is only "the last answer given" fits well.
+  A field that is a _state_ does not: the regimen rule above (set by one answer, emptied by
+  another, otherwise kept) has to be twisted into "find the last row that set or emptied it",
+  and each such rule is twisted differently. And, from memory and to be checked, this family of
+  database server lacks the option to skip empty values in "last value", which is the very
+  thing wanted, so each carried field needs a known workaround of two steps.
+- _The three users:_ reports yes; lists yes; alerts yes if asked of the copy, which is itself
+  behind the clinic's server.
+
+**Y. A fold for one patient, in ordinary program code.** A function takes one patient's visits,
+oldest first, each with its answers, and walks them once: the state after a visit is made from
+the state before it and that visit's answers. "Next" fields are filled by a second walk
+backwards over what the first made, or by looking one ahead. Its result is one row a visit.
+
+- _For:_ it is the problem's own shape. The regimen rule is four lines that read as the rule
+  reads. Each rule can be tested alone on a made-up patient of three visits. It is what the
+  semantic-layer design asks for under "derived facts computed for a patient", and what step
+  3's calculator already is for one line; the reason a value was set can be kept as it is set.
+  **It can be run for one patient when a chart opens, from that patient's answers, with no
+  table at all;** and the same function, run over every changed patient, fills the wide table.
+- _Against:_ it leaves SQL, so whoever keeps AMPATH's programs today meets a new language; the
+  table is filled by a program beside the database, which must read a patient's answers and
+  write rows back (a guess: a few thousandths of a second a patient, so 100,000 patients in
+  minutes for each worker; to be measured). Two copies of a rule, one in SQL and one in code,
+  would drift: there must be one.
+- _The three users:_ reports yes, through the table; lists yes, through the table; alerts yes,
+  and fresher than any table. **Run on demand only, with no table, it fails the third user**
+  and is not proposed.
+
+**Z. Recompute from the changed visit forwards only.** Keep each visit's state as its row;
+when visit 31 of 40 changes, start from row 30 and redo 31 to 40, and mend row 30's "next".
+
+- _For:_ the commonest change by far is a new last visit, which then costs one row and one
+  mend.
+- _Against:_ a late or struck-out _earlier_ visit still invalidates every later row, so the
+  whole-patient path must exist and be right anyway. And once the batch's fixed costs and the
+  text searches are gone, folding forty visits is so little work that saving thirty of them is
+  not worth a second path that can be wrong **[judgement; E3 would show]**.
+- _So:_ fold the whole patient every time; **write back only the rows that came out different.**
+  That gives Z's benefit to everything downstream (the monthly table is no longer rebuilt for
+  rows that did not change) without Z's risk.
+
+**Judgement: Y, filling the table X would fill.** X is the right mend _inside_ AMPATH's program
+if that is ever undertaken (alternative A below). Y is the better track's way.
 
 ### A. Today's design, mended in place
 
@@ -424,6 +592,23 @@ flattening there.
 | F. Health-data interface | Struck-out answers | Slow | Heaviest | None | Group yes, form no | Resource |
 | **Recommended** | Until night: anything with no date. After the nightly comparison: nothing | About a minute | None (copy) | None at first | Yes | Visit record for recorded facts; patient for carried ones |
 
+**The same, against the three users.** "Table" means the wide table of one row a visit.
+
+| | Reports | The chart's alert for one patient | Questions and working lists |
+| --- | --- | --- | --- |
+| Today | Yes | A round late or more; does not say how old | Yes |
+| A. Mended | Yes | A shorter round late | Yes |
+| B. The log | Only notices; the table must still be made | Could put the patient first in line within seconds | Only notices |
+| C. At save | The same | The same, sooner still | The same |
+| D. MambaETL | Wide tables by kind of visit, but **no carried-forward fields:** the summary's problem is left to whoever reads them | As late as its schedule | Yes for facts as recorded; no for "in force" facts |
+| D. Ozone | The same: one row an answer, nothing carried | Seconds, at 30 GB | The same |
+| E. Column store by copy | Yes, fast | No: as old as the copy | Yes, fast, for whoever can reach the file |
+| F. Health-data interface | Too slow at size | Yes for one patient: it is how step 3 reads | No |
+| **Recommended** | Yes | Yes: the fold run when the chart opens | Yes: the table kept |
+
+None of the community's tools read here solves the carried-forward problem. They stop at facts
+as recorded.
+
 ## 4. Recommendation
 
 **Change the first hop and how change is noticed. Keep the tables AMPATH's later programs
@@ -460,10 +645,13 @@ same kind of database, with no new service at first.
    laboratory and orders tables. The summary's queue is filled from the list (which is exactly
    what AMPATH's newest flattening does, D 389). **AMPATH's summary and monthly programs then
    run unchanged.**
-6. **The semantic layer's facts, made from the narrow table.** "Return date in force", "ART
-   plan", "regimen on record", each as at a visit, are columns picked out of `answer` by concept
-   for all changed patients in one statement, and carried forward by the database's own
-   previous-row function. No text is searched. A fact keeps the number of the answer it came
+6. **The summary's work done by one fold** (part 3, way Y). A function takes one patient's
+   visits from `answer`, oldest first, and gives each visit's state from the one before:
+   "return date in force", "ART plan", "regimen on record", and each further term as it is
+   defined. These are the semantic layer's facts as at a visit. No text is searched and nothing
+   is sorted twice. **Its rows fill a wide, plain table of one row a visit,** which a person can
+   question and make lists from as they do the summary today; only rows that came out different
+   are written. **The same function is run for one patient when a chart opens** (below). A fact keeps the number of the answer it came
    from, so "the evidence, with a link to the chart" (the decisions page) is a join, not a
    search. Facts that are true only as of a day asked about ("active on 31 March") are not
    stored here, as the semantic-layer design says.
@@ -478,6 +666,42 @@ same kind of database, with no new service at first.
 9. **A full build** is parts 3 to 6 with the list filled with everything. If the measurement
    says this database server is too slow at it, the same statements are run in a single-file
    column store over a copy (alternative E), and the result loaded back.
+
+### The chart's alerts
+
+The owner's account: the summary also fed the alerts a clinician saw on opening a patient's
+chart. The alerts themselves are worked out in AMPATH's report server, whose repository this
+sitting did not open; what follows is from the ETL side only.
+
+- **How fresh a patient's row is made today [read].** A patient reaches the summary's list only
+  by the searches of a round (B 232–266, or Q 35–68), or because the newest flattening rebuilt
+  the patient (D 389), or by hand (`rebuild_etl_data_v1_1.sql` 187). **Nothing in the public
+  ETL code puts a patient on the list when a visit is saved.** Two scheduler files carry a
+  line, turned into a comment, that once ran a separate summary job on another machine (S
+  105–109); that job is not in the repository.
+- **So the wait a clinician would meet** is: the copy catching up with the clinic's server;
+  then the rest of the round in progress; then the next round's flat tables; then the patient's
+  turn in the list, 20 patients at a time. At best that is one whole round. A round may take up
+  to an hour before the scheduler gives up on it (S 45), and no round starts between 22:00 and
+  05:00 (S 188). The repository's older instructions speak of five minutes. **What it was in
+  practice only the owner can say** (question 3).
+- **What a clinician-facing reader of a batch table shows when the row is stale:** the patient
+  as of the visit before. A reminder already acted on this morning is shown again; one that
+  this morning's visit should raise is not shown. Nothing on the screen says so.
+- **What this design does about it.** The fold is run for the one patient when the chart opens,
+  over that patient's answers read from the record itself, so it reflects the visit just
+  saved. **Does that hold?** For the function, yes: it needs only one patient's visits in
+  order. For the reading, it depends on the road: asked of the database, one patient's answers
+  are some hundreds of rows found by an index, a few thousandths of a second **[guess]**; asked
+  through the backend's ordinary interface, as this distribution's clinic app must, it is many
+  requests and may be a second or more for a patient with many visits **[guess; step 3 read
+  eight patients this way and did not time it]**. If that proves too slow, the middle way is the
+  table's row for the patient's last tabled visit as the starting state, and the fold run only
+  over visits saved since.
+- **And the chart should say how old its basis is,** always: "from visits saved up to 10:02
+  today", taken from the newest answer the fold read. With the fold on demand that line is dull,
+  which is the aim. Any screen that does read the table must show the table's age for that
+  patient, from the list of part 1.
 
 ### How it serves the replica
 
@@ -511,9 +735,13 @@ question that recorded it and a form change can be judged against a term.
   if its boxed trial (E4) shows it equal on the made-up patients, taking it for those parts
   should be argued again.
 - **Space.** A second copy of every standing answer, on the copy.
-- **It does not make the summary program itself faster.** The replica's summary still rebuilds a
-  whole patient with its 395 searches. Only the better track's facts (part 6) escape that. Making
-  AMPATH's summary faster is alternative A, later, with this as its safety net.
+- **It does not make AMPATH's own summary program faster.** In the replica that program still
+  runs its nine sorts and 395 searches. The fold stands beside it and must be shown equal to
+  it, column by column for each term as the term is defined, on the made-up patients; that is
+  slow, careful work, a term at a time, and until a column is shown equal the replica's is the
+  one to trust. Mending AMPATH's program itself is alternative A with way X, later, with this
+  as its safety net.
+- **SQL as the only language.** The fold is program code.
 - **Proof at size.** Every claim of speed here is a guess until part 5 is done.
 
 ### Alternatives to the recommendation, argued
@@ -568,6 +796,14 @@ with the semantic layer's facts for line 3.2 downstream. Each stage timed apart.
 4. **One late entry** (a visit dated three weeks back, between two others).
 5. **One answer struck out alone** (correctness first: does the summary still show it?).
 6. **A round with nothing changed.** What the clinic's copy pays every few minutes for nothing.
+7. **Time to a correct row for one patient after one saved visit:** from the save to (a) the
+   patient's row in the wide table being right, and (b) the fold run on demand for that patient
+   giving the right state, read both from the database and through the backend's ordinary
+   interface.
+
+**The summary build is always timed apart from the flattening,** and inside AMPATH's summary
+each of the ten passes of part 1 is timed apart (the program already prints the time of each
+batch, B 2586–2599).
 
 After each of 2 to 5, a build from nothing is compared with the tables as kept: any difference
 is a fault.
@@ -593,6 +829,8 @@ At the large size, database server held to 2 processors and 4 GB:
 | One struck-out visit record | As a changed answer; correct | The same; correct |
 | One late entry | As a changed answer; correct | The same; correct |
 | One answer struck out alone | Flat row right; **summary still shows the answer** | Right in every table |
+| One saved visit, to a correct row for that patient | One round at best: 2 to 10 minutes | Table: under 1 minute. Fold on demand from the database: under 0.1 seconds. Fold on demand through the backend's interface: 1 to 3 seconds for thirty visits |
+| Full build of the wide table by the fold, one worker | (AMPATH's summary: 3 to 6 hours, above) | 5 to 15 minutes |
 | The nightly comparison | (none exists) | 5 to 15 minutes |
 
 If the round with nothing changed takes under 2 seconds on AMPATH's chain, my reading of the
@@ -610,7 +848,7 @@ not.
 | --- | --- | --- | --- |
 | **E1** | The generator, and the small size made. AMPATH's chain timed on it, all six things | The six timings at the small size, beside a tenth of this page's predictions for the large | Generator not making well-formed records at budget: stop; say what the record refused |
 | **E2** | The large size. AMPATH's chain timed. The lone struck-out answer tried | The table above, left column, measured | Full build not finished in 8 hours of machine time: stop it, report how far it got, and that is the answer |
-| **E3** | The narrow table, the list, and `flat_obs` made from it, at the small size; shown equal to AMPATH's row for row; then timed at the large | Rows equal: all. The right column, measured | Not equal at budget: stop; list the rows that differ |
+| **E3** | The narrow table, the list, and `flat_obs` made from it, at the small size; shown equal to AMPATH's row for row; then timed at the large. The fold for line 3.2's three terms, filling the wide table and run on demand for one patient | Rows equal: all. The three terms equal to the replica's columns on every made-up patient. The right column, measured | Not equal at budget: stop; list the rows that differ |
 | **E4** | Boxed trials: the same full build in a single-file column store; MambaETL installed on the test backend and its tables compared fact by fact for the eight patients | Two numbers and a yes or no | Either not running at half the budget: stop that one |
 
 $100 in all. The first design's step 9 ("after 20 scripted changes the day's table and the full
@@ -685,22 +923,25 @@ round took three hours and the next began before anyone noticed.
 **Recommended until answered: assume single patients found wrong, noticed by clinics and not by
 the system,** and build the list and the nightly comparison before anything is made faster.
 
-**3. Did clinics notice the wait between saving a visit and seeing it in the flat tables, and
-was anything a clinician does the same day read from them?**
+**3. How long did a clinician in fact wait between saving a visit and the chart's alerts taking
+it into account, and did anyone notice?**
+
+(The owner has since said that the alerts shown on opening a chart were made from the summary.
+So the question is no longer whether same-day work read these tables, but what delay was met.)
 
 Example: a clinician saves a visit at 10:00 with a new return date. At 10:10 the patient is at
 the pharmacy window, or a colleague opens the patient's summary screen, or the day's list of
 missed appointments is printed. If any of those read the flat tables and the round took twenty
 minutes, the clinic saw yesterday's patient.
 
-- _If same-day clinical work read these tables:_ a minute is too slow and a missed change is a
-  clinical risk; the note at save time (the recommendation's part 8) is needed from the start, and the
-  clinical screens should be moved to read the record itself.
-- _If only reports and next-day lists read them:_ a round every few minutes is plenty, and the
-  simpler design stands.
+- _If the wait was a few minutes and nobody minded:_ a table about a minute old is enough for
+  the alerts too, and the fold on demand is a refinement.
+- _If it was often longer, or a stale alert ever misled someone:_ the fold run when the chart
+  opens is needed from the start, and the chart must say how old its basis is.
 
-**Recommended until answered: design for about a minute, depend on nothing faster, and let no
-clinical screen in this distribution read an extracted table.**
+**Recommended until answered: assume it was sometimes long and went unseen. Make the alert from
+the fold when the chart opens, show the age of its basis, and keep the table at about a minute
+for reports and lists.**
 
 ## 8. Proposed changes to the other designs
 
@@ -758,12 +999,21 @@ program (Q), and since September 2026 a third program also fills that queue (D 3
 - **Whether the narrow table can make `flat_obs` equal character for character.** I believe so,
   since it is the same grouping over the same rows; number formatting and the order of equal
   keys are where it could differ. E3 is the test.
+- **Why the summary has nine sorts where two would do.** My reading is growth by addition. A
+  pass may guard against something I did not see; way X or Y shown equal on made-up patients is
+  the only proof.
+- **That pass 5's unasked order is a real risk** and not merely untidy.
+- **What this database server's previous-row functions lack.** From memory.
+- **The fold's speed,** on demand and filling the table. Guesses; the road through the backend's
+  interface least sure.
+- **How the alerts read the summary.** Their code is in the repository not opened.
 - **The made-up rates** of late entry and striking out. Invented.
 - **AMPATH's size.** Not known to me.
 - **The small timing.** Near the limit of the clock used.
 
-**Time taken:** about 95 minutes, a little over the 90 allowed; reported cost not known to me at
-the time of writing.
+**Time taken:** about 95 minutes for the first writing, a little over the 90 allowed; about 30
+more for the revision after the owner's sharpened account. Reported cost not known to me at the
+time of writing.
 
 ## Where this was read
 
