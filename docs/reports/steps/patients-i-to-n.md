@@ -1,5 +1,7 @@
 # Patients I to N through the whole chain, and the table of fourteen
 
+> **Note added 25 Dec 2026, from [the replica on MySQL](replica-on-mysql.md). The page below is as first written.** The crossing start date, unsettled here, was settled by [the diagnosis](start-date-crossing.md) and is gone from the replica, which now runs on MySQL.
+
 25 Dec 2026. A check-writing sitting between step 3 and step 4 of [the plan](../../design/reports-and-etl.md) (part 8), for MOH 731 line 3.2, [Currently on ART](../moh-731/currently-on-art.md). [The sitting before](pages-mended.md) corrected the page and added six made-up patients, which broke the earlier commands. This one gives the six their records and expected answers, and mends the commands. Made-up patients only. No AMPATH server was contacted, and AMPATH's report server repository was not opened. AMPATH's programs ran unchanged at a fixed commit, **not shown equal to what AMPATH runs.** The page is confirmed by no one who knows the report, and nothing here removes its mark.
 
 ## In short

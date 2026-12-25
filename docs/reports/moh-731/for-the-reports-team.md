@@ -97,7 +97,7 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   `arv_start_location_id` can come out empty, or taken from a later visit, depending on the patient
   the program built just before.** Shown on MySQL 5.7 by building the same sixteen rows of fourteen
   made-up patients in batches of twenty and then one patient at a time: 18 cells differ (10, 4 and
-  4). No other patient's value gets in; the patient's own is lost. The cause is in the wording of
+  4). No other patient's value gets in; the patient's own is lost. _(25 Dec: true of these three columns; another column does carry another patient's day. See the last section.)_ The cause is in the wording of
   the rules, so it does not depend on the server. The monthly program reads `arv_start_date` for
   the viral load lines. Shown in `docs/reports/steps/replica-on-mysql.md`
   (`reports/2b.sh --alone`). Sixteen rows is little: other columns were not ruled out.
@@ -119,3 +119,56 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   programs run and give the same rows as on 5.7, given three server settings named in
   `docs/reports/steps/replica-mysql-8.md`. One of the three matters most: without it the monthly
   program ends with no error and no rows.
+
+## Added after the programs were timed on made-up patients
+
+25 Dec 2026. AMPATH's public programs unchanged, on MySQL 5.7.44 only, on made-up patients: 10,000 (about 200,000 visits) and 100,000 (about 2 million). Every patient is one of fourteen invented ones, varied. So these show neither how long anything takes on AMPATH's server nor how many of its real rows are affected: its version, indexes, settings and data are not known. The four sittings are set side by side in `docs/reports/steps/extraction-measurements.md`.
+
+- **Does AMPATH's copy of the record have an index on the date an answer was struck out, and one on
+  the visit record's date of change?** The flattening program (`flat_tables/flat_obs_v1.3.sql`;
+  lines not recorded) searches for struck-out answers every round, and with no index reads every
+  answer. At 100,000 made-up patients a round with nothing changed took about 75 seconds; with an
+  index on the first date (on our copy, `obs.date_voided`) about 16; with a second on the visit
+  record's date of change, which the listing and summary steps search, about 3. The figure with both
+  is three rounds with nothing changed only. A round here leaves out the scheduler's waits, seven
+  other summaries and any other work on the server. Shown in `docs/reports/steps/extraction-e2.md`.
+- **The monthly program can run about 25 times slower when the server's stored figures about the
+  summary table are stale,** most plausibly after the table has been rebuilt from empty (a
+  judgement). At 100,000 made-up patients: 80 seconds a batch of a hundred against 3.2, about 22
+  hours in place of one (reckoned from three batches). The stale figures were made on purpose; a
+  milder wrong set gave 8.6 seconds. The slow state was met unprovoked at 10,000 (12 seconds a batch
+  against 2.4), not at 100,000. `analyze table` on the summary table reset the figures in under a
+  second; it was not timed as a cure. Which step of the program, by line, is not recorded. Whether a
+  server that is in use all day ever gets into this state cannot be shown here. Shown in
+  `docs/reports/steps/extraction-e1.md` and `extraction-e2.md`.
+- **In the newer summary program, `visit_num` and `prev_clinical_datetime_hiv` come out empty after a
+  patient's first visit, for every patient in the first batch of each call** (lines not recorded).
+  The variables are given no first value. A round of twenty patients or fewer is one batch. At
+  10,000: 348 rows each after a set of rounds; at 100,000: 849 each, among the patients compared.
+  The monthly program's `prev_month_arvs_names` is lost the same way for a call's first batch of a
+  hundred. How often AMPATH's rounds are that small is not known. Shown in
+  `docs/reports/steps/extraction-e1.md` and `extraction-e2.md`.
+- **In the newer summary program, `prev_arv_end_date` can hold another patient's day, on MySQL 5.7
+  too** (lines 1197 to 1200: no branch for a new patient). An earlier page said no other patient's
+  value got in on MySQL; for this column that was wrong. At 10,000: at least 22,420 of 201,609 rows,
+  of 2,236 patients, held a day from before the patient's own first visit. The monthly program does
+  not read it, nor do lines 3.1 and 3.2. How many rows of real data would be affected cannot be
+  told. Shown in `docs/reports/steps/extraction-e1.md`; seen again in `extraction-e2.md`.
+- **An answer struck out alone, with nothing put in its place, is never corrected in the summary.**
+  The flat table is put right; the visit record's date of change does not move, so nothing lists the
+  patient. Seen for a return date: 3 of 3 (`extraction-e1.md`), 6 of 6 (`extraction-e2.md`), 3 of 3
+  (`extraction-e3.md`, the same made-up data as E1). The monthly dataset then counted patient-months
+  as active that a build from nothing did not (five in E1, seven in E2). It lasts until something
+  else touches the patient. That the made-up record strikes out as AMPATH's does was taken from the
+  test backend's behaviour; how often a clerk does this is not known.
+- **An observation on time:** one stored function, `normalize_arvs`
+  (`functions/normalize_arvs.sql`), is about a quarter of the whole summary's time, and searching the
+  packed text, that function included, more than half. Made-up visits are light and alike, with no
+  laboratory rows in E1; the shares on real data are not known. Shown in
+  `docs/reports/steps/extraction-e1.md` and `extraction-e2.md`.
+- **An observation on laboratory rows:** `flat_obs.visit_id` on a row with no visit record depends on
+  what else is packed with it (`flat_tables/flat_obs_v1.3.sql`; line not recorded): 9,604 rows
+  differed between rounds and a build from nothing. No harm was seen. By reading, the numbers start
+  again at every run, so one already used could be given out; that was not looked for. Whether
+  anything at AMPATH reads this column on those rows is not known. Shown in
+  `docs/reports/steps/extraction-e2.md`.

@@ -1,5 +1,9 @@
 # The replica on MySQL, and what the replica on MariaDB had got wrong
 
+> **Correction added 25 Dec 2026. The page below is as first written.** Where it says that no other patient's value is let into a patient's row on MySQL, that is not so for **`prev_arv_end_date`** of the newer summary (lines 1197 to 1200, which have no branch for a new patient). On MySQL 5.7.44, over 10,000 made-up patients, at least 22,420 of 201,609 rows, of 2,236 patients, held a day from before that patient's own first visit. The test below compared fourteen patients and did not show it. See [sitting E1](extraction-e1.md), "An incremental round beside a build from nothing", which also found `visit_num` and `prev_clinical_datetime_hiv` lost in the first batch of every call.
+>
+> Also: where this page counts three columns lost by the patient before, [step 4](4.md) found a fourth, `prev_arv_start_date`.
+
 25 Dec 2026. Follows [the diagnosis of the crossing start date](start-date-crossing.md) and the decision made on it (the decisions page, "The replica's database moves to MySQL"). Made-up patients only. No AMPATH server was contacted and AMPATH's report server repository was not opened. AMPATH's programs ran **unchanged**, fetched at the same commit as before (`f2c02d9`), **not shown equal to what AMPATH runs.** The test backend's software and data were read and not changed.
 
 ## In short

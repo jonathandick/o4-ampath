@@ -1,5 +1,12 @@
 # The start date that crosses to another patient: the cause
 
+> **Note added 25 Dec 2026, from [the replica on MySQL](replica-on-mysql.md). The page below is as first written.** Four things in it are no longer so:
+>
+> - "No value" can be run early too, in a rule that mixes text and dates: `hiv_start_date` crosses by it on MariaDB.
+> - So "no value is safe" is no reason to call line 3.2's columns safe. For the fourteen made-up patients the answers did not change on MySQL; for other patients on MariaDB it is not shown.
+> - The care status does not cross when both the record and the client are latin1.
+> - `hiv_start_date`, listed as not tried one by one, did cross. Other rules worded like `arv_start_date`'s have since been counted by reading: that page names five more columns.
+
 25 Dec 2026. A diagnosis only, for the finding in [patients I to N](patients-i-to-n.md). Nothing in AMPATH's programs, the layer, the forms, the engine or the definition pages was changed. Made-up patients only. No AMPATH server was contacted and AMPATH's report server repository was not opened. Fragments of AMPATH's public summary program (commit `f2c02d9` of the ETL repository) were **copied** into throwaway databases for the demonstrations; the files themselves were not edited.
 
 ## In short
