@@ -8,6 +8,7 @@
 - **The condition:** the constant has to be converted to fit the type of the whole `CASE`. For a text constant that happens when the text read from the records (`obs`) is in a wider character set than the one the program was loaded under. In the replica `obs` is utf8mb4 and the programs were loaded under utf8mb3. For a **number** constant among text branches it happens under every character set.
 - **Which kind it is: a fault in AMPATH's program that shows or not according to the database server.** It relies on an assignment inside a `CASE` being run for every row. MariaDB 10.11.20 and **MySQL 5.6.51 cross; MySQL 5.7.44 and 8.0.46 do not,** with the same rows, the same statement and the same character sets. So it is neither only our replica's product nor our layer: **whether AMPATH's own server does it depends on its version and character sets, which are not public. Not determined for AMPATH's server.**
 - It is not the order of rows, not the order in which variables are read and set within a row, and not a missing reset in the wording of the rules.
+- **A second, separate crossing was found in `arv_start_date`,** in the wording of the rule itself, and it shows on MySQL 5.7 and 8.0 as well as MariaDB. See its section.
 - **A remedy for the replica was tried twice and did not work; none is proven.** See the end.
 
 ## The demonstration
@@ -93,6 +94,22 @@ The three-row statement, the results written to a table, for each pair. "Set ove
 | 2. Order of evaluation of variables within one select | **Tried: false.** `@prev_id` and `@cur_id` hold the right values in every row on all four servers (columns `p` and `c` above). What differs is whether a constant assignment is run per row. **Documentation not read: `dev.mysql.com` and `mariadb.com` could not be reached from here** (refused by this machine's network settings, twice, by two means). Nothing is said here from memory of them.                                                                  |
 | 3. Row order                                          | **Tried: false.** The demonstration orders by its key and crosses; in the replica the rows of H and I are in the right order and each row shows the right constant.                                                                                                                                                                                                                                                                                                     |
 | 4. The replica's layer                                | **Tried: false for the views and the copied table,** which play no part in the demonstration. What is ours is the pair of character sets: the run scripts (`reports/1b.sh`, `2.sh`, `2b.sh`) make the database `etl` in the server's utf8mb4 and load AMPATH's programs with the client's own utf8mb3. AMPATH's instructions give neither.                                                                                                                              |
+
+## A second crossing, of another kind: `arv_start_date`, on every server
+
+Followed up from [step 2](2.md), which saw that the date ART began differs between A and B, who differ only in their return date. **It is not the cause above. It is hypothesis 1 as worded, true, in another column, and MySQL does it too.**
+
+Lines 1186 to 1194 of `build_flat_hiv_summary.sql`. The first branch gives the visit's date when the plan is to continue (1255=1257) `and @arv_start_date is null`. That test is made **before** the branch that empties the variable for a new patient (`when @prev_id != @cur_id then @arv_start_date := null`, the fourth). So a patient who follows one with a date fails the first branch, falls to the fourth and gets none; the next patient finds the variable empty and gets a date.
+
+Three patients with the same single visit (`!!1255=1257!! ## !!1088=6964!!`, 10 February 2026), the rule copied whole:
+
+| Patient | MariaDB 10.11.20 | MySQL 5.7.44 | MySQL 8.0.46 |
+| ------- | ---------------- | ------------ | ------------ |
+| 1       | 2026-02-10       | 2026-02-10   | 2026-02-10   |
+| 2       | **none**         | **none**     | **none**     |
+| 3       | 2026-02-10       | 2026-02-10   | 2026-02-10   |
+
+**The one thing changed:** patient 2 alone, or first, gets 2026-02-10. In the replica it shows as A with a date and B with none, and again down the fourteen. **This one is a fault in AMPATH's program that their server would also show,** whatever its version: a patient's `arv_start_date` depends on who was worked before them. How many other rules test a variable for "no value" ahead of the new-patient branch was not counted; `arv_first_regimen_start_date` does not, because each such test there is joined to `|| @prev_id != @cur_id`.
 
 ## Other columns that could cross the same way
 
