@@ -1,7 +1,7 @@
 #!/bin/bash
 # Step 1b of docs/design/reports-and-etl.md, in one command: AMPATH's flattening program, UNCHANGED,
 # run over the visit records of step 1a, through a thin layer named `amrs`, into a second
-# database named `etl` beside the test backend's own. docs/reports/steps/1b.md says what came of it.
+# database named `etl`. docs/reports/steps/1b.md says what came of it.
 #
 #   reports/1a.sh            first: it puts the visit records on the test backend (two minutes)
 #   reports/1b.sh            then this. Fetches AMPATH's public ETL repository at the fixed commit,
@@ -9,8 +9,13 @@
 #                            layer, runs the program twice (first with the layer all views, as the
 #                            design has it; then with one table copied), prints the table of them.
 #   reports/1b.sh --table    prints the table again; changes nothing
-#   reports/1b.sh --remove   removes what this step made in the database server: the databases
-#                            `amrs` and `etl`. Nothing else was made there.
+#   reports/1b.sh --remove   removes the replica's MySQL with all it holds; with --mariadb, the
+#                            databases `amrs` and `etl` and the login `replication`
+#
+# WHERE. On the replica's own MySQL 5.7.44, a throwaway server that this command starts and feeds
+# with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
+# With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
+# 2026: kept for comparison only, since one patient's value can cross to the next there.
 #
 # Needs Docker, Node 22 or later, git, and the test backend up with step 1a's records.
 # MADE-UP PATIENTS ONLY. The backend's own database (`openmrs`) is read and never written. No AMPATH
@@ -21,6 +26,9 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
+# The replica's server: MySQL, or with --mariadb the test backend's own as before 25 Dec 2026.
+if [ "${1:-}" = --mariadb ]; then O4_REPLICA=mariadb; shift; fi
+
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
 # file, then its SHA-256 as read at that commit on 25 Dec 2026
@@ -30,16 +38,14 @@ BROUGHT=(
 )
 HERE=reports/step-1b
 FETCHED=$HERE/.fetched/etl
-db() { docker compose -f engine/openmrs/docker-compose.yml exec -T db mysql -uroot -popenmrs "$@"; }
+. reports/replica/server.sh
+say() { echo "step 1b: $*"; }
 
 case "${1:-}" in
   --table) exec node $HERE/table.mjs ;;
-  --remove)
-    db -e 'drop database if exists etl; drop database if exists amrs;' &&
-      echo "step 1b: the databases amrs and etl are removed; the backend's own was never written"
-    exit ;;
+  --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/1b.sh [--table | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/1b.sh [--mariadb] [--table | --remove]"; exit 64 ;;
 esac
 
 # 1. AMPATH's programs, fetched at the fixed commit and shown byte-equal.
@@ -58,9 +64,7 @@ for entry in "${BROUGHT[@]}"; do
   echo "step 1b:   $file  sha256 $sum  byte-equal to the commit's"
 done
 
-db -e 'select 1' > /dev/null 2>&1 ||
-  { echo "step 1b: STOPPED: the test backend's database does not answer. Run reports/1a.sh first."; exit 1; }
-echo "step 1b: the database server: $(db --batch --skip-column-names -e 'select version()')"
+replica_ready || exit 1
 
 # One run of AMPATH's programs, as AMPATH's instructions give it: mysql etl < file.
 run_programs() {
