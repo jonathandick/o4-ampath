@@ -6,3 +6,8 @@ modules/form/src/generated/
 .start/
 checks/.run/
 reports/step-1a/.reset.log
+reports/step-1b/.fetched/
+reports/step-1b/.run.log
+reports/step-1b/.run.err
+reports/step-1b/.layer-views.sql
+reports/step-1b/.layer-copy.sql
