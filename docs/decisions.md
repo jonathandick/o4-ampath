@@ -93,6 +93,14 @@ to overturn.
 
 ### Decided in the owner's place, the same day
 
+- **The site's replica is MySQL 8.0, for the summary only; the reports' referee stays MySQL 5.7.**
+  MySQL 5.7 is published for one kind of processor only; 8.0 also runs on Apple-chip computers.
+  On 8.0, AMPATH's summary programs give the same cell in every one of 24,985 as on 5.7
+  (`docs/reports/steps/replica-mysql-8.md`). The monthly program does not run on 8.0 at all (one
+  of AMPATH's functions uses a form of pattern 8.0 does not know), and it is not edited. The
+  chart's first slice reads the summary only, so the site's replica builds the summary on 8.0 and
+  nothing else; every report is counted on 5.7. Not yet run on an Apple-chip computer.
+
 - **The replica's database moves to MySQL.** AMPATH's summary programs, run on the test backend's
   MariaDB, let one patient's value through to the next patient's row in some columns (shown in
   `docs/reports/steps/start-date-crossing.md`); on MySQL 5.7 and 8.0 they do not. The replica is

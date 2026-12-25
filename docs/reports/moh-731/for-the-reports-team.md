@@ -110,3 +110,12 @@ Read in the newer HIV summary program; the first has since been run on a made-up
   public files point to (`etl` latin1, the record utf8, the client utf8). So the question is for
   the version and the character sets of the database, the record and the client that loads the
   programs.
+
+## For a move to MySQL 8.0, if one is planned
+
+- **The monthly program does not run on MySQL 8.0.** `functions/get_arv_names.sql`, lines 11 to
+  128, has twenty patterns written with word-boundary marks that 8.0's pattern library does not
+  know (error 3685); the monthly program calls the function at its lines 358 and 412. The summary
+  programs run and give the same rows as on 5.7, given three server settings named in
+  `docs/reports/steps/replica-mysql-8.md`. One of the three matters most: without it the monthly
+  program ends with no error and no rows.
