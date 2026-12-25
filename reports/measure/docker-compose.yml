@@ -1,0 +1,40 @@
+# Sitting E1 of docs/design/extraction.md, part 5: the throwaway database server that AMPATH's
+# programs are timed on. MySQL 5.7.44, by the fixed fingerprint of its image: the replica's
+# referee (the decisions page, "The replica's database moves to MySQL"). Made-up data only. It
+# stands beside the test backend and the replica's own server (reports/replica/) and touches
+# neither: that one keeps its data in memory and is not held to a size.
+#
+#   held     2 processors and 4 GB: the design's stand-in for a modest site
+#   unheld   the whole machine
+#
+# The two never run at once while anything is timed. The server settings that are not the
+# image's own, and why:
+#   sql-mode empty         AMPATH's programs need a server that is not strict (steps 2 and 2b)
+#   character sets         the replica's (docs/reports/steps/replica-on-mysql.md): `etl` latin1, the
+#                          record's copy utf8, the client utf8
+#   buffer pool            half the memory the server is given; the image's own is 128 MB
+#   log files 512 MB       the image's own 48 MB would make a full build wait on them
+#   secure-file-priv empty so the generated files, in /made, can be read in
+#   statement history      the server's own record of each statement it ran and how long it took,
+#                          made long enough for a full build (80,000, the first 160 letters of each)
+#   Everything else is the image's own, durable writes included. No following log is written.
+x-server: &server
+  image: mysql:5.7.44@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb
+  environment:
+    MYSQL_ROOT_PASSWORD: made-up
+name: o4-measure
+services:
+  held:
+    <<: *server
+    command: --innodb-buffer-pool-size=2G --sql-mode= --character-set-server=latin1 --collation-server=latin1_swedish_ci --innodb-log-file-size=512M --secure-file-priv= --skip-name-resolve --performance-schema-events-statements-history-long-size=80000 --performance-schema-max-sql-text-length=160
+    cpus: 2
+    mem_limit: 4g
+    memswap_limit: 4g
+    volumes: ["held:/var/lib/mysql", "./.made:/made:ro"]
+  unheld:
+    <<: *server
+    command: --innodb-buffer-pool-size=8G --sql-mode= --character-set-server=latin1 --collation-server=latin1_swedish_ci --innodb-log-file-size=512M --secure-file-priv= --skip-name-resolve --performance-schema-events-statements-history-long-size=80000 --performance-schema-max-sql-text-length=160
+    volumes: ["unheld:/var/lib/mysql", "./.made:/made:ro"]
+volumes:
+  held:
+  unheld:
