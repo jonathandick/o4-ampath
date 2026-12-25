@@ -93,6 +93,13 @@ to overturn.
 
 ### Decided in the owner's place, the same day
 
+- **The replica's database moves to MySQL.** AMPATH's summary programs, run on the test backend's
+  MariaDB, let one patient's value through to the next patient's row in some columns (shown in
+  `docs/reports/steps/start-date-crossing.md`); on MySQL 5.7 and 8.0 they do not. The replica is
+  the referee, so it runs on the product the programs behave on: a throwaway MySQL beside the test
+  backend, fed by copy. The test backend itself is not changed. Which version AMPATH runs is not
+  public and is on the list for the reports team.
+
 - The report definitions follow the "Ver. July 2023" set of AMPATH's definitions and note each
   difference from the older set (the coordinating session).
 - The readings made in approving the form checker's scenarios are listed in its spec, under
