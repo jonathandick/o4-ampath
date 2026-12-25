@@ -4,6 +4,18 @@ What the project owner decided, in paraphrase, newest first. No name and no quot
 kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
 to overturn.
 
+## 24 December 2026, evening
+
+- **Reports and ETL are designed before they are built.** For reports, ETL and form building, a
+  design session plans the work in steps before any build session starts.
+- **Today's pipeline is replicated, whatever else is designed.** The way AMPATH makes its reports
+  today is replicated for the distribution. Improvements to that process are welcome. A more
+  robust, more efficient and faster way of doing analytics is designed beside it, never in its
+  place.
+- **AMPATH's own ETL programs may be run,** on made-up patients only, in a throwaway database,
+  never against any AMPATH server. Their code is fetched when a step runs and is not copied into
+  this repository; whether it may be copied or changed here is not decided.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
