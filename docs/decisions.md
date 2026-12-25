@@ -13,8 +13,11 @@ to overturn.
   robust, more efficient and faster way of doing analytics is designed beside it, never in its
   place.
 - **AMPATH's own ETL programs may be run,** on made-up patients only, in a throwaway database,
-  never against any AMPATH server. Their code is fetched when a step runs and is not copied into
-  this repository; whether it may be copied or changed here is not decided.
+  never against any AMPATH server.
+- **AMPATH's public code may be cloned and changed** for this distribution. A copy kept here says
+  where it came from and at which commit, and what was changed. (This settles what
+  `docs/design/reports-and-etl.md` lists as unsettled: an improvement "inside" one of AMPATH's
+  programs no longer waits.)
 
 ## 24 December 2026
 
