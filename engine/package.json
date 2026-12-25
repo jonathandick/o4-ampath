@@ -18,6 +18,7 @@
     "forms:save-case": "node packages/forms/bin/save-case.mjs",
     "forms:features": "node packages/forms/bin/features.mjs",
     "check:forms": "harness/check-forms.sh",
+    "check:form-checker": "harness/check-form-checker.sh",
     "check:forms-backend": "harness/check-forms-backend.sh",
     "check:forms-count": "harness/check-forms-count.sh",
     "check:forms-screen": "harness/check-forms-screen.sh",
