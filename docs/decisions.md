@@ -34,6 +34,12 @@ to overturn.
   the patients who make the difference, each with the reason (a visit entered late, a date
   corrected). The count as sent stays the official one.
 
+- **The ministry's own definitions settle what a line means.** Every ministry of health report
+  comes with definitions for its indicators. Where AMPATH's code and a line's plain meaning
+  differ, the ministry's definition for that report decides which is right. Where the ministry's
+  definition leaves it unclear, the code's number is the count, and the other reading is shown
+  beside it with the patients who make the difference.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
