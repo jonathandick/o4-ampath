@@ -137,9 +137,12 @@ export const WORDS = {
   disabledKept: 'Cannot be changed now. It will be saved.',
   disabledEmpty: 'Cannot be changed now.',
   ageToday: "Range for the patient's age today, not on the day of the visit.",
-  /** An answer the saved form has no place for, said at its question (S10-Ca, Cb). */
-  notKept: (what: 'place' | 'provider' | 'date'): string =>
-    `This form can keep one ${what} only, the one at the top. What you choose here is not saved. Write it in the notes.`,
+  /** An answer the saved form has no place for: Save is refused, said above the buttons and at
+   *  the question (S10-Ca, Cb). */
+  formCannotKeep: (labels: string[]): string =>
+    `Not saved. Nothing was recorded. This form cannot keep an answer to ${labels.map((each) => `\u201c${each}\u201d`).join(' and ')}. Your answers are still here. Tell your administrator.`,
+  cannotKeep: (what: 'place' | 'provider' | 'date'): string =>
+    `This form can keep one ${what} only, so this answer cannot be kept. Tell your administrator.`,
   /** Under a date drawn as a list, which can hold no day (S10-Aa, Ab). */
   dateToday: (day: string): string =>
     `This form will be dated today, ${day}. It cannot be given another day here.`,
@@ -196,8 +199,7 @@ export const WORDS = {
     'Not saved. Nothing was recorded. The server refused the form. The answer it most likely refused is named below. Your answers are still here.',
   refusedQuestion: (labels: string[]): string =>
     `Not saved. Nothing was recorded. The server refused ${labels.map((each) => `\u201c${each}\u201d`).join(' and ')}. Your answers are still here.`,
-  takesNoAnswer:
-    'The server does not take an answer here. Clear this answer to save the rest, write the medicine in the notes, and tell your administrator.',
+  takesNoAnswer: 'The server does not take an answer here. Tell your administrator.',
   refusedGeneral:
     'Not saved. Nothing was recorded. The server refused the form, and the server did not say which answer. Your answers are still here.',
   administratorDictionary:

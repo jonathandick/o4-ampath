@@ -1465,9 +1465,28 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       atRows[other] = { kind: each.kind, message };
       return { message, address: other };
     });
+    // A fault of the form: an answer the encounter has no room for. It is told at once, whatever
+    // else holds Save: the question is named above the buttons and told at its row (S10-Ca, Cb).
+    const unkept = given.flatMap((each) => {
+      if (each.kind !== 'notKept' || each.address === undefined || !opened) return [];
+      const key = each.address.split('#')[0];
+      const keyOf = keysOf(opened.model);
+      const question = everyQuestion(questionsOf(opened.model)).find((one) => keyOf(one) === key);
+      const what = question?.settings.notKept;
+      if (!question || what === undefined) return [];
+      atRows[each.address] = { kind: each.kind, message: WORDS.cannotKeep(what) };
+      return [{ address: each.address, label: question.label.trim() }];
+    });
     setPlanStops(atRows);
     setShowAll(true);
     setState('saveHeld');
+    const [fault] = unkept;
+    if (fault) {
+      setNeeded(null);
+      setMessage({ words: WORDS.formCannotKeep(unkept.map((each) => each.label)), details: [] });
+      goTo(fault.address);
+      return;
+    }
     setNeeded({ count: stops.length, changed: false });
     setMessage({
       words: WORDS.saveHeld(stops.length),

@@ -62,8 +62,8 @@ contact no server but that one.
 | ------- | ------------------------------------------------------------------ | --------- |
 | Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
 | Backend | 146 passed, 1 pending                                              | 2         |
-| Screen  | 362 passed, 16 pending                                             | 2         |
-| Browser | 127 passed, 10 pending                                             | 2         |
+| Screen  | 371 passed, 7 pending                                              | 2         |
+| Browser | 129 passed, 8 pending                                              | 2         |
 | Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
 
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
