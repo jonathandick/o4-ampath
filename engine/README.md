@@ -20,6 +20,7 @@ The folder keeps the layout the engine was written in, so that its checks run un
 | `packages/site-demo`                   | An empty package; one browser check holds that it stays unchanged            |
 | `e2e/forms`, `-backend`, `-screen`     | The core, backend and screen suites, with their pending lists                |
 | `e2e/forms-browser`, `e2e/forms-count` | The browser suite and the count of forms filled, saved and read back         |
+| `e2e/form-checker`                     | The form checker's checks (`specs/form-checker.md`), with their pending list |
 | `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults  |
 | `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once          |
 | `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest    |
@@ -49,6 +50,7 @@ npm run check:forms-backend    # after a reset
 npm run check:forms-screen     # a browser, no backend
 npm run check:forms-browser    # after a reset; installs and builds the checks' site first
 npm run check:forms-count      # last: its loader leaves data on the backend
+npm run check:form-checker     # the form checker's checks: no browser, no backend; not in ./check engine
 ```
 
 The backend's logins are well-known test passwords and its data is made up. The suites
@@ -67,6 +69,12 @@ contact no server but that one.
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
+
+The form checker's checks (`npm run check:form-checker`, half a minute) print 43 passed, 2 failed,
+24 skipped and 25 pending against the checker's first slice, exit code 1. The 24 are the pending
+ones of `e2e/form-checker`; the 25th, `checks/form-checker/the-builds-line.test.ts` at the top of
+the repository, waits for the distribution's build. The two red checks, `fc28-numbers-in-a-list`
+and `fc18-right-question`, are findings about the first slice, not on the pending list.
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).
