@@ -7,6 +7,10 @@
 // saves it: the engine's plan, the data layer's request. A visit with `direct` is written through
 // the backend's ordinary interface, names no form, and is marked "direct" with the reason; what the
 // form says when it is offered the same facts is asked first, each time.
+//
+//   node reports/step-1a/make-records.mjs                              line 3.2's fourteen
+//   node reports/step-1a/make-records.mjs reports/step-4/patients.mjs  another line's, by a file of
+//                                    the same shape that also says, in LIST, what is its own
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
@@ -25,7 +29,18 @@ import {
   readEncounter,
   readJson,
 } from './backend.mjs';
-import { FORMS, PATIENTS, PATIENTS_FILE, QUESTIONS, YEARS_BACK } from './patients.mjs';
+
+const { FORMS, PATIENTS, PATIENTS_FILE, QUESTIONS, YEARS_BACK, LIST } = await import(
+  process.argv[2] ? fromRoot(process.argv[2]).href : './patients.mjs'
+);
+/** What is one list's own: the words it is spoken of in, its ids, its names, its file, its command. */
+const {
+  step = 'step 1a',
+  idOf = (what) => what,
+  familyName = 'Reportline',
+  recordsFile = RECORDS_FILE,
+  what: whatList = 'Step 1a: the fourteen invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
+} = LIST ?? {};
 
 const { readForm, workOut, planSave, compareSaved, conceptsNamed } = forms;
 const calendar = (day) => {
@@ -34,11 +49,13 @@ const calendar = (day) => {
 };
 /** An id that is the same on every run, for what may be given one: a patient and a visit. */
 const fixedId = (what) => {
-  const h = createHash('sha1').update(`o4 reports step 1a: ${what}`).digest('hex');
+  const h = createHash('sha1')
+    .update(`o4 reports step 1a: ${idOf(what)}`)
+    .digest('hex');
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`;
 };
 const stopNow = (why) => {
-  process.stderr.write(`step 1a: STOPPED: ${why}\n`);
+  process.stderr.write(`${step}: STOPPED: ${why}\n`);
   process.exit(1);
 };
 
@@ -66,7 +83,9 @@ for (const p of PATIENTS) {
   );
   const inherited = p.as ? [PATIENTS.find((x) => x.patient === p.as).visits[0].day] : [];
   const chosen = p.visits.flatMap((v) => v.chosenDates ?? []);
-  const used = p.visits.flatMap((v) => [v.day, v.facts.returnDate]).concat(p.died);
+  const used = p.visits
+    .flatMap((v) => [v.day, v.facts.returnDate, v.facts.startDate])
+    .concat(p.died);
   const mine = [...new Set(used.filter(Boolean))].sort();
   const theirs = [...new Set([...said, ...inherited, ...chosen])].sort();
   if (JSON.stringify(mine) !== JSON.stringify(theirs))
@@ -80,10 +99,12 @@ const session = await ok('GET', '/session');
 if (!Array.isArray(session.allowedLocales) || session.allowedLocales.some((x) => x === null))
   stopNow('the backend came up with a broken list of languages: reset it again');
 const found = await fixtures();
-const { returnEncounterType } = await sprint7Fixtures();
+await sprint7Fixtures(); // makes the adult return form's record and its kind of visit
 for (const p of PATIENTS)
   if ((await call('GET', `/person/${fixedId(`patient ${p.patient}`)}`)).status === 200)
-    stopNow(`patient ${p.patient} is there already: run reports/1a.sh, which resets the backend`);
+    stopNow(
+      `patient ${p.patient} is there already: run reports/1a.sh, which resets the backend, first`,
+    );
 
 /** The concepts a form names that the backend lacks, from our copy of AMPATH's 2020 dictionary. */
 async function loadConcepts(text) {
@@ -183,7 +204,7 @@ for (const [key, form] of Object.entries(FORMS)) {
     ),
   };
   process.stdout.write(
-    `step 1a: ${form.file}: opens; ${added.length} concepts added${leftOut.length ? `, refused: ${leftOut.join('; ')}` : ''}\n`,
+    `${step}: ${form.file}: opens; ${added.length} concepts added${leftOut.length ? `, refused: ${leftOut.join('; ')}` : ''}\n`,
   );
 }
 /** A kind of visit that neither form names in a rule. */
@@ -269,12 +290,14 @@ for (const p of PATIENTS)
 
 // ---- The records.
 
-/** The observations of an encounter that line 3.2 reads, in QUESTIONS' order. */
+/** The observations of an encounter that the line reads, in QUESTIONS' order. */
 async function observations(encounter) {
-  const { obs } = await ok(
+  const { obs: top } = await ok(
     'GET',
-    `/encounter/${encounter}?v=custom:(obs:(uuid,concept:(uuid),value,voided))`,
+    `/encounter/${encounter}?v=custom:(obs:(uuid,concept:(uuid),value,voided,groupMembers:(uuid,concept:(uuid),value,voided)))`,
   );
+  // An answer may be saved inside a group (the initial forms' "Transfer in from other centre").
+  const obs = top.flatMap((o) => [o, ...(o.groupMembers ?? [])]);
   return Object.entries(QUESTIONS).flatMap(([question, concept]) =>
     obs
       .filter((o) => o.concept.uuid === concept && !o.voided)
@@ -300,7 +323,7 @@ for (const [index, p] of PATIENTS.entries()) {
   // The backend lets a person be given an id, and not a patient: the patient is made of the person.
   await ok('POST', '/person', {
     uuid,
-    names: [{ givenName: 'Synthetic', familyName: `Reportline ${p.patient}`, preferred: true }],
+    names: [{ givenName: 'Synthetic', familyName: `${familyName} ${p.patient}`, preferred: true }],
     gender: p.sex,
     birthdate: p.birthdate,
     birthdateEstimated: false,
@@ -343,7 +366,7 @@ for (const [index, p] of PATIENTS.entries()) {
       const { uuid: encounter } = await ok('POST', '/encounter', {
         patient: uuid,
         visit,
-        encounterType: returnEncounterType,
+        encounterType: form.encounterType, // the kind the form tried would have given
         location: found.location.uuid,
         encounterDatetime: start,
         encounterProviders: [{ provider: found.provider.uuid, encounterRole: found.role.uuid }],
@@ -351,7 +374,7 @@ for (const [index, p] of PATIENTS.entries()) {
       });
       Object.assign(entry, {
         encounter,
-        encounterType: returnEncounterType,
+        encounterType: form.encounterType,
         form: null,
         whyDirect: v.direct,
         formTried: form.file,
@@ -381,7 +404,7 @@ for (const [index, p] of PATIENTS.entries()) {
     visits,
   });
   process.stdout.write(
-    `step 1a: ${index + 1} of ${PATIENTS.length}: patient ${p.patient}: ${visits.map((v) => `${v.day} ${v.how}`).join(', ')}\n`,
+    `${step}: ${index + 1} of ${PATIENTS.length}: patient ${p.patient}: ${visits.map((v) => `${v.day} ${v.how}`).join(', ')}\n`,
   );
 }
 
@@ -391,7 +414,7 @@ const serverMade = new Set(['encounter', 'uuid', 'identifier', 'sameEachTime']);
 const content = (list) =>
   JSON.stringify(list, (key, value) => (serverMade.has(key) ? undefined : value));
 const list = {
-  what: 'Step 1a: the fourteen invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
+  what: whatList,
   from: PATIENTS_FILE,
   month: '2026-03',
   standsFor: page.month,
@@ -404,16 +427,16 @@ const list = {
   sameEachTime: createHash('sha256').update(content(made)).digest('hex'),
   patients: made,
 };
-const listed = existsSync(fromRoot(RECORDS_FILE)) ? readJson(RECORDS_FILE) : null;
+const listed = existsSync(fromRoot(recordsFile)) ? readJson(recordsFile) : null;
 const before = listed?.sameEachTime ?? null;
 const kept = made.flatMap((p) => {
   const was = listed?.patients.find((x) => x.patient === p.patient);
   return was ? [[p.patient, content(was) === content(p)]] : [];
 });
-writeFileSync(fromRoot(RECORDS_FILE), `${JSON.stringify(list, null, 2)}\n`);
+writeFileSync(fromRoot(recordsFile), `${JSON.stringify(list, null, 2)}\n`);
 process.stdout.write(
-  `step 1a: ${made.filter((p) => p.enteredThrough === 'form').length} of ${made.length} patients through the forms; list in ${RECORDS_FILE}\n` +
-    `step 1a: the records, but for the ids the backend makes, are ${before === null ? 'listed for the first time' : before === list.sameEachTime ? 'the same as in the list that was there' : 'NOT the same as in the list that was there'} (${list.sameEachTime.slice(0, 12)})\n` +
-    `step 1a: patients who were in the list that was there: ${kept.length}; the same as they were: ${kept.filter(([, same]) => same).length}` +
+  `${step}: ${made.filter((p) => p.enteredThrough === 'form').length} of ${made.length} patients through the forms; list in ${recordsFile}\n` +
+    `${step}: the records, but for the ids the backend makes, are ${before === null ? 'listed for the first time' : before === list.sameEachTime ? 'the same as in the list that was there' : 'NOT the same as in the list that was there'} (${list.sameEachTime.slice(0, 12)})\n` +
+    `${step}: patients who were in the list that was there: ${kept.length}; the same as they were: ${kept.filter(([, same]) => same).length}` +
     `${kept.some(([, same]) => !same) ? `; NOT THE SAME: ${kept.flatMap(([who, same]) => (same ? [] : [who])).join(', ')}` : ''}\n`,
 );

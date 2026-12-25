@@ -61,6 +61,7 @@ export async function readPatient(patient: string): Promise<PatientFacts> {
   )) as {
     gender?: string | null;
     birthdate?: string | null;
+    dead?: boolean;
     deathDate?: string | null;
     voided?: boolean;
   };
@@ -110,6 +111,7 @@ export async function readPatient(patient: string): Promise<PatientFacts> {
       sex: person.gender ?? null,
       born: parseOpenmrsDate(person.birthdate),
       died: parseOpenmrsDate(person.deathDate),
+      dead: person.dead === true,
       voided: person.voided === true,
     },
     records,

@@ -1,0 +1,750 @@
+{
+  "what": "Step 4: the ten invented patients of MOH 731 line 3.1 as records on the Docker test backend, beside line 3.2’s fourteen. Made-up data. Written by reports/4.sh --records; not edited by hand.",
+  "from": "docs/reports/moh-731/starting-art.patients.json",
+  "month": "2026-03",
+  "standsFor": "2030-03",
+  "numbers": {
+    "returnDate": {
+      "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+      "number": 5096,
+      "name": "RETURN VISIT DATE"
+    },
+    "plan": {
+      "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+      "number": 1255,
+      "name": "ANTIRETROVIRAL PLAN"
+    },
+    "regimenStarted": {
+      "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+      "number": 1250,
+      "name": "ANTIRETROVIRALS STARTED"
+    },
+    "regimenCurrent": {
+      "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+      "number": 1088,
+      "name": "CURRENT ANTIRETROVIRAL DRUGS USED FOR TREATMENT"
+    },
+    "reportedCurrent": {
+      "concept": "a8a3084e-1350-11df-a1f1-0026b9348838",
+      "number": 2154,
+      "name": "PATIENT REPORTED CURRENT ANTIRETROVIRAL TREATMENT"
+    },
+    "reportedPast": {
+      "concept": "a8a318e8-1350-11df-a1f1-0026b9348838",
+      "number": 2157,
+      "name": "PATIENT REPORTED PAST ANTIRETROVIRAL TREATMENT"
+    },
+    "startDate": {
+      "concept": "a89d200a-1350-11df-a1f1-0026b9348838",
+      "number": 1499,
+      "name": "ANTIRETROVIRAL DRUG TREATMENT START DATE"
+    },
+    "transferIn": {
+      "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+      "number": 7015,
+      "name": "TRANSFER IN CARE FROM OTHER CENTER"
+    },
+    "takenBefore": {
+      "concept": "a89e831e-1350-11df-a1f1-0026b9348838",
+      "number": 1633,
+      "name": "TAKEN HIV MEDICINE IN THE PAST"
+    }
+  },
+  "sameEachTime": "23eae456e272212634ad881e0147a215ba3c345cc13f0e234be35f8216c19813",
+  "patients": [
+    {
+      "patient": "A",
+      "uuid": "c2594be3-4de3-470c-807f-2d4d057ea6c5",
+      "identifier": "100024L",
+      "sex": "F",
+      "birthdate": "1992-05-09",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "bd48e97e-6a5a-4fa8-8e33-54770797e743",
+          "day": "2026-03-03",
+          "how": "form",
+          "encounter": "0ad95b97-403d-46ba-b4cb-56177230b73f",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 36,
+          "notInThePatientsFile": "the reason to start, \"Test and treat\", which the form insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "e453f6d9-a9e9-4b16-8c1d-d5244779fd25",
+              "value": "2026-03-17"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "594c7de1-3ef9-406b-aba1-6cd5a655cba7",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "27c20645-06ef-4058-8eec-9baa8934ac4a",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "B",
+      "uuid": "63b00ff0-773c-49c5-87dd-8acd74d5efdb",
+      "identifier": "100025J",
+      "sex": "M",
+      "birthdate": "2002-10-17",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "ac2c77d3-e0a5-4128-854e-0b578836f7ff",
+          "day": "2026-03-31",
+          "how": "form",
+          "encounter": "7e653c64-e49c-4e94-9bf2-3e912e9ed11b",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 35,
+          "notInThePatientsFile": "the reason to start, \"Test and treat\", which the form insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "a87463ac-451e-4791-bcdc-5cd14a7766b9",
+              "value": "2026-04-14"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "124ca7cf-236a-4301-b964-6a4bef333358",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "1ba1b3a4-16fe-4317-a48e-302ebacec701",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "C",
+      "uuid": "096d6cf4-20c5-4516-82d1-a0e671661831",
+      "identifier": "100026G",
+      "sex": "F",
+      "birthdate": "1987-08-02",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "d60e0295-792c-42b7-81f9-c998b3164cd6",
+          "day": "2026-04-01",
+          "how": "form",
+          "encounter": "4a72aad2-efa9-4fb4-97f9-2198853cea61",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 36,
+          "notInThePatientsFile": "the reason to start, \"Test and treat\", which the form insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "0449499b-e623-4e72-aa88-4dc965ba4ba5",
+              "value": "2026-04-29"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "6746dc57-5bb8-4859-8def-7956c1078475",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "403dea5b-02ea-452e-8285-8dce8411f513",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "D",
+      "uuid": "2fd133b4-30b0-4d6d-86dc-a0822e7ca5c4",
+      "identifier": "100027E",
+      "sex": "M",
+      "birthdate": "1984-01-21",
+      "enteredThrough": "direct",
+      "visits": [
+        {
+          "visit": "cbd8a03d-a9dc-43db-8b41-62e4f1fd62e3",
+          "day": "2026-03-03",
+          "how": "direct",
+          "encounter": "583af50a-e5c6-4278-8b68-471dbc6ce495",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": null,
+          "whyDirect": "the form refuses a return date that is not after the visit",
+          "formTried": "poc adult initial encounter form v1.8",
+          "formSaid": [
+            "tca: Return to clinic date should be greater than the encounter date."
+          ],
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "f49154f3-4522-4648-bc5b-8b7588781150",
+              "value": "2026-02-28"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "8f2f9aac-8411-45d0-bcd9-5774eca6c58b",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "3229112b-ce3d-48d8-99ae-4844d6b8316b",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "E",
+      "uuid": "f9193b91-6468-4dc2-86b9-8701cd6748d2",
+      "identifier": "100028C",
+      "sex": "F",
+      "birthdate": "2017-12-06",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "4b3d7c7f-5e66-42ea-8f06-51669c8127e6",
+          "day": "2026-03-05",
+          "how": "form",
+          "encounter": "ba5312dc-441a-4fdb-af5e-57de8068f575",
+          "encounterType": "8d5b2dde-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c04",
+          "formFile": "poc pediatric initial encounter form v2.0",
+          "answersSaved": 45,
+          "notInThePatientsFile": "the form refuses \"taken ART in the past\" for a patient it is not told is a transfer in: so a transfer from an invented clinic outside AMPATH (7015); the reason to start, \"Test and treat\". It takes past treatment with no date, as the patients file has it",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "267af2e2-f306-4086-b3ee-a51798c66145",
+              "value": "2026-03-19"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "222b4b0c-9f86-4979-a56a-29191ba15587",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "ff0d3ee3-78b5-4cf3-92a6-03b63a2738ef",
+              "value": "a8afcf84-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 6180,
+              "valueName": "EMTRICITABINE AND TENOFOVIR"
+            },
+            {
+              "question": "reportedPast",
+              "concept": "a8a318e8-1350-11df-a1f1-0026b9348838",
+              "number": 2157,
+              "uuid": "fd531b6d-a83e-47d7-8e57-e80a8d6726ab",
+              "value": "a8afcf84-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 6180,
+              "valueName": "EMTRICITABINE AND TENOFOVIR"
+            },
+            {
+              "question": "transferIn",
+              "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+              "number": 7015,
+              "uuid": "7dbea836-158d-4450-a0b5-a6751b40910b",
+              "value": "a89c301e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1287,
+              "valueName": "NON-AMPATH"
+            },
+            {
+              "question": "takenBefore",
+              "concept": "a89e831e-1350-11df-a1f1-0026b9348838",
+              "number": 1633,
+              "uuid": "4d6b6caf-a26c-4fce-8049-4a64ae14b440",
+              "value": "a899b35c-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1065,
+              "valueName": "YES (AMPATH test data)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "F",
+      "uuid": "3710013e-6d54-4716-847b-5c44b89d499a",
+      "identifier": "1000299",
+      "sex": "M",
+      "birthdate": "1976-09-14",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "d621b423-784b-4fc6-8962-eebb53a066ad",
+          "day": "2026-03-12",
+          "how": "form",
+          "encounter": "f81d3091-e280-4e69-bc0e-fc4338cd1714",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 43,
+          "notInThePatientsFile": "the form refuses \"on ART\" for a patient it is not told is a transfer in: so a transfer from an invented clinic outside AMPATH (7015), and \"ever taken ART in the past?\" (1633) answered \"No\", which the form then insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "c06f1d94-e79d-4d13-9146-1c18706ee1dd",
+              "value": "2026-04-09"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "493446bc-8a3e-4d9a-8577-e52376cd2715",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "5b6d7a06-f878-42e1-abfc-d0d44812b064",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            },
+            {
+              "question": "transferIn",
+              "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+              "number": 7015,
+              "uuid": "da5519cd-c1f5-42cc-a17a-5c656d79d2d5",
+              "value": "a89c301e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1287,
+              "valueName": "NON-AMPATH"
+            },
+            {
+              "question": "takenBefore",
+              "concept": "a89e831e-1350-11df-a1f1-0026b9348838",
+              "number": 1633,
+              "uuid": "264e1577-3858-46dc-97f8-346b258e2dbc",
+              "value": "a899b42e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1066,
+              "valueName": "NO (AMPATH test data)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "G",
+      "uuid": "88557459-76a5-4098-862e-8ba5895c087d",
+      "identifier": "10002A7",
+      "sex": "F",
+      "birthdate": "1993-11-03",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "1177b824-04bf-4a72-8471-42e28c81ca92",
+          "day": "2026-02-20",
+          "how": "form",
+          "encounter": "2e0e8442-6c5f-45ed-94d5-18272b0e78ce",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 35,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "ba0360a9-9f18-4f59-84a1-ac0cd9fb6bc3",
+              "value": "2026-04-02"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "e5792261-be4e-426c-9ee9-3bdf338875d3",
+              "value": "a899e0ac-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1107,
+              "valueName": "NONE (AMPATH test data)"
+            }
+          ]
+        },
+        {
+          "visit": "b5eb3d91-4dc8-43b2-8d63-473be6a11904",
+          "day": "2026-04-02",
+          "how": "form",
+          "encounter": "ded8321a-a9ab-4c8d-9406-e51b65af50a0",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 43,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "a7aa2965-e1fc-454d-85ec-3936fbe97bb6",
+              "value": "2026-04-30"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "ef28b77f-cb89-4280-95e3-53bfcc5c0577",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "87b8f8fe-0f60-4bf1-ad91-c1c2f5b3fd73",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            },
+            {
+              "question": "startDate",
+              "concept": "a89d200a-1350-11df-a1f1-0026b9348838",
+              "number": 1499,
+              "uuid": "a2e66f0f-3bb4-48a6-bfe3-7517fdc9e8db",
+              "value": "2026-03-28"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "H",
+      "uuid": "63a03602-7cb6-4868-8148-fe0f4540465c",
+      "identifier": "10002C5",
+      "sex": "M",
+      "birthdate": "2007-12-01",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "cf08347e-439c-4556-81ee-fba775bb9706",
+          "day": "2026-03-03",
+          "how": "form",
+          "encounter": "7cac81a0-03d3-4743-8c3d-d8c85995f932",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 35,
+          "notInThePatientsFile": "the reason to start, \"Test and treat\", which the form insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "5b9d36f5-8b40-488d-9fed-e4324bbc7b33",
+              "value": "2026-03-20"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "3c3f5cfa-d299-4f8f-9019-f282bffa85c2",
+              "value": "a89b77aa-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1256,
+              "valueName": "START DRUGS (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "c289c6b0-982a-4e77-a500-c49b79efe346",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            }
+          ]
+        },
+        {
+          "visit": "effec1a9-be00-4a7f-8b66-c4554d0d4877",
+          "day": "2026-03-20",
+          "how": "form",
+          "encounter": "328c2344-4102-444a-b57b-fc1ecf8f4fb0",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 41,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "772d9989-3978-4eb7-9f53-f6042b2cd03a",
+              "value": "2026-04-17"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "74308972-0e1b-438c-8945-ae92c5369e72",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "88a054f6-50b3-4506-a92d-b6b1ca8e910d",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            },
+            {
+              "question": "startDate",
+              "concept": "a89d200a-1350-11df-a1f1-0026b9348838",
+              "number": 1499,
+              "uuid": "6ddb67b1-3d4e-44bc-bef6-35aff68c723b",
+              "value": "2026-02-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "I",
+      "uuid": "d688fc47-428c-44c7-8361-c87bca6fa562",
+      "identifier": "10002D3",
+      "sex": "F",
+      "birthdate": "1996-01-30",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "c1e6bddb-f3dc-492b-823d-878aaf7534dd",
+          "day": "2026-03-02",
+          "how": "form",
+          "encounter": "1f8f868a-4bd3-4975-8b34-7b17e09c65a9",
+          "encounterType": "8d5b27bc-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c03",
+          "formFile": "poc adult initial encounter form v1.8",
+          "answersSaved": 44,
+          "notInThePatientsFile": "the form refuses \"on ART\" for a patient it is not told is a transfer in: so a transfer from an invented clinic outside AMPATH (7015), and \"ever taken ART in the past?\" (1633) answered \"No\", which the form then insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "7dc151be-75d4-49ca-a923-161067d6a1ae",
+              "value": "2026-03-16"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "73decee9-9848-427d-ab75-50a8ff106038",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "67a5e01d-6659-4819-89af-247b6f8d6fa7",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            },
+            {
+              "question": "transferIn",
+              "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+              "number": 7015,
+              "uuid": "50d8014c-6f09-476a-a6f5-d35339144fd9",
+              "value": "a89c301e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1287,
+              "valueName": "NON-AMPATH"
+            },
+            {
+              "question": "takenBefore",
+              "concept": "a89e831e-1350-11df-a1f1-0026b9348838",
+              "number": 1633,
+              "uuid": "ea15b9b1-2ee7-46d7-988c-ab3538217d39",
+              "value": "a899b42e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1066,
+              "valueName": "NO (AMPATH test data)"
+            }
+          ]
+        },
+        {
+          "visit": "3c6b90e8-3253-433e-8da2-37d504761b28",
+          "day": "2026-03-16",
+          "how": "form",
+          "encounter": "d3fd594d-fd68-43c6-88ed-ffd59da2da15",
+          "encounterType": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a07",
+          "formFile": "poc adult return encounter form v2.1",
+          "answersSaved": 43,
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "0fe730e7-9e34-4369-931d-8b559bf80d98",
+              "value": "2026-04-13"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "c6c6e344-dd52-4920-9abf-1462f9080289",
+              "value": "a89b7908-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1257,
+              "valueName": "CONTINUE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "9cc71341-b16f-4fdb-8a42-1321b2dd8c0b",
+              "value": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+              "valueNumber": 6964,
+              "valueName": "TENOFOVIR AND LAMIVUDINE AND EFAVIRENZ"
+            },
+            {
+              "question": "startDate",
+              "concept": "a89d200a-1350-11df-a1f1-0026b9348838",
+              "number": 1499,
+              "uuid": "c9ec4bc7-7152-45e1-b525-b62ec1ced934",
+              "value": "2026-03-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "patient": "J",
+      "uuid": "1a9cde5b-4472-4846-8726-6f5ca9683f1a",
+      "identifier": "10002E1",
+      "sex": "F",
+      "birthdate": "2014-08-08",
+      "enteredThrough": "form",
+      "visits": [
+        {
+          "visit": "fdb24306-d8df-415f-8cd9-80e8d00d5be2",
+          "day": "2026-03-08",
+          "how": "form",
+          "encounter": "0d0417ce-776e-4908-9343-8f25a5fddee5",
+          "encounterType": "8d5b2dde-c2cc-11de-8d13-0010c6dffd0f",
+          "form": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2c04",
+          "formFile": "poc pediatric initial encounter form v2.0",
+          "answersSaved": 47,
+          "notInThePatientsFile": "the form refuses \"on ART\" for a patient it is not told is a transfer in: so a transfer from an invented clinic outside AMPATH (7015), and \"ever taken ART in the past?\" (1633) answered \"No\", which the form then insists on",
+          "observations": [
+            {
+              "question": "returnDate",
+              "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+              "number": 5096,
+              "uuid": "15dfe1da-f690-48c5-958a-3de9273201e8",
+              "value": "2026-04-05"
+            },
+            {
+              "question": "plan",
+              "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+              "number": 1255,
+              "uuid": "a4819e80-afd9-4063-8790-67c2ae1a76ba",
+              "value": "a89b7c50-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1259,
+              "valueName": "CHANGE REGIMEN (AMPATH test data)"
+            },
+            {
+              "question": "regimenStarted",
+              "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+              "number": 1250,
+              "uuid": "e3ac8680-e813-4093-bafe-cd6e5250e0dc",
+              "value": "a8afbf9e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 6159,
+              "valueName": "ATAZANAVIR (AMPATH test data)"
+            },
+            {
+              "question": "regimenCurrent",
+              "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+              "number": 1088,
+              "uuid": "8a779dd6-7ef8-42fb-b9c0-2c5332243dca",
+              "value": "a8afcf84-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 6180,
+              "valueName": "EMTRICITABINE AND TENOFOVIR"
+            },
+            {
+              "question": "transferIn",
+              "concept": "35ed8aad-d6fa-429e-961a-c877e1ad4953",
+              "number": 7015,
+              "uuid": "db54157e-73da-4692-802c-143f419bcf7c",
+              "value": "a89c301e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1287,
+              "valueName": "NON-AMPATH"
+            },
+            {
+              "question": "takenBefore",
+              "concept": "a89e831e-1350-11df-a1f1-0026b9348838",
+              "number": 1633,
+              "uuid": "2dab4fd4-81de-46db-93da-0f8ac62fc2eb",
+              "value": "a899b42e-1350-11df-a1f1-0026b9348838",
+              "valueNumber": 1066,
+              "valueName": "NO (AMPATH test data)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 //   node reports/step-2/layer.mjs <antenatal>   <antenatal> is the number the antenatal kind of
 //                                               visit is shown under: 265 or 10 (see KINDS below)
 //
-// 1. THE KINDS OF VISIT. Three of the backend's kinds get one of AMPATH's numbers; all the others
+// 1. THE KINDS OF VISIT. Five of the backend's kinds get one of AMPATH's numbers; all the others
 //    stay at 9,000,000 + the backend's number, made up, as step 1b left them.
 // 2. FOUR MORE RECORD TABLES, each an ordinary view: visit, location, orders, person_address.
 // docs/reports/steps/2.md says which program reads which, and where each number was read.
@@ -19,12 +19,19 @@ import { query } from '../step-1b/db.mjs';
 //  4    paediatric return: the same file's line 15 counts encounter_type=4 under the name peds_return.
 //       Tied to the forms' PEDSRETURN by name only (docs/reports/moh-731/kinds-of-visit.json), as 2
 //       is to ADULTRETURN. On both programs' lists of clinical kinds. Added for patients J and K.
+//  1    adult initial, and
+//  3    paediatric initial: the same file's lines 12 and 14 count encounter_type=1 and =3 under the
+//       names adult_init and peds_initial. Tied to the forms' ADULTINITIAL and PEDSINITIAL by name
+//       only, as 2 and 4 are. On both programs' lists of clinical kinds. Added for line 3.1's
+//       patients (reports/4.sh --records); a backend without their records may lack the kinds.
 //  265  antenatal, the likeliest: etl-scripts/stored-procedures/datalake/create_flat_moh_711.sql
 //       line 32 says "ANC (encounter types 264, 265)". Which of the two this form's kind is cannot
 //       be told from the public code: 265 is A GUESS between two. Neither is on the summary's list.
 //  10   antenatal, the other candidate: data_monitoring_v1.1.sql line 16 counts encounter_type=10
 //       under the name pmtct_anc; 10 IS on the summary's list of clinical kinds. Less likely to be
 //       this form's kind (docs/reports/steps/2.md, "The kinds of visit").
+const ADULT_INITIAL = '8d5b27bc-c2cc-11de-8d13-0010c6dffd0f';
+const PAEDIATRIC_INITIAL = '8d5b2dde-c2cc-11de-8d13-0010c6dffd0f';
 const ADULT_RETURN = '8d5b2be0-c2cc-11de-8d13-0010c6dffd0f';
 const PAEDIATRIC_RETURN = '8d5b3108-c2cc-11de-8d13-0010c6dffd0f';
 const ANTENATAL = '26bfc6b7-28d0-41ab-90c5-e101af46d06d';
@@ -35,6 +42,8 @@ if (![265, 10].includes(antenatal)) {
 }
 // The kind, AMPATH's number for it, and how sure (the column made_up, explained below).
 const KINDS = [
+  [ADULT_INITIAL, 1, 0],
+  [PAEDIATRIC_INITIAL, 3, 0],
   [ADULT_RETURN, 2, 0],
   [PAEDIATRIC_RETURN, 4, 0],
   [ANTENATAL, antenatal, 2],
@@ -59,6 +68,8 @@ for (const [uuid, number, madeUp] of KINDS) {
   const [[id] = []] = query(
     `select encounter_type_id from openmrs.encounter_type where uuid = '${uuid}'`,
   );
+  // Only line 3.1's records have these two: with none of them there is nothing to show.
+  if (!id && [ADULT_INITIAL, PAEDIATRIC_INITIAL].includes(uuid)) continue;
   if (!id) throw new Error(`the backend has no kind of visit ${uuid}: run reports/1a.sh first`);
   out.push(
     `update amrs.o4_visit_kind_pairs set ampath_number = ${number}, made_up = ${madeUp}
