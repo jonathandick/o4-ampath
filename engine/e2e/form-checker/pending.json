@@ -2,10 +2,6 @@
   "about": "The form checker's checks written before what they check is built (specs/form-checker.md, part 11, and specs/form-checker-how.md, part 7). Each entry's test carries form-checker-pending, so `npm run check:form-checker` leaves it out and `CHECK_FORM_CHECKER_ONLY=pending npm run check:form-checker` runs exactly them. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
   "pending": [
     {
-      "id": "fc6-repeated-id",
-      "needs": "batch 1 or 2: kind 4, repeated-id. Red: the reader's finding is there under the kind `reader`, not under its own."
-    },
-    {
       "id": "fc7-consent",
       "needs": "batch 2: kind 5, shared-concept. Red: there is none."
     },
@@ -16,14 +12,6 @@
     {
       "id": "fc9-rows",
       "needs": "batch 1 or 2: kind 6, setting-misplaced. Red: the reader's finding is under the kind `reader`."
-    },
-    {
-      "id": "fc10-sgbv",
-      "needs": "batch 1: kind 7, concept-missing, one line for many. Red: there is no such kind yet."
-    },
-    {
-      "id": "fc11-dictionary-given",
-      "needs": "batch 1: kind 7. Red: the reader's finding is under the kind `reader`."
     },
     {
       "id": "fc12-short-id",
@@ -54,18 +42,6 @@
       "needs": "batch 1 or 2: kind 11. Red: the list without a source is not found under this kind."
     },
     {
-      "id": "fc16-fever",
-      "needs": "batch 1: kind 12, answer-twice. Red: there is none."
-    },
-    {
-      "id": "fc16-same-label",
-      "needs": "batch 1: kind 12. Red: the concept written twice is not found."
-    },
-    {
-      "id": "fc17-five-files",
-      "needs": "batch 1: kind 13, second-visit-field. Red: there is none."
-    },
-    {
       "id": "fc22-get-only",
       "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
     },
@@ -84,14 +60,6 @@
     {
       "id": "fc27-probably-meant",
       "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
-    },
-    {
-      "id": "fc28-five",
-      "needs": "batch 1: scenario 28 whole, which needs kinds 4, 7 and 12. Red: they are not there. fc28-first-kinds holds it for the kinds of the first slice."
-    },
-    {
-      "id": "fc-visit-field-not-asked",
-      "needs": "batch 1: kind 14, visit-field-not-asked. Red: there is none."
     },
     {
       "id": "fc-code-as-number",

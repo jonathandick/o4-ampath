@@ -70,11 +70,10 @@ The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-The form checker's checks (`npm run check:form-checker`, half a minute) print 43 passed, 2 failed,
-24 skipped and 25 pending against the checker's first slice, exit code 1. The 24 are the pending
-ones of `e2e/form-checker`; the 25th, `checks/form-checker/the-builds-line.test.ts` at the top of
-the repository, waits for the distribution's build. The two red checks, `fc28-numbers-in-a-list`
-and `fc18-right-question`, are findings about the first slice, not on the pending list.
+The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 53 passed, 0
+failed, 16 skipped and 17 pending, exit code 2. The 16 are the pending ones of `e2e/form-checker`;
+the 17th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+distribution's build.
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).

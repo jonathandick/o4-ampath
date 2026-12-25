@@ -28,11 +28,16 @@ export const FAULT_KINDS = [
 ] as const;
 export type FaultKind = (typeof FAULT_KINDS)[number];
 
-/** The kinds this slice looks for. The rest are named in a note when a form is checked. */
+/** The kinds looked for. Where the reader finds one of the others, it is listed under `reader`. */
 export const KINDS_BUILT: readonly FaultKind[] = [
   'answer-kind',
   'visit-field-kind',
   'no-id',
+  'repeated-id',
+  'concept-missing',
+  'answer-twice',
+  'second-visit-field',
+  'visit-field-not-asked',
   'reader',
 ];
 
@@ -123,6 +128,8 @@ interface Placed {
   place: FaultPlace;
   /** Its turn in the form's order, from 0. */
   order: number;
+  /** Where each of the model's answers is in the file; the question's own place where unsure. */
+  answerPointers: string[];
 }
 
 interface Places {
@@ -162,7 +169,13 @@ function placesOf(file: Json, model: FormModel): Places {
         label: question.label,
         pointer: own,
       };
-      out.questions.push({ question, place, order: order++ });
+      const options = raw?.item['questionOptions'];
+      const answers = objects(isObject(options) ? options['answers'] : undefined);
+      const answerPointers = question.answers.map((_, a) => {
+        const answer = answers.length === question.answers.length ? answers[a] : undefined;
+        return answer ? `${own}/questionOptions/answers/${token(answer.index)}` : own;
+      });
+      out.questions.push({ question, place, order: order++, answerPointers });
       walk(
         raw?.item['questions'],
         question.questions,
@@ -203,15 +216,24 @@ function placesOf(file: Json, model: FormModel): Places {
   return out;
 }
 
-/** The place a finding of the reader names, as nearly as the file can be pointed at. */
-function placeOfFinding(where: Place, places: Places): { place: FaultPlace; order: number } {
+/**
+ * The place a finding of the reader names, as nearly as the file can be pointed at. `turn` counts
+ * the findings before it with the same cause and place: they are given to the questions alike in
+ * place one each, in the file's order, and those left over to the last.
+ */
+function placeOfFinding(
+  where: Place,
+  places: Places,
+  turn = 0,
+): { place: FaultPlace; order: number } {
   if (where.question !== undefined) {
-    const found = places.questions.find(
+    const alike = places.questions.filter(
       ({ question, place }) =>
         question.id === where.question &&
         (where.page === undefined || place.page === where.page) &&
         (where.section === undefined || place.section === where.section),
     );
+    const found = alike[Math.min(turn, alike.length - 1)];
     if (found) return found;
   }
   if (where.section !== undefined) {
@@ -250,17 +272,86 @@ const REPORTED_MEETS: Readonly<Record<string, Meets>> = {
 const sameFinding = (finding: Finding): string =>
   JSON.stringify([finding.cause, finding.where, finding.what, finding.ruleText ?? null]);
 
+/** The kinds of concept the probe dictionaries hold, beside the empty one. */
+const PROBE_DATATYPES = ['Numeric', 'Text', 'Coded', 'Date'] as const;
+
+/**
+ * The findings the reader makes of this file whatever a dictionary says: those it makes, word for
+ * word, under each of five probe dictionaries. The probes hold nothing, then every concept of the
+ * dictionary given and of the form as a number, as text, as a list and as a date.
+ */
+function madeUnderEveryProbe(
+  fileText: string,
+  dictionary: Dictionary,
+  model: FormModel | null,
+  places: Places,
+): ReadonlySet<string> {
+  const ids = new Set(Object.keys(dictionary.concepts));
+  if (model !== null)
+    for (const { question } of places.questions) {
+      if (question.concept) ids.add(question.concept);
+      for (const answer of question.answers) if (answer.concept) ids.add(answer.concept);
+    }
+  const probes: Dictionary[] = [
+    { concepts: {} },
+    ...PROBE_DATATYPES.map((datatype) => ({
+      concepts: Object.fromEntries([...ids].map((id) => [id, { source: 'made-up', datatype }])),
+    })),
+  ];
+  let made: Set<string> | undefined;
+  for (const probe of probes) {
+    const { report } = readForm(fileText, probe);
+    const here = new Set([...report.held, ...report.reported].map(sameFinding));
+    made = made === undefined ? here : new Set([...made].filter((each) => here.has(each)));
+  }
+  return made ?? new Set();
+}
+
 /**
  * A finding of the reader rests on the dictionary when its words name the dictionary, when it is
- * the one kind of question the reader tells by the dictionary, or when the reader does not make it,
- * word for word, on reading the same file with an empty dictionary.
+ * the one kind of question the reader tells by the dictionary, or when the reader does not make it
+ * under every probe dictionary.
  */
-function restsOnDictionary(finding: Finding, withoutDictionary: ReadonlySet<string>): boolean {
+function restsOnDictionary(finding: Finding, underEveryProbe: ReadonlySet<string>): boolean {
   return (
     /dictionary|its concept holds/i.test(finding.what) ||
     (finding.cause === 'H2' && finding.what.includes('"encounterLocation"')) ||
-    !withoutDictionary.has(sameFinding(finding))
+    !underEveryProbe.has(sameFinding(finding))
   );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Kinds 4 and 7: faults of their own made from a finding of the reader.
+
+const REPEATED_ID = /^The id "(.+)" is on (?:two|\d+) questions: /s;
+const LACKED = /^The dictionary file does not have the concept (.+)\.$/s;
+
+// ---------------------------------------------------------------------------------------------
+// Kind 14: which of the visit's date, place and provider a form asks for.
+
+const VISIT_FIELDS = [
+  { save: 'encounterDatetime', name: 'date', puts: "today's date" },
+  { save: 'encounterLocation', name: 'place', puts: 'the place of the login' },
+  { save: 'encounterProvider', name: 'provider', puts: 'the provider of the login' },
+] as const;
+
+/**
+ * A question its own hide rule takes away as soon as the visit's date is filled. The reader reads
+ * `encDate` in a rule as the visit's date; a date question of another id is named as a question.
+ */
+function hiddenOnceDated(question: Question, date: string | undefined): boolean {
+  return question.rules.some((rule) => {
+    const tree = rule.tree;
+    if (rule.site !== 'R1' || !rule.acts || tree?.kind !== 'logic' || tree.op !== 'not')
+      return false;
+    const [empty] = tree.parts;
+    if (empty?.kind !== 'helper' || empty.name !== 'isEmpty') return false;
+    const [asked] = empty.args;
+    return (
+      (asked?.kind === 'patientFact' && asked.name === 'encDate') ||
+      (asked?.kind === 'questionValue' && asked.part === 'answer' && asked.name === date)
+    );
+  });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -420,13 +511,54 @@ export function checkForm(
       });
     }
 
-  // Kind 16: the reader's findings, each with its cause.
-  const bare = hasDictionary ? readForm(fileText, { concepts: {} }).report : report;
-  const withoutDictionary = new Set([...bare.held, ...bare.reported].map(sameFinding));
+  // The reader's findings, each with its cause: most under `reader` (kind 16), a repeated id and a
+  // lacked concept under kinds of their own.
+  const underEveryProbe = madeUnderEveryProbe(fileText, dictionary, model, places);
+  const turns = new Map<string, number>();
+  const lacked = new Set<string>();
   let notJudgedForDictionary = 0;
+
+  // Kind 7: one fault for each concept, with a place for each time the form names it.
+  const conceptMissing = (concept: string, finding: Finding): void => {
+    const key = concept.toLowerCase();
+    if (lacked.has(key)) return;
+    lacked.add(key);
+    const named: FaultPlace[] = [];
+    let first: number | undefined;
+    for (const { question, place, order, answerPointers } of places.questions) {
+      const before = named.length;
+      if (question.concept?.toLowerCase() === key) named.push(place);
+      question.answers.forEach((answer, a) => {
+        if (answer.concept.toLowerCase() === key)
+          named.push({ ...place, pointer: answerPointers[a] ?? place.pointer });
+      });
+      if (named.length > before) first ??= order;
+    }
+    const at = placeOfFinding(finding.where, places);
+    const times = named.length > 1 ? ` The form names it ${String(named.length)} times.` : '';
+    found.push({
+      order: first ?? at.order,
+      fault: {
+        kind: 'concept-missing',
+        certainty: onDictionary,
+        against: 'the dictionary given',
+        meets: 'does not open',
+        where: named.length > 0 ? named : [at.place],
+        what: `The concept ${concept} is not there. Read against ${dictionaryName}, there is no such concept.${times}`,
+        why: 'The engine holds a form that names a concept the server does not have: the form does not open.',
+        mend: 'Correct the concept, or have it added to the dictionary.',
+        facts: { concept },
+        readerCause: finding.cause,
+      },
+    });
+  };
   const carry = (finding: Finding, held: boolean): void => {
+    const { page, section, question } = finding.where;
+    const alike = JSON.stringify([finding.cause, page, section, question]);
+    const turn = turns.get(alike) ?? 0;
+    turns.set(alike, turn + 1);
     if (finding === readerNoId) return;
-    const { place, order } = placeOfFinding(finding.where, places);
+    const { place, order } = placeOfFinding(finding.where, places, turn);
     if (finding.cause === 'P11') {
       notes.push({
         kind: 'stand-in concepts',
@@ -435,14 +567,42 @@ export function checkForm(
       });
       return;
     }
-    const dictionaryRead = restsOnDictionary(finding, withoutDictionary);
+    const dictionaryRead = restsOnDictionary(finding, underEveryProbe);
     if (dictionaryRead && !hasDictionary) {
       notJudgedForDictionary += 1;
       return;
     }
     const rule = finding.ruleText !== undefined ? ` The rule: ${finding.ruleText}` : '';
     const named = dictionaryRead ? ` (Found by reading the form against ${dictionaryName}.)` : '';
-    const toDo = finding.toDo?.replace(AUTHOR, '');
+    const toDo = finding.toDo?.replace(AUTHOR, '').trim();
+    const concept = finding.cause === 'H10' ? LACKED.exec(finding.what)?.[1] : undefined;
+    if (concept !== undefined) {
+      conceptMissing(concept, finding);
+      return;
+    }
+    // Kind 4: the reader's one line for an id that two or more questions have.
+    const repeated =
+      finding.cause === 'H8' || finding.cause === 'P9'
+        ? REPEATED_ID.exec(finding.what)?.[1]
+        : undefined;
+    if (repeated !== undefined) {
+      const having = places.questions.filter((each) => each.question.id === repeated);
+      found.push({
+        order: having[0]?.order ?? order,
+        fault: {
+          kind: 'repeated-id',
+          certainty: dictionaryRead ? onDictionary : 'certain',
+          against: dictionaryRead ? 'the dictionary given' : 'the file itself',
+          meets: 'wrong or lost record',
+          where: having.length > 0 ? having.map((each) => each.place) : [place],
+          what: `${finding.what}${named}`,
+          why: 'A rule or a report that names this id may mean any of these questions.',
+          mend: 'Give each question an id of its own.',
+          readerCause: finding.cause,
+        },
+      });
+      return;
+    }
     found.push({
       order,
       fault: {
@@ -528,6 +688,82 @@ export function checkForm(
       }
     }
 
+    // Kind 12: the same concept written twice in one question's own list, whatever the labels.
+    for (const { question, place, order } of places.questions) {
+      const written = new Map<string, string[]>();
+      for (const answer of question.answers) {
+        if (answer.concept === '') continue;
+        const key = answer.concept.toLowerCase();
+        written.set(key, [...(written.get(key) ?? []), answer.label]);
+      }
+      const twice = [...written.values()].filter((labels) => labels.length > 1);
+      if (twice.length === 0) continue;
+      const names = [...new Set(twice.flat())];
+      found.push({
+        order,
+        fault: {
+          kind: 'answer-twice',
+          certainty: 'certain',
+          against: 'the file itself',
+          meets: 'shown badly',
+          where: [place],
+          what: `The list of "${question.label}" writes one answer more than once: ${twice.map((labels) => labels.map((label) => `"${label}"`).join(' and ')).join('; ')}.`,
+          why: 'Both lines are the same answer, so choosing one chooses the other.',
+          mend: 'Take the second writing out, or give it the concept it was meant to have.',
+          facts: { names },
+        },
+      });
+    }
+
+    // Kind 13: a second or later question of the visit's date, place or provider, as the reader
+    // marks it.
+    for (const { question, place, order } of places.questions) {
+      const field = question.settings.notKept;
+      if (field === undefined) continue;
+      found.push({
+        order,
+        fault: {
+          kind: 'second-visit-field',
+          certainty: 'certain',
+          against: 'the file itself',
+          meets: 'cannot be saved',
+          where: [place],
+          what: `"${question.label}" is a second question of the visit's ${field}.`,
+          why: `A visit has one ${field}. An answer to this question is not kept.`,
+          mend: `Take the question out, or save it as something other than the visit's ${field}.`,
+        },
+      });
+    }
+
+    // Kind 14: a form that asks for one or two of the three. A place or provider hidden as soon
+    // as the date is filled is not asked for.
+    const firstOf = VISIT_FIELDS.map((field) => ({
+      ...field,
+      first: places.questions.find(({ question }) => question.save === field.save),
+    }));
+    const date = firstOf[0]?.first?.question.id;
+    const fields = firstOf.map((field) => ({
+      ...field,
+      asked: field.first !== undefined && !hiddenOnceDated(field.first.question, date),
+    }));
+    if (fields.some((field) => field.asked))
+      for (const { name, puts, first, asked } of fields) {
+        if (asked) continue;
+        found.push({
+          order: first?.order ?? -1,
+          fault: {
+            kind: 'visit-field-not-asked',
+            certainty: 'warning',
+            against: 'the file itself',
+            meets: 'nothing a user sees',
+            where: [first?.place ?? { pointer: '' }],
+            what: `The form does not ask for the visit's ${name}${first !== undefined ? ': its question is hidden as soon as the date is filled' : ''}. O4 records ${puts}.`,
+            why: `The visit is recorded with ${puts}, which may not be what was meant.`,
+            mend: `Nothing, if that is meant. Otherwise ask for the visit's ${name}.`,
+          },
+        });
+      }
+
     // Kind 1, with a dictionary only. A stand-in concept's kind was made from how the form draws
     // it, so it proves nothing and is not judged.
     if (hasDictionary) {
@@ -600,7 +836,7 @@ export function checkForm(
     } else {
       notes.push({
         kind: 'not judged',
-        what: `No dictionary was given, so what rests on one was not judged: the kind of answer each concept holds (answer-kind)${notJudgedForDictionary > 0 ? `, and ${String(notJudgedForDictionary)} finding${notJudgedForDictionary === 1 ? '' : 's'} of the reader that only say the dictionary lacks a concept` : ''}.`,
+        what: `No dictionary was given, so what rests on one was not judged: the kind of answer each concept holds (answer-kind)${notJudgedForDictionary > 0 ? `, and ${String(notJudgedForDictionary)} finding${notJudgedForDictionary === 1 ? '' : 's'} of the reader that rest${notJudgedForDictionary === 1 ? 's' : ''} on a dictionary` : ''}.`,
       });
     }
   }

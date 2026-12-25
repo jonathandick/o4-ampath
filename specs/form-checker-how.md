@@ -1,12 +1,12 @@
 # The form checker: how it is built, and its first slice
 
-Status: **the first slice of `specs/form-checker.md` (part 11, step 1) is built, 24 Dec 2026.** This page settles how, and is the interface the checks session writes against without reading the code. Where this page and `specs/form-checker.md` differ, the difference is listed in part 6 with its reason; everything else is as that page says. Nothing in the entry screen changed, no existing check was edited, and no check was written here.
+Status: **the first slice of `specs/form-checker.md` (part 11, step 1) was built on 24 Dec 2026, and batch 1 of `specs/form-checker-rulings.md` on 25 Dec 2026.** This page settles how, and is the interface the checks are written against. Where this page and `specs/form-checker.md` differ, the difference is listed in part 6 with its reason; where the rulings and this page differ, the rulings stand. Nothing in the entry screen changed and no check was edited.
 
 ## In short
 
 - The code is in `engine/packages/forms/src/check/`, the command is `engine/packages/forms/bin/check-form.mjs`, and the checker is imported as `@o4/forms/check`, never from `@o4/forms`.
-- The slice looks for kinds 1 (`answer-kind`), 2 (`visit-field-kind`), 3 (`no-id`) and 16 (`reader`). The other twelve kinds are not looked for yet; where the reader reports one of them, it is listed under `reader`.
-- Over AMPATH's 125 files against the 2020 export: **172 certain faults, 50 against the 2020 export, 2,271 warnings.** Part 5 has the counts by kind.
+- The tool looks for kinds 1 (`answer-kind`), 2 (`visit-field-kind`), 3 (`no-id`), 4 (`repeated-id`), 7 (`concept-missing`), 12 (`answer-twice`), 13 (`second-visit-field`), 14 (`visit-field-not-asked`) and 16 (`reader`). The other seven kinds are not looked for yet; where the reader reports one of them, it is listed under `reader`.
+- Over AMPATH's 125 files against the 2020 export: **309 certain faults, 50 against the 2020 export, 2,208 warnings.** Part 5 has the counts by kind.
 - It reads form files and writes nothing but the file named by `--out`. It makes no network request; `--server` is not built and ends 1.
 
 ## 1. Where the code lives
@@ -32,7 +32,7 @@ node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictio
 - **`--owners-own`:** the statement of the spec's part 2. Nothing else makes a fault that rests on the dictionary certain.
 - **`--json`:** the data in place of the words (part 3).
 - **`--out <file>`:** the report (words, or data with `--json`) is written to that file, and one line is printed instead:
-  `Form check: 125 form(s) checked: 172 certain fault(s), 50 fault(s) against the 2020 export, 2271 warning(s). The report is in <file>. No form was changed.`
+  `Form check: 125 form(s) checked: 309 certain fault(s), 50 fault(s) against the 2020 export, 2208 warning(s). The report is in <file>. No form was changed.`
 - **`--server`** is not built. Given it, the tool ends 1 and says so.
 
 **Exit codes.** 0 whenever it did its work, whatever it found; a file that is not JSON or not a form is work done (`result` "not a form"). 1 when it could not: no file named, a file or folder that is not there, a folder with no `.json` file, a dictionary file that cannot be read as JSON or has no `concepts`, an option it does not have, an option missing its value, `--server`, a report that cannot be written. Then it prints one line to the error stream, beginning `Form check could not run: `, and nothing to the output. No other code.
@@ -145,7 +145,7 @@ export const FAULT_KINDS: readonly [
   "code-as-number",
   "reader",
 ];
-export const KINDS_BUILT: readonly FaultKind[]; // this slice: answer-kind, visit-field-kind, no-id, reader
+export const KINDS_BUILT: readonly FaultKind[]; // the nine of part 4
 export const CERTAINTIES: readonly [
   "certain",
   "against the dictionary",
@@ -160,7 +160,7 @@ The fields, exactly:
 - **`against.dictionary`** is the dictionary's name, and absent when the dictionary has no concept. **`against.ownersOwn`** is always there.
 - **`result`** is "not a form" when the reader could not read the file as a form (not JSON, or no `pages`); else the gravest grade among `faults`; else "no faults found". Notes never change it.
 - **`faults` are in this order:** `certain`, then `against the dictionary`, then `warning`; within a grade by `meets` in the order of the list above; within that by the form's order of the fault's first place (a fault of the form as a whole first); then by kind in the order of `FAULT_KINDS`; then in the reader's own order.
-- **`where[].pointer`** is a JSON pointer into the form's file, such as `/pages/0/sections/4/questions/1`, and for a question inside a group `/pages/1/sections/0/questions/0/questions/0`. The empty text is the whole file. A finding of the reader is pointed at its question when it names one (the first with that id in the page and section it names), else at its section, else its page, else the whole file.
+- **`where[].pointer`** is a JSON pointer into the form's file, such as `/pages/0/sections/4/questions/1`, and for a question inside a group `/pages/1/sections/0/questions/0/questions/0`; a place for an answer's concept goes on to the answer (`…/questionOptions/answers/2`). The empty text is the whole file. A finding of the reader is pointed at its question when it names one, else at its section, else its page, else the whole file. Findings with one cause and one page, section and id are given, in the reader's order, to the questions alike in that place, in the file's order, one each; those left over go to the last. The checker does not narrow the questions further.
 - **`where[].id`** is the question's id exactly as written, spaces and all; it is absent for `no-id` and for a place that is a page, a section or the file. **`where[].label`** is there for every question, and absent for a page, a section or the file.
 - **`certainty` is `certain` only if `against` is "the file itself" or `ownersOwn` was stated.** With `ownersOwn`, a fault that was `against the dictionary` is `certain`; its `against` and its words do not change. A `warning` stays a warning either way.
 - **Every fault whose `against` is not "the file itself" has `against <the dictionary's name>` in `what`,** in small letters as written here: `against the 2020 export`. A fault whose `against` is "the file itself" never has it.
@@ -205,34 +205,46 @@ NOTES
 ```
 ALL FORMS
 Certain | Against the 2020 export | Warnings | Result | Form
-1 | 2 | 8 | certain faults | poc newborn admission form v1.0.json
+5 | 2 | 8 | certain faults | poc newborn admission form v1.0.json
 …
-Total: 125 forms: 172 certain faults, 50 faults against the 2020 export, 2271 warnings.
+Total: 125 forms: 309 certain faults, 50 faults against the 2020 export, 2208 warnings.
 ```
 
 The words and the data hold the same faults and notes: each fault is printed once, under the heading of its grade, and nothing is printed that is not in the data.
 
 ## 4. What the slice judges, kind by kind
 
-**Kind 16, `reader`.** `checkForm` calls `readForm` and carries every finding, each as one fault with `readerCause`, the reader's words in `what` (with ` The rule: <text>` after them where the finding is about a rule), and `facts.setting` where the reader names a key. Three exceptions, so that the count can be checked file by file:
+**Kind 16, `reader`.** `checkForm` calls `readForm` and carries every finding, each with `readerCause`: as one fault of kind `reader`, with the reader's words in `what` (with ` The rule: <text>` after them where the finding is about a rule) and `facts.setting` where the reader names a key, or as below.
 
 | The reader's finding                                                                    | In the checker's list                                                      |
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | Held, `H8`, beginning `The id "" is on` or `A question has no id:` (at most one a form) | The form's `no-id` faults, each with `readerCause` "H8". No `reader` fault |
 | Reported, `P11` (the count of stand-in concepts)                                        | One note, `stand-in concepts`, with `readerCause` "P11"                    |
 | Not built (`notBuilt`)                                                                  | One note each, `not judged`                                                |
+| `The id "…" is on … questions` (`P9`, or held `H8`)                                     | One `repeated-id` fault (kind 4). No `reader` fault                        |
+| Held, `H10`, a concept the dictionary lacks                                             | Folded into one `concept-missing` fault for each concept (kind 7)          |
 
-So, for every file: the faults of kind `reader` number the reader's held and reported findings, less the `H8` finding of no id and less the `P11` line; and the faults of kind `reader` with a given `readerCause` number the reader's findings of that cause, with the same two taken off.
+So, for every file, every held and reported finding is in a fault or a note with its cause, and keeps its page, section and id among the places.
 
 - **Grade.** A reported finding is a `warning`. A held finding is `certain` where it rests on the file and `against the dictionary` where it rests on the dictionary.
-- **Which findings rest on the dictionary.** A finding does when any of these holds: its words name the dictionary (they contain "dictionary" or "its concept holds"); it is the held kind of question `encounterLocation`, which the reader tells by the concept's kind; or the reader does not make the same finding, word for word, when it reads the same file with an empty dictionary. The last is the rule; the first two close what it would miss. Such a fault has `against` "the dictionary given" and its `what` ends ` (Found by reading the form against the 2020 export.)`.
-- **Over AMPATH's files** that makes two held findings rest on the dictionary, both of cause `H5`: a time of day asked of a concept that holds a number (intra-dialytic monitoring v1.0) and a rule whose type comes from a last-visit lookup (TB treatment v1.1). And 46 reported ones, of causes `P7` and `P8`, all about a last-visit value. Every other held finding met there (`H1`, `H2`, `H3`, `H4`, the rest of `H5`, `H7`, `H9`, `H11`) rests on the file. `H10`, a concept the dictionary lacks, rests on the dictionary by its words; the dictionary kept here has every concept, so there is none.
+- **Which findings rest on the dictionary.** A finding does when any of these holds: its words name the dictionary (they contain "dictionary" or "its concept holds"); it is the held kind of question `encounterLocation`, which the reader tells by the concept's kind; or the reader does not make the same finding, word for word, on reading the same file under **any one** of five probe dictionaries. The probes are: nothing; and every concept of the dictionary given and of the form's questions and answers as `Numeric`, as `Text`, as `Coded` (no answers) and as `Date`. The test is put to every finding, whichever kind carries it. Such a fault has `against` "the dictionary given"; a `reader` or `repeated-id` fault's `what` ends ` (Found by reading the form against the 2020 export.)`.
+- **Over AMPATH's files** that makes two held findings rest on the dictionary, both of cause `H5`: a time of day asked of a concept that holds a number (intra-dialytic monitoring v1.0) and a rule whose type comes from a last-visit lookup (TB treatment v1.1). And 46 reported ones, of causes `P7` and `P8`. No repeated id rests on it. `H10` rests on it by its words; the dictionary kept here has every concept, so there is none.
 - **What a user meets.** A held finding: "does not open". A reported one, by cause: `P1`, `P4`, `P5`, `P9`, `P10` "wrong or lost record"; `P7` "shown badly"; `P2`, `P3`, `P6`, `P8` "nothing a user sees".
 - **`why` and `mend`** are one sentence for held and one for reported; `mend` is the reader's own "to do" where it gives one.
 
 **Kind 3, `no-id`.** One fault for each question with no id, when the reader holds the form for it: two or more questions of the form have no id (groups and questions that are not saved among them), or one has none and it is saved and is not a group. Certain, "does not open", `against` "the file itself", one place each, with the label and the pointer and no `id`. A form whose only question without an id is a group or is not saved gets no such fault: the reader opens it.
 
 **Kind 2, `visit-field-kind`.** On the first question of the visit's date whose kind is not a date; and on the first question of the visit's place or provider whose kind is not a list of one choice. Certain, "wrong or lost record", `against` "the file itself", `facts.formDraws`. A second question of the same field is kind 13's and gets none.
+
+**Kind 4, `repeated-id`.** From the reader's one line for an id that two or more questions have. One fault for each such id, with every question that has it as a place, in the file's order. Certain, "wrong or lost record". The empty id is kind 3's.
+
+**Kind 7, `concept-missing`.** From the reader's `H10` lines. One fault for each concept (ids compared without regard to capitals), with one place for each time the form's questions and answers name it. Against the dictionary (certain under `--owners-own`), "does not open", `facts.concept`. With no dictionary given, no concept is called missing.
+
+**Kind 12, `answer-twice`.** One fault for each question whose own list writes a concept more than once (ids compared without regard to capitals, never by label). Certain, "shown badly"; `facts.names` are the labels of the answers so written.
+
+**Kind 13, `second-visit-field`.** One fault for each second or later question of the visit's date, place or provider, as the reader marks it. Certain, "cannot be saved".
+
+**Kind 14, `visit-field-not-asked`.** A form that asks for one or two of the three gets one warning for each it does not ask for ("nothing a user sees"), saying what O4 puts there. Not asked: no question of the field, or one whose own hide rule is `!isEmpty(encDate)`, as the reader's parsed tree shows it. A hide written any other way, or on its section or page, counts as asked. The place is the hidden question, else the whole file.
 
 **Kind 1, `answer-kind`.** For each question saved as an observation whose concept the dictionary has from a real source:
 
@@ -246,28 +258,33 @@ Not judged for kind 1: a stand-in concept (its kind was made from how the form d
 
 **Notes.** `stand-in concepts` (from the reader's `P11`); `not judged` for a part the reader has not built, for a concept whose kind is unknown, and for the run without a dictionary. A form with no fault and no note prints neither heading and has `result` "no faults found".
 
-**With no dictionary** (none given, or one with no concept): kinds 2 and 3 and the reader's findings that rest on the file are listed as ever; kind 1 is not run; the reader's findings that rest on the dictionary (it says of every concept that the dictionary lacks it) are left out and counted in one `not judged` note.
+**With no dictionary** (none given, or one with no concept): every kind but 1 and 7 is listed as ever, where it rests on the file; kind 1 is not run; the reader's findings that rest on the dictionary are left out and counted in one `not judged` note.
 
 ## 5. Run over AMPATH's 125 files
 
-`node engine/packages/forms/bin/check-form.mjs forms/files --dictionary engine/harness/forms-dictionary/ampath-dictionary.json`, without `--owners-own`, 24 Dec 2026. It takes about five seconds, ends 0, and leaves every file byte for byte as it was (compared by checksum before and after).
+`node engine/packages/forms/bin/check-form.mjs forms/files --dictionary engine/harness/forms-dictionary/ampath-dictionary.json`, without `--owners-own`, 25 Dec 2026. It takes about twelve seconds (each form is read six times), ends 0, and leaves every file byte for byte as it was (compared by checksum before and after).
 
-| Kind               | Certain | Against the 2020 export |   Warning |       All |
-| ------------------ | ------: | ----------------------: | --------: | --------: |
-| `answer-kind`      |       0 |                      48 |         6 |        54 |
-| `visit-field-kind` |       9 |                       0 |         0 |         9 |
-| `no-id`            |      28 |                       0 |         0 |        28 |
-| `reader`           |     135 |                       2 |     2,265 |     2,402 |
-| **All**            | **172** |                  **50** | **2,271** | **2,493** |
+| Kind                    | Certain | Against the 2020 export |   Warning |       All |
+| ----------------------- | ------: | ----------------------: | --------: | --------: |
+| `answer-kind`           |       0 |                      48 |         6 |        54 |
+| `visit-field-kind`      |       9 |                       0 |         0 |         9 |
+| `no-id`                 |      28 |                       0 |         0 |        28 |
+| `repeated-id`           |      69 |                       0 |         0 |        69 |
+| `concept-missing`       |       0 |                       0 |         0 |         0 |
+| `answer-twice`          |      63 |                       0 |         0 |        63 |
+| `second-visit-field`    |       5 |                       0 |         0 |         5 |
+| `visit-field-not-asked` |       0 |                       0 |         6 |         6 |
+| `reader`                |     135 |                       2 |     2,196 |     2,333 |
+| **All**                 | **309** |                  **50** | **2,208** | **2,567** |
 
-- **By form:** 41 with certain faults, 16 with faults against the dictionary and none certain, 53 with warnings only, 15 with no faults found, none that is not a form.
+- **By form:** 71 with certain faults, 8 with faults against the dictionary and none certain, 31 with warnings only, 15 with no faults found, none that is not a form.
 - **Notes:** 107 of stand-in concepts, 2 of a kind of answer not judged.
 - **`answer-kind`,** in 31 files. Against the 2020 export: a list on a concept that takes no answer 24, text on a list 15, text on a number 4, a date on a time of day 2, a number on a list 1, a number on no answer 1, text on no answer 1. Warnings: a list on text 4, a list on a number 1, a date on text 1.
 - **`visit-field-kind`:** the nine files that write the visit's date as a list with no entries (consent v1.2, maternal and perinatal death notification v1.0, mental health review v1.1, newborn admission v1.0, the three OTZ forms v1.1, pre-anaesthesia checklist v1.0, telecare v1.4), and no other. No form draws the visit's place or provider as anything but a list.
 - **`no-id`:** 28 questions in seven files: cancer screening and early diagnosis v1.0 (8), clinical summary v1.0 (8), post-anaesthesia care unit notes v1.0 (5), telecare v1.4 (3), Ebola screening v1.0 (2), counselling v1.0 (1), cervical cancer screening v1.0 (1).
-- **`reader`:** the reader's 144 held findings less the seven of no id, and its 2,372 reported ones less the 107 lines of stand-ins.
-- **With `--owners-own`:** 222 certain, 2,271 warnings.
-- **Nothing that rests on the dictionary is certain** without the statement, and each such fault's words have "against the 2020 export": counted over the data, none fails either.
+- **`repeated-id`** is in 30 files, all from the reader's `P9`; **`answer-twice`** in 35; **`second-visit-field`** in five; **`visit-field-not-asked`:** five a place or a date, and ophthalmology's place and provider (six in four files).
+- **With `--owners-own`:** 359 certain, 2,208 warnings.
+- **Nothing that rests on the dictionary is certain** without the statement, and each such fault's words have "against the 2020 export".
 
 Three examples, as printed:
 
@@ -301,7 +318,7 @@ CERTAIN
    Mend:  Give the question an id of its own, one that no other question of the form has.
 ```
 
-The first two are from newborn admission v1.0, whose result line is `Result: certain faults: 1 certain fault, 2 faults against the 2020 export, 8 warnings. Not changed: this tool never edits a form.` The third is from telecare v1.4.
+The first two are from newborn admission v1.0, whose result line is `Result: certain faults: 5 certain faults, 2 faults against the 2020 export, 8 warnings. Not changed: this tool never edits a form.` The third is from telecare v1.4.
 
 ## 6. Decided here, with reasons
 
@@ -320,18 +337,18 @@ The first two are from newborn admission v1.0, whose result line is `Result: cer
 
 ## 7. What is not built
 
-- Kinds 4 to 15. Where the reader finds one (a repeated id, a misplaced setting, a rule naming a question that is not there, a list without a source, a malformed concept id, a code kept as a number), it is listed under `reader` with the reader's words, not yet under its own kind or with its own grade and words. Kinds 5, 9, 12, 13 and 14 are not found at all. "Probably meant" is printed if a fault carries the mark, and none does.
+- Kinds 5, 6, 8, 9, 10, 11 and 15. Where the reader finds one (a misplaced setting, a rule naming a question that is not there, a list without a source, a malformed concept id, a code kept as a number), it is listed under `reader` with the reader's words, not yet under its own kind or with its own grade and words. Kinds 5 and 9 are not found at all. "Probably meant" is printed if a fault carries the mark, and none does.
 - `--server`, and the note "dictionary and server differ".
 - The line in the distribution's build.
-- No check: the 28 scenarios are the checks session's.
+- The checks of what is not built are on `engine/e2e/form-checker/pending.json`.
 
 ## 8. Unsure
 
-- **Scenario 5 and the reader's cause.** Telecare's three `no-id` faults each carry `readerCause` "H8"; no fault says the id "" is repeated. If the checks session counts the reader's findings by cause against faults of every kind, `H8` counts three for one there; part 4's table is the rule.
-- **Scenario 1 says "one fault `answer-kind` … at `durationOfFever`".** There is one there. The form has a second `answer-kind` fault, at `hivPositiveArvs` (a list on a concept that takes no answer). The spec's other examples for kind 1 ("Urine microscopy:", "Hepatitis B prophylaxis:") are found, in the antenatal and postnatal forms, not in newborn admission.
+- **A run of findings on an id that two questions have.** Findings with one cause and place are given to the questions one each, so two findings that are both about the first of them are put one at each. The reader's finding has no position in the file; that is the whole cure.
+- **Kind 14** takes a question as hidden once dated only when the rule is exactly `!isEmpty(encDate)` on the question itself.
 - **What a user meets for the reader's reported causes** (part 4) was set by cause, from the reader's words, in this sitting. Later batches give most of them their own kind and words; until then it is a guess for `P4`, `P5`, `P8` and `P10`.
 - **A list on a yes-or-no concept** is taken to fit, untried.
 - **Text on a number** (4) is graded against the dictionary because a box for text takes words; the entry screen refuses only an answer that is not a number.
-- **The pointer of a reader's finding** is its question's, found by id within the page and section the reader names. Where a form has two questions with one id in one section, it points at the first.
+- **Five probes** are by judgement; a finding that rests on a time of day or a yes-or-no concept and survives all five would still be called certain. None is known.
 - **A held finding's "does not open"** is the reader's state "held" taken at its word for every held cause.
 - **Lint.** `engine/` has no lint settings of its own, so none was run on these files; they were typechecked (`tsc -p packages/forms --noEmit`) and formatted with the engine's Prettier.
