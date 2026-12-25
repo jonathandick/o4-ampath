@@ -97,7 +97,7 @@ empty() { # an empty `etl`, with AMPATH's log in it
   db etl < $S/flat_tables/flat_log_v1.0.sql > $OUT/last-$SERVER.log 2> $OUT/last-$SERVER.err || stopped "the log"
 }
 
-full() { # label: the whole chain from an empty `etl`
+prepare() { # an empty `etl` with AMPATH's programs and what is supplied
   empty
   local file
   for file in functions/get_custom_values functions/get_values functions/normalize_arvs \
@@ -116,6 +116,10 @@ full() { # label: the whole chain from an empty `etl`
       key person_id_2 (person_id, endDate));
     insert into flat_log values (now(), '1900-01-01', 'flat_hiv_summary_v2.25', 0),
       (now(), '1900-01-01', 'hiv_monthly_report_dataset_v1.0', 0);" || stopped "what is supplied"
+}
+
+full() { # label: the whole chain from an empty `etl`
+  prepare
   flats "$1"
   timed "$1" queue -e 'call generate_flat_hiv_summary_sync_queue();'
   # One worker, every patient, twenty at a time as in the scheduler's call.
@@ -173,4 +177,4 @@ case "${1:-}" in
   *) echo "Usage: reports/measure/e1.sh seed | make [patients] | load|full|flats|rounds|compare held|unheld | remove"; exit 64 ;;
 esac
 }
-main "$@"; exit
+if [ "${BASH_SOURCE[0]}" = "$0" ]; then main "$@"; exit; fi # e2.sh reads this file for its functions

@@ -1,7 +1,9 @@
 // Sitting E1: one change to the made-up record, as SQL on the output, in the way the record itself
 // makes it (tried on the test backend: docs/reports/steps/extraction-e1.md). MADE-UP DATA ONLY.
 //
-//   node reports/measure/change.mjs changed|struck-visit|late|struck-alone|requeued 1|2|3
+//   node reports/measure/change.mjs changed|struck-visit|late|struck-alone|requeued 1|2|3|4|5|6
+//
+// 4 to 6 are sitting E2's second three, made after an index was added, to fifteen more patients.
 //
 // `requeued` is the control: nothing about any visit or answer is changed, only the date of change of
 // the person's own row, so that the program does the patient again. What then differs from a build
@@ -11,9 +13,12 @@
 // so that one build from nothing at the end can be compared for all fifteen.
 const [what, run] = process.argv.slice(2);
 const kinds = ["changed", "struck-visit", "late", "struck-alone", "requeued"];
-const place = kinds.indexOf(what) * 3 + Number(run) - 1;
-if (!(place >= 0 && place < 15))
-  throw new Error("which change, and which run (1 to 3)?");
+const place =
+  kinds.indexOf(what) * 3 +
+  ((Number(run) - 1) % 3) +
+  (Number(run) > 3 ? 15 : 0);
+if (!kinds.includes(what) || !/^[1-6]$/.test(run))
+  throw new Error("which change, and which run (1 to 6)?");
 
 const other = (table, changed) =>
   // Every column of a row as it is, but for those named.
