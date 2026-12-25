@@ -40,6 +40,15 @@ to overturn.
   definition leaves it unclear, the code's number is the count, and the other reading is shown
   beside it with the patients who make the difference.
 
+- **The summary table has three uses, and the slow part was building it.** By the owner's account
+  of earlier years: packing the answers into flat rows was fast; building the HIV summary on top,
+  with its re-orderings to compute fields from a patient's earlier visits, was the slow and
+  complicated part. The summary served reports, the alerts shown when a chart is opened, and quick
+  questions and working lists of patients. Improvements aim at the summary build and must serve all
+  three.
+- **A design for AMPATH's chart alerts and HIV summary page in the distribution, answered from the
+  replica.** Agreed as a design sitting first; nothing is built before it.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
@@ -83,6 +92,13 @@ to overturn.
 - **This record** paraphrases, without the owner's name or words.
 
 ### Decided in the owner's place, the same day
+
+- **The replica's database moves to MySQL.** AMPATH's summary programs, run on the test backend's
+  MariaDB, let one patient's value through to the next patient's row in some columns (shown in
+  `docs/reports/steps/start-date-crossing.md`); on MySQL 5.7 and 8.0 they do not. The replica is
+  the referee, so it runs on the product the programs behave on: a throwaway MySQL beside the test
+  backend, fed by copy. The test backend itself is not changed. Which version AMPATH runs is not
+  public and is on the list for the reports team.
 
 - The report definitions follow the "Ver. July 2023" set of AMPATH's definitions and note each
   difference from the older set (the coordinating session).

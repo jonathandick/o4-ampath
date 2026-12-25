@@ -72,3 +72,21 @@ Read in the newer HIV summary program; the first has since been run on a made-up
 - The newer program, as read, makes the transfer-out date of some patients from another patient's return date (`@cur_rtc_date` where `cur_rtc_date` seems meant, lines 2379, 2380 and 2382); please check. ([index](index.md))
 - The code, as read, takes a patient off ART when the regimen answered is not one of 46 numbers; please check that every regimen on the forms is among them. ([3.2](currently-on-art.md))
 - The code, as read, counts a change of regimen at a patient's first visit as a new ART start; please check. ([3.1](starting-art.md))
+
+## A question about the database server
+
+- **Which database product, version and character sets run the summary programs?** On MariaDB 10.11
+  and on MySQL 5.6 the newer and older summary programs let a value from one patient through to the
+  next patient's row in some columns (the date ART began among them), where a rule sets a variable
+  to a fixed value inside a branch. On MySQL 5.7 and 8.0 they do not. Shown on made-up patients in
+  `docs/reports/steps/start-date-crossing.md`. Whether AMPATH's own server does this cannot be told
+  from public files.
+
+## A patient's ART start date left empty by the patient before
+
+- **In the newer summary program, the rule for the date ART began (lines 1186 to 1194) tests whether
+  its carried value is empty before the branch that empties it for a new patient.** So where two
+  patients in a row would each get a date from the same branch, the second gets none. Three
+  identical made-up patients, each with one visit: date, none, date. The same on MariaDB 10.11,
+  MySQL 5.7 and MySQL 8.0, so AMPATH's own server would show it whatever it runs. Shown in
+  `docs/reports/steps/start-date-crossing.md`. Other rules of the same shape were not counted.
