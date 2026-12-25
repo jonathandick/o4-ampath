@@ -29,6 +29,17 @@ to overturn.
   code and that the owner does not remember. Tables are printed under both readings, and the
   question is kept in `docs/reports/moh-731/for-the-reports-team.md`.
 
+- **A month already sent stays as sent, and today's recount is shown beside it.** A report for a
+  past month shows the count as it was sent, the count as it would be from today's records, and
+  the patients who make the difference, each with the reason (a visit entered late, a date
+  corrected). The count as sent stays the official one.
+
+- **The ministry's own definitions settle what a line means.** Every ministry of health report
+  comes with definitions for its indicators. Where AMPATH's code and a line's plain meaning
+  differ, the ministry's definition for that report decides which is right. Where the ministry's
+  definition leaves it unclear, the code's number is the count, and the other reading is shown
+  beside it with the patients who make the difference.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
