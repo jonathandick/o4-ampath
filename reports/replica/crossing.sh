@@ -4,13 +4,14 @@
 # Made-up rows. Run after reports/2b.sh, which brings the server up and fetches GetValues.
 #
 #   reports/replica/crossing.sh            MySQL 5.7 and MariaDB
+#   reports/replica/crossing.sh mysql80    MySQL 8.0, after reports/2b.sh --mysql80
 #   reports/replica/crossing.sh mysql56    MySQL 5.6, after reports/2b.sh --mysql56
 #
 # Three rows each. "The start date": patient 8 has a typed date, patient 9 two visits and none.
 # "The care status": patient 8 a transfer, patient 9 a visit and then a laboratory record.
 # "No value": the HIV start date's rule; patients 8 and 9 one visit each, patient 10 two.
 # What is printed is whether the last row shows patient 8's value.
-# Exit 0: nothing crosses on MySQL 5.7 in any pair. 1: something does.
+# Exit 0: nothing crosses on MySQL 5.7, or 8.0 if asked, in any pair. 1: something does.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 GET_VALUES=reports/step-1b/.fetched/etl/etl-scripts/functions/get_values.sql
@@ -60,7 +61,7 @@ SQL
       read -r start care none <<< "$said"
       printf 'crossing:   obs %-8s client %-8s the start date: %-8s the care status: %-8s "no value": %s\n' \
         "$obs" "$client" "$start" "$care" "$none"
-      [ "$O4_REPLICA" = mysql ] && [ "$start$care$none" != nonono ] && status=1
+      case "$O4_REPLICA" in mysql | mysql80) [ "$start$care$none" = nonono ] || status=1 ;; esac
     done
   done
   db -e 'drop database if exists o4_scratch'

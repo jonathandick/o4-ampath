@@ -18,7 +18,8 @@
 #   reports/2b.sh --table    the comparison again from the last run's snapshots; changes nothing
 #   reports/2b.sh --servers  the two replicas' summaries side by side, cell by cell, after
 #                            reports/2b.sh and reports/2b.sh --mariadb; changes nothing.
-#                            --servers mysql56 after reports/2b.sh --mysql56
+#                            --servers mysql56 after reports/2b.sh --mysql56; --servers mysql80
+#                            after reports/2b.sh --mysql80
 #   reports/2b.sh --alone    which cells of the summary depend on the patients done before; puts
 #                            back what it changes
 #   reports/2b.sh --remove   removes the replica's MySQL with all it holds; with --mariadb, the
@@ -28,7 +29,8 @@
 # with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
 # With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
 # 2026: kept for comparison only, since one patient's value can cross to the next there. With
-# --mysql56 on an old MySQL, 5.6.51, for comparison too.
+# --mysql56 on an old MySQL, 5.6.51, for comparison too. With --mysql80 on MySQL 8.0.46, which runs on
+# Apple's kind of processor too (docs/reports/steps/replica-mysql-8.md).
 #
 # After each build of the summary a guard looks at every row's date ART began
 # (reports/replica/guard-rule.mjs has the rule); on MySQL the run stops if it refuses one.
@@ -43,8 +45,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# The replica's server: MySQL, or one of the two kept for comparison.
-case "${1:-}" in --mariadb | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
+# The replica's server: MySQL 5.7.44, or one of the three others.
+case "${1:-}" in --mariadb | --mysql80 | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -91,7 +93,7 @@ case "${1:-}" in
   --alone) exec node reports/replica/one-at-a-time.mjs ;;
   --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/2b.sh [--mariadb | --mysql56] [--table | --servers [mysql56] | --alone | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/2b.sh [--mariadb | --mysql80 | --mysql56] [--table | --servers [mysql80 | mysql56] | --alone | --remove]"; exit 64 ;;
 esac
 mkdir -p $OUT && rm -f $OUT/*.json
 
@@ -128,6 +130,14 @@ call() {
     say "  STOPPED: $1: $(grep -m1 '^ERROR' $OUT/call.err)"
     return 1
   fi
+}
+# The monthly program. MySQL 8.0 refuses it (docs/reports/steps/replica-mysql-8.md): there it is said
+# and the run goes on, so that the summary can still be compared; step-2b/compare.mjs, at the end,
+# exits 1 for a dataset with no rows.
+monthly() {
+  call "$CALL_MONTHLY" && return 0
+  [ "$O4_REPLICA" = mysql80 ] || return 1
+  say "  (mysql80: the run goes on WITHOUT the monthly dataset; it will end with exit 1)"
 }
 # The three flat tables, as the scheduler's file runs them before the summary. The orders program
 # puts a place's number into a column for a date; the first sitting showed that a strict server
@@ -212,7 +222,7 @@ chain() { # 10|265, older|newer
   else
     say "  no column added to the newer summary's table"
   fi
-  call "$CALL_MONTHLY" || return 1
+  monthly || return 1
   node $HERE/snapshot.mjs "$1" "$2" > $OUT/$2-$1.json || return 1
 }
 
@@ -221,7 +231,7 @@ chain() { # 10|265, older|newer
 again() { # 10|265
   say "THE SECOND RUN over its own output, the antenatal kind shown as $1, the newer summary program"
   sleep 2 # so that a row written again carries a later time than the first run gave it
-  flat_tables && call "$CALL_NEWER" && guard && call "$CALL_MONTHLY" &&
+  flat_tables && call "$CALL_NEWER" && guard && monthly &&
     node $HERE/snapshot.mjs "$1" newer > $OUT/newer-again-$1.json
 }
 

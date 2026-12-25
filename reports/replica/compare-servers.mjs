@@ -4,10 +4,12 @@
 //
 //   reports/2b.sh; reports/2b.sh --mariadb; reports/2b.sh --servers
 //   reports/2b.sh; reports/2b.sh --mysql56; reports/2b.sh --servers mysql56   an old MySQL instead
+//   reports/2b.sh; reports/2b.sh --mysql80; reports/2b.sh --servers mysql80   MySQL 8.0.46 instead,
+//                 and there the two builds made a second time over their own output as well
 //
 // Both must have been run over the same records (one reports/1a.sh); it stops if they were not.
 //
-// EACH DIFFERING CELL IS JUDGED, by the MariaDB value:
+// EACH DIFFERING CELL IS JUDGED, by the MariaDB (or other server's) value:
 //   a crossing            it is another patient's: MySQL gives this patient that value in no row, and
 //                         gives it to a patient before this one in the program's order. The nearest
 //                         such is named, and how many patients back: a variable that is not set
@@ -15,19 +17,28 @@
 //   something else: none  MariaDB has no value where MySQL has one
 //   something else        any other
 // Not compared: date_created, the time of writing.
-// Exit 0: the comparison was made, whatever it found. 1: it could not be.
+// Exit 0: the comparison was made, whatever it found. 1: it, or a part of it, could not be.
 import { existsSync, readFileSync } from 'node:fs';
 
 const OTHER = process.argv[2] || 'mariadb';
-if (!['mariadb', 'mysql56'].includes(OTHER)) {
-  console.log('Usage: node reports/replica/compare-servers.mjs [mariadb | mysql56]');
+if (!['mariadb', 'mysql56', 'mysql80'].includes(OTHER)) {
+  console.log('Usage: node reports/replica/compare-servers.mjs [mariadb | mysql56 | mysql80]');
   process.exit(64);
 }
-const NAME = { mariadb: 'MariaDB', mysql56: 'MySQL 5.6' }[OTHER];
+const NAME = { mariadb: 'MariaDB', mysql56: 'MySQL 5.6', mysql80: 'MySQL 8.0' }[OTHER];
 const at = (server, name) => new URL(`../step-2b/.out/${server}/${name}.json`, import.meta.url);
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const records = read(new URL('../step-1a/records.json', import.meta.url));
-const letters = new Map(records.patients.map((p) => [p.uuid, p.patient]));
+// Line 3.2's patients by letter; line 3.1's, whose letters are the same, with their line.
+const letters = new Map([
+  ...records.patients.map((p) => [p.uuid, p.patient]),
+  ...read(new URL('../step-4/records.json', import.meta.url)).patients.map((p) => [
+    p.uuid,
+    `${p.patient} of line 3.1`,
+  ]),
+]);
+const KINDS = ['older', 'newer', ...(OTHER === 'mysql80' ? ['newer-again'] : [])];
+const NAMES = ['10', '265'].flatMap((reading) => KINDS.map((kind) => `${kind}-${reading}`));
 const NOT_COMPARED = new Set(['date_created', 'o4_visit_record', 'o4_person']);
 const show = (v) => (v === 'NULL' ? 'none' : v === '' ? 'empty' : v);
 const print = (head, lines) => {
@@ -40,10 +51,13 @@ const print = (head, lines) => {
 
 let failed = false;
 let cells = 0;
+let compared = 0;
+let monthly = 0;
+let monthlyCompared = 0;
 let crossings = 0;
 const totals = new Map();
 for (const reading of ['10', '265']) {
-  for (const kind of ['older', 'newer']) {
+  for (const kind of KINDS) {
     const name = `${kind}-${reading}`;
     if (!existsSync(at('mysql', name)) || !existsSync(at(OTHER, name))) {
       console.log(
@@ -62,7 +76,9 @@ for (const reading of ['10', '265']) {
     const same =
       my.summaryRows.rows.length === maria.summaryRows.rows.length &&
       maria.summaryRows.rows.every((r) => byRecord.has(r.o4_visit_record + r.encounter_id)) &&
-      my.summaryRows.columns.join() === maria.summaryRows.columns.join();
+      my.summaryRows.columns.join() === maria.summaryRows.columns.join() &&
+      (maria.monthlyRows.rows.length === 0 ||
+        my.monthlyRows.columns.join() === maria.monthlyRows.columns.join());
     if (!same) {
       console.log(`servers: ${name}: THE TWO HAVE NOT THE SAME ROWS AND COLUMNS: not compared`);
       failed = true;
@@ -70,6 +86,7 @@ for (const reading of ['10', '265']) {
     }
     const columns = maria.summaryRows.columns.filter((c) => !NOT_COMPARED.has(c));
     const people = [...new Set(maria.summaryRows.rows.map((r) => r.person_id))]; // in the program's order
+    compared += maria.summaryRows.rows.length * columns.length;
     const lines = [];
     for (const row of maria.summaryRows.rows) {
       const mine = byRecord.get(row.o4_visit_record + row.encounter_id);
@@ -110,6 +127,13 @@ for (const reading of ['10', '265']) {
       print(['Patient', 'Row of', 'Column', 'MySQL 5.7', NAME, `The ${NAME} value is`], lines);
     }
 
+    if (maria.monthlyRows.rows.length === 0) {
+      console.log(
+        `\n  THE MONTHLY DATASET: NOT COMPARED. ${NAME} has no row of it, MySQL 5.7 has ${my.monthlyRows.rows.length}`,
+      );
+      failed = true;
+      continue;
+    }
     const key = (r) => `${r.person_id} ${r.endDate}`;
     const months = new Map(my.monthlyRows.rows.map((r) => [key(r), r]));
     const byColumn = new Map();
@@ -124,9 +148,14 @@ for (const reading of ['10', '265']) {
         continue;
       }
       missing--;
-      for (const column of maria.monthlyRows.columns)
-        if (!NOT_COMPARED.has(column) && row[column] !== mine[column])
+      for (const column of maria.monthlyRows.columns) {
+        if (NOT_COMPARED.has(column)) continue;
+        monthlyCompared++;
+        if (row[column] !== mine[column]) {
+          monthly++;
           byColumn.set(column, (byColumn.get(column) ?? 0) + 1);
+        }
+      }
     }
     if (missing) byColumn.set('(a row only MySQL 5.7 has)', missing);
     console.log(
@@ -136,14 +165,13 @@ for (const reading of ['10', '265']) {
   }
 }
 
-const NAMES = ['older-10', 'newer-10', 'older-265', 'newer-265'];
-console.log('\nTHE SUMMARY, all four builds: differing cells by column\n');
+console.log(`\nTHE SUMMARY, all ${NAMES.length} builds: differing cells by column\n`);
 if (totals.size)
   print(
     ['Column', `The ${NAME} value is`, ...NAMES],
     [...totals].map(([k, n]) => [...k.split('\t'), ...NAMES.map((x) => n[x] ?? 0)]),
   );
 console.log(
-  `\nservers FIGURES differing_cells=${cells} crossings=${crossings} something_else=${cells - crossings}`,
+  `\nservers FIGURES compared_cells=${compared} differing_cells=${cells} crossings=${crossings} something_else=${cells - crossings} monthly_compared_cells=${monthlyCompared} monthly_differing_cells=${monthly}`,
 );
 process.exit(failed ? 1 : 0);

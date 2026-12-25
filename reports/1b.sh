@@ -16,7 +16,8 @@
 # with a copy of the test backend's tables (reports/replica/, docs/reports/steps/replica-on-mysql.md).
 # With --mariadb first, before any other word, on the test backend's own MariaDB as before 25 Dec
 # 2026: kept for comparison only, since one patient's value can cross to the next there. With
-# --mysql56 on an old MySQL, 5.6.51, for comparison too.
+# --mysql56 on an old MySQL, 5.6.51, for comparison too. With --mysql80 on MySQL 8.0.46, which runs on
+# Apple's kind of processor too (docs/reports/steps/replica-mysql-8.md).
 #
 # Needs Docker, Node 22 or later, git, and the test backend up with step 1a's records.
 # MADE-UP PATIENTS ONLY. The backend's own database (`openmrs`) is read and never written. No AMPATH
@@ -27,8 +28,8 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-# The replica's server: MySQL, or one of the two kept for comparison.
-case "${1:-}" in --mariadb | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
+# The replica's server: MySQL 5.7.44, or one of the three others.
+case "${1:-}" in --mariadb | --mysql80 | --mysql56) O4_REPLICA=${1#--}; shift ;; esac
 
 REPOSITORY=https://github.com/AMPATH/etl.git
 COMMIT=f2c02d9669978faa1ad926c99184a51b267ac2b7
@@ -46,7 +47,7 @@ case "${1:-}" in
   --table) exec node $HERE/table.mjs ;;
   --remove) replica_remove; exit ;;
   "") ;;
-  *) echo "Usage: reports/1b.sh [--mariadb | --mysql56] [--table | --remove]"; exit 64 ;;
+  *) echo "Usage: reports/1b.sh [--mariadb | --mysql80 | --mysql56] [--table | --remove]"; exit 64 ;;
 esac
 
 # 1. AMPATH's programs, fetched at the fixed commit and shown byte-equal.

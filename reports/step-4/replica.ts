@@ -5,7 +5,9 @@
 // that column is the page's word.
 import { existsSync, readFileSync } from "node:fs";
 
-const FOLDER = new URL("../step-2b/.out/mysql/", import.meta.url);
+/** Which replica: the one on MySQL 5.7.44, unless O4_REPLICA names another (reports/4.sh sets it). */
+export const SERVER = process.env["O4_REPLICA"] || "mysql";
+export const FOLDER = new URL(`../step-2b/.out/${SERVER}/`, import.meta.url);
 export const SUMMARIES = ["newer", "older"] as const;
 export type Summary = (typeof SUMMARIES)[number];
 /** The two readings of the antenatal kind's number. No patient of line 3.1 has such a visit. */

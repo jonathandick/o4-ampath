@@ -1,0 +1,18 @@
+# The same as docker-compose.yml beside it, but MySQL 8.0.46: published for Apple's kind of
+# processor (arm64) as well as Intel's (amd64), where 5.7.44 is for amd64 only. Asked for by the
+# chart's design, to be shown equal to 5.7.44, which stays the referee and the default
+# (docs/reports/steps/replica-mysql-8.md). Used by --mysql80 of reports/1b.sh, 2.sh, 2b.sh.
+name: o4-reports-replica-mysql80
+services:
+  db:
+    # The digest is of the list of both kinds; Docker takes the one that fits the computer.
+    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    network_mode: none
+    tmpfs: [/var/lib/mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: openmrs
+    command: >-
+      mysqld --character-set-server=latin1 --collation-server=latin1_swedish_ci
+      --explicit-defaults-for-timestamp=OFF
+      --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+      --default-time-zone=+00:00 --max-allowed-packet=64M
