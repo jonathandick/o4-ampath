@@ -40,6 +40,15 @@ to overturn.
   definition leaves it unclear, the code's number is the count, and the other reading is shown
   beside it with the patients who make the difference.
 
+- **The summary table has three uses, and the slow part was building it.** By the owner's account
+  of earlier years: packing the answers into flat rows was fast; building the HIV summary on top,
+  with its re-orderings to compute fields from a patient's earlier visits, was the slow and
+  complicated part. The summary served reports, the alerts shown when a chart is opened, and quick
+  questions and working lists of patients. Improvements aim at the summary build and must serve all
+  three.
+- **A design for AMPATH's chart alerts and HIV summary page in the distribution, answered from the
+  replica.** Agreed as a design sitting first; nothing is built before it.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
