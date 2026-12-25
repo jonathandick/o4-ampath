@@ -12,6 +12,22 @@ This page is for the project owner to judge. Nothing in it is decided. It stands
 `docs/design/semantic-layer.md` and edits none of them; what it would change in them is gathered
 in part 8 as proposals.
 
+**What changed in the revisions of this page** (same day, after the owner's sharpened account
+reached this sitting through the coordinating session):
+
+- The page is centred on the **summary build**, which the owner says was the slow part, and no
+  longer on the flattening. Part 1 has the build pass by pass, with its fields counted by kind.
+- The recommendation's first claim is now **how a visit's fields that depend on earlier visits
+  are computed** (one fold for each patient), not the first hop. The first hop's changes remain,
+  as what feeds it.
+- **Three users of the summary** are named and every alternative is judged on each: reports; the
+  alert shown when a chart is opened; questions and working lists. A part on the chart's alerts
+  is added.
+- An earlier recommendation, that no clinical screen should read an extracted table, is
+  **withdrawn:** at AMPATH the chart's alerts did read the summary, and the distribution must
+  mirror that. The honest choices are argued in part 4.
+- Question 3 for the owner is replaced. "Time taken" is corrected to what the clock shows.
+
 **Why this page.** What the owner has said, in paraphrase: at AMPATH the calculations over the
 flat tables were always fast. What took the time, and was inefficient, was getting the data out
 of the record's own tables and into a form from which analytical data sets could then be built.
@@ -207,6 +223,23 @@ a session variable is set on one row and read on the next, and a second pair (`@
 7 passes forwards and 2 backwards, with the direction turned twice; 8 changes of a table's
 columns after it is filled, to take the carrying columns out again (429, 458, 480, 2037, 2067,
 2199, 2230, 2311); 139 distinct session variables set inside the loop; 395 pattern searches of the packed text.
+
+**The fields, counted by kind.** The summary's table has 153 columns (21–174). The passes make
+155 computed columns between them (some are helpers dropped again). Sorted by a mechanical rule
+(does the column's `case` test whether the row before was the same patient; is it named
+`prev_` or `next_`), so the counts are near, not exact **[read, by a count I did not check
+column by column]**:
+
+| Kind | About how many | Where | What it asks of the order |
+| --- | --- | --- | --- |
+| **Carried forward:** this visit's answer if it gave one, else what the row before had, sometimes emptied by another answer | 93 | 91 in the main pass (613–2035), the enrolment date (389–426), the clinical return date (439–455) | Oldest first. A forward walk does it |
+| **Looked back one visit:** the value the visit before had (`prev_...`) | 16 | 9 in the main pass, 7 in passes 8 and 9 | Oldest first. The same walk: it is the state before this visit |
+| **Looked ahead:** the next visit's time, kind, place, return date (`next_...`), and 5 outreach and transfer facts carried backwards | 16 | Passes 6 and 7 (2046–2196) | Newest first. **These are what forbid a single forward walk:** a visit's row is not final until the visit after it is known |
+| **Plain:** read from this visit's own answers, or copied (numbers, dates, place) | about 22 computed, and the uncomputed columns | Main pass | None |
+| Helpers (`cur_...`) kept only to make the above | 16 | All passes | |
+
+So about seven in ten of the computed columns are carried forward, one in ten looks ahead, and
+the looked-ahead ones are the whole reason for the backward passes.
 
 **What forces an ordering, and what does not.**
 
@@ -611,9 +644,23 @@ as recorded.
 
 ## 4. Recommendation
 
-**Change the first hop and how change is noticed. Keep the tables AMPATH's later programs
-expect. Let what notices a change be a part that can be swapped.** All of it on the copy, in the
-same kind of database, with no new service at first.
+**Compute each patient's visits by one fold, in place of nine sorts; keep a wide, plain table of
+one row a visit filled by it; run the same fold for one patient when a chart opens. Feed it from
+a narrow table of answers and a kept list of what changed. Keep AMPATH's own summary program,
+unchanged, in the replica as the referee.** All of it on the copy, in the same kind of database,
+with no new service at first.
+
+**The fold, in a paragraph.** For one patient, the visits oldest first. A state (regimen in
+force, return date in force, visit number, and so on) starts empty. At each visit the row is
+made from the state before and this visit's answers; that covers the carried-forward, the
+looked-back and the plain fields, about nine in ten. The looked-ahead fields are filled by
+looking at the following visit's row once the walk is done: a second, backward step over rows
+already in memory, with no sort. **When a visit changes, the whole patient is folded again**
+(forty visits is little work once there is no batch cost and no text search), **and only rows
+that came out different are written.** A new last visit therefore writes one row and mends the
+"next" fields of the one before. A late or struck-out early visit may write every later row,
+and that is right: they did change. Parts 1 to 5 below are what feed the fold; part 6 is the
+fold.
 
 ### The parts
 
@@ -716,6 +763,30 @@ the mend is a separate, dated change.
 
 Until that equality is shown, AMPATH's own flattening stays in the replica, and this runs beside
 it.
+
+### How the new summary is shown equal to AMPATH's
+
+The replica is the referee. On every made-up patient, AMPATH's summary program unchanged makes
+its table; the fold makes its own; **each column the fold has taken on is compared cell by cell,
+for every visit.** A column is taken on one term at a time, and until it is shown equal the
+replica's column is the one in use. The comparison prints, for each column: equal in all rows,
+or the rows that differ with both values.
+
+Columns I expect to differ because AMPATH's are wrong, each to be listed by name in the
+comparison and never silently passed:
+
+- **The nine values under wrong names** (step 2b): the program's table and its rows disagree
+  about the order of the last nine columns, so on a server that is not strict nine values lie
+  under other columns' names. The fold will have them under their own names.
+- **Values carried from one patient into the next in a batch** (step 2: two made-up patients
+  differing only in return date were given different dates of starting treatment; the first
+  patient of a batch is treated otherwise). The fold starts each patient empty.
+- **The stand-in date of 1 January 1900** for an unknown start, and the first regimen recorded
+  as "unknown" (step 2). The fold will say "not known"; whether the table shows AMPATH's
+  stand-in for equality's sake is a dated choice, as the first design says of such changes.
+- **Rows whose order within a day is not settled** by the order asked for (two visits on one
+  day of the same kind): AMPATH's result depends on the order the server happens to give.
+- Anything else that differs is, until explained, a fault in the fold.
 
 ### How it serves the semantic layer
 
@@ -1011,9 +1082,10 @@ program (Q), and since September 2026 a third program also fills that queue (D 3
 - **AMPATH's size.** Not known to me.
 - **The small timing.** Near the limit of the clock used.
 
-**Time taken:** about 95 minutes for the first writing, a little over the 90 allowed; about 30
-more for the revision after the owner's sharpened account. Reported cost not known to me at the
-time of writing.
+**Time taken.** I have no clock of my own and an earlier figure here (95 minutes) was a guess and
+wrong. What can be measured, by this machine's clock in UTC on 25 Dec 2026: AMPATH's repository
+was cloned at 03:54; the first version was committed at 04:03; the first revision at 04:07; this
+one a few minutes after. Reported cost is not visible to me.
 
 ## Where this was read
 
