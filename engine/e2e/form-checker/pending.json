@@ -10,38 +10,6 @@
       "needs": "batch 2: kind 5. Red: a concept twice in one group, or twice outside any, is not found."
     },
     {
-      "id": "fc9-rows",
-      "needs": "batch 1 or 2: kind 6, setting-misplaced. Red: the reader's finding is under the kind `reader`."
-    },
-    {
-      "id": "fc12-short-id",
-      "needs": "batch 1 or 2: kind 8, concept-id-malformed. Red: the reader's finding is a warning under the kind `reader`."
-    },
-    {
-      "id": "fc13-16-files",
-      "needs": "batch 2: kind 9, label-is-identifier. Red: there is none."
-    },
-    {
-      "id": "fc13-headings",
-      "needs": "batch 2: kind 9. Red: the two identifiers of the made-up form are not found."
-    },
-    {
-      "id": "fc14-call-consent",
-      "needs": "batch 1 or 2: kind 10, rule-names-missing. Red: the reader's findings are under the kind `reader`."
-    },
-    {
-      "id": "fc14-helpers",
-      "needs": "batch 1 or 2: kind 10. Red: the one name that is not there is not found under this kind."
-    },
-    {
-      "id": "fc15-missed-visit",
-      "needs": "batch 1 or 2: kind 11, list-without-source. Red: the reader's finding is under the kind `reader`."
-    },
-    {
-      "id": "fc15-with-source",
-      "needs": "batch 1 or 2: kind 11. Red: the list without a source is not found under this kind."
-    },
-    {
       "id": "fc22-get-only",
       "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
     },
@@ -60,10 +28,6 @@
     {
       "id": "fc27-probably-meant",
       "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
-    },
-    {
-      "id": "fc-code-as-number",
-      "needs": "batch 2: kind 15, code-as-number. Red: the reader's finding is under the kind `reader`."
     },
     {
       "id": "fc-builds-line",

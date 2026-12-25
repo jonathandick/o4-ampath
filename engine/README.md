@@ -70,9 +70,9 @@ The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 53 passed, 0
-failed, 16 skipped and 17 pending, exit code 2. The 16 are the pending ones of `e2e/form-checker`;
-the 17th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 62 passed, 0
+failed, 7 skipped and 8 pending, exit code 2. The 7 are the pending ones of `e2e/form-checker`;
+the 8th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
