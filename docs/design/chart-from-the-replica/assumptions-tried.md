@@ -112,4 +112,4 @@ The build asked for nothing else, and gave one warning, as it does without the m
 - **One try each,** except lines 4, 9 and 11, which had two.
 - The browser was looked at with one patient, one width of screen and invented words from the listener, not with a stand-in.
 - Making the fourteen was tried on a backend that nobody had worked on since `./start`.
-- **Time.** By this computer's clock the sitting ran from 04:41 to about 05:00 UTC. That is less than the work held: the clock seems to stand still between commands, as other sittings found, so only the times of single commands above should be used. No figure of cost is shown to this sitting.
+- **Time.** By this computer's clock the sitting ran from 04:41 to 05:00 UTC, about twenty minutes. Unlike what other sittings found, no sign was seen of the clock standing still: the date in a public server's answer agreed with it to the second near the start (04:43:47) and at the push (04:58:53). No figure of cost is shown to this sitting.
