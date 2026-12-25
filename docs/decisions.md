@@ -29,6 +29,11 @@ to overturn.
   code and that the owner does not remember. Tables are printed under both readings, and the
   question is kept in `docs/reports/moh-731/for-the-reports-team.md`.
 
+- **A month already sent stays as sent, and today's recount is shown beside it.** A report for a
+  past month shows the count as it was sent, the count as it would be from today's records, and
+  the patients who make the difference, each with the reason (a visit entered late, a date
+  corrected). The count as sent stays the official one.
+
 ## 24 December 2026
 
 - **Where the work lives.** What is general to O4 (the foundation, the module contract and its
