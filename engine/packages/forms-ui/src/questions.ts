@@ -146,7 +146,6 @@ const ruleAlertId = (address: string): string => `${inputId(address)}-alert`;
 const errorId = (address: string): string => `${inputId(address)}-error-msg`;
 const helpId = (address: string): string => `${inputId(address)}-help`;
 const eitherWayId = (address: string): string => `${inputId(address)}-either`;
-const notKeptId = (address: string): string => `${inputId(address)}-not-kept`;
 const dateLineId = (address: string): string => `${inputId(address)}-date-line`;
 
 /** True where the encounter's date is drawn as a list, which can hold no day. */
@@ -162,7 +161,6 @@ function describing(props: KindProps): Props {
   const ids = [
     props.question.settings.help === undefined ? '' : helpId(state.address),
     refusal['invalid'] === true ? errorId(state.address) : '',
-    props.question.settings.notKept === undefined ? '' : notKeptId(state.address),
     isDateList(props.question, state) ? dateLineId(state.address) : '',
     context.store.filled().some((each) => each.address === state.address)
       ? markId(state.address)
@@ -1035,17 +1033,6 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
         });
       },
     }),
-    question.settings.notKept === undefined
-      ? null
-      : h(
-          'div',
-          {
-            id: notKeptId(address),
-            'data-o4-not-kept': '',
-            style: { marginBlockStart: '0.25rem', fontWeight: 600 },
-          },
-          WORDS.notKept(question.settings.notKept),
-        ),
     !isDateList(question, state)
       ? null
       : h(

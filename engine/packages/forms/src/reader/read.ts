@@ -127,7 +127,7 @@ const PANELS: readonly string[] = ['order-basket', 'add-drug-order', 'add-lab-or
 
 /**
  * An encounter has one place, one provider and one date. A second or later question of one of them
- * is answered and kept nowhere, and is marked so that the screen can say it (S10-Ca, Cb).
+ * has nowhere to be kept, and is marked: Save is refused while it is answered (S10-Ca, Cb).
  */
 function markNotKept(model: FormModel): void {
   const what = {

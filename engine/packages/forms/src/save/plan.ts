@@ -188,6 +188,7 @@ export interface SaveStop {
     | 'digits'
     | 'orderBegun'
     | 'twoPlacesOneDetail'
+    | 'notKept'
     | 'time';
   /** For `twoPlacesOneDetail`: the questions that differ, and the detail they both write. */
   questions?: string[];
@@ -534,6 +535,21 @@ export function planParts(
         kind: refusal.kind,
         message: refusal.message,
       });
+  // A second question of the date, place or provider: the encounter has no room for its answer,
+  // so nothing is saved while it is answered (S10-Ca, Cb).
+  const byKey = new Map([...walked.keys].map(([question, key]) => [key, question]));
+  for (const each of state.questions) {
+    const question = byKey.get(each.address.split('#')[0] ?? '');
+    const what = question?.settings.notKept;
+    if (what === undefined || valueAt(walked, each.address) === null) continue;
+    walked.stops.push({
+      question: each.id,
+      ...(each.row === undefined ? {} : { row: each.row }),
+      address: each.address,
+      kind: 'notKept',
+      message: `this form can keep one ${what} only, so the answer to "${question?.label || each.id}" cannot be kept`,
+    });
+  }
 
   const top = everyQuestion(model);
   const field = (save: Question['save'], name: string, taken?: string): string | null => {
