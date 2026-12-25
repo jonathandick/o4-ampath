@@ -12,7 +12,8 @@ Paths are those of `engine/` as the branch `engine-move` lays it out. Until that
 - **This is that tool.** It is given a form's file and a dictionary. It returns a list: which form, which question, what is wrong, why, and what would mend it. It changes nothing. It never edits a form file. In the distribution's build it is a report, never a failure of the build.
 - **Much of it exists.** `engine/packages/forms` already reads a form and reports (`readForm`, and the command `engine/packages/forms/bin/report.mjs`). Tried on four of AMPATH's files when this was drafted: of the 16 kinds below it found eight and missed seven, among them the two that stop a newborn's form being saved or dated. The checker is that reader, with the missing kinds added and the list written for a form's author instead of for the engine's builders.
 - **16 kinds of fault, three grades.** *Certain:* the file contradicts itself. *Against the dictionary:* the file contradicts the dictionary the tool was given, and the words say which, "against the 2020 export" for the one kept here. *Warning:* it looks wrong and a person must say. Nine kinds are always certain, four always warnings, one is always against the dictionary, one is against the dictionary or a warning, and one carries the reader's findings at whatever grade their ground gives.
-- **28 scenarios,** all approved (part 10).
+- **30 scenarios:** 28 approved in part 10, and 29 and 30 added after the checks were written (part 13).
+- **Rulings made after the checks were written,** and the brief for batch 1, are in `specs/form-checker-rulings.md`. Where that page and this one differ, that page stands.
 
 ## 1. What it is for, and who runs it
 
@@ -273,7 +274,14 @@ Each is checkable by a script, with no browser. "AMPATH's files" are the 125 for
 | 27  | A made-up form: concept A on three questions with no rule between them; concept B on two questions, one hidden when the patient is under 15 and the other hidden when the patient is 15 or over; concept C on one question (for (b)) | Two `shared-concept` warnings and no more: A with three places, not `probablyMeant`; B with two places, `probablyMeant`, printed under "Probably meant" after every other warning. None for C. Neither is left out of the list                                                                               | The probably-meant one is left out; or A is printed as three lines |
 | 28  | A made-up form with a question that has no id, the same answer twice in a list, a repeated id, one of the five pairs and a concept the made-up dictionary lacks. Checked once without `--owners-own` and once with it (for (c))     | Without: the first three are certain both in data and words and do not name the dictionary; the last two are against the dictionary, name it, and `result` counts them apart; nothing that rests on the dictionary is certain. With: all five are certain. Over every one of AMPATH's files against the 2020 export, without the statement: no fault whose `against` is not "the file itself" is certain, and each such fault's words contain "against the 2020 export" | A fault that rests on the dictionary is certain without the statement |
 
-**Planted faults** are planted after the build, in the ordinary way: the 28 above at the least.
+**Added by the architect after the checks were written** (part 13)
+
+| #   | Given                                                                                                                                           | Then                                                                                                                                                                                                                                                                              | Fault to plant                                                  |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| 29  | Maternity admission v1.0, pre-authorization v1.0, ophthalmology v1.0; a made-up form that asks for all three; a made-up form that asks for two  | `visit-field-not-asked`, a **warning**, "nothing a user sees", `against` "the file itself", naming the field not asked and saying what O4 puts there (today's date; the login's place or provider). None for the form that asks for all three; one for the form that asks for two | A form that asks for all three is flagged                       |
+| 30  | Medication refill v1.6                                                                                                                          | One `code-as-number` fault at "Facility MFL code", a **warning**, "wrong or lost record"                                                                                                                                                                                          | A code drawn as a number is passed over                         |
+
+**Planted faults** are planted after the build, in the ordinary way: the 30 above at the least.
 
 **No scenario is added for (a).** It gives the tool nothing to do: there is no publishing step, and scenario 19 with part 4, items 4 and 10, already hold that the tool only reports. When a publishing step is specified, its own scenarios hold the refusal.
 
@@ -407,3 +415,13 @@ About **$71** in all, as the draft had it; (a) to (c) do not change it (part 10,
 - **Kind 5's "probably meant".** Telling that two questions are never shown together means reading their hide rules, which the engine can do for simple rules only. A pair with rules too tangled to read is printed among the warnings proper, never under "Probably meant".
 - **The paths** are read from the branch `engine-move` as it stood at this sitting. If the move changes before it reaches `main`, the paths here follow it and nothing else does.
 - **Part 6's trials** were made against a test backend that is not in this repository. Batch 3 repeats them.
+
+## 13. Ruled after the checks were written
+
+On 25 Dec 2026, with the first slice built and the checks written against it, the architect ruled on the two checks the slice fails, on the checks session's readings, and on the slice's own doubts. The rulings, each with its reason, and the brief for batch 1 are in `specs/form-checker-rulings.md`. What they change on this page:
+
+- **Scenarios 29 and 30** are added (part 5), one for each of kinds 14 and 15, which had none. They are written to the pending checks `fc-visit-field-not-asked` and `fc-code-as-number` as those stand.
+- **Scenario 1** is read as "at `durationOfFever`, one fault"; the form has a second, true `answer-kind` fault elsewhere.
+- **Scenario 10 and kind 7's example:** SGBV v1.0 names `concept needed` 84 times in 25 questions. The one fault has 84 places, not 84 questions.
+- **Part 11, batch 1,** does not add the four waiting lines to the reader's report; they stay with the engine's next sprint, and the checker folds the reader's many lines into one fault by itself. Batch 1 also carries kind 4, which scenario 28 needs.
+- **"Rests on the dictionary"** (part 2, kind 16) has an exact rule: the reader stops making the finding under any one of five other dictionaries.
