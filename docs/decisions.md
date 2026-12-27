@@ -84,6 +84,25 @@ repository `o4-openmrs`)
   run on one.
 - **The ministry's MOH 731 definitions document:** the owner will try to obtain it, in some days.
 
+#### Later the same day, on the question board (times in UTC)
+
+- **18:59. The made-up forms inside two of the form checker's checks may be corrected**
+  (`fc-one-finding-one-fault`, `fc9-other-settings`; `specs/form-checker-rulings.md`, E1), the
+  planted faults tried again after. Done; all six were still caught.
+- **19:42. The paediatric return visit form v2.1 comes off the site's list now,** and returns
+  when answers in a group inside a group are saved and that is checked
+  (`docs/forms/nested-groups-finding.md`, question 1).
+- **19:42. The telecare form's three holders show their headings** above their questions
+  (the same page, question 2).
+- **19:57. Fourteen checks that pass today may be changed, in the way section 8 of that page
+  says and only in that way,** so that the forms that lose answers can be shut:
+  `corrected-telecare`, `s10-Ra-not-required`, `s10-Ra-again`, `s10-Ra-answer`, `s10-Ra-pnc`,
+  `s7-Rm-open`, `s7-Id-own-group`, `s8-Na-settings`, `s8-Ae`, `s8-Na-eight`, `s8-Na-open`,
+  `fd-ampath-findings`, `fd-no-leak` and `fd-ampath-census` (the same page, question 3). No
+  other check is covered by this answer.
+- **Not yet answered:** whether the chart's first slice goes on main; and question 4 of that
+  page (three more checks, for the forms that drop the time of a date and time).
+
 ### Decided in the owner's place, 27 December 2026
 
 Each is the owner's to overturn.
@@ -98,6 +117,13 @@ Each is the owner's to overturn.
   (`specs/form-checker-rulings.md`, C4 and C5).
 - **The check of O4 modules in O3** opens one made-up patient. A module that declares nothing
   fails it, and so does an older-style side panel. (The check is in `o4-openmrs`.)
+- **The stand-in's login may read one table more,** `predictions.ml_weekly_predictions`,
+  which AMPATH's unedited reminder query names and which stands empty; read-only, nothing else
+  in that database.
+- **The grey line on the chart says the reminders come from a stand-in server,** as the approved
+  scenarios say; the mockup's drawn line had left the words out.
+- **The seven made-up forms of the sorting's waiting checks were given a concept for each
+  question,** the cure of E1; none of the seven had ever been green and no assertion changed.
 
 ## 24 December 2026, evening
 
