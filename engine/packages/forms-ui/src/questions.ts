@@ -385,6 +385,7 @@ function DateTimeQuestion(props: KindProps): React.ReactElement {
     'div',
     {
       'data-o4-moment': '',
+      style: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
       onBlur: (event: React.FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) props.touch();
       },

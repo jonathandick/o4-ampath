@@ -63,7 +63,7 @@ contact no server but that one.
 
 | Suite   | What it prints                                    | Exit code |
 | ------- | ------------------------------------------------- | --------- |
-| Core    | 861 passed, 1 failed, 42 skipped                  | 1         |
+| Core    | 863 passed, 1 failed, 40 skipped                  | 1         |
 | Backend | 146 passed, 1 pending                             | 2         |
 | Screen  | 372 passed, 8 pending                             | 2         |
 | Browser | 129 passed, 8 pending                             | 2         |
@@ -73,10 +73,10 @@ The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-Of the core suite's 42 skipped, which are the pending ones, 37 were written on 27 Dec 2026 before
+Of the core suite's 40 skipped, which are the pending ones, 35 were written on 27 Dec 2026 before
 what they wait for is built (`docs/forms/nested-groups-finding.md`, sections 5 to 7): the two holds,
-paediatric return v2.1 off the site's list, slices A and B, the reading of holders, and the build of
-a date with a time. So was the eighth of the screen's. The core suite also prints what it did not go
+paediatric return v2.1 off the site's list, slices A and B, and the reading of holders
+(`docs/forms/datetime-build-progress.md` says what of a date with a time is built). So was the eighth of the screen's. The core suite also prints what it did not go
 through: the questions that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`,
 `e2e/forms/sweep.json` for `sweep-…`), and the two limits of the sweep.
 
