@@ -2,6 +2,7 @@
 // (specs/o4-forms-s3-amendment.md, part 2; the design note, section 14).
 // Pure: no network, and no clock ("now" is an argument, decision D5).
 import { NUMBER_WRITTEN } from '../model/model.js';
+import { isMoment } from '../model/time.js';
 import type { FormModel, Question, Rule, RuleNode } from '../model/model.js';
 import type { Value } from '../rules/evaluate.js';
 import type { FormState, QuestionState } from '../state/work-out.js';
@@ -57,7 +58,7 @@ export const TWIN_MARK = '^';
 /** The same in a place in the record. */
 export const TWIN_PLACE_MARK = ':';
 
-export type PlannedKind = 'number' | 'date' | 'time' | 'text' | 'coded' | 'group';
+export type PlannedKind = 'number' | 'date' | 'datetime' | 'time' | 'text' | 'coded' | 'group';
 
 export interface PlannedObservation {
   /** The question's id, exactly as the form writes it. */
@@ -67,7 +68,11 @@ export interface PlannedObservation {
   path: string;
   concept: string;
   kind: PlannedKind;
-  /** As sent: a number, a day as `YYYY-MM-DD`, a text, or a concept's id. Null for a group. */
+  /**
+   * As sent: a number, a day as `YYYY-MM-DD`, a date with a time as `YYYY-MM-DDTHH:MM:00` with no
+   * zone (the server takes it on its own clock and gives the same digits back), a text, or a
+   * concept's id. Null for a group.
+   */
   value: number | string | null;
   /** For a group: its members, in the form's order. Absent for anything else. */
   members?: PlannedObservation[];
@@ -330,6 +335,14 @@ function planOne(
         ? [one('number', value)]
         : stop(`${question.id}: a number was expected`);
     case 'date':
+      if (question.kind === 'datetime' && isMoment(value)) {
+        // A concept that holds a day alone would lose the time: nothing is saved.
+        return walked.datatypes[concept]?.toLowerCase() === 'date'
+          ? stop(
+              `${question.label || question.id}: the server keeps a date only here, so the time would not be saved`,
+            )
+          : [one('datetime', `${value}:00`)];
+      }
       return typeof value === 'string' && DAY.test(value)
         ? [one('date', daySent(walked, concept, value.slice(0, 10)))]
         : stop(`${question.id}: a date was expected`);

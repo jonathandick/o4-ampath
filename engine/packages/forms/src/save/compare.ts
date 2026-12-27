@@ -2,7 +2,7 @@
 // (specs/o4-forms-s3-amendment.md, part 2; the design note, section 14,
 // point 5). Pure. Nothing here forgives: an observation that was not planned is a difference.
 import { heldAsWritten, type ConceptIds } from '../model/ids.js';
-import { clockOf } from '../model/time.js';
+import { clockOf, momentOf } from '../model/time.js';
 import { encounterDay } from '../state/visit.js';
 import { FORM_FIELD_NAMESPACE, type SavePlan, type PlannedObservation } from './plan.js';
 
@@ -169,6 +169,9 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
     case 'date':
       // A date answer as its day.
       return typeof held === 'string' && dayOf(held) === dayOf(String(planned.value));
+    case 'datetime':
+      // To the minute, by the digits, as a time of day is compared.
+      return typeof held === 'string' && momentOf(held) === momentOf(String(planned.value));
     case 'time':
       return typeof held === 'string' && clockOf(held) === planned.value;
     case 'text':

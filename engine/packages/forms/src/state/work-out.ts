@@ -22,7 +22,14 @@ import type {
   Section,
 } from '../model/model.js';
 import { observationsAsWritten, type ConceptIds } from '../model/ids.js';
-import { clockOf, NOT_A_TIME, TIME_OF_DAY } from '../model/time.js';
+import {
+  clockOf,
+  isMoment,
+  momentOf,
+  NOT_A_MOMENT,
+  NOT_A_TIME,
+  TIME_OF_DAY,
+} from '../model/time.js';
 import { beforeVisitWords, encounterDay, isBeforeVisit } from './visit.js';
 import { pathOf, questionKeys, unaskedFields } from '../save/plan.js';
 import type { HeldObservation } from '../save/compare.js';
@@ -525,7 +532,12 @@ function ruleOffers(
       ? typeof earlier === 'number'
       : question.valueType !== 'codedList' && typeof earlier === 'string' && earlier !== '';
   if (!fits) return undefined;
-  const value = question.kind === 'time' ? clockOf(String(earlier)) : (earlier as number | string);
+  const value =
+    question.kind === 'time'
+      ? clockOf(String(earlier))
+      : question.kind === 'datetime'
+        ? momentOf(String(earlier))
+        : (earlier as number | string);
   return { value, date: visited.date, ...kindOfVisit(visited) };
 }
 
@@ -1072,6 +1084,16 @@ export function workOut(model: FormModel, input: FormInput): FormState {
         !(typeof result.value === 'string' && TIME_OF_DAY.test(result.value))
       )
         refused.push({ kind: 'time', message: NOT_A_TIME });
+      // A date with a time is answered with both, or not at all. A rule's own result is a day, and
+      // is not asked for a time.
+      if (
+        question.kind === 'datetime' &&
+        question.save === 'obs' &&
+        result.value !== null &&
+        result.calculation === undefined &&
+        !isMoment(result.value)
+      )
+        refused.push({ kind: 'time', message: NOT_A_MOMENT });
       // A text box whose concept holds a number takes a number written out, and no words (S10-Gc).
       if (
         question.valueType === 'text' &&

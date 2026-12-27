@@ -46,6 +46,7 @@ import type {
 } from './calls.ts';
 import {
   dayWords,
+  momentWords,
   h,
   inputId,
   numberChoices,
@@ -989,6 +990,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         ? undefined
         : numberChoices(question)?.find((each) => each.value === value);
     if (choice) return choice.label;
+    if (question?.kind === 'datetime' && typeof value === 'string') return momentWords(value);
     const one = (each: string): string =>
       question?.answers.find((answer) => answer.concept === each)?.label.trim() ??
       (Array.isArray(serverAnswers[question?.concept ?? ''])

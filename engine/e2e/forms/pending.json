@@ -165,14 +165,6 @@
     {
       "id": "time-edit-never-silent",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the edit carries no time, and no stop names the question."
-    },
-    {
-      "id": "time-kept",
-      "needs": "the build of a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), after slice A. Red: the time is not in the plan."
-    },
-    {
-      "id": "time-malformed",
-      "needs": "the build of a date with a time. Red: the state refuses no moment, 25:00 among them."
     }
   ],
   "dropped": [

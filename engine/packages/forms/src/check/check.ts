@@ -694,7 +694,10 @@ function neverAsked(
 // ---------------------------------------------------------------------------------------------
 // Kind 1: the kind of answer the form draws against the kind its concept holds.
 
-const DRAWS: Readonly<Record<Exclude<PlannedKind, 'group'>, string>> = {
+/** A date with a time is judged as a date: it fits a date, or a date and time. */
+type DrawnKind = Exclude<PlannedKind, 'group' | 'datetime'>;
+
+const DRAWS: Readonly<Record<DrawnKind, string>> = {
   number: 'a number',
   date: 'a date',
   time: 'a time of day',
@@ -702,7 +705,7 @@ const DRAWS: Readonly<Record<Exclude<PlannedKind, 'group'>, string>> = {
   coded: 'a list',
 };
 /** A probe answer of each kind, never sent anywhere: what `cannotTake` is asked about. */
-const PROBE: Readonly<Record<Exclude<PlannedKind, 'group'>, number | string>> = {
+const PROBE: Readonly<Record<DrawnKind, number | string>> = {
   number: 0,
   date: '2000-01-01',
   time: '00:00',
@@ -710,7 +713,7 @@ const PROBE: Readonly<Record<Exclude<PlannedKind, 'group'>, number | string>> = 
   coded: '',
 };
 /** The kinds of concept each drawn kind is known to fit. Any other pair is a fault of kind 1. */
-const FITS: Readonly<Record<Exclude<PlannedKind, 'group'>, readonly string[]>> = {
+const FITS: Readonly<Record<DrawnKind, readonly string[]>> = {
   number: ['numeric'],
   date: ['date', 'datetime'],
   time: ['time'],
@@ -759,7 +762,7 @@ const REFUSED: Readonly<Record<CannotTake['why'], string>> = {
 };
 
 /** What the entry engine would send for an answer to this question, as `planSave` decides it. */
-function sentKind(question: Question, held: string): Exclude<PlannedKind, 'group'> | null {
+function sentKind(question: Question, held: string): DrawnKind | null {
   switch (question.valueType) {
     case 'number':
       // Digits on a concept that holds a text are sent as that text.
