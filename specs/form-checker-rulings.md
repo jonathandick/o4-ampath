@@ -483,3 +483,394 @@ More forms will read "certain faults" than the 71 of today, since a misplaced se
 - **B4:** whether the check `fc-builds-line` accepts the option `--in-use` on the line was read from the check's text (it asks for four things and forbids two; it does not forbid a fifth), not run. When `forms/corrections.json` is no longer empty, the line should read the forms as corrected; nothing does that today.
 - **B6** is a prediction. The run's time differs by machine: twelve seconds for the builder, 22 here, and the stop is at 30.
 - **This sitting's clock** was read from the machine and seemed to run slow; the time given in the handing-over message is as read.
+
+---
+
+# Third sitting, 27 Dec 2026: rulings after batch 2 and the sorting's checks, and the briefs for batches 4 and 3
+
+Status: **ruled by the forms engine's architect at a third short sitting, after batch 2 was built and the 20 checks for the sorting were written. Documents only: no code was written, no check was edited, and nothing above this line was rewritten.** Each ruling gives the alternatives considered, the ruling, its reason and what it gives up, and is the project owner's to overturn. Where this section and anything above it differ, this section stands. Its rulings are numbered C1 to C8.
+
+The state it was ruled on, at `main` 78cabdb: `npm run check:form-checker` gives 62 passed, 27 skipped, 28 pending, exit 2. Over the 125 files: 737 certain, 50 against the 2020 export, 1,686 warnings. The figures in this section were made at this sitting from the tool's own data for the 125 files (the run took twelve seconds) and from the form files, read and never written.
+
+## In short
+
+| #   | Ruling                                                                                                                                                                                                                                          |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C1  | A shared concept is printed with every place under every heading, "Probably meant" too: B2's rule 5 stands and its rule 4 is corrected. A concept written as a mapping stays on shelf A, and the table gains its line                           |
+| C2  | Kind 9 tells an identifier by its shape alone: an underscore between letters, or a small first letter and a later capital that begins a new word. No green check holds the present behaviour. Answers' labels are read too. Kinds 8 and 6 stand |
+| C3  | The sorting is in two halves. The data's half (the fold, the shelves, the mark) leaves both green checks green and may be built without the owner. The words' half waits for the owner's answer to one question                                 |
+| C4  | Batch 4 (`--server`) depends on nothing of the sorting and **may start now**: 60 minutes, $8; 66 passed; no finding over the 125 files changes                                                                                                  |
+| C5  | Batch 3 (kind 5) **may start now**, ahead of the sorting, which reverses B2's order: 60 minutes, $8; 65 passed; about 390 more warnings, 30 fewer of kind 9                                                                                     |
+| C6  | Sixteen further faults to plant: nine in batch 3's code, seven in batch 4's                                                                                                                                                                     |
+| C7  | Why each of the three forms cannot open, confirmed, and the smallest correction to each. Two can be mended through the corrections list; the MDT form cannot, as the list is shaped                                                             |
+| C8  | Two questions for the owner, and three matters for the owner's eye                                                                                                                                                                              |
+
+No ruling here asks for a green check to be changed, and none loosens, removes or skips a check. Where a pending check (never yet green) is wrong as written after a ruling, it is named, for a checks sitting to rewrite.
+
+## C1. Two contradictions the checks' author found
+
+### (a) A shared concept that was "probably meant": are its places printed?
+
+**The case.** B2's rule 4 prints "Probably meant" as one line for each fault with no places. B2's rule 5 says every shared concept keeps every place, whatever option is given. The pending check `fc32-shared-whole` follows rule 5; the pending `fc27-probably-meant` wants the fault's `Kind:` line under that heading.
+
+**Alternatives considered.** (1) Rule 4 stands: one line, no places, as for shelves C and D. (2) Rule 5 stands: every place, always. (3) Places for the first three and a count, as on shelves A and B.
+
+**The ruling: the second.** Under "Probably meant" each fault is printed as a shared concept is printed among the warnings proper: its line, its `Kind:` line and every place, never cut to three, with or without any option. Rule 4's item 4 is corrected to read "shelves C and D: one line for each fault with its count, and no places". _Reason:_ rule 5 is the owner's decision (b) put into words: the ones probably meant are set apart, not left out. A line with no places says that some concept is shared and not which questions share it, which is the fault left out in all but name. And the mark is the tool's own guess from two hide rules; the places are what lets an author see whether the guess was right.
+
+**What it gives up.** A form with many such concepts prints a long last block of warnings. It is the last block, after every graver thing, so the first screen is unharmed.
+
+**Checks.** None changes: `fc32-shared-whole` and `fc27-probably-meant` are right as written.
+
+### (b) A concept written as a mapping: which shelf
+
+**The case.** The reader says, eight times in two forms (occupational therapy v1.0 and the orthopaedic clinic form v1.0, four each), that a concept is written as a mapping such as `CIEL:169405`, "which is not an id of 36 characters: it is asked of the server as written". Cause `P4`. No line of B2's table has it, so by the table's own rule it is on shelf A, and the pending `fc32-table` holds it there.
+
+**Alternatives considered.** (1) Shelf A, "may mislead a user or lose what was entered". (2) Shelf D, "how O4 reads this form": the engine reads the mapping as the author wrote it. (3) Shelf B.
+
+**The ruling: shelf A, and the table gains the line** `P4` | A concept written as a mapping: asked of the server as written | 8 | **A**. _Reason:_ shelf D is for what the engine reads as its author plainly meant, with nothing to mend. Here whether anything is recorded rests on whether the server asked holds that mapping, and that has not been tried: the server may answer a question by its mapping and still refuse an answer saved under one. An untried thing that may lose a record belongs where it is seen first. It moves to shelf D by a later ruling if a trial against the test backend shows a save under a mapping to be kept.
+
+**What it gives up.** Two forms carry four lines each on the first shelf that may turn out harmless. Neither form is in use.
+
+**Checks.** None changes: `fc32-table` is right as written.
+
+## C2. The batch 2 builder's notes
+
+### Kind 9: telling an identifier from a clinical term
+
+**The case, counted at this sitting.** Kind 9 as built flags a heading or a question's label that is one word with a capital after a small letter, or with an underscore. Over the 125 files that is 46 warnings in 17 files: `tbMedPickupSite` 16 times in 16 files, which is an identifier, and 30 that are not: `eGFR:` (14 forms, 18 places), `CrAg` (15 forms, a heading) and `PrEP` (one form, a heading).
+
+**Does a green check hold the present behaviour? No.** `fc13-16-files` wants a warning for `tbMedPickupSite` in exactly the 16 files that show it, and none naming it elsewhere; it says nothing of any other word. `fc13-headings` wants "HIV", "BMI" and "Next appointment" passed and `madeUpHeading` and `made_up_label` found. Both stay green under the ruling below, so it is ruled here and not asked of the owner. The figure 1,686 is held by no green check; it is in two pending checks (below) and on two pages.
+
+**Alternatives considered.**
+
+1. _A list of clinical abbreviations to pass over._ It is never finished, and a list of the world's abbreviations is what the question forbids.
+2. _A label is an identifier only when it is some question's id in the same form._ Exact for `tbMedPickupSite`, but `fc13-headings` (green) wants `madeUpHeading` found on a section, where no question has that id. It would turn a green check red.
+3. _A narrower shape:_ the way programmers join words, which clinical terms do not share.
+
+**The ruling: the third.** A label or heading is taken for an identifier when it is one word (with any closing `:`, `?` or `.` set aside) and either
+
+- **(a)** it has an underscore between two letters; or
+- **(b)** it **begins with a small letter** and somewhere after has **a capital directly followed by a small letter** (a new word begun inside the word: `tbMedPickupSite`, `madeUpHeading`, `encDate`).
+
+_Reason:_ an abbreviation is a run of capitals with a small letter before or between them (`eGFR`, `mRNA`, `pH`), or begins with a capital (`CrAg`, `PrEP`, `HbA1c`, `SpO2`, `McBurney`). An identifier of the joined kind begins small and starts each later word with one capital. Tried at this sitting on every one-word heading, question's label and answer's label of the 125 files: the old shape finds `tbMedPickupSite`, `eGFR`, `CrAg`, `PrEP` and `McBurney`; the new shape finds `tbMedPickupSite` and nothing else.
+
+**What it gives up, named.**
+
+- An identifier that begins with a capital (`TbMedPickupSite`) is missed. None is in the 125 files as a label. A missed warning of the grade "shown badly".
+- A unit written with a small prefix, alone as a whole label (`mmHg`, `mEq`, `kPa`), has the shape and would be flagged. None stands alone as a label in the 125 files. A false warning there is loud and harmless, and is the reason this stays a warning and never becomes certain.
+
+### Kind 9: headings and questions' labels, or answers' labels too
+
+**Alternatives considered.** (1) As built: headings and questions' labels. (2) Answers' labels too.
+
+**The ruling: answers' labels too, under the new shape.** _Reason:_ an answer's label is shown to the nurse as a question's is, and the spec's words are "a label or heading". The builder left answers out because the old shape would have added `PrEP` (15 forms) and `McBurney`; under the new shape answers add nothing today. A place for an answer goes on to the answer (`…/questionOptions/answers/2`) and carries its question's id, as kind 7's do. It is step 1 of batch 3's brief (C5).
+
+**What it gives up.** Nothing counted today. One more place a false warning could come from.
+
+**Pending checks wrong as written after this** (never green, so a checks sitting may rewrite them; C3 lists the sitting): `fc31-totals` (1,686 warnings becomes 1,656, and the forms with each result may move by one or two) and any figure in `fc32-counts-every-form` or `docs/form-checker/sorting-checks.md` made from "60 others by fault", which becomes 30.
+
+### Kind 8 counts 12, not about 20
+
+**The ruling: 12 is right, and B6's "20" was the architect's miscount.** The 20 `P4` findings of a concept that is no id of 36 characters are 12 that are malformed and 8 written as a mapping. The brief's own step 3 says a mapping is not malformed, B5's fault 8 plants exactly that mistake, and `fc12-short-id` is green. The eight are C1(b)'s. _Gives up:_ nothing.
+
+### Kind 6 takes two sentences, 186
+
+**The ruling: confirmed.** A key written in the wrong place and a key no engine reads are both "a setting misplaced or misspelt" in the spec's words; `fc9-rows` is green and B5's faults 9 and 10 hold the two edges. The spec's "171" was a count of entries made before the reader's present wording and is superseded by the run: 186. _Gives up:_ 100 forms read "certain faults" where a setting nobody reads is the only certain thing in some of them. That is the spec's table (a misplaced setting is certain, "nothing a user sees"); a publishing step refuses only for "does not open" and "cannot be saved", so nothing is refused for it.
+
+## C3. Can the sorting be built with `fc24-same-faults` and `fc24-counts` left green?
+
+**What the two checks hold, read at this sitting.** Both read the command's default words over the 125 files. `fc24-same-faults`: every fault of the data is in the words once, under the heading of its grade, with **every place** and its six fields, and the headings are the five of today and no others. `fc24-counts`: the result line is today's sentence exactly, and the table has today's five columns. Neither holds anything of the data's own shape: both make their expectation from the data, whatever the data is.
+
+**So the sorting divides.**
+
+| Half      | B2's rules                                                                                                                  | What it touches                             | The two green checks                                                                             |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| The data  | 1 (the fold, `facts.count`, a place's `rule`), 2 and 3 (`meets` corrected by the table, the mark `enginesReading`)          | `checkForm`'s output                        | **Stay green**, if the default words go on printing each fault whole, as they do                 |
+| The words | 4 (the shelves' headings, three places and a count, the new result line, the table's sixth column, `--all`), 5 as it prints | `printCheck`, `printChecks` and the command | **Cannot stay green if the default words change.** They can if the new words sit under an option |
+
+**Alternatives considered, for the words.**
+
+- **(i) As B2 ruled: the sorted words are the default,** and `--all` opens every place. The two green checks are brought to the ruling by a checks sitting: `fc24-same-faults` reads the words under `--all` and allows the shelves' headings; `fc24-counts` wants the new result line and six columns. What they guard (the words and the data hold the same faults, and the counts are the data's) is still guarded, and the cut default is held by `fc32-default-every-form` and `fc32-never-cut`. **A once-green check changes, which is the owner's alone.**
+- **(ii) The default words stay exactly as they are; the sorted words come under a new option, `--sorted`** (from code, `printCheck(check, { sorted: true })`). No green check changes. The build's line (B4) would pass `--sorted`. `--all` is then not needed: the default already prints every place.
+- **(iii) The reverse: sorted by default, and today's words under an option.** The two green checks would have to pass that option, which is still a change to a green check. It has (i)'s cost and none of (ii)'s gain; set aside.
+
+**Is (ii) worth it?** It is buildable, and it costs: a person who runs the tool plainly, as the how page shows it, still gets the long list the sorting was ruled to cure (shorter than today's, since the fold is in the data, but with every place of 1,017 lines about `===`); every later reader has two views to keep in mind; and eleven pending checks must be rewritten. Its one gain is that no green check is touched. **The architect's recommendation is (i);** the choice is the owner's, and is question 1 of C8.
+
+**Which of the 20 pending checks are wrong as written, under each answer.**
+
+| The owner's answer | Wrong as written, for a checks sitting to rewrite                                                                                                                                                                                                                                                                                                                                                                         | Right as written                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| (i)                | None for this reason. (`fc31-totals` and `fc32-counts-every-form` need their figures made again after C2 and after batch 3, whichever answer is given)                                                                                                                                                                                                                                                                    | All 20                                                             |
+| (ii)               | Eleven, each because it reads the default words or `--all`: `fc32-unknown` (its last lines), `fc32-default`, `fc32-empty-shelf`, `fc32-all`, `fc32-never-cut`, `fc32-shared-whole`, `fc32-result-line`, `fc32-result-kept` (its last line), `fc32-default-every-form`, `fc32-all-every-form`, `fc32-counts-every-form`. Each is pointed at `--sorted`; the two `--all` checks become checks that the default cuts nothing | The seven `fc31-…`, `fc32-shelves`, `fc32-table` (the data's half) |
+
+`fc32-unknown` and `fc32-result-kept` are wrong only in their lines about the words.
+
+**The ruling.**
+
+1. **The data's half may be built without waiting for the owner,** because it is the same under either answer and turns no green check red. It makes nine pending checks green: `fc31-fold`, `fc31-sentences`, `fc31-same-question`, `fc31-names-kept`, `fc31-warnings-only`, `fc31-every-form`, `fc31-totals`, `fc32-shelves`, `fc32-table`. It is built **after batch 3 is on `main`**, not beside it: both work in the same file, and the two checks that hold totals must be counted again once kind 5 and C2 are in. A builder of the ordinary kind, 35 minutes, $4, to B2's rules 1 to 3 as written, with C1(b)'s line. Its stop beside the usual ones: **if `fc24-same-faults` or `fc24-counts` turns red, stop**; this ruling was read from the two checks and not tried.
+2. **The words' half waits for the owner's answer.** 25 minutes, $3, under either answer.
+3. **A checks sitting between batch 3 and the data's half,** 25 minutes, $3: the totals of `fc31-totals` and `fc32-counts-every-form` made again; and, once the owner has answered, either the two `fc24` checks brought to B2 (answer (i), with the owner's leave) or the eleven pointed at `--sorted` (answer (ii)).
+
+_Reason for dividing:_ the fold is where most of the good is (1,626 warnings become 314 faults in the data, for every program that reads the data), and it was never in dispute. Only what a person sees by default is the owner's.
+
+**What it gives up.** Between the two halves the default words print each folded warning with every place and without each place's own rule, which is then in the data only (`fc24-same-faults` fixes the `Where:` line, so the rule cannot be printed there). And the sorting costs $10 in three sittings where B2 pencilled $10 in two; no more money, one more handing-over.
+
+## C4. The brief for batch 4: `--server`
+
+**May it go ahead of the sorting? Yes, now.** Its four checks read the data, the exit code and the error line. Nothing in it reads a shelf, a fold or the default words of a warning. It works mostly in the command; the sorting and batch 3 work in the checker. Whichever of the parallel branches reaches `main` second brings itself up to date with `main` and runs the whole suite again before it is merged.
+
+**What "the server" is.** In the four checks it is the stand-in the checks themselves start on this computer (`engine/e2e/form-checker/support/server.ts`): it listens on `127.0.0.1` only, asks for a made-up login, answers for made-up concepts and writes down what it is asked. For the one trial outside the checks (step 6) it is the engine's Docker test backend (`engine/openmrs/docker-compose.yml`, on `localhost:8080` only, holding made-up patients). **It is never a public server, never a server of AMPATH's, and never any address that is not this computer.** A builder who has no Docker skips step 6 and says so; that is not a failure.
+
+### The interface, stated
+
+```
+node engine/packages/forms/bin/check-form.mjs <form file or folder>... --server <address> [--dictionary <file>] [--owners-own] [--json] [--out <file>]
+```
+
+- **`<address>`** is the backend's root, as `http://127.0.0.1:8080/openmrs`. The login is read from `OPENMRS_USER` and `OPENMRS_PASSWORD` and sent as a basic login. It is never printed, in the words, the data, the report or an error, and never written to a file.
+- **What is asked:** for each different concept the form's questions and answers name, once, as written: `GET <address>/ws/rest/v1/concept/<the concept, made safe for an address>?v=custom:(uuid,display,retired,datatype:(display),answers:(uuid),allowDecimal,hiAbsolute,lowAbsolute)`. Nothing else is asked, of that host or any other: no patient, no form, no session. `GET` only. No request before the files are read; none for a file that is not a form.
+- **What is made of the answers:** the command makes a dictionary of them and hands it to `checkForm`, which stays pure. An answer of 200 is a concept from a real source with the kind and the answers the server gave. An answer of 404 is a concept the server lacks: it is left out, and so becomes `concept-missing` by the rule already built.
+- **In the data:** `against.server` is the address as given (it holds the host and never the login). Every fault that rests on what the server said has `against: "the server given"`, is graded `against the dictionary` (the one grade there is for this), is `certain` only under `--owners-own`, and has `against <the address>` in `what`. In the words, the heading and the result line name the server as they name a dictionary today.
+- **With `--dictionary` as well:** the server's word is used wherever the server answered. One note of the kind `dictionary and server differ` lists every concept the form names whose kind or answers differ between the two, or that one holds and the other lacks, with the places.
+- **When it cannot do its work:** the server is not there, does not answer within ten seconds, refuses the login (401 or 403) or answers a concept with anything but 200 or 404. Then exit code 1, the one line `Form check could not run: <why>` on the error stream, nothing on the output and no report file. A report made of half the answers is never printed.
+- **Without `--server`** nothing changes: no request is attempted (`fc21-no-request` stays green).
+- No dependency is added: Node's own request functions. At most four requests at once.
+
+### What you may not do
+
+The first sitting's part 6, "What you may not do", word for word, with this batch's checks. Beside it: no request to any host but the one given; no `POST`, `PUT` or `DELETE` anywhere; nothing of a patient read or printed; no change to how any kind is judged; no change to the default words of a fault.
+
+### The work, in this order
+
+Each step: make the named checks green, run the whole of `npm run check:form-checker`, see nothing else turn red, then go on.
+
+1. **The option and the asking,** as stated. Green, and off the list: `fc22-get-only`.
+2. **Not found.** Green, and off the list: `fc22-not-found`.
+3. **Both given, and the note.** Green, and off the list: `fc22-both-given`.
+4. **Cannot reach, or refused.** Green, and off the list: `fc22-cannot-reach`.
+5. **The pages:** the how page's parts 2, 3 and 7 and its decision 10; `engine/README.md`, the form checker's figures. No other page.
+6. **Only if at least 10 minutes and $1 are left, and Docker is there:** start the test backend, run the command once with `--server` over one made-up form and over `forms/files`, and report: whether the request of the spec's part 6, assumption 1, is answered as written there; how long the 125 files take; how many concepts that backend lacks (the spec expects most of AMPATH's, which says nothing of AMPATH's forms). And one request more, reading only: whether `GET …/concept/CIEL:5089` is answered (C1(b)). Nothing is saved, and nothing of this step is a check.
+
+### What must be true at the end
+
+- `npm run check:form-checker`, from today's `main`: **66 passed, 0 failed, 23 skipped, 24 pending,** exit 2. (If batch 3 is already on `main`: 69, 20 and 21.) Off the pending list: the four `fc22-…`, and no others.
+- **Over the 125 files without `--server`, nothing moves:** 737 certain, 50 against the 2020 export, 1,686 warnings (or batch 3's figures, if it is in), and the run's time as before.
+- The engine's core suite and every other figure in `engine/README.md`, "The figures to expect", as before you started. Type-checked, the engine's Prettier, `./check guard` green, the 125 files unmodified.
+- A short report: what is green, step 6's findings or that it was skipped, what you were unsure of.
+
+### The budget, the stop and the prediction
+
+- **A builder of the ordinary kind. 60 minutes and $8. No extension.**
+- **Two tries at one fix,** then stop and hand back. A builder never redesigns and never edits a check: if a check wants the interface shaped otherwise than stated here, the check is right and this brief is wrong; stop and say so.
+- **Stop at once** when: a green check turns red and the cause is not plainly your last change; `fc21-no-request` or `fc19-only-out` turns red at all; the work seems to need a request that is not a `GET` for a concept; the login appears in anything printed; the work seems to need a change to the reader, to a check or to `checkForm`'s purity; any address but this computer's is about to be asked.
+- **The prediction:** 66 passed; findings by grade over the 125 files unchanged, to the figure; 50 minutes and $6.50. The likeliest miss is `fc22-both-given`: the note's wording of "differ" is this brief's reading of one line of the spec. One chance in four that step 6 is skipped.
+
+## C5. The brief for batch 3: kind 5
+
+**Can it go ahead of the sorting, given about 390 more warnings? Yes, now.** This reverses B2's order ("before batch 3"), which was the architect's own and is held by no check.
+
+**Alternatives considered.** (1) Wait for the whole sorting, as B2 had it: the 390 arrive on a shelf, and the owner's own ruling on shared concepts waits on a question about printing that has nothing to do with it. (2) Wait for the data's half only. (3) Go now.
+
+**The ruling: the third.** _Reason:_ B2 wanted the 390 to "land on a shelf". A shared concept's shelf is told from its `meets` and its mark, both of which this batch sets; rule 1's fold never touches it (one fault for each concept already); and rule 5 never cuts it. So nothing of the sorting has to exist first: when the sorting is built, these faults are already what it expects. Decision (b) is the owner's own and has waited longest.
+
+**What it gives up.** Until the words' half is built, the default words are longer by about 390 warnings in 76 files, each with every place. And the totals held by two pending checks go stale twice over (C2 and this), which C3's checks sitting mends once.
+
+### The builder's brief
+
+For a builder of the ordinary kind. Read this part, C1(a) and C2 above, the first sitting's part 6 ("What you may not do" holds word for word, with this batch's checks), the spec's part 2 on kind 5 and its scenarios 7, 8 and 27, the how page, and the three checks. One branch from `main`; no pull request. **Make no more readings of a form than today's six,** and judge on the reader's model, never on a question's keys read by the checker itself.
+
+Each step: make the named checks green, run the whole of `npm run check:form-checker`, see nothing else turn red, then go on.
+
+1. **Kind 9's shape, and answers' labels (C2).** `fc13-16-files` and `fc13-headings` stay green. Over the 125 files kind 9 becomes 16 warnings in 16 files; if it is any other figure, stop.
+2. **Kind 5, `shared-concept`.** Among the questions that take an answer and are saved as an observation (never a group itself, never a question that is not saved), those written with the same concept (ids compared without regard to capitals) **at the same place in the record**: all outside any group, or all inside the same group. One fault for each concept and place in the record, with every such question as a place, in the file's order. A warning, "the file itself", "wrong or lost record"; `facts.concept` is the concept as first written; the words do not name the dictionary. The same concept in two different groups is no fault. **Not judged for kind 5:** a concept that is the empty text, and a concept the dictionary holds as a stand-in or that kind 7 reports as missing (`concept needed` on 25 questions of SGBV is one missing concept, not a shared one). Green, and off the list: `fc7-consent`, `fc8-groups`.
+3. **`probablyMeant`.** The fault is marked only when **every two** of its questions are plainly never shown together, told from the hide rules as the reader's model holds them, on the questions themselves. "Plainly" is these five wordings and no other, with spaces set aside: (a) the same name compared with the same figure by opposite signs (`age < 15` and `age >= 15`); (b) `X === 'a'` and `X !== 'a'`; (c) `isEmpty(X)` and `!isEmpty(X)`; (d) a rule and the same rule written `!(…)`; (e) `X !== 'a'` and `X !== 'b'` for one name and two different answers, each question shown for one answer only. A pair with any other rule, or with no rule, is not plain, and the fault is printed among the warnings proper. A marked fault is last in the data, after every other warning, and is printed under its heading with its `Kind:` line and every place (C1(a)). **Which way to err:** a missed mark is one line among the warnings; a wrong mark puts a real fault under a soft heading. When unsure, no mark. Green, and off the list: `fc27-probably-meant`.
+4. **The note for a list on a yes-or-no concept** (the first sitting's ruling 3). The pair leaves kind 1's "known to fit" and makes no fault. One note a form, of the kind `not judged`, with every such question as a place: `A list is drawn on a concept that holds yes or no, <n> time(s). This pair has not been tried against a server, so it is called neither a fit nor a fault.` No check is on the list for it. The trial itself needs a save against the test backend and is not this batch's.
+5. **The pages:** the how page's parts 4, 5, 7 and 8, with the run over the 125 files made again; `engine/README.md`, the form checker's figures. No other page.
+
+**What must be true at the end.**
+
+- `npm run check:form-checker`, from today's `main`: **65 passed, 0 failed, 24 skipped, 25 pending,** exit 2. (If batch 4 is already on `main`: 69, 20 and 21.) Off the pending list: `fc7-consent`, `fc8-groups`, `fc27-probably-meant`, and no others.
+- The engine's core suite and every other figure in `engine/README.md`, "The figures to expect", as before you started. Type-checked, the engine's Prettier, `./check guard` green, the 125 files unmodified.
+- A short report: what is green; the run's counts by kind and grade; how many shared concepts in how many files, and how many are marked, by which of the five wordings; how many questions in how many forms the note covers; how many pairs of groups share a concept (not flagged; a named gap); how long the run takes; what you were unsure of.
+
+**The budget, the stop and the prediction.**
+
+- **60 minutes and $8. No extension. Two tries at one fix,** then stop and hand back. Never a redesign; never an edited check.
+- **Stop at once** when: a green check turns red and the cause is not plainly your last change (step 4 is the likeliest place: if a green check holds a form's notes, stop and leave the pair a fit); consent v1.2 gives any number of shared concepts but one; telling the place in the record, or reading a hide rule, seems to need a change to the reader; the run over the 125 files passes 30 seconds.
+- Stopping with steps 1 and 2 done and reported is a good outcome.
+- **The prediction:** 65 passed. Over the 125 files: certain 737 and against the 2020 export 50, both unchanged, and a change in either is a stop; warnings about **2,045** (1,960 to 2,130): less 30 of kind 9, plus about 390 shared concepts (330 to 450) in about 76 files, of which between 60 and 160 are marked. Fewer forms read "no faults found" than today's 15. The note covers 172 questions. 55 minutes and $7.50. One chance in three that step 3 stops on its two tries, leaving `fc27-probably-meant` pending.
+
+## C6. Faults to plant
+
+Batch 2's faults are being planted now from B5 by a separate sitting; nothing here adds to that. For batches 3 and 4, by a session that is not their builder, after each is on `main`. Each must turn at least one check red; one that no check catches is reported to the architect as a hole in the checks.
+
+| #   | The fault                                                                                                      | Batch |
+| --- | -------------------------------------------------------------------------------------------------------------- | ----- |
+| 1   | Kind 5 compares questions by label, or compares ids with regard to capitals                                    | 3     |
+| 2   | Kind 5 ignores groups: one concept in two different groups is called shared                                    | 3     |
+| 3   | Kind 5 makes one fault for each question, or for each pair, so three questions give three faults               | 3     |
+| 4   | Kind 5 is graded certain, or its words name the dictionary                                                     | 3     |
+| 5   | A probably-meant fault is left out of the faults, or is printed among the warnings proper, or before them      | 3     |
+| 6   | The mark is given when only some pairs are never shown together (A, B and C, where A and C are shown together) | 3     |
+| 7   | The mark is given to two questions with no hide rule at all, or to any two that each have one                  | 3     |
+| 8   | A probably-meant fault is printed with no places                                                               | 3     |
+| 9   | Kind 9 goes back to the old shape (`eGFR`, `CrAg`), or the yes-or-no note becomes a warning for each question  | 3     |
+| 10  | A request is made with no `--server` given, or to a host that is not the one given                             | 4     |
+| 11  | A concept is asked for by `POST`, or something that is no concept is asked for (a session, to try the login)   | 4     |
+| 12  | The login is printed: in an error, in `against.server`, or in the report                                       | 4     |
+| 13  | A 404 is passed over, or is called certain without the statement, or is laid at the dictionary's door          | 4     |
+| 14  | A refused login or a server that is not there gives a report made from the dictionary file, with exit code 0   | 4     |
+| 15  | With both given, the file's word is used, or no note says that they differ                                     | 4     |
+| 16  | A fault that rests on the server says `against the 2020 export`, or does not name the server                   | 4     |
+
+Faults 6 to 9 have no check written for them today (the three checks of kind 5 hold one made-up form). The planting sitting writes the made-up forms first, as B5 allowed for B1's; that tightens and is allowed here.
+
+## C7. The three forms in use that cannot open
+
+Confirmed from the tool's data at this sitting. Each line below is a certain fault that the tool grades "does not open". **Nothing was corrected: the files are AMPATH's and read-only, and `forms/corrections.json` is still empty.** A correction is an entry of that list: it names the form, a question or a section as the file writes it (less the questions inside it), and what stands in its place; it is applied to the form as read and never to the file.
+
+| Form                   | Why it cannot open, exactly                                                                                                                                                                                                                                                                                                                                                                                                  | The smallest correction                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Defaulter tracing v1.2 | **One fault.** The question `facilityDrugs` ("Which facility did the patient pick drugs from:", page 1, section 2, second question) is drawn as a list (`rendering: "select"`) and has no answers and no source of answers (`list-without-source`, the reader's `H9`)                                                                                                                                                        | **One entry, one question:** `rendering` changed from `select` to `text`. Read against the 2020 export its concept holds text (a facility's name), so the answer is then typed and kept as the concept expects. AMPATH may have meant a list of facilities; the entry's `why` says so                                                                                                                                                                                                       |
+| MDT v1.3               | **Three faults, two causes.** (1) The form names four sub-forms in `referencedForms`, and those are not public (the reader's `H11`). No section or question of the file uses any of them. (2) The question `scorePh` ("PHQ-9 score rating:", page 5, first section, eleventh question) has its `type` written inside `questionOptions`, so it has no kind where a kind is read (the reader's `H1` and `H2`, one slip)        | **For (2), one entry, one question:** `"type": "control"` moved out of `questionOptions` onto the question. **For (1), none is possible:** the list corrects a section or a question, and `referencedForms` is neither. So this form cannot be opened by corrections alone. It would open only if the reader let a form through whose sub-forms are named and never used, which is a change to the reader and perhaps to its checks, and so is question 2 of C8                             |
+| Telecare v1.4          | **Seven faults, four questions.** (1) `callReason` ("Reason for calling patient:", inside the group that opens page 2) is a list with no answers and no source (`H9`). (2) to (4) Three questions that only hold other questions have neither an id nor a `type`: "Reproductive and Breastfeeding History", "Child Breastfeeding History" (page 2) and "Next appointment" (page 4): a `no-id` fault and a reader's `H2` each | **Four entries, four questions.** `callReason`: `rendering` from `select` to `text` (its concept holds free text, read against the 2020 export). Each of the three holders: an id of its own and a kind that is not saved (`"type": "control"`, and the drawing of a group). Whether the reader takes a not-saved group written so was **not tried** at this sitting; whoever makes the correction tries it on a copy first, and if it does not open, the three are for the reader's sprint |
+
+Beside these, telecare v1.4 writes the visit's date as a list with no entries (`visit-field-kind`, certain, "a wrong or lost record"). That does not stop it opening and is one of the nine the owner has ruled on; no correction is proposed for it here.
+
+**A fourth form in use is now stopped,** which B4's example did not have because kind 8 was not then built: the pre-exposure prophylaxis initial form v1.4 has one certain fault graded "cannot be saved": at `initialPrepDrugsPlan` the concept is written with 34 characters (`concept-id-malformed`). It opens. No correction can be proposed for it here: the right id is AMPATH's to give, and guessing two characters of a concept's id is how a wrong record is made. So of the 29 forms in use, four have a certain fault that stops opening or saving, and the screen of B4 would today name four.
+
+## C8. For the owner
+
+**Question 1: how the sorted warnings are shown.**
+
+> The checker's warnings are about to be sorted so that the few that matter come first. Today, for example, a large form's report opens its warnings with one sentence about `===` printed once for every rule that has it, dozens of times over; sorted, it opens with a handful of lines, each something that may lose what a nurse entered, shows the first three places of each and says how many more there are. Building that changes what the tool prints when it is run plainly, and two checks that are green today hold the old words exactly: one wants every place of every fault printed, the other wants today's result line and a table of five columns. Changing a check that was once green is yours alone. Should the sorted view be **(a) the default,** with one option (`--all`) to print everything, and those two checks rewritten to hold the new words; or **(b) kept under a new option (`--sorted`),** so that the tool run plainly prints exactly what it prints today and no green check is touched; the distribution's start would pass the option? **Recommended: (a).** The person the sorting is for is the one who runs the tool without knowing its options. What the two checks protect (the words and the data hold the same faults; the counts are the data's) stays protected under (a), and the data keeps everything either way. (b) costs the same money and leaves the long list as what most people see.
+
+**Question 2: the MDT form.**
+
+> One of the three forms in use that do not open, the MDT form v1.3, cannot be mended through the corrections list. It names four sub-forms that are not public, and although it never uses them, the engine refuses any form that names sub-forms. The corrections list can replace a question or a section, not that line. Should the MDT form (a) stay on the site's list, showing its error, until AMPATH's file changes; (b) come off the site's list; or (c) should the engine be changed to open a form whose sub-forms are named and used nowhere, which touches the reader and may change checks that are green? **Recommended: (a) now, and (c) put to the engine's next sprint as a proposal with its checks named,** since a form that names what it never uses is not broken for a nurse. The other two forms (defaulter tracing and telecare) can be mended by five small corrections, as B7's question already asks.
+
+**Three matters for the owner's eye, not questions.**
+
+- **Batches 4 and 3 start ahead of the sorting,** and batch 3's place after the sorting (B2) is reversed here, for the reasons in C5.
+- **Four forms in use, not three, have a certain fault that stops opening or saving** (C7): the fourth can be opened and cannot be saved once one question is answered.
+- **The form checker's own line of money** was about $110 at the second sitting. This sitting, a checks sitting more ($3) and the planting for two more batches bring it to about $140. The engine's total of $2,500 is not raised by anything here.
+
+## Unsure, at the third sitting
+
+- **C2's shape** was tried on the labels of the 125 files by a short script of this sitting, not by the tool. It reads a one-word label with a closing `:`, `?` or `.` set aside; the tool's own reading of "one word" may differ at an edge, hence step 1's stop on any figure but 16.
+- **C3's claim that the data's half leaves the two `fc24` checks green** was read from the checks' text. The checks' author saw both turn red under a stand-in that built all five rules at once; the halves were never tried apart.
+- **C4's note** ("differ") and the choice to end 1 on any answer but 200 or 404 are readings of the spec, not of a check. `fc22-both-given` holds only that the note is there.
+- **C5's five wordings** for "never shown together" were written from the one made-up form of `fc27` and from how AMPATH's hide rules are commonly written; the files were not counted against them at this sitting, so "60 to 160 marked" is a guess. Wording (e) is the one most likely to be met and the one most likely to be written with an `isEmpty(X) ||` before it, which as ruled is then not plain.
+- **C5's "about 390 in 76 files"** is the second sitting's figure, carried and not made again; it was counted before stand-in and missing concepts were set aside, so the true figure may be lower.
+- **C7's corrections** were worked out from the files and the dictionary and tried on nothing. That a text box is right for the two lists rests on the 2020 export, which is not the form owner's own dictionary.
+- **This sitting's clock** was read from the machine, which has seemed to run slow at earlier sittings; the time in the handing-over message is as read.
+
+# Fourth sitting, 27 Dec 2026: stand-in concepts and kind 5, three findings about the code as built, and the order of landing
+
+Status: **ruled by the forms engine's architect at a fourth short sitting, the same day as the third, with batch 3 built but for one check and the planted-faults sitting on batch 2 finished. Documents only: no code was committed, no check was edited, and nothing above this line was rewritten.** Each ruling gives the ruling, its reason and what it gives up, and is the project owner's to overturn. Where this section and anything above it differ, this section stands. Its rulings are numbered D1, D2a to D2c and D3.
+
+The state it was ruled on: `main` at 733884e gives 62 passed, 29 skipped, 30 pending, exit 2. The branch `form-checker-batch-3` (commits b7c8d3e and d23e19e) has `fc8-groups` and `fc27-probably-meant` green and `fc7-consent` pending. The branch `form-checker-faults-batch-2` adds 18 checks, three of them on the pending list as findings about the code as built; **the page those entries name, `docs/form-checker/planted-faults-batch-2.md`, is not on that branch,** so D2 was ruled from the three checks, their entries on the list and the code. The figures in D1 were made at this sitting by running batch 3's checker over the 125 files twice, once as built and once with the one line of D1 changed in a working copy that was then put back; nothing of that is committed.
+
+## In short
+
+| #   | Ruling                                                                                                                                                                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D1  | Stand-in concepts **are judged** for kind 5: C5's exclusion was the architect's mistake. A text that is no id (`concept needed`) is not judged for kind 5; it is kind 8's one certain fault, which now takes every place. 388 shared in 75 files |
+| D2a | `fc14-name-says-dictionary` is right and the code is wrong: a grade is never told from words the form's author wrote                                                                                                                             |
+| D2b | `fc12-wrong-character` is right and the code is wrong: the checker tells a malformed id by its characters as well as its length, from the reader's model, with no change to the reader                                                           |
+| D2c | `fc18-count-said` is right and the code is wrong: a run of findings is told by its sentence too, and the number in the doubt's sentence is the number of questions with the id                                                                   |
+| D3  | The order on `main`: the planted checks, batch 3's finish, the three fixes as one branch, batch 4 whenever it is ready, the checks sitting for the totals, then the sorting                                                                      |
+
+No ruling here asks for a check to be changed, and none loosens, removes or skips a check. The four checks ruled on (`fc7-consent` and D2's three) are all on the pending list and have never been green; each is right as written. **There is no question for the owner from this sitting,** and two matters for the owner's eye, at the end.
+
+## D1. Stand-in concepts and kind 5
+
+**The case.** C5's step 2 leaves unjudged for kind 5 "a concept the dictionary holds as a stand-in". Consent v1.2 writes one concept on `phonecallConsent` and on `smsConsent`; the kept dictionary holds that concept only as a stand-in; so the form gets no shared-concept fault, and `fc7-consent` and the spec's scenario 7 want exactly one. The exclusion was written to keep the SGBV form's placeholder, the words `concept needed` on 25 questions, from becoming a shared concept.
+
+**What was found at this sitting.**
+
+- 678 of the kept dictionary's 4,292 concepts are stand-ins. C5's exclusion therefore left a sixth of the dictionary unjudged for a kind that does not read the dictionary at all. As built, batch 3 finds 331 shared concepts in 71 files; with stand-ins judged and the placeholder set aside, **388 in 75 files.** Fifty-seven real faults were being passed over.
+- `concept needed` is not a concept that is missing, and not truly a stand-in: it is a text of 14 characters where an id of 36 belongs. The tool already says so: SGBV v1.0 has **one certain fault of kind 8** (`concept-id-malformed`, "cannot be saved") for it. That fault has one place, the first question, though 25 questions and some answers write the same words. The dictionary holds a stand-in under those words only because the stand-ins were made from every text a form writes as a concept.
+
+**Alternatives considered.** (1) C5 as written: stand-ins not judged; `fc7-consent` can never be green against the kept dictionary. (2) Judge stand-ins, and let the placeholder be one shared fault of 25 places beside its kind-8 fault. (3) Judge stand-ins; a text that kind 8 calls malformed is kind 8's alone. (4) A new kind for a placeholder.
+
+**The ruling: the third.**
+
+1. **A stand-in concept is judged for kind 5 like any other.** Whether the dictionary holds a concept, and from which source, plays no part in kind 5.
+2. **Not judged for kind 5, and these three only:** a concept that is the empty text; a concept that kind 8 reports as malformed (so a concept written as a mapping, which kind 8 passes, _is_ judged); a concept that kind 7 reports as missing.
+3. **The placeholder is the kind-8 finding only, and that finding takes every place.** A `concept-id-malformed` fault has as its places every question and every answer that writes that text, in the file's order, as kind 7's fault has; where there is more than one, its `what` ends ` The form writes it <n> times.` Still one fault for each text, still certain, still "cannot be saved".
+
+_Reason._ Kind 5 is graded against "the file itself": two questions that write one concept at one place in the record will overwrite or confuse each other whatever any dictionary says, so a fact of this repository's test data (that a concept had to be stood in for) cannot excuse it. C5 mixed the two because the placeholder happened to sit in the dictionary as a stand-in. The placeholder itself is not two questions sharing a concept: it is 25 questions with no concept, which is graver (nothing they collect can be saved), is certain, and is already told. A warning under it that 25 questions "share" the words `concept needed` would be true in letter and misleading in advice: its mending is "give one of them another concept", and the right mending is "give each of them a concept". One fault, with all 25 places, says that.
+
+**What it gives up.** Two questions that carry the same _malformed_ id, both meaning one real concept, get no shared-concept warning until the id is mended; they get it at the next run after. And kind 8's fault grows from one place to many, which changes no count of faults but lengthens SGBV's report by 24 or more places.
+
+**The totals, measured at this sitting** (ruling parts 1 and 2; part 3 changes places, not counts): certain **737**, against the 2020 export **50**, warnings **2,044**. Shared concepts **388 in 75 files, 7 of them marked "probably meant"** (C5 guessed 60 to 160: the five wordings are met far less often than guessed). Kind 9 is 16 in 16 files. Twelve forms read "no faults found". Consent v1.2 gives exactly one shared concept, `phonecallConsent` and `smsConsent`, not marked. The builder's own figures (389 in 76, 2,045) were with the placeholder counted as shared; less that one fault, and SGBV has no other, they are these.
+
+**Checks.** None changes. `fc7-consent` is right as written. The totals that the pending `fc24` and `fc31` checks hold are C3's checks sitting's to bring up to date, once, after D2's fixes (D3).
+
+### The builder's brief: batch 3's finish
+
+For the builder of batch 3, on the branch `form-checker-batch-3`, with `main` merged in first. Read D1 above; C5's brief holds word for word except where D1 differs. No pull request.
+
+1. **Kind 5's exclusions become D1's part 2.** Stand-ins judged; empty, malformed (as kind 8 reports it) and missing (as kind 7 reports it) not. Green, and off the list: `fc7-consent`, and no other entry.
+2. **Kind 8's places (D1's part 3).** If this turns any green check red, take the step out again, leave kind 8 at one place, say so in the report, and go on: the step is wanted and is not what `fc7-consent` waits for.
+3. **The pages that C5's step 5 names,** which the commit d23e19e says were not brought up to date, with the run over the 125 files made again and D1's figures.
+
+**What must be true at the end.** `npm run check:form-checker`, from today's `main`: **65 passed, 0 failed, 26 skipped, 27 pending,** exit 2 (with the planted checks on `main` first, as D3 has it: 80 passed, 29 skipped, 30 pending). The engine's core suite and every other figure in `engine/README.md` as before. Type-checked, the engine's Prettier, `./check guard` green, the 125 files unmodified. A short report, as C5 asked.
+
+**The budget and the stop.** 25 minutes and $3; two tries at one fix. **Stop at once** when: consent v1.2 gives any number of shared concepts but one; SGBV v1.0 gives any shared concept at all, or any number of `concept-id-malformed` faults for `concept needed` but one; certain is not 737 or against the 2020 export is not 50; shared concepts are not 388, or warnings not 2,044 (say the figure found and stop; do not tune); a green check turns red for any cause but step 2's.
+
+## D2. Three findings about the code as built
+
+The planted-faults sitting wrote three checks that are red with no fault planted. All three are on the pending list, were never green, and are **right as written**; in each the code is wrong. So none goes to the owner, and each has a brief. The three are one builder's work on one branch (D3), in the order a, b, c; each step ends with the whole of `npm run check:form-checker` and nothing else red.
+
+### D2a. `fc14-name-says-dictionary`: the grade is told from the form's own words
+
+**The case.** The checker asks whether a finding of the reader rests on the dictionary partly by looking for the word "dictionary" in the finding's sentence. The sentence holds the form's own names: a rule that names a question `dictionaryUsed`, or a concept written `made-up dictionary id`. Such a finding becomes a warning against the dictionary where it is a certain fault of the file, and with no dictionary given it is not listed at all.
+
+**The ruling: the check is right.** A grade is never told from any part of a sentence that the form's author wrote. _Reason:_ the first sitting's ruling 1 made the grade rest on what the reader does under other dictionaries, which no form's wording can fool; the test of the words was a shortcut beside it, and a shortcut that an author's choice of a name can turn is a wrong grade waiting for its form. A certain fault dropped from the list because a question is called `dictionaryUsed` is the worst kind of miss: silent. **What it gives up:** nothing a user sees; a little of the builder's time.
+
+**The brief.** In the test for "rests on the dictionary", the words are tested only after the form's own text is taken out of the sentence: everything between a pair of backticks, everything between a pair of double quotes, and the rule's text. If the reader's sentences cannot be parted from the form's text that surely, drop the test of the words altogether and rest on the other two tests (the visit's place told by the dictionary, and the probes of ruling 1), provided every green check stays green. Green, and off the list: `fc14-name-says-dictionary`. **Stop** when `fc28-numbers-in-a-list` or any other green check turns red; when certain or against-the-export over the 125 files moves by more than five either way (list each finding whose grade changed, with its form, and stop); or when the fix seems to need a change to the reader.
+
+### D2b. `fc12-wrong-character`: an id of 36 characters with a character no id has
+
+**The case.** The reader tells an id from other text by its length alone, so `…?1` or an id with a space in it, 36 characters long, is asked of the dictionary as an id. Where the dictionary holds it (as a stand-in would), nothing is said.
+
+**The ruling: the check is right.** The spec's scenario 12 names "ids with a wrong character" as what must be caught beside a short one, and batch 2's brief, step 3, said in words that a short id is caught as a wrong character is; only the short one was built. An id is 36 characters, each a letter, a figure or a hyphen. **The checker tells it, from the concept as the reader's model holds it, and the reader is not changed.** _Reason:_ the reader's sentence is about what the engine does (it asks the server for the text as written), and that stays true and stays the reader's. Kind 8 is about the shape of what the author wrote, is certain "by its shape; no dictionary is read", and so is the checker's own to see. A change to the reader would cost its own checks and is not needed. **What it gives up:** the reader itself still takes such a text for an id; a second tool built on the reader alone would not hear of it.
+
+**The brief.** A concept on a question or on an answer that is 36 characters long and holds any character but a letter, a figure or a hyphen is a `concept-id-malformed` fault: certain, "the file itself", "cannot be saved", `facts.concept` the text as written, one fault for each text with every place (D1's part 3), and a `what` that names the character instead of a length. Such a text is then no longer kind 7's (not "missing from the dictionary") and not kind 5's (D1's part 2). Green, and off the list: `fc12-wrong-character`. Over the 125 files no concept is of this shape (counted at this sitting), so **no figure changes: kind 8 stays 12; any other figure is a stop.** Stop too if `fc12-short-id` or `fc12-mapping` turns red, or if the model does not hold the concept as written.
+
+### D2c. `fc18-count-said`: the number in the doubt's sentence
+
+**The case.** Three questions of one section share an id. Two of them carry one rule, which names two questions that are not there. The tool gives two faults (one for each name), each with the two questions as its places, which is right, and ends each: "One of the 2 questions with this id in this section; the reader does not say which." Three questions have the id, and the fault is on both of the two, not on one of them.
+
+**The ruling: the check is right, and two things are wrong in the code.**
+
+1. **A run is told by its sentence too.** B1a counts a run's findings against the questions the model shows to have the fault. Findings of one rule that name different names are different findings; counted as one run they are four against two questions, the counts differ, and doubt is said where there is none. A run is: one cause, one place, one rule (or other evidence), **and one sentence.** Here that is two runs of two against two questions: one each, as B1a's step 2 has it, no doubt, and kind 10's fault for each name keeps both places and says nothing more.
+2. **Where doubt is real, the sentence's number is what the sentence says it is:** the number of questions with that id in that section. Where the narrowing left every one of them as places, the sentence is B1a's, unchanged. Where it left fewer, the sentence is ` (One of the <m> listed, of the <n> questions with this id in this section; the reader does not say which.)`.
+
+_Reason:_ B1a was ruled so that a pointer is never a guess and a doubt is said honestly. A doubt said where the model has in fact settled the matter is the same fault turned round: it sends the author to check what is known. And a number in a sentence must be the number the sentence names. **What it gives up:** nothing; both are corrections to what B1a already meant.
+
+**The brief.** Part 1, then part 2. Green, and off the list: `fc18-count-said`. `fc18-right-question`, `fc18-none-lost`, `fc18-cannot-tell` and `fc18-cannot-tell-own-kind` stay green: **if any turns red, stop,** take the part out and hand back; do not weigh one check against another. Over the 125 files no count of faults may change (certain 737, against the export 50, warnings 2,044 after D1); the words of some faults may, and the report says how many lost the sentence and how many gained the longer one.
+
+**The three together.** One builder of the ordinary kind, one branch from `main` after batch 3's finish is on it. 45 minutes and $6; two tries at one fix; stopping with one or two of the three done and reported is a good outcome. At the end, with the planted checks and batch 3 on `main`: **83 passed, 26 skipped, 27 pending,** exit 2; the how page corrected where it describes any of the three; Prettier, type-checked, `./check guard` green, the 125 files unmodified.
+
+## D3. The order in which the open work lands on `main`
+
+Everything open touches `engine/e2e/form-checker/pending.json`, and most of it `check.ts`, so the work lands **one branch at a time, each merging `main` into itself and running the whole of `npm run check:form-checker` again before it lands,** in this order. **First, the planted-faults branch** (`form-checker-faults-batch-2`), with its missing page added: it is checks and patches only, changes no code, and puts D2's three entries on the list that the fixes will take off. **Second, batch 3's finish (D1):** it has waited longest, the owner's own decision on shared concepts rides on it, and it rewrites the part of `check.ts` that D2b must then agree with. **Third, D2's three fixes, as one branch from that `main`:** they are small, they touch the same file as batch 3 and would collide with it if built beside it, and D2b's "not kind 5's" needs D1's exclusions to be there. **Batch 4 (`--server`) lands whenever it is ready, before or after any of these:** its code is beside the rest and its four entries are its own lines of the list; the one rule is that whichever branch lands second merges first. **Then C3's checks sitting,** once, to bring the totals in the pending `fc24` and `fc31` checks to the figures that stand after all of the above (737, 50 and 2,044 unless D2a moves a grade), **and only then the sorting,** the data's half first and the words' half when the owner has answered C8's question 1: the sorting re-shows every fault and its checks hold the totals, so it must be built on figures that have stopped moving. The planting for batches 3 and 4 (C6) follows each onto `main` and may run beside the sorting, since it adds checks and changes no code. _Reason for the whole:_ checks before the code that answers them; the longest-waiting ruling first; small fixes after the large change they sit inside, not beside it; and the work that depends on every total, last. _What it gives up:_ the fixes of D2, which are certain faults of grading, wait for batch 3 by an hour or so; nothing in use depends on them today.
+
+## For the owner's eye, at the fourth sitting
+
+Not questions.
+
+- **C5's exclusion of stand-in concepts was the architect's mistake,** and D1 reverses it. It was passing over 57 shared concepts in four more files, among them the very pair on the consent form that the owner's decision named. No check had been loosened to allow it; the check that would have caught it was the one left pending.
+- **The planted-faults sitting did what it was for:** three faults of grading and wording in code that every check had passed. All three are ruled as faults of the code; no green check is asked to change.
+
+## Unsure, at the fourth sitting
+
+- **The planted-faults page was not on the remote,** so D2 knows each finding only from its check and one line. If the page says more (a fourth finding, or a reason one of the three was doubted), D2 has not read it.
+- **D1's figures** were made with "malformed" read as "not 36 characters long and not a mapping", which is kind 8 as built. After D2b the reading is wider by a shape no file has today, so the figures should hold; they were not made a second time.
+- **D1's part 3** (kind 8 with every place) was not tried: whether a green check holds kind 8 at one place was read from two checks, not run. Hence the brief's leave to take the step out.
+- **D2a's stop at five** is a guess: how many findings over the 125 files owe their grade to a word of the form's own was not counted.
+- **D2c's part 1** was reasoned from the code's reading of a run, not run. It is possible that the reader makes one finding for a rule on two questions, not two; then the counts still differ, part 1 alone does not clear the doubt, and the builder stops as the brief says.
+- **The pass counts in the briefs** are sums made from `main`'s run at this sitting (62 passed) and the branches' lists, not runs of the merged branches.

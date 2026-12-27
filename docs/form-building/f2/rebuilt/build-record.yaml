@@ -1,0 +1,488 @@
+# The build record of enhanced-adherence-rebuilt.json. One entry for each question, and under row 8
+# one for each choice. Made by the same script as the schema, from one table, so the two agree.
+# Every concept was searched for in the copy of the dictionary kept here (the 2020 export) and,
+# where that had none or to note the match, in CIEL on Open Concept Lab on 27 Dec 2026.
+# "confirmed_against" is the 2020 export throughout: every match is to confirm on the site's own
+# dictionary before publishing. The kept dictionary holds names, kinds of answer, answers and
+# mappings, and no descriptions: "meaning" was judged on the name and the mappings.
+form: enhanced-adherence-rebuilt.json
+questions:
+  - question: encDate
+    document_row: 1
+    concept: none
+    source: 'not a concept: a detail of the visit itself (encounterDatetime)'
+    ciel: 'does not apply'
+    match: same
+    kind_of_answer: 'A date'
+    why: 'Every visit has a date, a provider and a place; the schema keeps them on the visit, not as answers. Drawn as the psychosocial counselling form draws them.'
+    turned_down: []
+    looked_in: []
+    confirmed_against: 'does not apply'
+    decided_by: 'the agent: how a question is drawn'
+    blind: yes
+  - question: provider
+    document_row: 2
+    concept: none
+    source: 'not a concept: a detail of the visit itself (encounterProvider)'
+    ciel: 'does not apply'
+    match: same
+    kind_of_answer: "One choice, from the clinic's list of providers"
+    why: 'Every visit has a date, a provider and a place; the schema keeps them on the visit, not as answers. Drawn as the psychosocial counselling form draws them.'
+    turned_down: []
+    looked_in: []
+    confirmed_against: 'does not apply'
+    decided_by: 'the agent: how a question is drawn'
+    blind: yes
+  - question: location
+    document_row: 3
+    concept: none
+    source: 'not a concept: a detail of the visit itself (encounterLocation)'
+    ciel: 'does not apply'
+    match: same
+    kind_of_answer: 'One choice, from the list of facilities'
+    why: 'Every visit has a date, a provider and a place; the schema keeps them on the visit, not as answers. Drawn as the psychosocial counselling form draws them.'
+    turned_down: []
+    looked_in: []
+    confirmed_against: 'does not apply'
+    decided_by: 'the agent: how a question is drawn'
+    blind: yes
+  - question: s1CognitiveBarriers
+    document_row: 4
+    concept: '28026dea-3b8d-4d70-9d16-cf40a7f0692c'
+    name: 'COGNITIVE BARRIERS ASSESSMENT'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site already records an assessment of cognitive barriers as free words; same meaning by its name, same kind of answer. The psychosocial counselling form records under it too.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s1BehavioralBarriers
+    document_row: 5
+    concept: 'ed60ef1e-663e-4034-91ff-8d2e601e0fdc'
+    name: 'BEHAVIORAL BARRIERS ASSESSMENT'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site already records an assessment of behavioural barriers as free words; same meaning by its name, same kind of answer.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s1EmotionalBarriers
+    document_row: 6
+    concept: '276f872a-34b4-4bf0-b57c-3d912c4720a4'
+    name: 'EMOTIONAL BARRIERS ASSESSMENT'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site already records an assessment of emotional barriers as free words; same meaning by its name, same kind of answer.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s1SocioEconomicBarriers
+    document_row: 7
+    concept: '5c941db9-4a23-411d-8517-f60e8b7e459d'
+    name: 'SOCIO ECONOMIC BARRIERS ASSESSMENT'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site already records an assessment of socio-economic barriers as free words; same meaning by its name, same kind of answer.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s1Referrals
+    document_row: 8
+    concept: 'a89c2344-1350-11df-a1f1-0026b9348838'
+    name: 'REFERRALS ORDERED'
+    source: site
+    ciel: 'CIEL:1272'
+    match: same
+    kind_of_answer: 'several choices from a list (the concept is Coded)'
+    why: "The site's question for referrals made at a visit, a list; CIEL's 1272 by the export's own mapping. The document asks for a list to tick. Four of the seven choices are among its answers with the same meaning; three fit only nearly (see each choice)."
+    turned_down:
+      - concept: 'REFERRALS ORDERED, FREETEXT (947f71b4-87fd-4b52-a585-e45196811020)'
+        why: 'Free words; the document says a list to tick, not free words.'
+      - concept: 'REASONS FOR REFERRAL (a8a47396-1350-11df-a1f1-0026b9348838)'
+        why: 'Why a patient was referred, not where to.'
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent for the question; question 2 of the reading back for three choices'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+    choices:
+      - choice: 'Social work'
+        concept: 'a89e2d1a-1350-11df-a1f1-0026b9348838'
+        name: 'SOCIAL WORK'
+        source: site
+        ciel: 'none in the 2020 export'
+        match: same
+        among_the_concepts_answers: yes
+        why: 'An answer of the referrals question with this name.'
+        turned_down: []
+        decided_by: 'the agent'
+      - choice: 'Nutrition'
+        concept: 'a8a8afd8-1350-11df-a1f1-0026b9348838'
+        name: 'NUTRITIONAL SUPPORT'
+        source: site
+        ciel: 'CIEL:5484'
+        match: same
+        among_the_concepts_answers: yes
+        why: "An answer of the referrals question; CIEL's 5484, nutritional counselling or support."
+        turned_down:
+          - concept: 'NUTRITION PROGRAM (385aa16d-3af8-4fc8-b490-f861bc1da684)'
+            why: 'A programme a patient is enrolled in, not a referral; not among the answers.'
+        decided_by: 'the agent'
+      - choice: 'Support group'
+        concept: 'a8a8b190-1350-11df-a1f1-0026b9348838'
+        name: 'SOCIAL SUPPORT SERVICES'
+        source: site
+        ciel: 'CIEL:5486'
+        match: broader
+        among_the_concepts_answers: yes
+        why: "No answer of the referrals question is a support group. The nearest is social support services (CIEL's 5486, community-based social support services), which is broader."
+        turned_down:
+          - concept: 'PSYCHOSOCIAL SUPPORT (a89e2df6-1350-11df-a1f1-0026b9348838)'
+            why: 'Also broader, and nearer to counselling than to a group.'
+          - concept: 'CIEL 170188, Peer support group'
+            why: "The meaning fits best, but it is not among the answers of the site's question: adding it is the keeper's change to the dictionary."
+        decided_by: 'question 2 of the reading back, assumed, not answered'
+      - choice: 'Psychological counseling'
+        concept: 'a8a8b42e-1350-11df-a1f1-0026b9348838'
+        name: 'MENTAL HEALTH SERVICES'
+        source: site
+        ciel: 'CIEL:5489'
+        match: broader
+        among_the_concepts_answers: yes
+        why: "No answer has this name. Mental health services (CIEL's 5489) is the nearest and broader. The 2020 export types this concept as a number, which is odd for an answer; it is used as an answer all the same."
+        turned_down:
+          - concept: 'COUNSELING (a89e2efa-1350-11df-a1f1-0026b9348838)'
+            why: 'Broader still: any counselling.'
+          - concept: 'PSYCHOSOCIAL SUPPORT (a89e2df6-1350-11df-a1f1-0026b9348838)'
+            why: 'Support, not counselling by a psychologist; a fair second choice.'
+        decided_by: 'question 2 of the reading back, assumed, not answered'
+      - choice: 'Medical clinics'
+        concept: '9e5ddce7-ba78-47ef-a72f-007f5aa819b2'
+        name: 'SPECIALTY CLINICS'
+        source: site
+        ciel: 'none in the 2020 export'
+        match: narrower
+        among_the_concepts_answers: yes
+        why: 'No answer has this name. Specialty clinics is the nearest; whether "medical clinics" means the hospital''s specialist clinics is the owner''s to say.'
+        turned_down:
+          - concept: 'REFERRED TO CLINIC (79928a07-ab17-45c2-93ba-f3c106b257b6)'
+            why: 'Any clinic; reads as a fact about the patient, not a place.'
+          - concept: 'CLINICIAN (a89d1c68-1350-11df-a1f1-0026b9348838)'
+            why: 'A person, not a clinic.'
+        decided_by: 'question 2 of the reading back, assumed, not answered'
+      - choice: 'LACE'
+        concept: '355b199f-c9c7-4e91-831f-2be17d2c67bd'
+        name: 'LEGAL OFFICE'
+        source: site
+        ciel: 'none in the 2020 export'
+        match: same
+        among_the_concepts_answers: yes
+        why: 'The document spells LACE out as the legal aid service; legal office is the answer of the referrals question with that meaning.'
+        turned_down:
+          - concept: 'CIEL 170101, Legal support'
+            why: "Not among the answers of the site's question, and the site has its own."
+        decided_by: 'the agent'
+      - choice: 'Other'
+        concept: 'a8aaf3e2-1350-11df-a1f1-0026b9348838'
+        name: 'OTHER NON-CODED'
+        source: site
+        ciel: 'CIEL:5622'
+        match: same
+        among_the_concepts_answers: yes
+        why: 'The site''s long-standing concept for "other", CIEL''s 5622. No new one is ever made for it.'
+        turned_down: []
+        decided_by: 'the agent'
+  - question: s1AdherencePlan
+    document_row: 9
+    concept: 'b951337b-21c0-4b6f-81a4-24f10e9c5819'
+    name: 'ENHANCED ADHERENCE SESSION 1, ADHERENCE PLAN'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site has a concept for the adherence plan of session 1 alone, free words. The document says each session's plan is a different answer."
+    turned_down:
+      - concept: 'CIEL 166487, Treatment adherence plan (Text)'
+        why: "The site has its own, one for each session; CIEL's one concept could not keep three sessions' plans apart in one visit."
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s1Date
+    document_row: 10
+    concept: none
+    source: new
+    ciel: 'none found'
+    match: new
+    kind_of_answer: date
+    why: 'No concept for the date of enhanced adherence session one in the 2020 export or in CIEL. A new concept is drafted (concept-drafts.md). The schema holds no concept for this question, so its answer could not be saved and the form could not be published as it stands.'
+    turned_down:
+      - concept: 'DATE AND TIME RECORDED (52ff51ce-3a95-4e32-b389-966c2a6b2a77)'
+        why: 'One concept for four dates in one visit: they could not be told apart, and four questions would share a concept.'
+      - concept: 'PROCEDURE DATE (eb22f892-21fe-4c2a-8047-f016fd2162c1), EVENT DATE (bb85532e-8f7e-476f-81d7-5580e0385852)'
+        why: 'The same, and neither means a counselling session.'
+      - concept: 'Other dictionaries on Open Concept Lab: one implementer has "EAC 1 date", "EAC 2 date", "EAC 3 date"; another has dates of the first, second and third enhanced adherence counselling'
+        why: "Neither is CIEL or a national dictionary of Kenya, neither has a fourth session, and bringing one in is the owner's and the keeper's choice (question 1)."
+    looked_in:
+      ['site (2020 export)', 'CIEL (27 Dec 2026)', 'all of Open Concept Lab by name (27 Dec 2026)']
+    confirmed_against: "the 2020 export, where none was found; the keeper must search the site's own dictionary before any draft is used"
+    decided_by: 'question 1 of the reading back, assumed, not answered'
+    assumed: 'That a new concept is wanted. Not built: the fill from the previous visit, which needs the concept.'
+    blind: "no: the kept dictionary file lists, as stand-ins with no source, an entry whose name is this question's label. That shows AMPATH's form names a concept here that no public dictionary holds. Its identifier was seen and is not used."
+  - question: s2PlanReview
+    document_row: 11
+    concept: 'b6741855-f9e0-456c-ac50-e864638cccd1'
+    name: 'ENHANCED ADHERENCE SESSION 2, ADHERENCE PLAN REVIEW'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for session 2's review of the adherence plan, free words."
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s2NewBarriers
+    document_row: 12
+    concept: 'e3162a57-0ad3-4d9d-9aca-dfbf74762075'
+    name: 'ENHANCED ADHERENCE SESSION 2, EMERGING ISSUES'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site''s concept is named for session 2''s emerging issues, free words. "New barriers" and "emerging issues" are read as one meaning: what has come up since the first session. The name is the only evidence; the kept dictionary holds no description.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind, judged on the name alone'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s2ReferralFollowUp
+    document_row: 13
+    concept: 'f0949b84-f742-4364-a5fc-ecdd9d3c0a07'
+    name: 'ENHANCED ADHERENCE 2, REFERRAL FOLLOW UP'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for session 2's follow-up of referrals, free words; the guidance says to follow up referrals made before."
+    turned_down:
+      - concept: 'REFERRALS ORDERED (a89c2344-1350-11df-a1f1-0026b9348838)'
+        why: 'A list, and row 8 already uses it: two questions of one form would share a concept.'
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s2AdherencePlan
+    document_row: 14
+    concept: '984b1200-c5ec-41f9-8e76-1d894312eb41'
+    name: 'ENHANCED ADHERENCE SESSION 2, ADHERENCE PLAN'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for the adherence plan of session 2 alone, free words."
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s2Date
+    document_row: 15
+    concept: none
+    source: new
+    ciel: 'none found'
+    match: new
+    kind_of_answer: date
+    why: 'No concept for the date of enhanced adherence session two in the 2020 export or in CIEL. A new concept is drafted (concept-drafts.md). The schema holds no concept for this question, so its answer could not be saved and the form could not be published as it stands.'
+    turned_down:
+      - concept: 'DATE AND TIME RECORDED (52ff51ce-3a95-4e32-b389-966c2a6b2a77)'
+        why: 'One concept for four dates in one visit: they could not be told apart, and four questions would share a concept.'
+      - concept: 'PROCEDURE DATE (eb22f892-21fe-4c2a-8047-f016fd2162c1), EVENT DATE (bb85532e-8f7e-476f-81d7-5580e0385852)'
+        why: 'The same, and neither means a counselling session.'
+      - concept: 'Other dictionaries on Open Concept Lab: one implementer has "EAC 1 date", "EAC 2 date", "EAC 3 date"; another has dates of the first, second and third enhanced adherence counselling'
+        why: "Neither is CIEL or a national dictionary of Kenya, neither has a fourth session, and bringing one in is the owner's and the keeper's choice (question 1)."
+    looked_in:
+      ['site (2020 export)', 'CIEL (27 Dec 2026)', 'all of Open Concept Lab by name (27 Dec 2026)']
+    confirmed_against: "the 2020 export, where none was found; the keeper must search the site's own dictionary before any draft is used"
+    decided_by: 'question 1 of the reading back, assumed, not answered'
+    assumed: 'That a new concept is wanted. Not built: the fill from the previous visit, which needs the concept.'
+    blind: "no: the kept dictionary file lists, as stand-ins with no source, an entry whose name is this question's label. That shows AMPATH's form names a concept here that no public dictionary holds. Its identifier was seen and is not used."
+  - question: s3PlanReview
+    document_row: 16
+    concept: 'a486c342-fa15-4965-bbad-ff5c312deeae'
+    name: 'ENHANCED ADHERENCE SESSION 3, ADHERENCE PLAN REVIEW'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for session 3's review of the adherence plan, free words."
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s3NewBarriers
+    document_row: 17
+    concept: '2ea6f19b-ba12-4d98-8b96-0b3977093899'
+    name: 'ENHANCED ADHERENCE SESSION 3, EMERGING ISSUES'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The site''s concept is named for session 3''s emerging issues, free words; read as the same meaning as "new barriers", as at row 12.'
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind, judged on the name alone'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s3ReferralFollowUp
+    document_row: 18
+    concept: 'e7517430-55a4-4673-9d17-736fc1445aaa'
+    name: 'ENHANCED ADHERENCE 3, REFERRAL FOLLOW UP'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for session 3's follow-up of referrals, free words."
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s3AdherencePlan
+    document_row: 19
+    concept: 'cb7eaa9d-a3b1-4f68-8d29-fd2be936be33'
+    name: 'ENHANCED ADHERENCE SESSION 3, ADHERENCE PLAN'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept for the adherence plan of session 3 alone, free words."
+    turned_down: []
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s3RepeatViralLoad
+    document_row: 20
+    concept: '08d99781-41c2-42a1-b8bc-d50b3c84e5d5'
+    name: 'ENHANCED ADHERENCE SESSION, VIRAL LOAD TEST'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept is named for the viral load test within the enhanced adherence sessions, and holds free words, as the document says this question does although it reads as yes or no."
+    turned_down:
+      - concept: 'VIRAL LOAD TEST JUSTIFICATION (0a98f01f-57f1-44b7-aacf-e1121650a967)'
+        why: 'A list of reasons for a test, not the plan agreed with the patient.'
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same kind; the meaning judged on the name alone'
+    assumed: 'The fill from the previous visit is built without its third condition (written less than 180 days ago): question 4.'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s3Date
+    document_row: 21
+    concept: none
+    source: new
+    ciel: 'none found'
+    match: new
+    kind_of_answer: date
+    why: 'No concept for the date of enhanced adherence session three in the 2020 export or in CIEL. A new concept is drafted (concept-drafts.md). The schema holds no concept for this question, so its answer could not be saved and the form could not be published as it stands.'
+    turned_down:
+      - concept: 'DATE AND TIME RECORDED (52ff51ce-3a95-4e32-b389-966c2a6b2a77)'
+        why: 'One concept for four dates in one visit: they could not be told apart, and four questions would share a concept.'
+      - concept: 'PROCEDURE DATE (eb22f892-21fe-4c2a-8047-f016fd2162c1), EVENT DATE (bb85532e-8f7e-476f-81d7-5580e0385852)'
+        why: 'The same, and neither means a counselling session.'
+      - concept: 'Other dictionaries on Open Concept Lab: one implementer has "EAC 1 date", "EAC 2 date", "EAC 3 date"; another has dates of the first, second and third enhanced adherence counselling'
+        why: "Neither is CIEL or a national dictionary of Kenya, neither has a fourth session, and bringing one in is the owner's and the keeper's choice (question 1)."
+    looked_in:
+      ['site (2020 export)', 'CIEL (27 Dec 2026)', 'all of Open Concept Lab by name (27 Dec 2026)']
+    confirmed_against: "the 2020 export, where none was found; the keeper must search the site's own dictionary before any draft is used"
+    decided_by: 'question 1 of the reading back, assumed, not answered'
+    assumed: 'That a new concept is wanted. Not built: the fill from the previous visit, which needs the concept.'
+    blind: "no: the kept dictionary file lists, as stand-ins with no source, an entry whose name is this question's label. That shows AMPATH's form names a concept here that no public dictionary holds. Its identifier was seen and is not used."
+  - question: s4ViralLoadResults
+    document_row: 22
+    concept: 'abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'
+    name: 'ENHANCED ADHERENCE SESSION, VIRAL LOAD RESULT'
+    source: site
+    ciel: 'none in the 2020 export'
+    match: same
+    kind_of_answer: 'free words (the concept is Text)'
+    why: "The site's concept is named for the viral load result within the enhanced adherence sessions, free words: what was discussed about the result."
+    turned_down:
+      - concept: 'HIV VIRAL LOAD, QUANTITATIVE (a8982474-1350-11df-a1f1-0026b9348838)'
+        why: 'A number, the result itself; the document asks for what was discussed, in words.'
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'the agent: same meaning and kind'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
+  - question: s4Date
+    document_row: 23
+    concept: none
+    source: new
+    ciel: 'none found'
+    match: new
+    kind_of_answer: date
+    why: 'No concept for the date of enhanced adherence session four in the 2020 export or in CIEL. A new concept is drafted (concept-drafts.md). The schema holds no concept for this question, so its answer could not be saved and the form could not be published as it stands.'
+    turned_down:
+      - concept: 'DATE AND TIME RECORDED (52ff51ce-3a95-4e32-b389-966c2a6b2a77)'
+        why: 'One concept for four dates in one visit: they could not be told apart, and four questions would share a concept.'
+      - concept: 'PROCEDURE DATE (eb22f892-21fe-4c2a-8047-f016fd2162c1), EVENT DATE (bb85532e-8f7e-476f-81d7-5580e0385852)'
+        why: 'The same, and neither means a counselling session.'
+      - concept: 'Other dictionaries on Open Concept Lab: one implementer has "EAC 1 date", "EAC 2 date", "EAC 3 date"; another has dates of the first, second and third enhanced adherence counselling'
+        why: "Neither is CIEL or a national dictionary of Kenya, neither has a fourth session, and bringing one in is the owner's and the keeper's choice (question 1)."
+    looked_in:
+      ['site (2020 export)', 'CIEL (27 Dec 2026)', 'all of Open Concept Lab by name (27 Dec 2026)']
+    confirmed_against: "the 2020 export, where none was found; the keeper must search the site's own dictionary before any draft is used"
+    decided_by: 'question 1 of the reading back, assumed, not answered'
+    assumed: 'That a new concept is wanted. Not built: the fill from the previous visit, which needs the concept.'
+    blind: "no: the kept dictionary file lists, as stand-ins with no source, an entry whose name is this question's label. That shows AMPATH's form names a concept here that no public dictionary holds. Its identifier was seen and is not used."
+  - question: assessmentNotes
+    document_row: 24
+    concept: '23f710cc-7f9c-4255-9b6b-c3e240215dba'
+    name: 'THERAPEUTIC PLAN NOTES'
+    source: site
+    ciel: 'CIEL:159395, CIEL:163104'
+    match: broader
+    kind_of_answer: 'free words (the concept is Text)'
+    why: 'The free-words note that the adult return form and the multidisciplinary team form record on their own assessment pages. The site''s name says plan; the export maps it to CIEL''s 159395, clinical impression comment, and to 163104, treatment plan. Broader than "the assessment": it holds plan and assessment both.'
+    turned_down:
+      - concept: 'CLINICAL COMMENTS, GENERAL (5e4dc798-2cce-4a1a-97e9-bcf22d64b07c)'
+        why: 'Any comment at all; broader still, and the counselling form uses it for the plan.'
+      - concept: 'OVERALL RISK ASSESSMENT, FREETEXT (bf48af84-e16a-4757-81da-582511e88b35)'
+        why: "The counselling form's assessment box uses it, but its name says an assessment of risk, which this form does not ask for."
+    looked_in: ['site (2020 export)', 'CIEL (27 Dec 2026)']
+    confirmed_against: "the 2020 export; to confirm on the site's own dictionary"
+    decided_by: 'question 3 of the reading back, assumed, not answered'
+    blind: "yes, with the caution in the README: the kept dictionary holds only concepts AMPATH's forms name"
