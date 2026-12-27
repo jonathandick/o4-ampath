@@ -7,14 +7,17 @@ import {
   ask as askBackend,
   basic,
   encountersOf,
+  haveVisit,
   must,
   patient,
   patientsNamed,
   REST,
   SITE,
+  visitKinds,
+  visitsOf,
   type Patient,
 } from '../lib/backend.ts';
-import { dayOf } from '../lib/people.ts';
+import { dayOf, HIV_RETURN } from '../lib/people.ts';
 import type { Reminder } from './ampath.ts';
 
 export const ETL = '/openmrs/etl/';
@@ -155,6 +158,26 @@ export async function newestDay(uuid: string, copyTakenAt: string): Promise<stri
     (e) => Date.parse(e.encounterDatetime) <= Date.parse(copyTakenAt),
   );
   return before[0] && dayOf(before[0].encounterDatetime);
+}
+
+/**
+ * The work is done while a visit is under way for the patient, as the chart wants before it lists
+ * its forms, whether the stand-in answers or not. A visit begun here is taken away again.
+ */
+export async function whileOnAVisit<T>(uuid: string, work: () => Promise<T>): Promise<T> {
+  const kind = (await visitKinds()).find((k) => HIV_RETURN.test(k.display));
+  if (!kind) throw new Error('the test backend offers no HIV return visit');
+  const before = (await visitsOf(uuid)).map((v) => v.uuid);
+  const visit = await haveVisit(uuid, kind.uuid);
+  try {
+    return await work();
+  } finally {
+    if (!before.includes(visit.uuid)) {
+      await askBackend('DELETE', `/visit/${visit.uuid}?purge=true`);
+      if ((await visitsOf(uuid)).some((v) => v.uuid === visit.uuid))
+        await must('DELETE', `/visit/${visit.uuid}?reason=check+over`);
+    }
+  }
 }
 
 /** A user of the test backend who may do nothing; removed by what is given back. */
