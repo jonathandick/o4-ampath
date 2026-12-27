@@ -78,6 +78,8 @@ export interface FaultPlace {
   label?: string;
   /** Where in the file: a JSON pointer (RFC 6901). The empty text is the whole file. */
   pointer: string;
+  /** Which of the question's answers, where the place is for an answer (rulings, F1). */
+  answer?: { pointer: string; label?: string };
 }
 
 export interface Fault {
@@ -146,8 +148,8 @@ interface Placed {
   place: FaultPlace;
   /** Its turn in the form's order, from 0. */
   order: number;
-  /** Where each of the model's answers is in the file; the question's own place where unsure. */
-  answerPointers: string[];
+  /** Each of the model's answers as the file has it; absent where unsure which it is. */
+  answers: FaultPlace['answer'][];
   /** The rules of the page and the section that hold the question. */
   holders: Rule[];
   /** The turn of the nearest group saved in the record that holds it; -1 outside any group. */
@@ -197,12 +199,17 @@ function placesOf(file: Json, model: FormModel): Places {
       };
       const options = raw?.item['questionOptions'];
       const answers = objects(isObject(options) ? options['answers'] : undefined);
-      const answerPointers = question.answers.map((_, a) => {
+      const inFile = question.answers.map((_, a): FaultPlace['answer'] => {
         const answer = answers.length === question.answers.length ? answers[a] : undefined;
-        return answer ? `${own}/questionOptions/answers/${token(answer.index)}` : own;
+        if (!answer) return undefined;
+        const label = answer.item['label'];
+        return {
+          pointer: `${own}/questionOptions/answers/${token(answer.index)}`,
+          ...(typeof label === 'string' ? { label } : {}),
+        };
       });
       const turn = order++;
-      out.questions.push({ question, place, order: turn, answerPointers, holders, group });
+      out.questions.push({ question, place, order: turn, answers: inFile, holders, group });
       walk(
         raw?.item['questions'],
         question.questions,
@@ -251,6 +258,28 @@ function placesOf(file: Json, model: FormModel): Places {
     });
   });
   return out;
+}
+
+/** A place for one of a question's answers: the question's place, and which answer (rulings, F1). */
+function answerPlace({ place, answers }: Placed, at: number): FaultPlace {
+  const answer = answers[at];
+  return answer ? { ...place, answer } : place;
+}
+
+/** A place for each time a concept is written, on a question or on an answer, in the file's order. */
+function writings(
+  questions: readonly Placed[],
+  writes: (concept: string) => boolean,
+): { place: FaultPlace; order: number }[] {
+  return questions.flatMap((placed) => {
+    const { question, place, order } = placed;
+    return [
+      ...(question.concept !== undefined && writes(question.concept) ? [{ place, order }] : []),
+      ...question.answers.flatMap((answer, a) =>
+        writes(answer.concept) ? [{ place: answerPlace(placed, a), order }] : [],
+      ),
+    ];
+  });
 }
 
 /** The questions a finding could be about: those of its page and section with its id. */
@@ -745,11 +774,9 @@ function differences(
     }
     if (differs !== null) where.push(place);
   };
-  for (const { question, place, answerPointers } of questions) {
-    look(question.concept, place);
-    question.answers.forEach((answer, a) =>
-      look(answer.concept, { ...place, pointer: answerPointers[a] ?? place.pointer }),
-    );
+  for (const placed of questions) {
+    look(placed.question.concept, placed.place);
+    placed.question.answers.forEach((answer, a) => look(answer.concept, answerPlace(placed, a)));
   }
   if (listed.length === 0) return null;
   return {
@@ -866,17 +893,9 @@ export function checkForm(
     const key = concept.toLowerCase();
     if (lacked.has(key)) return;
     lacked.add(key);
-    const named: FaultPlace[] = [];
-    let first: number | undefined;
-    for (const { question, place, order, answerPointers } of places.questions) {
-      const before = named.length;
-      if (question.concept?.toLowerCase() === key) named.push(place);
-      question.answers.forEach((answer, a) => {
-        if (answer.concept.toLowerCase() === key)
-          named.push({ ...place, pointer: answerPointers[a] ?? place.pointer });
-      });
-      if (named.length > before) first ??= order;
-    }
+    const written = writings(places.questions, (each) => each.toLowerCase() === key);
+    const named = written.map((each) => each.place);
+    const first = written[0]?.order;
     const at = placeOfFinding(finding.where, places);
     const times = named.length > 1 ? ` The form names it ${String(named.length)} times.` : '';
     found.push({
@@ -987,14 +1006,23 @@ export function checkForm(
     const written = finding.cause === 'P4' ? MALFORMED.exec(finding.what)?.[1] : undefined;
     if (written !== undefined && !MAPPING.test(written)) {
       malformed.add(written.toLowerCase());
-      own({
-        kind: 'concept-id-malformed',
-        certainty: sure,
-        meets: 'cannot be saved',
-        what: `The form writes the concept \`${written}\`, which is ${String(written.length)} characters long and not an id of 36: it is asked of the server as written.`,
-        why: 'The server has no concept by that id, so the answer cannot be saved.',
-        mend: "Write the concept's id as the dictionary has it.",
-        facts: { concept: written },
+      // Every place that writes the text (rulings, D1 and F2).
+      const every = writings(places.questions, (each) => each === written);
+      const times = every.length > 1 ? ` The form writes it ${String(every.length)} times.` : '';
+      found.push({
+        order: every[0]?.order ?? order,
+        fault: {
+          kind: 'concept-id-malformed',
+          certainty: sure,
+          against: fileOrDictionary,
+          meets: 'cannot be saved',
+          where: every.length > 0 ? every.map((each) => each.place) : where,
+          what: `The form writes the concept \`${written}\`, which is ${String(written.length)} characters long and not an id of 36: it is asked of the server as written.${named}${times}`,
+          readerCause: finding.cause,
+          why: 'The server has no concept by that id, so the answer cannot be saved.',
+          mend: "Write the concept's id as the dictionary has it.",
+          facts: { concept: written },
+        },
       });
       return;
     }
@@ -1249,14 +1277,17 @@ export function checkForm(
     const shown = new Map<string, { places: FaultPlace[]; order: number }>();
     const labels = [
       ...places.headings,
-      ...places.questions.flatMap(({ question, place, order, answerPointers }) => [
-        { label: question.label, place, order },
-        ...question.answers.map((answer, a) => ({
-          label: answer.label,
-          place: { ...place, pointer: answerPointers[a] ?? place.pointer },
-          order,
-        })),
-      ]),
+      ...places.questions.flatMap((placed) => {
+        const { question, place, order } = placed;
+        return [
+          { label: question.label, place, order },
+          ...question.answers.map((answer, a) => ({
+            label: answer.label,
+            place: answerPlace(placed, a),
+            order,
+          })),
+        ];
+      }),
     ];
     for (const { label, place, order } of labels) {
       const word = label.trim();

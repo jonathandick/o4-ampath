@@ -122,6 +122,7 @@ export interface FaultPlace {
   id?: string;
   label?: string;
   pointer: string;
+  answer?: { pointer: string; label?: string };
 }
 
 export interface Note {
@@ -165,7 +166,7 @@ The fields, exactly:
 - **`against.dictionary`** is the dictionary's name, and absent when the dictionary has no concept (with `--server`: when no dictionary file was given). **`against.server`** is the address as given. With it, a fault that rests on what the server said has `against` "the server given" and `against <the address>` in `what`, and the headings, the result line and the table name the address where they name a dictionary (the heading in capitals, the address with it). **`against.ownersOwn`** is always there.
 - **`result`** is "not a form" when the reader could not read the file as a form (not JSON, or no `pages`); else the gravest grade among `faults`; else "no faults found". Notes never change it.
 - **`faults` are in this order:** `certain`, then `against the dictionary`, then `warning`; within a grade, those marked `probablyMeant` after all others; then by `meets` in the order of the list above; within that by the form's order of the fault's first place (a fault of the form as a whole first); then by kind in the order of `FAULT_KINDS`; then in the reader's own order.
-- **`where[].pointer`** is a JSON pointer into the form's file, such as `/pages/0/sections/4/questions/1`, and for a question inside a group `/pages/1/sections/0/questions/0/questions/0`; a place for an answer's concept goes on to the answer (`…/questionOptions/answers/2`). The empty text is the whole file. A finding of the reader is pointed at its question when it names one, else at its section, else its page, else the whole file. Findings with one cause and one page, section and id are given, in the reader's order, to the questions alike in that place, in the file's order, one each; those left over go to the last. The checker does not narrow the questions further.
+- **`where[].pointer`** is a JSON pointer into the form's file, such as `/pages/0/sections/4/questions/1`, and for a question inside a group `/pages/1/sections/0/questions/0/questions/0`; a place for an answer is its question's place, pointer, id and label unchanged, with `answer` added: the answer's own pointer (`…/questionOptions/answers/2`) and its own label as written (rulings, F1; the words do not yet show it, F5). The empty text is the whole file. A finding of the reader is pointed at its question when it names one, else at its section, else its page, else the whole file. Findings with one cause and one page, section and id are given, in the reader's order, to the questions alike in that place, in the file's order, one each; those left over go to the last. The checker does not narrow the questions further.
 - **`where[].id`** is the question's id exactly as written, spaces and all; it is absent for `no-id` and for a place that is a page, a section or the file. **`where[].label`** is there for every question, and absent for a page, a section or the file.
 - **`certainty` is `certain` only if `against` is "the file itself" or `ownersOwn` was stated.** With `ownersOwn`, a fault that was `against the dictionary` is `certain`; its `against` and its words do not change. A `warning` stays a warning either way.
 - **Every fault whose `against` is not "the file itself" has `against <the dictionary's name>` in `what`,** in small letters as written here: `against the 2020 export`. A fault whose `against` is "the file itself" never has it.
@@ -371,14 +372,13 @@ The first two are from newborn admission v1.0, whose result line is `Result: cer
 
 ## 7. What is not built
 
-- Kind 8 with every place (rulings, D1, part 3). Tried and taken out: a place for an answer carries its question's id, and the check `fc24-shape` wants that id at the pointer.
+- An answer's `answer` in the words (rulings, F5): a `Where:` line is its question's line until the sorting is built.
 - The line in the distribution's build.
 - The checks of what is not built are on `engine/e2e/form-checker/pending.json`.
 
 ## 8. Unsure
 
 - **Kind 9's shape** misses an identifier that begins with a capital, and would flag a unit such as `mmHg` standing alone.
-- **A place for an answer** (kinds 7 and 9) carries its question's id and label, which the answer at the pointer does not have, so `fc24-shape` would turn red on the first such place in AMPATH's files. There is none today.
 - **What a user meets for the reader's reported causes** (part 4) was set by cause, from the reader's words. The sorting of the warnings corrects it.
 - **A list on a yes-or-no concept** is untried against a server.
 - **Text on a number** (4) is graded against the dictionary because a box for text takes words; the entry screen refuses only an answer that is not a number.
