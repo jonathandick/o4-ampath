@@ -1,0 +1,23 @@
+# Kind 8 flags a concept written as a mapping (CIEL:5089).
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..a1a6d56 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -418,8 +418,6 @@ const LACKED = /^The dictionary file does not have the concept (.+)\.$/s;
+ // Kinds 6, 8, 10, 11 and 15: the reader's sentences that each have a kind of their own.
+ const NO_SOURCE = /^The list of answers has no source: /;
+ const MALFORMED = /^The form writes the concept `(.+)`, which is not an id of 36 characters/s;
+-/** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
+-const MAPPING = /^[^\s:]+:[^\s:]+$/;
+ const NAMES_MISSING = /names `([^`]+)`/;
+ const MISPLACED =
+   /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
+@@ -754,7 +752,7 @@ export function checkForm(
+     }
+     // Kind 8: a concept that is not written as an id.
+     const written = finding.cause === 'P4' ? MALFORMED.exec(finding.what)?.[1] : undefined;
+-    if (written !== undefined && !MAPPING.test(written)) {
++    if (written !== undefined) {
+       own({
+         kind: 'concept-id-malformed',
+         certainty: sure,

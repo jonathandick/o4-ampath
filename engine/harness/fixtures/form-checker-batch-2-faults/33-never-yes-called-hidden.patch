@@ -1,0 +1,14 @@
+# B1b: a rule the reader calls never yes (W2) is taken with those always yes.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..5838b17 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -440,7 +440,7 @@ const VISIT_FIELDS = [
+   { save: 'encounterProvider', name: 'provider', puts: 'the provider of the login' },
+ ] as const;
+ 
+-const ALWAYS_HIDDEN = /it is always yes, so the thing is never shown/;
++const ALWAYS_HIDDEN = /works out the same whatever is entered/;
+ /** The hide rules of a question, a section and a page. */
+ const HIDES: ReadonlySet<string> = new Set(['R1', 'R11', 'R12']);
+ 

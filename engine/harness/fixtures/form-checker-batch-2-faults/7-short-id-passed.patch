@@ -1,0 +1,14 @@
+# Kind 8 catches only an id with a wrong character, and passes one a character short.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..3fababf 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -754,7 +754,7 @@ export function checkForm(
+     }
+     // Kind 8: a concept that is not written as an id.
+     const written = finding.cause === 'P4' ? MALFORMED.exec(finding.what)?.[1] : undefined;
+-    if (written !== undefined && !MAPPING.test(written)) {
++    if (written !== undefined && !MAPPING.test(written) && !/^[0-9a-f-]+$/i.test(written)) {
+       own({
+         kind: 'concept-id-malformed',
+         certainty: sure,

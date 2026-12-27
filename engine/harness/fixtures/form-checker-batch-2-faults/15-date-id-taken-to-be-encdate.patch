@@ -1,0 +1,14 @@
+# B1b: the id of the date question is taken to be the word encDate.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..f0d1361 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -456,7 +456,7 @@ function neverAsked(
+ ): 'dated' | 'always' | null {
+   const rules = [...question.rules, ...holders].filter((rule) => HIDES.has(rule.site) && rule.acts);
+   if (rules.some((rule) => alwaysHidden.has(rule.text))) return 'always';
+-  const dated = date === undefined ? null : `!isEmpty(${date})`;
++  const dated = date === undefined ? null : '!isEmpty(encDate)';
+   return rules.some((rule) => rule.text.replace(/\s+/g, '') === dated) ? 'dated' : null;
+ }
+ 

@@ -1,0 +1,17 @@
+# B1a: the words "One of the n questions with this id" are left out.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..76a9fdb 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -720,7 +720,10 @@ export function checkForm(
+       });
+       return;
+     }
+-    const among = unsure ? oneOf(spots.length) : '';
++    const among =
++      unsure && spots.length > alikeQuestions(finding.where, places).length
++        ? oneOf(spots.length)
++        : '';
+     const fileOrDictionary: Fault['against'] = dictionaryRead
+       ? 'the dictionary given'
+       : 'the file itself';

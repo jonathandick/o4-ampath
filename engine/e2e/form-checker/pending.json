@@ -110,6 +110,18 @@
       "needs": "the sorting: rule 4, over the 125 files. Red: the table has no column for shelf A."
     },
     {
+      "id": "fc14-name-says-dictionary",
+      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: a missing name or a malformed id with the word \"dictionary\" in it is a warning against the dictionary, not a certain fault of the file; with no dictionary given it is not listed."
+    },
+    {
+      "id": "fc12-wrong-character",
+      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: an id of 36 characters with a question mark or a space in it is not found; the reader tells an id by its length alone."
+    },
+    {
+      "id": "fc18-count-said",
+      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: where the rule is on two of the three questions that share an id, the fault says \"One of the 2 questions with this id\", and the rule is on both."
+    },
+    {
       "id": "fc-builds-line",
       "needs": "after the planted faults: the one line in the distribution's build. Red: nothing outside engine/ runs the command. This one is checks/form-checker/the-builds-line.test.ts, because nothing in engine/ may read the distribution's folders."
     }

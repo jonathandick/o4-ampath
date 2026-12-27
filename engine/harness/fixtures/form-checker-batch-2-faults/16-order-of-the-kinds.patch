@@ -1,0 +1,15 @@
+# Faults follow the order of the kinds, not the file's.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..b29c446 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -1122,8 +1122,8 @@ export function checkForm(
+       (a, b) =>
+         grade(a.fault) - grade(b.fault) ||
+         MEETS.indexOf(a.fault.meets) - MEETS.indexOf(b.fault.meets) ||
+-        a.order - b.order ||
+         FAULT_KINDS.indexOf(a.fault.kind) - FAULT_KINDS.indexOf(b.fault.kind) ||
++        a.order - b.order ||
+         a.at - b.at,
+     )
+     .map(({ fault }) => fault);

@@ -1,0 +1,14 @@
+# B1a: two findings the model cannot tell apart are put one at each question.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..103d8fb 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -326,7 +326,7 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
+       const shows = showsFault(finding);
+       const shown = shows ? alike.filter(({ question }) => shows(question)) : [];
+       const own = shown.length === 1 || shown.length === run.length;
+-      const found = own ? shown[Math.min(turn, shown.length - 1)] : undefined;
++      const found = own ? shown[Math.min(turn, shown.length - 1)] : alike[turn];
+       const spots = found ? [found] : shown.length > 0 ? shown : alike;
+       out.set(finding, { spots, unsure: spots.length > 1 });
+     });

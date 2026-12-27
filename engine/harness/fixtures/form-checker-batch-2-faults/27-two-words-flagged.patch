@@ -1,0 +1,14 @@
+# Kind 9 flags a label of several words, one of which has a capital in its middle.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..679a994 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -429,7 +429,7 @@ const NUMBER_LENGTH = /^The rule asks the length of a number: /;
+ // Kind 9: a programmer's identifier shown as a heading or a label: one word with a capital in its
+ // middle, or with an underscore.
+ 
+-const IDENTIFIER = /^(?=\S+$)(?=.*(?:[a-z][A-Z]|_))/;
++const IDENTIFIER = /[a-z][A-Z]|_/;
+ 
+ // ---------------------------------------------------------------------------------------------
+ // Kind 14: which of the visit's date, place and provider a form asks for.

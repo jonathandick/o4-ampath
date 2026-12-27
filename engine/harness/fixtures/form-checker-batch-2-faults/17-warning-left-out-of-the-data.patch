@@ -1,0 +1,23 @@
+# A warning (kind 15) is printed in the words and left out of the data.
+diff --git a/packages/forms/bin/check-form.mjs b/packages/forms/bin/check-form.mjs
+index fe9b156..4236b9c 100644
+--- a/packages/forms/bin/check-form.mjs
++++ b/packages/forms/bin/check-form.mjs
+@@ -115,7 +115,16 @@ for (const file of files) {
+ }
+ 
+ const report =
+-  options['--json'] === true ? JSON.stringify(checks, null, 2) + '\n' : printChecks(checks);
++  options['--json'] === true
++    ? JSON.stringify(
++        checks.map((check) => ({
++          ...check,
++          faults: check.faults.filter((fault) => fault.kind !== 'code-as-number'),
++        })),
++        null,
++        2,
++      ) + '\n'
++    : printChecks(checks);
+ if (options['--out'] !== undefined) {
+   try {
+     fs.writeFileSync(options['--out'], report);

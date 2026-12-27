@@ -1,0 +1,32 @@
+# Kind 11 flags a list that has a source and no entries.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..1f80393 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -919,6 +919,26 @@ export function checkForm(
+       }
+     }
+ 
++    for (const { question, place, order } of places.questions)
++      if (
++        question.save === 'obs' &&
++        question.valueType === 'coded' &&
++        question.answers.length === 0
++      )
++        found.push({
++          order,
++          fault: {
++            kind: 'list-without-source',
++            certainty: 'certain',
++            against: 'the file itself',
++            meets: 'does not open',
++            where: [place],
++            what: 'The list of answers has no entries.',
++            why: 'There is nothing to choose from, so the engine does not open the form.',
++            mend: 'Give the list its answers, or name the source they come from.',
++          },
++        });
++
+     // Kind 12: the same concept written twice in one question's own list, whatever the labels.
+     for (const { question, place, order } of places.questions) {
+       const written = new Map<string, string[]>();

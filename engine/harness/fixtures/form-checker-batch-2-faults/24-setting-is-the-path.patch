@@ -1,0 +1,14 @@
+# Kind 6 gives as the setting the reader's path of the key, not the key.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..5aa9532 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -796,7 +796,7 @@ export function checkForm(
+         what: finding.what,
+         why: "The engine's own table of settings has no such setting at this place.",
+         mend: 'Write the setting where it belongs, or take it out.',
+-        facts: { setting },
++        facts: { setting: finding.where.key ?? setting },
+       });
+       return;
+     }

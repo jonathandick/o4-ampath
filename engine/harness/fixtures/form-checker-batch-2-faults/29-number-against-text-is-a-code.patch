@@ -1,0 +1,14 @@
+# Kind 15 takes every P4 sentence about a number, the comparison with a text too.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..88b8f9e 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -423,7 +423,7 @@ const MAPPING = /^[^\s:]+:[^\s:]+$/;
+ const NAMES_MISSING = /names `([^`]+)`/;
+ const MISPLACED =
+   /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
+-const NUMBER_LENGTH = /^The rule asks the length of a number: /;
++const NUMBER_LENGTH = /^The rule .*\bnumber\b/;
+ 
+ // ---------------------------------------------------------------------------------------------
+ // Kind 9: a programmer's identifier shown as a heading or a label: one word with a capital in its

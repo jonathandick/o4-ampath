@@ -1,0 +1,13 @@
+# Kind 10 loses readerCause.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..bec8c73 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -853,7 +853,6 @@ export function checkForm(
+         why: 'The rule cannot act as its author meant: what it asks about is never there.',
+         mend: 'Correct the name in the rule, or give the question it means that id.',
+         facts: { names: [name] },
+-        readerCause: each.cause,
+       },
+     });
+   }
