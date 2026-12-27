@@ -301,18 +301,28 @@ function showsFault(finding: Finding): ((question: Question) => boolean) | null 
   return null;
 }
 
-/** What the model is asked about: findings alike in this, cause and place are one run. */
+/** What the model is asked about. */
 const evidenceOf = (finding: Finding): string =>
   KIND_NOT_LISTED.test(finding.what) ? 'kind' : (finding.ruleText ?? finding.what);
 
 interface Located {
   spots: { place: FaultPlace; order: number }[];
-  /** True where the model cannot show which of the spots has the fault. */
-  unsure: boolean;
+  /** Where the model cannot show which of the spots has the fault. */
+  doubt?: Doubt;
+}
+
+interface Doubt {
+  /** The questions given as places. */
+  listed: number;
+  /** The questions of that page and section with that id. */
+  alike: number;
+  /** They are alike in having no id. */
+  noId: boolean;
 }
 
 /**
- * A pointer is never a guess (rulings, B1a). The findings of a run go to the questions the model
+ * A pointer is never a guess (rulings, B1a). A run is the findings of one cause, place, rule or
+ * other evidence, and sentence (D2c). Its findings go to the questions the model
  * shows to have the fault, one each in the file's order, where the two counts are the same; where
  * they are not, or the model cannot show it, each finding takes every question it could be about.
  */
@@ -320,7 +330,14 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
   const runs = new Map<string, Finding[]>();
   for (const finding of findings) {
     const { page, section, question } = finding.where;
-    const key = JSON.stringify([finding.cause, page, section, question, evidenceOf(finding)]);
+    const key = JSON.stringify([
+      finding.cause,
+      page,
+      section,
+      question,
+      evidenceOf(finding),
+      finding.what,
+    ]);
     const run = runs.get(key);
     if (run) run.push(finding);
     else runs.set(key, [finding]);
@@ -330,7 +347,7 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
     run.forEach((finding, turn) => {
       const alike = alikeQuestions(finding.where, places);
       if (alike.length <= 1) {
-        out.set(finding, { spots: [placeOfFinding(finding.where, places)], unsure: false });
+        out.set(finding, { spots: [placeOfFinding(finding.where, places)] });
         return;
       }
       const shows = showsFault(finding);
@@ -338,13 +355,21 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
       const own = shown.length === 1 || shown.length === run.length;
       const found = own ? shown[Math.min(turn, shown.length - 1)] : undefined;
       const spots = found ? [found] : shown.length > 0 ? shown : alike;
-      out.set(finding, { spots, unsure: spots.length > 1 });
+      const noId = finding.where.question === '';
+      out.set(finding, {
+        spots,
+        ...(spots.length > 1 ? { doubt: { listed: spots.length, alike: alike.length, noId } } : {}),
+      });
     });
   return out;
 }
 
-const oneOf = (spots: number): string =>
-  ` (One of the ${String(spots)} questions with this id in this section; the reader does not say which.)`;
+/** The sentence that says the doubt: its number is of the questions the sentence names. */
+function oneOf({ listed, alike, noId }: Doubt): string {
+  const which = `${String(alike)} questions with ${noId ? 'no' : 'this'} id in this section`;
+  const of = listed === alike ? `the ${which}` : `the ${String(listed)} listed, of the ${which}`;
+  return ` (One of ${of}; the reader does not say which.)`;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Kind 16: everything the reader reports, carried with its cause.
@@ -817,7 +842,7 @@ export function checkForm(
       cause: string;
       certainty: Certainty;
       against: Fault['against'];
-      among: number;
+      doubt?: Doubt;
       named: string;
     }
   >();
@@ -872,7 +897,7 @@ export function checkForm(
   };
   const carry = (finding: Finding, held: boolean): void => {
     if (finding === readerNoId) return;
-    const { spots, unsure } = located.get(finding) as Located;
+    const { spots, doubt } = located.get(finding) as Located;
     const { place, order } = spots[0] as Located['spots'][number];
     const where = spots.map((spot) => spot.place);
     if (finding.cause === 'P11') {
@@ -928,7 +953,7 @@ export function checkForm(
       });
       return;
     }
-    const among = unsure ? oneOf(spots.length) : '';
+    const among = doubt ? oneOf(doubt) : '';
     const fileOrDictionary: Fault['against'] = dictionaryRead ? theDictionary : 'the file itself';
     // The grade of a kind the table calls certain: what rests on the dictionary never is, without
     // the statement.
@@ -983,13 +1008,12 @@ export function checkForm(
         cause: finding.cause,
         certainty: sure,
         against: fileOrDictionary,
-        among: 0,
         named,
       };
       missing.set(key, each);
       for (const spot of spots) each.spots.set(spot.place.pointer, spot);
       if (finding.ruleText !== undefined) each.rules.add(finding.ruleText);
-      if (unsure) each.among = Math.max(each.among, spots.length);
+      if (doubt && doubt.listed > (each.doubt?.listed ?? 0)) each.doubt = doubt;
       return;
     }
     // Kind 6: a setting written where it is not read, or one no engine reads.
@@ -1057,7 +1081,7 @@ export function checkForm(
         against: each.against,
         meets: 'wrong or lost record',
         where: spots.map((spot) => spot.place),
-        what: `A rule names \`${name}\`, and no question in the form has that id.${said}${each.named}${each.among > 0 ? oneOf(each.among) : ''}`,
+        what: `A rule names \`${name}\`, and no question in the form has that id.${said}${each.named}${each.doubt ? oneOf(each.doubt) : ''}`,
         why: 'The rule cannot act as its author meant: what it asks about is never there.',
         mend: 'Correct the name in the rule, or give the question it means that id.',
         facts: { names: [name] },
