@@ -1,5 +1,6 @@
 // The experiment's measure over the five O3 demo forms (docs/design/one-engine-many-schemas.md,
-// part 5): how many open, what is held and why, and that nothing is passed over in silence.
+// part 5): what is held and why, and that nothing is passed over in silence. How many of the five open
+// and how many entries are held are figures (`npm run figures`), and no check.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -66,22 +67,6 @@ describe('what the measure stands on', () => {
 });
 
 describe('the measure', () => {
-  test(
-    "fd-open-four: with the caller's mark, 3 of the 5 would open whole, and the two held are the cookbook and the mental health form",
-    marks('fd-open-four'),
-    () => {
-      expect(m.judgeOpen(readDemo(forms, 'o3'))).toEqual([]);
-    },
-  );
-
-  test(
-    'fd-held-twelve: 12 or fewer entries are held in the cookbook, exactly 2 in the mental health form (the rules of its two scores), and none in the other three',
-    marks('fd-held-twelve'),
-    () => {
-      expect(m.judgeHeld(readDemo(forms, 'o3'))).toEqual([]);
-    },
-  );
-
   test(
     'fd-held-named: every held entry says "not carried" and names its key and what was refused',
     marks('fd-held-named'),

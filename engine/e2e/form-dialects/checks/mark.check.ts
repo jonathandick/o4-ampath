@@ -2,7 +2,8 @@
 // chooses a table by a mark the caller gives, never by guessing from the file").
 import { beforeAll, describe, expect, test } from 'vitest';
 import { keep, madeUpDictionary, readAmpath, readDemo, readJson } from '../support/dialects.mjs';
-import { forms, marks, type Dialect } from '../support/interface.js';
+import { keysByPlace } from '../../forms/support/keys.js';
+import { forms, marks, tables, type Dialect } from '../support/interface.js';
 import { heldByCause, type Kept } from '../support/measure.js';
 
 type Json = Record<string, unknown>;
@@ -70,18 +71,34 @@ describe('a form is read through the table of the mark, and of no other', () => 
   );
 
   test(
-    "fd-never-guessed: with no mark the five O3 forms are read through AMPATH's table, as before the experiment: 64 entries for keys and 21 for kinds, and the same two open",
+    "fd-never-guessed: with no mark the five O3 forms are read through AMPATH's table: as with its mark, finding for finding; every key of theirs that its table lacks holds the form that has it; and none is held for a cause but its key, its kind or its rule",
     marks('fd-never-guessed'),
     () => {
       const unmarked = readDemo(forms);
-      const { H1, H2, H4 = 0, ...others } = heldByCause(unmarked);
-      expect([H1, H2, others]).toEqual([64, 21, {}]);
-      // `calcEDD` may join a vocabulary that both dialects use, and then one of the three goes.
-      expect([2, 3]).toContain(H4);
-      expect(unmarked.filter((one) => one.state !== 'held').map((one) => one.file)).toEqual([
-        'ipd_admission_request-core_demo.json',
-        'surgery-core_demo.json',
-      ]);
+      expect(unmarked).toEqual(readDemo(forms, 'ampath'));
+      expect(unmarked.map((one) => one.dialect)).toEqual(Array(5).fill('ampath'));
+      const known = new Set(
+        tables()
+          .ampath.filter((row) => row.class !== 'unknown')
+          .map((row) => row.key),
+      );
+      let lacked = 0;
+      for (const { file, held } of unmarked) {
+        const keys = held.filter((f) => f.cause === 'H1').map((f) => f.where.key ?? '');
+        for (const key of keysByPlace(readJson(`../forms/${file}`)).keys()) {
+          if (known.has(key)) continue;
+          lacked += 1;
+          // Held at the key, or at the one it stands inside.
+          expect(
+            keys.some((one) => one === key || (one !== '' && key.startsWith(`${one}.`))),
+            `${file}: ${key}`,
+          ).toBe(true);
+        }
+      }
+      expect(lacked).toBeGreaterThan(0);
+      expect(
+        Object.keys(heldByCause(unmarked)).filter((c) => !['H1', 'H2', 'H4'].includes(c)),
+      ).toEqual([]);
     },
   );
 
