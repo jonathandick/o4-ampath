@@ -5,8 +5,12 @@
 import { dictionary, forms, type Finding } from '../../forms/support/forms.js';
 import { PROBABLY, type Fault, type FaultPlace, type FormCheck } from './tool.js';
 
-/** A fault after the sorting: rule 1 adds the count and each place's rule, rule 2 the mark. */
-export type SortedPlace = FaultPlace & { rule?: string };
+/** A fault after the sorting: rule 1 adds the count and each place's rule, rule 2 the mark. A place
+ *  for an answer is its question's place, and `answer` says which (sixth sitting, F1). */
+export type SortedPlace = FaultPlace & {
+  rule?: string;
+  answer?: { pointer: string; label?: string };
+};
 export type SortedFault = Omit<Fault, 'facts' | 'where'> & {
   where: SortedPlace[];
   facts?: Fault['facts'] & { count?: number };
@@ -241,8 +245,13 @@ export const pointersIn = (lines: string[]): string[] =>
   [...lines.join('\n').matchAll(/\/pages\/\d+(?:\/[A-Za-z]+(?:\/\d+)?)*/g)].map((m) => m[0]);
 export const moreIn = (lines: string[]): number[] =>
   [...lines.join('\n').matchAll(/\band (\d+) more places?\b/g)].map((m) => Number(m[1]));
-export const pointersOf = (faults: { where: FaultPlace[] }[]): string[] =>
-  faults.flatMap((fault) => fault.where.map((place) => place.pointer)).filter((p) => p !== '');
+/** Every pointer the words must have for these faults: a place's own, then its answer's (F5). */
+export const pointersOf = (faults: { where: SortedPlace[] }[]): string[] =>
+  faults
+    .flatMap((fault) =>
+      fault.where.flatMap(({ pointer, answer }) => [pointer, answer?.pointer ?? '']),
+    )
+    .filter((p) => p !== '');
 /** A number written as a number of its own in a line. */
 export const holdsNumber = (line: string, n: number): boolean =>
   new RegExp(`(?<![\\w-])${String(n)}(?![\\w-])`).test(line);

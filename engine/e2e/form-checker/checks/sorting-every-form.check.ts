@@ -118,12 +118,12 @@ describe('31: the fold, over every file', () => {
   );
 
   // Catches a grade changed by the sorting, a warning dropped or counted twice, and a form told
-  // something else than before. A shared concept is left out: that kind comes after the sorting.
+  // something else than before. The figures are those of docs/form-checker/recount.md.
   test(
-    'fc31-totals: with the warnings folded, the totals are those of before: 737 certain, 50 against the 2020 export, 1,686 warnings (the reader’s by place); and 100, 2, 8 and 15 forms with each result',
+    'fc31-totals: with the warnings folded, the totals are those of before: 737 certain, 50 against the 2020 export, 2,044 warnings (the reader’s by place); and 100, 2, 11 and 12 forms with each result',
     marks('fc31-totals'),
     () => {
-      const faults = checks.flatMap(sorted).filter((fault) => fault.kind !== 'shared-concept');
+      const faults = checks.flatMap(sorted);
       const [certain, against, warned] = GRADES.map((grade) =>
         faults.filter((fault) => fault.certainty === grade),
       ) as [SortedFault[], SortedFault[], SortedFault[]];
@@ -133,16 +133,14 @@ describe('31: the fold, over every file', () => {
         certain.length,
         against.length,
         placesOf(reader) + warned.length - reader.length,
-      ]).toEqual([737, 50, 1686]);
-      expect([certain, against].map(placesOf)).toEqual([960, 50]);
+      ]).toEqual([737, 50, 2044]);
+      expect([certain, against].map(placesOf)).toEqual([1043, 50]);
       const results = GRADES.map(() => 0).concat(0);
       for (const check of checks) {
-        const grades = sorted(check)
-          .filter((fault) => fault.kind !== 'shared-concept')
-          .map((fault) => GRADES.indexOf(fault.certainty));
+        const grades = sorted(check).map((fault) => GRADES.indexOf(fault.certainty));
         results[Math.min(...grades, GRADES.length)]! += 1;
       }
-      expect(results).toEqual([100, 2, 8, 15]);
+      expect(results).toEqual([100, 2, 11, 12]);
     },
   );
 });
