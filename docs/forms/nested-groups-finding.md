@@ -779,3 +779,221 @@ For the form's author: nothing is wrong in the form; it opens when the engine ca
 3. **The list of causes is read from a page.** `s6-closed-lists` holds the engine's list of held causes
    equal to the table in `engine/specs/o4-forms-s1-amendment.md`. The builder adds a row there for each
    new cause, in the same commit, and the check does not change.
+
+## 13. Slice B: a group inside a repeating group
+
+An architect's sitting of 27 Dec 2026, on branch `slice-b-design`, made from `slice-a` at `6237e63`.
+No product code and no check was changed, and no suite was run. Section 12 is on the branch
+`hold-rulings-12` and is not repeated here; this section takes the next number.
+
+### What the forms have
+
+A read-only script walked the 125 files again, counting every question that holds questions.
+
+| Form                         | In use | Its shape                                                                                                            | After slice B                        |
+| ---------------------------- | ------ | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| ANC initial v1.0             | yes    | Rows in rows: `illnessGroup` repeats and holds `hyperdetailed`, `diabetesdetailed`, `mentaldetailed`, each repeating | Covered. Reopens.                    |
+| ANC return v1.0              | yes    | The same                                                                                                             | Covered. Reopens.                    |
+| PNC initial v1.0             | yes    | The same                                                                                                             | Covered. Reopens.                    |
+| PNC return v1.1              | yes    | The same                                                                                                             | Covered. Reopens.                    |
+| ANC encounter v1.1           | no     | The same                                                                                                             | Covered. Reopens.                    |
+| MNCH clinical encounter v1.1 | no     | The same                                                                                                             | Its H12 findings go. Shut otherwise. |
+
+- The four forms in use were held for H12 alone, so each opens when its shape is built. None is on
+  the site's list, and this slice puts none there.
+- **A plain group inside a repeating group is in no file.** It is the same address with one row
+  fewer, so it is built with the rest and held to a made-up form's check.
+- **Three deep is in no file**, in use or not: no group has two groups above it. **It stays held**,
+  under H12 and with the same words. It is not designed here and the builder does not attempt it.
+
+### The address in the state
+
+**An address is the question's key, then one `#row` for each repeating group the question is
+inside, outermost first.**
+
+| Where the question is                              | Address         |
+| -------------------------------------------------- | --------------- |
+| In no repeating group                              | `deep`          |
+| In a repeating group (as today)                    | `direct#1`      |
+| In a plain group inside row 1 of a repeating group | `deep#1`        |
+| In row 0 of a repeating group inside row 1         | `deep#1#0`      |
+| The inner group itself, as a member of row 1       | `inner#1`       |
+| The date beside an answer                          | `date_deep#1#0` |
+
+- No address that exists today changes. If one does, the builder stops.
+- In the state, a question's `row` stays and is its innermost row. A new `outerRows`, a list of
+  numbers outermost first, is present only when there is a row above that one. The same two are on a
+  planned observation. Nothing that reads `row` today reads differently for a form one level deep.
+- **Which rows there are.** The screen tells it as today, in `rows`, by the group's id. For a group
+  inside a row the key is the group's id and the outer row: `rows: { outer: [0, 1], 'inner#0': [0],
+'inner#1': [0, 1] }`. A bare `inner` for a group that is inside a repeating group says nothing and
+  is not read: there is one way to say it. Without `rows`, a row is there when any address under it
+  holds an answer: an outer row for `deep#1#0` as for `direct#1`, and inner row `i` of outer row `o`
+  for any `x#o#i`.
+- Row numbers need not run on, at either level, and a row keeps its number for the life of the
+  encounter. A new inner row takes one more than the highest in its own outer row.
+- **Worked out for each outer row.** `lay` (`state/work-out.ts`) lays the inner group once for each
+  outer row, with that row's own inner rows. Shown, required, disabled and calculated are worked out
+  at each address.
+- **What a rule sees.** A name is read from the rows the asker and the named question share. From a
+  question in inner row `#o#i`: a name in the same inner group is the one at `#o#i`; a name in the
+  outer group is the one at `#o`. From a question in outer row `#o`, a name inside the inner group
+  is the list over that outer row's inner rows. From outside both groups it is the list over every
+  row, outer rows in order and inner rows within each, read as a name in a repeating group is read
+  from outside today. The inner group's own rule is asked at `inner#o`, so it is shown in one outer
+  row and hidden in the next.
+- A required group that repeats is met by one row with an answer, as today, asked of each outer row.
+
+### The plan
+
+- An inner group is planned as AMPATH's engine sends it: **a group observation that is a member of
+  the outer row's group observation**, its answers its members. One for each inner row that has
+  something in it. A plain inner group is one member of its row.
+- **The path** is the key, then each row, outermost first: `o4-forms-<key>-<o>-<i>`. The inner
+  row's group observation has `o4-forms-<inner key>-<o>-<i>`; a plain inner group in row `o` has
+  `o4-forms-<inner key>-<o>`. `pathOf(question, row)` takes a number as today, or the list of rows.
+  No path that exists today changes: every encounter saved before this slice is read as before.
+- An inner row with nothing in it is not saved. An outer row whose only content is an inner row is
+  saved, holding that group alone.
+- `planGroup` takes the rows above it. `stopGroupsInRows` stays for what is still held: a group with
+  two groups above it, at any place, raises the named stop of the kind `notBuilt`.
+
+### Reading back, and how a row is told from another
+
+A row has no identity on the server but its observations. **Each observation O4 writes carries its
+place in its path, so the path tells the rows apart, and membership ties them:**
+
+- An answer at `…-<key>-1-0` is in inner row 0 of outer row 1. Two inner rows with the same concept
+  and the same value, in one outer row or in two, differ in their paths and are never taken for one
+  another.
+- **Reading a path.** A path ends in as many row numbers as the question has repeating groups above
+  it (a repeating group counts itself). `questionAt` (`save/edit.ts`) tries the fewest first, as
+  today: the whole rest as a key in no repeat, then one number taken off for a key one repeat deep,
+  then two for a key two deep. A reading stands only when the key's depth is the count of numbers
+  taken off.
+- **The tie.** An answer read at `#1#0` must be a member of the group observation at the inner
+  group's path `-1-0`, and that one a member of the outer group's at `-1`. In the edit, a held
+  observation is matched to a wanted one by path and concept as today, and only if the path of the
+  group that holds it is the path of the group it is planned in. One that fails is not matched: it
+  is voided, and what is wanted is added in its right place. `differences` (`save/compare.ts`)
+  already holds the planned group's path against the held one's after each save, at any depth.
+- The data layer already reads a member of a member (`encounters.ts`, two levels of `groupMembers`
+  under an observation). That is as deep as this slice goes. A member's own date and reference range
+  are not read back, as before.
+
+### The edit
+
+Each is what the edit does today one level up, by path and identity. Slice A built the sending of a
+member inside held groups (`inGroup`, `above`) and the voiding of a group with its members named, to
+any depth.
+
+| What the user did                               | What the edit holds                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Changed an answer in an inner row               | A replacement by identity, with the inner row's group and, above it, the outer row's |
+| Added an answer to a held inner row             | Added in the inner row's held group, the outer row's above it                        |
+| Added an inner row to a held outer row          | The inner group with its members, added in the outer row's held group                |
+| Added an outer row with inner rows              | One group with groups among its members, added whole                                 |
+| Cleared an answer                               | That observation voided, and no other                                                |
+| Cleared a row's last answer, or removed the row | The inner group voided with its members; the outer row and its other members kept    |
+| Removed an outer row                            | Its group voided with every member, inner groups and their members named             |
+| Hid the inner group by its outer row's answer   | As removing each of that outer row's inner rows                                      |
+
+Nothing is renumbered: the rows that stay keep their paths and are kept, not sent.
+
+### What the screen draws
+
+- Each outer row draws its own inner group: its own rows, its own "Add", and a way to remove each
+  inner row. A row added under the first illness is not drawn under the second.
+- The store keeps an inner group's rows for each outer row (`rows(group, outerRows)`, held under
+  the key given above), and hands them to the core in `rows` in that shape.
+- Every drawn question carries its whole address (`data-o4-address`), so the lists that go by
+  address (what is refused, where the first refusal is) need no second way.
+- Removing an outer row removes its inner rows and their answers from the store. A new inner row
+  takes its focus as a new row does today.
+- An inner row's legend says which row it is within its outer row, so that a screen reader's user
+  hears "Hypertension drugs, 2" inside "Illness, 1", by the words the rows use today.
+- A saved encounter opened to edit draws the rows its answers' addresses name, at both levels.
+
+### The hold, and the checks that are red on purpose
+
+- The reader holds a form only for a group with two groups above it. The words, the cause and the
+  finding's shape do not change.
+- The four forms in use, and ANC encounter v1.1, come off the kept list of held forms (the last
+  part of this section). The checks that read it follow.
+- **`s5-4f-date-rules-of-open-forms` is red again** when ANC return v1.0 reopens. Its two date
+  rules are not mended. The harness and the README go back to expecting it. That is not a
+  regression, and the builder does not mend the rules or edit the check.
+- The count: the five forms open again, and are on `failing.json` or off it by what the count then
+  finds. The builder says each figure that moves in `engine/README.md`.
+
+### The interface, and when it is done
+
+What other code may rest on after this slice:
+
+1. The address and the path as written above, and `row` with `outerRows`.
+2. `rows` keyed by the group's id, with `#<outer row>` for a group inside a row.
+3. A planned observation for an inner group is among its outer row's `members`.
+4. A held form for three deep, as today's hold.
+
+Done when all of these are so:
+
+- The pending checks `nested-rows-in-rows`, `nested-rows-in-rows-rule` and
+  `nested-rows-in-rows-cleared` are green and their entries deleted; `nested-hold-rows-in-rows`,
+  `nested-plan-never-silent` and `nested-edit-never-silent` stay green.
+- The further checks below, written before the build, are green.
+- Every check green before the slice is green, but for `s5-4f-date-rules-of-open-forms` and the
+  checks that read the kept list.
+- The four forms in use open, and the walk that goes question by question loses nothing in them.
+- On the Docker backend, with made-up data: one of the four forms saved with two outer rows, each
+  with inner rows; then an inner answer changed, an inner row added and one removed, an outer row
+  removed; each taken, and what the backend holds compared the same.
+- The screen was looked at in a browser with two outer rows drawn.
+
+### The builder's budget and stops
+
+Three sittings of 90 minutes, a middle-tier builder, after the checks sitting.
+
+1. The state and the plan: the address, `lay`, what a rule sees, `planGroup`, the path.
+2. Reading back, the edit, the comparison, the narrowed hold, the harness and README.
+3. The screen and its store, then the try on the Docker backend.
+
+Stops, each reported and not worked round:
+
+- An address or a path of a form one level deep changes, or an encounter saved before reads
+  differently.
+- A green check not named above changes its result or its figure.
+- The server refuses a group in a group in a group's row, or hands it back in another shape.
+- What a rule sees cannot be done as written without changing how a rule outside a group reads a
+  one-level group.
+- Do not build three deep. Do not edit a check. Do not touch `forms/forms.json`. Do not mend ANC
+  return's date rules. Do not start the ruling of section 14.
+
+### The checks
+
+**Already written and pending for this slice:** the three `nested-rows-in-rows*` entries of
+`engine/e2e/forms/pending.json`. They ask the state for the inner question's places and do not
+write the address. Their `BEGUN` tells the inner rows as `inner: [0]`; its comment names it as the
+one place to change. Green and staying so: the three never-silent and hold checks named above.
+
+**For a checks sitting to write first**, pending until the build:
+
+1. `BEGUN` in `nested-groups.check.ts` tells the rows by the key above. No assertion changes.
+2. The address and the path, written out: `deep#0#0` and `deep#1#0`, `o4-forms-deep-1-0`, and the
+   inner group a member of the outer row's. With it, a one-level form's addresses and paths as they
+   are today, held to the letter.
+3. A plain group in a repeating group, made up: saved in each row; the form opens.
+4. Three deep, made up: held, and the reason names the innermost group.
+5. Through the record, as `clearedInTheRecord` does: each row of the edit's table above, with what
+   is voided and added named by identity, and nothing else touched.
+6. The same answer in two places: two outer rows with the same inner concept and value; the one in
+   the second cleared; the second's observation is voided and the first's is kept.
+7. Rows that do not run on: outer rows 0 and 2, inner rows 1 and 3; saved, read back, and opened
+   again at the same addresses.
+8. An observation held in the wrong group for its path: not matched, voided, and the wanted one
+   added in its place.
+9. A required question in an inner group: refused in the outer row whose inner row lacks it, and
+   not in the other. A rule in an inner row that names a question beside it and one of its outer row.
+10. The four forms in use, by the walk: opens and loses nothing, with two illnesses in two rows.
+11. The screen's suite: an inner row added in the second outer row is drawn there alone; an outer
+    row removed takes its inner rows; a saved encounter draws its rows.
+12. The backend suite: rows in rows saved, read back, and the edit's table, on the Docker backend.
