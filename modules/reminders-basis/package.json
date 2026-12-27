@@ -1,0 +1,15 @@
+{
+  "name": "@o4-ampath/reminders-basis",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One plain grey line on the patient chart, above AMPATH's reminders: that the server is a stand-in on made-up data, and when the copy of the record the reminders rest on was taken. It is not a reminder and draws none.",
+  "browser": "dist/o4-ampath-reminders-basis.js",
+  "main": "src/index.js",
+  "source": true,
+  "o4Contract": 1,
+  "peerDependencies": {
+    "@o4/backend": "*",
+    "@openmrs/esm-framework": "11.x",
+    "react": "18.x"
+  }
+}

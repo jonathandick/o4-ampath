@@ -34,7 +34,8 @@
     "@openmrs/esm-service-queues-app": "12.1.1",
     "@openmrs/esm-system-admin-app": "4.6.1",
     "@openmrs/esm-user-onboarding-app": "4.1.1",
-    "@openmrs/esm-ward-app": "12.1.1"
+    "@openmrs/esm-ward-app": "12.1.1",
+    "@ampath/esm-clinical-reminders-app": "4.0.0-next.7"
   },
   "excluded": {
     "@openmrs/esm-cohort-builder-app": {
@@ -488,6 +489,10 @@
   },
   "sharedLibrariesFrom": "openmrs-esm-core",
   "ownLibraries": {
+    "@ampath/esm-clinical-reminders-app": {
+      "reason": "AMPATH's own module, published on npm and not in any OpenMRS 3 repository, so no O3 lock file speaks of it. Compiled in unedited at this exact version; it brings no library of its own that the site does not already hold.",
+      "libraries": {}
+    },
     "@openmrs/esm-active-visits-app": {
       "repository": "openmrs-esm-patient-management",
       "libraries": {
@@ -802,6 +807,7 @@
   "librariesAsOf": "2026-10-20T18:38:44Z",
   "o4Packages": {
     "@o4-ampath/form": "../modules/form",
+    "@o4-ampath/reminders-basis": "../modules/reminders-basis",
     "@o4-ampath/what-this-is": "../modules/what-this-is"
   }
 }

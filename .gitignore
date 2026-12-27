@@ -18,4 +18,6 @@ reports/step-3b/.out/
 reports/replica/.up.log
 reports/replica/.copy.sql
 reports/measure/.made/
+reports/chart/.made/
+reports/chart/.out/
 reports/measure/.out/

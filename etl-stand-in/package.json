@@ -1,0 +1,17 @@
+{
+  "name": "o4-ampath-etl-stand-in",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A stand-in for AMPATH's report server, for the chart's reminders. Made-up data only.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test \"src/**/*.test.ts\""
+  },
+  "dependencies": {
+    "lodash": "4.17.21",
+    "moment": "2.30.1",
+    "mysql2": "3.11.5"
+  }
+}

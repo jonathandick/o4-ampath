@@ -61,6 +61,7 @@
     "@openmrs/esm-user-onboarding-app": "4.1.1",
     "@openmrs/esm-utils": "11.0.0",
     "@openmrs/esm-ward-app": "12.1.1",
+    "@ampath/esm-clinical-reminders-app": "4.0.0-next.7",
     "@rspack/core": "1.7.9",
     "@tanstack/react-virtual": "3.13.26",
     "ace-builds": "1.43.3",
