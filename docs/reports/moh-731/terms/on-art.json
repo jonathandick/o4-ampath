@@ -1,0 +1,432 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "term": "on ART",
+  "answers": "whether the patient has antiretroviral treatment, as at a visit",
+  "as_of": "a visit: carried forward from record to record",
+  "numbers": {},
+  "term_version": "as at 27 Dec 2026/1",
+  "holds_from": null,
+  "ampath_column": "cur_arv_meds is not null in the HIV summary",
+  "uses_terms": [],
+  "ministry_wording": [
+    {
+      "report": "MOH 731 (July 2011 form)",
+      "words": [
+        "Starting ART",
+        "Revisits on ART (from the tally sheet- this month only and from last 2 months )",
+        "Currently on ART [All] - (Add 3.4 and 3.5 e.g. HV03-34 = HV03-20 + HV03-28)"
+      ],
+      "hand": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf)"
+    },
+    {
+      "report": "Key-populations tool, 2019",
+      "words": [
+        "Currently on ART includes all patients who made a visit to the facility under the following circumstances"
+      ],
+      "hand": "the key-populations manual of 2019, second-hand: a search tool’s summary, not opened"
+    },
+    {
+      "report": "MOH 731 (Ver. July 2023)",
+      "words": null,
+      "hand": "not found; not filled in from memory"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "R1",
+      "says": "If the ART plan at a visit is \"Not on ARVs\" or \"Stop all\", the patient is off treatment from that visit, whatever else that visit records.",
+      "reads": ["ART plan"],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 144,
+          "has": "const stop = answersTo(record, ART_PLAN.concept).find(",
+          "does": "asked before any regimen question"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 796,
+          "has": "when obs regexp \"!!1255=(1107|1260)!!\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 635,
+          "has": "when obs regexp \"!!1255=(1107|1260)!!\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice"
+    },
+    {
+      "id": "R2",
+      "says": "A visit that records a regimen started puts the patient on treatment.",
+      "reads": ["regimen started"],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 114,
+          "has": "{ ...REGIMEN_STARTED, said: \"ART regimen started\" },",
+          "does": "the first of the four questions"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 797,
+          "has": "when obs regexp \"!!1250=\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 636,
+          "has": "when obs regexp \"!!1250=\""
+        }
+      ],
+      "said_by": ["ministry", "practice"],
+      "ministry": {
+        "says": "the same",
+        "where": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf)",
+        "words": "Currently on ART [All] - (Add 3.4 and 3.5 e.g. HV03-34 = HV03-20 + HV03-28)"
+      },
+      "standing": "choice",
+      "note": "The 2011 form adds the month’s starts to those currently on ART. That \"started\" is read from a regimen answer is AMPATH’s."
+    },
+    {
+      "id": "R3",
+      "says": "A visit that records the regimen the patient is on puts the patient on treatment.",
+      "reads": ["current regimen"],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 115,
+          "has": "{ ...CURRENT_REGIMEN, said: \"current regimen\" },",
+          "does": "the second"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 800,
+          "has": "when obs regexp \"!!1088=\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 639,
+          "has": "when obs regexp \"!!1088=\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice"
+    },
+    {
+      "id": "R4",
+      "says": "A visit at which the patient reports the treatment they are taking puts the patient on treatment.",
+      "reads": ["reported current treatment"],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 116,
+          "has": "{ ...REPORTED_CURRENT, said: \"patient-reported current treatment\" },",
+          "does": "the third"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 802,
+          "has": "when obs regexp \"!!2154=\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 641,
+          "has": "when obs regexp \"!!2154=\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice"
+    },
+    {
+      "id": "R5",
+      "says": "A visit at which the patient reports treatment taken in the past, other than \"none\", puts the patient on treatment.",
+      "reads": ["reported past treatment"],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 117,
+          "has": "{ ...REPORTED_PAST, said: \"patient-reported past treatment\" },",
+          "does": "the fourth"
+        },
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 180,
+          "has": "answers.some((a) => a.value === ANSWER_NO.concept))",
+          "does": "set aside by the answer \"No\""
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 804,
+          "has": "when obs regexp \"!!2157=\" and not obs regexp \"!!2157=1066\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 643,
+          "has": "when obs regexp \"!!2157=\" and not obs regexp \"!!2157=1066\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "Oddity 12 of the reports team’s list: is a report of PAST treatment meant to make a patient currently on it?",
+      "note": "The \"none\" of the sentence is the answer \"No\" (1066). The answer named \"None\" (1107) is another matter: see U1."
+    },
+    {
+      "id": "R6",
+      "says": "A visit that says nothing about treatment leaves the patient as they were: once on treatment, on treatment until a visit says stop.",
+      "reads": [
+        "ART plan",
+        "regimen started",
+        "current regimen",
+        "reported current treatment",
+        "reported past treatment"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 206,
+          "has": "// 6. Otherwise whatever the patient's previous record had: `held` stays.",
+          "does": "nothing is changed"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 806,
+          "has": "when @prev_id = @cur_id then @cur_arv_meds"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 645,
+          "has": "when @prev_id = @cur_id then @cur_arv_meds"
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 418,
+          "has": "We are using liberal definition of cur_arv_meds"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "note": "The program’s own comment calls it a liberal definition. \"Until a visit says stop\" is not the whole of it: see U1."
+    },
+    {
+      "id": "R7",
+      "says": "Being on treatment is a matter of what the clinician recorded. Whether medicine was dispensed or collected is not asked.",
+      "reads": [],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 113,
+          "has": "const REGIMEN_QUESTIONS = [",
+          "does": "the four questions; none is of medicine given out"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 795,
+          "has": "case"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 634,
+          "has": "case"
+        }
+      ],
+      "said_by": ["reading"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "for_the_owner": "Should a patient who collected medicine between visits, and whose visits record no regimen, be on treatment?",
+      "note": "An absence: no line says it. A pair can show that a dispensing record does not put a patient on treatment; it cannot show that nothing of the kind is ever read."
+    },
+    {
+      "id": "R8",
+      "says": "After \"Stop all\", a later plan of \"Restart\" does not by itself put the patient back; only a regimen answer does.",
+      "reads": [
+        "ART plan",
+        "regimen started",
+        "current regimen",
+        "reported current treatment",
+        "reported past treatment"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 144,
+          "has": "const stop = answersTo(record, ART_PLAN.concept).find(",
+          "does": "only two answers of the plan are asked for, and \"Restart\" is neither"
+        },
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 206,
+          "has": "// 6. Otherwise whatever the patient's previous record had: `held` stays.",
+          "does": "so what \"Stop all\" left stays"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 795,
+          "has": "case"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 806,
+          "has": "when @prev_id = @cur_id then @cur_arv_meds"
+        }
+      ],
+      "said_by": ["reading"],
+      "ministry": {
+        "says": "otherwise",
+        "where": "the key-populations manual of 2019, second-hand: a search tool’s summary, not opened",
+        "words": "restarting after an interruption, listed among the circumstances of \"currently on ART\""
+      },
+      "standing": "probable mistake",
+      "for_the_owner": "Oddity 13 of the reports team’s list.",
+      "note": "It follows from R1 to R6 and no arm says it. AMPATH’s forms insist on a regimen at \"Restart\", so it should not arise from them."
+    }
+  ],
+  "unsaid": [
+    {
+      "id": "U1",
+      "does": "A regimen question answered \"None\", or with a regimen that is not one of the 46 AMPATH’s program knows, takes the patient off treatment from that visit, whatever they had before.",
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 183,
+          "has": "const has = answers.some(isRegimen);",
+          "does": "false for such an answer, and it replaces what was held"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 800,
+          "has": "normalize_arvs(obs,'1088')"
+        },
+        {
+          "program": "arvs",
+          "file": "functions/normalize_arvs.sql",
+          "line": 2,
+          "has": "CREATE  FUNCTION `normalize_arvs`"
+        }
+      ],
+      "pair": "U1"
+    },
+    {
+      "id": "U4",
+      "does": "Where past treatment is answered with a regimen and with \"No\" at one visit, the \"No\" sets the whole question aside.",
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 180,
+          "has": "answers.some((a) => a.value === ANSWER_NO.concept))",
+          "does": "one \"No\" is enough"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 804,
+          "has": "not obs regexp \"!!2157=1066\""
+        }
+      ],
+      "pair": "U4"
+    },
+    {
+      "id": null,
+      "does": "Of the four regimen questions, only the first that is answered at a visit is looked at. So \"current regimen\" answered \"None\" beside a reported regimen means none.",
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 202,
+          "has": "found = true;",
+          "does": "stops at the first answered"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 797,
+          "has": "when obs regexp \"!!1250=\""
+        }
+      ],
+      "pair": null
+    },
+    {
+      "id": null,
+      "does": "THE CALCULATOR ALONE: a regimen with no public number is taken as a regimen. Of the 69 answers the forms offer, 51 have none, the first-listed regimen with dolutegravir among them; AMPATH’s program would know its number, and whether it is one of the 46 cannot be told from public files.",
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 127,
+          "has": "regimens?.notKnown.has(String(a.value)) !== true;",
+          "does": "refuses only an answer whose number is known not to be one of the 46"
+        }
+      ],
+      "programs": [],
+      "pair": null
+    }
+  ]
+}

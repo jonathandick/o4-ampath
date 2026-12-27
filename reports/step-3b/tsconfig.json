@@ -1,0 +1,4 @@
+{
+  "extends": "../step-3/tsconfig.json",
+  "include": ["*.ts"]
+}

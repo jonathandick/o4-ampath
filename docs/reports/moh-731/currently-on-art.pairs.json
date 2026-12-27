@@ -1,0 +1,1959 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "report": "MOH 731 (Ver. July 2023)",
+  "line": "3.2",
+  "name": "Currently on ART",
+  "page": "currently-on-art.md",
+  "sheets": "terms/",
+  "month": "2030-03",
+  "month_end": "2030-03-31",
+  "what": "Invented patients in pairs, for the sentences of the three term sheets of line 3.2. The two of a pair differ in one recorded fact, and the sentence puts them on opposite sides. \"in\" is the one the sentence lets in, \"out\" the one it rules out. \"counted\" is what the SENTENCE says, not what a program gave. The words used for questions, answers, kinds of visit and places are those of terms/facts.json. A record with no time was made at 00:00. \"reason\" is a pattern the calculator’s own sentence must match, so that a right answer for a wrong reason is noticed. A pair marked \"expected_to_fail\" is one where the calculator does not do what the sentence says. What AMPATH’s programs gave otherwise is under \"programs_differ\"; where there is none, both summaries gave what the sentence says. A pair marked \"unsaid\" shows something the calculator does that no sentence says.",
+  "pairs": [
+    {
+      "pair": "V1",
+      "sentence": "V1",
+      "one_fact": "the kind of visit: an adult return visit, or a triage record",
+      "patients": [
+        {
+          "patient": "V1 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Seen on a kind of visit that is on the list; 26 days late: active, with a regimen",
+          "reason": "^Last seen 10 Feb 2030"
+        },
+        {
+          "patient": "V1 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "triage",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Seen only on a triage record, which is not on the list: not seen at all",
+          "reason": "^No clinical visit"
+        }
+      ]
+    },
+    {
+      "pair": "V1-2",
+      "sentence": "V1",
+      "one_fact": "the kind of the earlier record: an outreach record, or a triage record",
+      "expected_to_fail": {
+        "patient": "V1-2 out",
+        "calculator": "counted",
+        "why": "The calculator is handed the list of clinical kinds and no list of kinds that are read (handed.ts, \"read: null\"), so it reads every kind: it takes the regimen from a triage record."
+      },
+      "patients": [
+        {
+          "patient": "V1-2 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-20",
+              "kind": "outreach",
+              "place": "clinic one",
+              "answers": [["current regimen", "a regimen"]]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-10"]]
+            }
+          ],
+          "counted": true,
+          "why": "The outreach record is of a kind that is read, so the regimen it holds is known at the March visit",
+          "reason": "answered at the visit of 20 Jan 2030"
+        },
+        {
+          "patient": "V1-2 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-20",
+              "kind": "triage",
+              "place": "clinic one",
+              "answers": [["current regimen", "a regimen"]]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-10"]]
+            }
+          ],
+          "counted": false,
+          "why": "A triage record is of a kind that is not read, so its regimen is not known and the March visit has none",
+          "reason": "No regimen on record"
+        }
+      ]
+    },
+    {
+      "pair": "V2",
+      "sentence": "V2",
+      "one_fact": "the kind of the later record: an outreach record, or an adult return visit",
+      "patients": [
+        {
+          "patient": "V2 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"]
+              ]
+            },
+            {
+              "on": "2030-03-20",
+              "kind": "outreach",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["return date", "2030-04-20"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The later record is not a clinician’s visit: the February visit speaks for March, and it has a regimen",
+          "reason": "^Last seen 10 Feb 2030"
+        },
+        {
+          "patient": "V2 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"]
+              ]
+            },
+            {
+              "on": "2030-03-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["return date", "2030-04-20"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The later record is a clinician’s visit: it speaks for March, and it says \"Stop all\"",
+          "reason": "^Last seen 20 Mar 2030.*ART plan at this visit"
+        }
+      ]
+    },
+    {
+      "pair": "V3",
+      "sentence": "V3",
+      "one_fact": "the day of the second visit: 1 Apr 2030, or 31 Mar 2030",
+      "patients": [
+        {
+          "patient": "V3 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2029-09-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-10"]
+              ]
+            },
+            {
+              "on": "2030-04-01",
+              "at": "14:00",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["return date", "2030-04-30"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "On 31 March the last visit was that of September, six months before: 21 days late, with a regimen",
+          "reason": "^Last seen 10 Sep 2029"
+        },
+        {
+          "patient": "V3 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2029-09-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-10"]
+              ]
+            },
+            {
+              "on": "2030-03-31",
+              "at": "14:00",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["return date", "2030-04-30"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The visit of 31 March is on the month’s last day, so it speaks for March, and it says \"Stop all\"",
+          "reason": "^Last seen 31 Mar 2030 at 14:00"
+        }
+      ]
+    },
+    {
+      "pair": "V4",
+      "sentence": "V4",
+      "one_fact": "the child's HIV status: positive, or negative",
+      "patients": [
+        {
+          "patient": "V4 in",
+          "sex": "F",
+          "born": "2022-05-06",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "paediatric return",
+              "place": "clinic one",
+              "answers": [
+                ["child's HIV status", "positive"],
+                ["ART plan", "Continue"],
+                ["current regimen", "a child's regimen"],
+                ["return date", "2030-04-03"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The record is read: not yet due back, with a regimen",
+          "reason": "^Last seen 6 Mar 2030"
+        },
+        {
+          "patient": "V4 out",
+          "sex": "F",
+          "born": "2022-05-06",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "paediatric return",
+              "place": "clinic one",
+              "answers": [
+                ["child's HIV status", "negative"],
+                ["ART plan", "Continue"],
+                ["current regimen", "a child's regimen"],
+                ["return date", "2030-04-03"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The record says the child is HIV negative, so it is left out, and there is no other",
+          "reason": "^No clinical visit"
+        }
+      ]
+    },
+    {
+      "pair": "V4-2",
+      "sentence": "V4",
+      "one_fact": "patient care status: not answered, or \"HIV negative, no longer at risk\"",
+      "patients": [
+        {
+          "patient": "V4-2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-03"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The record is read: not yet due back, with a regimen",
+          "reason": "^Last seen 6 Mar 2030"
+        },
+        {
+          "patient": "V4-2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-03"],
+                ["patient care status", "HIV negative, no longer at risk"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The record says the patient is HIV negative and no longer at risk, so it is left out, and there is no other",
+          "reason": "^No clinical visit"
+        }
+      ]
+    },
+    {
+      "pair": "A1",
+      "sentence": "A1",
+      "one_fact": "the return date: 1 Mar 2030, or 28 Feb 2030",
+      "patients": [
+        {
+          "patient": "A1 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-01"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "31 March is 30 days after the return date",
+          "reason": "is 30 whole days after the return date"
+        },
+        {
+          "patient": "A1 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-28"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "31 March is 31 days after the return date",
+          "reason": "is 31 whole days after the return date"
+        }
+      ]
+    },
+    {
+      "pair": "A2",
+      "sentence": "A2",
+      "one_fact": "the day of the visit: 30 Jan 2030, or 29 Jan 2030; no return date at either",
+      "patients": [
+        {
+          "patient": "A2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-30",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Taken as due on 1 March, 30 days after the visit; 31 March is 30 days later",
+          "reason": "30 whole days after the visit's date plus 30 days"
+        },
+        {
+          "patient": "A2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-29",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Taken as due on 28 February; 31 March is 31 days later",
+          "reason": "31 whole days after the visit's date plus 30 days"
+        }
+      ]
+    },
+    {
+      "pair": "A3",
+      "sentence": "A3",
+      "one_fact": "the time of day of the visit: 10:00, or 00:00",
+      "patients": [
+        {
+          "patient": "A3 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-29",
+              "at": "10:00",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Due on 28 February at 10:00; to the start of 31 March that is 30 whole days and 14 hours",
+          "reason": "30 whole days after"
+        },
+        {
+          "patient": "A3 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-29",
+              "at": "00:00",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Due on 28 February at 00:00; to the start of 31 March that is 31 whole days",
+          "reason": "31 whole days after"
+        }
+      ]
+    },
+    {
+      "pair": "A4",
+      "sentence": "A4",
+      "one_fact": "the return date written at the January visit: 5 Feb 2030, or 28 Feb 2030",
+      "expected_to_fail": {
+        "patient": "A4 in",
+        "calculator": "not counted",
+        "why": "The calculator follows the pages, which follow AMPATH’s newer summary: the January date is kept although it had passed, and the patient is 54 days late. The sentence is the older summary’s rule."
+      },
+      "patients": [
+        {
+          "patient": "A4 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-08",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-05"]
+              ]
+            },
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "5 February had passed when the patient came on 10 February, so it no longer stands; due 30 days after that visit, on 12 March: 19 days late",
+          "reason": "19 whole days after the visit's date plus 30 days"
+        },
+        {
+          "patient": "A4 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-08",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-28"]
+              ]
+            },
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "28 February was still ahead on 10 February, so it stands: 31 days late",
+          "reason": "31 whole days after the return date"
+        }
+      ],
+      "programs_differ": [
+        {
+          "program": "newer",
+          "patient": "A4 in",
+          "gave": "not counted, a defaulter",
+          "why": "It keeps the January date although it had passed."
+        }
+      ]
+    },
+    {
+      "pair": "A5",
+      "sentence": "A5",
+      "one_fact": "the day of death on the person’s record: 1 Mar 2030, or 28 Feb 2030",
+      "patients": [
+        {
+          "patient": "A5 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "died": "2030-03-01",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Died in March: still in care for March, by the return date",
+          "reason": "so it counts only from the next month"
+        },
+        {
+          "patient": "A5 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "died": "2030-02-28",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Died in February: not in care from March on",
+          "reason": "^Last seen 20 Feb 2030. Died on 28 Feb 2030"
+        }
+      ]
+    },
+    {
+      "pair": "A6",
+      "sentence": "A6",
+      "one_fact": "the person’s recorded death date: 2 Mar 2030, or none",
+      "patients": [
+        {
+          "patient": "A6 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "died": "2030-03-02",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-02-26"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The person’s record says 2 March, and it is asked first: still in care for March",
+          "reason": "death recorded on 2 Mar 2030"
+        },
+        {
+          "patient": "A6 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-02-26"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The person’s record gives none, so the visit’s \"date of death\" answer stands: 26 February",
+          "reason": "Died on 26 Feb 2030"
+        }
+      ]
+    },
+    {
+      "pair": "A6-2",
+      "sentence": "A6",
+      "one_fact": "the \"date of death\" written by the outreach worker on 6 March: 2 Mar 2030, or 26 Feb 2030",
+      "expected_to_fail": {
+        "patient": "A6-2 out",
+        "calculator": "counted",
+        "why": "The calculator looks for a death only in records up to the last clinician’s visit. This one was written down two weeks after it, so it is not seen."
+      },
+      "patients": [
+        {
+          "patient": "A6-2 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"]
+              ]
+            },
+            {
+              "on": "2030-03-06",
+              "kind": "outreach",
+              "place": "clinic one",
+              "answers": [["date of death", "2030-03-02"]]
+            }
+          ],
+          "counted": true,
+          "why": "Died in March: still in care for March, by the return date",
+          "reason": "Active"
+        },
+        {
+          "patient": "A6-2 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"]
+              ]
+            },
+            {
+              "on": "2030-03-06",
+              "kind": "outreach",
+              "place": "clinic one",
+              "answers": [["date of death", "2030-02-26"]]
+            }
+          ],
+          "counted": false,
+          "why": "Died in February: not in care from March on",
+          "reason": "Died on 26 Feb 2030"
+        }
+      ],
+      "programs_differ": [
+        {
+          "program": "newer",
+          "patient": "A6-2 out",
+          "gave": "counted",
+          "why": "The month’s row is the February visit’s, made before the death was written down."
+        },
+        {
+          "program": "older",
+          "patient": "A6-2 out",
+          "gave": "counted",
+          "why": "The month’s row is the February visit’s, made before the death was written down."
+        }
+      ]
+    },
+    {
+      "pair": "A6-3",
+      "sentence": "A6",
+      "one_fact": "the \"date of death\" answer at the last clinician’s visit: 2 Mar 2030, or 26 Feb 2030",
+      "patients": [
+        {
+          "patient": "A6-3 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-03-02"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Died in March: still in care for March, by the return date",
+          "reason": "death recorded on 2 Mar 2030"
+        },
+        {
+          "patient": "A6-3 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-02-26"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Died in February: not in care from March on",
+          "reason": "Died on 26 Feb 2030"
+        }
+      ]
+    },
+    {
+      "pair": "A6-4",
+      "sentence": "A6",
+      "one_fact": "\"death reported by\" at the February visit: not answered, or answered",
+      "patients": [
+        {
+          "patient": "A6-4 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Nothing records a death: 11 days late, active",
+          "reason": "11 whole days after the return date"
+        },
+        {
+          "patient": "A6-4 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-20",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["death reported by", "someone else"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The visit records a death and nothing gives its day, so it is the visit’s day: 20 February",
+          "reason": "Died on 20 Feb 2030"
+        }
+      ]
+    },
+    {
+      "pair": "A7",
+      "sentence": "A7",
+      "one_fact": "\"transfer care to other centre\" at the February visit: not answered, or \"non-AMPATH\"",
+      "expected_to_fail": {
+        "patient": "A7 out",
+        "calculator": "counted",
+        "why": "The calculator judges no transfer at all (shared-rules.ts, \"Transferred out\" under what is not judged)."
+      },
+      "patients": [
+        {
+          "patient": "A7 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Nothing says transferred: 26 days late, active",
+          "reason": "26 whole days after the return date"
+        },
+        {
+          "patient": "A7 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"],
+                ["transfer care to other centre", "non-AMPATH"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The visit says the patient is transferred; no visit follows, so by A8 on 5 March, and by A9, with no transfer form of that day, out of care from March",
+          "reason": "transferred"
+        }
+      ],
+      "programs_differ": [
+        {
+          "program": "newer",
+          "patient": "A7 out",
+          "gave": "counted",
+          "why": "It asks for a transfer form (kind 116) beside the answer, and there is none."
+        },
+        {
+          "program": "older",
+          "patient": "A7 out",
+          "gave": "counted",
+          "why": "It asks for a transfer form (kind 116) beside the answer, and there is none."
+        }
+      ]
+    },
+    {
+      "pair": "A8",
+      "sentence": "A8",
+      "one_fact": "the place of the April visit: another clinic, or the same clinic",
+      "expected_to_fail": {
+        "patient": "A8 out",
+        "calculator": "counted",
+        "why": "The calculator judges no transfer at all."
+      },
+      "patients": [
+        {
+          "patient": "A8 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            },
+            {
+              "on": "2030-02-20",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            },
+            {
+              "on": "2030-04-02",
+              "kind": "adult return",
+              "place": "clinic two",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-30"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The next visit is at another clinic, so the transfer is dated to it, 2 April: still in care here for March",
+          "reason": "Active"
+        },
+        {
+          "patient": "A8 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            },
+            {
+              "on": "2030-02-20",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            },
+            {
+              "on": "2030-04-02",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-30"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "No visit elsewhere, so the transfer is dated to the transfer form, 20 February: out of care here from March",
+          "reason": "transferred"
+        }
+      ]
+    },
+    {
+      "pair": "A9",
+      "sentence": "A9",
+      "one_fact": "a transfer form filled on 5 Mar 2030: there is one, or there is none",
+      "expected_to_fail": {
+        "patient": "A9 out",
+        "calculator": "counted",
+        "why": "The calculator judges no transfer at all."
+      },
+      "patients": [
+        {
+          "patient": "A9 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"],
+                ["transfer care to other centre", "non-AMPATH"]
+              ]
+            },
+            {
+              "on": "2030-03-05",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            }
+          ],
+          "counted": true,
+          "why": "Transferred on 5 March (A8), with a transfer form of that day: out of care from April, so still in care for March",
+          "reason": "Active"
+        },
+        {
+          "patient": "A9 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-05"],
+                ["transfer care to other centre", "non-AMPATH"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Transferred on 5 March (A8), with no transfer form of that day: out of care from March itself",
+          "reason": "transferred"
+        }
+      ],
+      "programs_differ": [
+        {
+          "program": "newer",
+          "patient": "A9 in",
+          "gave": "not counted, transferred out",
+          "why": "It dated the transfer by ANOTHER patient’s return date (its line 2379). What it gives here depends on which patients share the batch, so another run may give otherwise."
+        },
+        {
+          "program": "newer",
+          "patient": "A9 out",
+          "gave": "counted",
+          "why": "With no transfer form nobody is transferred."
+        },
+        {
+          "program": "older",
+          "patient": "A9 out",
+          "gave": "counted",
+          "why": "With no transfer form nobody is transferred."
+        }
+      ]
+    },
+    {
+      "pair": "A9-2",
+      "sentence": "A9",
+      "one_fact": "the day of the transfer form: 5 Mar 2030, or 20 Feb 2030",
+      "expected_to_fail": {
+        "patient": "A9-2 out",
+        "calculator": "counted",
+        "why": "The calculator judges no transfer at all."
+      },
+      "patients": [
+        {
+          "patient": "A9-2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            },
+            {
+              "on": "2030-03-05",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            }
+          ],
+          "counted": true,
+          "why": "Transferred on 5 March, by the form of that day: out of care from April",
+          "reason": "Active"
+        },
+        {
+          "patient": "A9-2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            },
+            {
+              "on": "2030-02-20",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            }
+          ],
+          "counted": false,
+          "why": "Transferred on 20 February, by the form of that day: out of care from March",
+          "reason": "transferred"
+        }
+      ]
+    },
+    {
+      "pair": "A10",
+      "sentence": "A10",
+      "one_fact": "a transfer form filled on 14 Feb 2030: there is one, or there is none",
+      "reason_only": "Neither patient can be counted, so the pair differs in the reason given and not in the count.",
+      "expected_to_fail": {
+        "patient": "A10 in",
+        "calculator": "not counted, as a defaulter",
+        "why": "The calculator judges no transfer at all, so it gives lateness as the reason. The count is the same."
+      },
+      "patients": [
+        {
+          "patient": "A10 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-10"]
+              ]
+            },
+            {
+              "on": "2030-02-14",
+              "kind": "transfer form",
+              "place": "clinic one",
+              "answers": [["transfer care to other centre", "non-AMPATH"]]
+            }
+          ],
+          "counted": false,
+          "status": "transferred out",
+          "why": "Transferred on 14 February and 49 days late: called transferred, which is looked for first",
+          "reason": "transferred"
+        },
+        {
+          "patient": "A10 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-10"]
+              ]
+            }
+          ],
+          "counted": false,
+          "status": "defaulter",
+          "why": "49 days late, and nothing else: called a defaulter",
+          "reason": "more than 30 is a defaulter"
+        }
+      ]
+    },
+    {
+      "pair": "A10-2",
+      "sentence": "A10",
+      "one_fact": "the day of death on the person’s record: 14 Feb 2030, or none",
+      "reason_only": "Neither patient can be counted, so the pair differs in the reason given and not in the count.",
+      "patients": [
+        {
+          "patient": "A10-2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "died": "2030-02-14",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-10"]
+              ]
+            }
+          ],
+          "counted": false,
+          "status": "dead",
+          "why": "Dead since 14 February and 49 days late: called dead, which is looked for first",
+          "reason": "Died on 14 Feb 2030, before the month began"
+        },
+        {
+          "patient": "A10-2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-10"]
+              ]
+            }
+          ],
+          "counted": false,
+          "status": "defaulter",
+          "why": "49 days late, and nothing else: called a defaulter",
+          "reason": "more than 30 is a defaulter"
+        }
+      ]
+    },
+    {
+      "pair": "R1",
+      "sentence": "R1",
+      "one_fact": "the ART plan: \"Continue\", or \"Stop all\"",
+      "patients": [
+        {
+          "patient": "R1 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-10"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The plan does not stop treatment, and a regimen is recorded",
+          "reason": "\"current regimen\" was answered at this visit"
+        },
+        {
+          "patient": "R1 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-10"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "\"Stop all\": off treatment, although the same visit records a regimen",
+          "reason": "which means no regimen, whatever else the visit says"
+        }
+      ]
+    },
+    {
+      "pair": "R1-2",
+      "sentence": "R1",
+      "one_fact": "the ART plan: \"Continue\", or \"Not on ARVs\"",
+      "patients": [
+        {
+          "patient": "R1-2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-10"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The plan does not stop treatment, and a regimen is recorded",
+          "reason": "\"current regimen\" was answered at this visit"
+        },
+        {
+          "patient": "R1-2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Not on ARVs"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-10"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "\"Not on ARVs\": off treatment, although the same visit records a regimen",
+          "reason": "which means no regimen, whatever else the visit says"
+        }
+      ]
+    },
+    {
+      "pair": "R2",
+      "sentence": "R2",
+      "one_fact": "\"ART regimen started\": answered with a regimen, or not answered",
+      "patients": [
+        {
+          "patient": "R2 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-12",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Start ARVs"],
+                ["regimen started", "a regimen"],
+                ["return date", "2030-03-26"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "A regimen started is recorded",
+          "reason": "\"ART regimen started\" was answered at this visit"
+        },
+        {
+          "patient": "R2 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-12",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Start ARVs"],
+                ["return date", "2030-03-26"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "No regimen is recorded; the plan \"Start ARVs\" does not by itself put the patient on treatment",
+          "reason": "no visit record up to this visit answers a regimen question"
+        }
+      ]
+    },
+    {
+      "pair": "R3",
+      "sentence": "R3",
+      "one_fact": "\"current regimen\": answered with a regimen, or not answered",
+      "patients": [
+        {
+          "patient": "R3 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-04-01"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The regimen the patient is on is recorded",
+          "reason": "\"current regimen\" was answered at this visit"
+        },
+        {
+          "patient": "R3 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["return date", "2030-04-01"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "No regimen is recorded; the plan \"Continue\" does not by itself put the patient on treatment",
+          "reason": "no visit record up to this visit answers a regimen question"
+        }
+      ]
+    },
+    {
+      "pair": "R4",
+      "sentence": "R4",
+      "one_fact": "\"patient-reported current treatment\": answered with a regimen, or not answered",
+      "patients": [
+        {
+          "patient": "R4 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["reported current treatment", "a regimen"],
+                ["return date", "2030-04-01"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The patient reports the treatment they are taking",
+          "reason": "\"patient-reported current treatment\" was answered at this visit"
+        },
+        {
+          "patient": "R4 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-01"]]
+            }
+          ],
+          "counted": false,
+          "why": "Nothing about treatment is recorded",
+          "reason": "no visit record up to this visit answers a regimen question"
+        }
+      ]
+    },
+    {
+      "pair": "R5",
+      "sentence": "R5",
+      "one_fact": "\"patient-reported past treatment\": a regimen, or \"No\"",
+      "patients": [
+        {
+          "patient": "R5 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-05",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["reported past treatment", "a regimen"],
+                ["return date", "2030-04-02"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The patient reports treatment taken in the past",
+          "reason": "\"patient-reported past treatment\" was answered at this visit"
+        },
+        {
+          "patient": "R5 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-05",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["reported past treatment", "No"],
+                ["return date", "2030-04-02"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The patient reports none",
+          "reason": "No regimen on record"
+        }
+      ]
+    },
+    {
+      "pair": "R6",
+      "sentence": "R6",
+      "one_fact": "\"current regimen\" at the January visit: answered with a regimen, or not answered",
+      "patients": [
+        {
+          "patient": "R6 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-07"]
+              ]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-07"]]
+            }
+          ],
+          "counted": true,
+          "why": "The March visit says nothing about treatment, so the patient is as January left them: on treatment",
+          "reason": "so the earlier answer stands"
+        },
+        {
+          "patient": "R6 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-02-07"]]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-07"]]
+            }
+          ],
+          "counted": false,
+          "why": "The March visit says nothing about treatment, so the patient is as January left them: on none",
+          "reason": "no visit record up to this visit answers a regimen question"
+        }
+      ]
+    },
+    {
+      "pair": "R6-2",
+      "sentence": "R6",
+      "one_fact": "the ART plan at the March visit: not answered, or \"Stop all\"",
+      "patients": [
+        {
+          "patient": "R6-2 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-07"]
+              ]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-07"]]
+            }
+          ],
+          "counted": true,
+          "why": "No visit has said stop: still on the treatment of January",
+          "reason": "so the earlier answer stands"
+        },
+        {
+          "patient": "R6-2 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-07"]
+              ]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["return date", "2030-04-07"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The March visit says stop",
+          "reason": "ART plan at this visit is"
+        }
+      ]
+    },
+    {
+      "pair": "R7",
+      "sentence": "R7",
+      "one_fact": "\"current regimen\": answered with a regimen, or not answered; medicine was dispensed to both",
+      "makes_no_difference": "days of medicine dispensed",
+      "patients": [
+        {
+          "patient": "R7 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"],
+                ["days of medicine dispensed", 30],
+                ["return date", "2030-04-01"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The clinician recorded a regimen",
+          "reason": "\"current regimen\" was answered at this visit"
+        },
+        {
+          "patient": "R7 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-04",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["days of medicine dispensed", 30],
+                ["return date", "2030-04-01"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The clinician recorded no regimen; that medicine was dispensed is not asked",
+          "reason": "no visit record up to this visit answers a regimen question"
+        }
+      ]
+    },
+    {
+      "pair": "R8",
+      "sentence": "R8",
+      "one_fact": "\"ART regimen started\" at the restart: answered with a regimen, or not answered",
+      "patients": [
+        {
+          "patient": "R8 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-15",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-12"]
+              ]
+            },
+            {
+              "on": "2030-03-12",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Restart"],
+                ["regimen started", "a regimen"],
+                ["return date", "2030-04-12"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "A regimen is recorded at the restart",
+          "reason": "\"ART regimen started\" was answered at this visit"
+        },
+        {
+          "patient": "R8 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-15",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Stop all"],
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-12"]
+              ]
+            },
+            {
+              "on": "2030-03-12",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Restart"],
+                ["return date", "2030-04-12"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The plan says \"Restart\" and no regimen is recorded: still off treatment since \"Stop all\"",
+          "reason": "before it the ART plan at the visit of 15 Jan 2030"
+        }
+      ]
+    },
+    {
+      "pair": "U1",
+      "sentence": "U1",
+      "one_fact": "\"current regimen\" at the March visit: not answered, or \"None\"",
+      "unsaid": true,
+      "patients": [
+        {
+          "patient": "U1 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-07"]
+              ]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-04-07"]]
+            }
+          ],
+          "counted": true,
+          "why": "No visit has said stop: still on the treatment of January",
+          "reason": "so the earlier answer stands"
+        },
+        {
+          "patient": "U1 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-01-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-02-07"]
+              ]
+            },
+            {
+              "on": "2030-03-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "None"],
+                ["return date", "2030-04-07"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "\"None\" is not a regimen, and it wipes the one of January",
+          "reason": "so there is none from that visit on"
+        }
+      ]
+    },
+    {
+      "pair": "U2",
+      "sentence": "U2",
+      "one_fact": "the kind of the January record that gave the return date: an outreach record, or an adult return visit",
+      "unsaid": true,
+      "patients": [
+        {
+          "patient": "U2 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-08",
+              "kind": "outreach",
+              "place": "clinic one",
+              "answers": [["return date", "2030-02-28"]]
+            },
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "The date was given at a record that is no clinician’s visit, so it is not kept; due 30 days after 10 February",
+          "reason": "19 whole days after the visit's date plus 30 days"
+        },
+        {
+          "patient": "U2 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-01-08",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [["return date", "2030-02-28"]]
+            },
+            {
+              "on": "2030-02-10",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["ART plan", "Continue"],
+                ["current regimen", "a regimen"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "The date was given at a clinician’s visit, so it is kept: 31 days late",
+          "reason": "31 whole days after the return date"
+        }
+      ],
+      "programs_differ": [
+        {
+          "program": "older",
+          "patient": "U2 in",
+          "gave": "not counted, a defaulter",
+          "why": "It keeps a return date given at a record of any kind, while the date is still ahead."
+        }
+      ]
+    },
+    {
+      "pair": "U3",
+      "sentence": "U3",
+      "one_fact": "the person’s record: marked dead with no day, or not marked dead",
+      "unsaid": true,
+      "patients": [
+        {
+          "patient": "U3 in",
+          "sex": "F",
+          "born": "1990-07-04",
+          "dead": true,
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-02-26"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Marked dead with no day: the program then has no date of death and looks no further, so the patient is counted",
+          "reason": "Active"
+        },
+        {
+          "patient": "U3 out",
+          "sex": "F",
+          "born": "1990-07-04",
+          "records": [
+            {
+              "on": "2030-03-06",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["current regimen", "a regimen"],
+                ["return date", "2030-03-20"],
+                ["date of death", "2030-02-26"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "Not marked dead: the visit’s \"date of death\" answer stands, 26 February",
+          "reason": "Died on 26 Feb 2030"
+        }
+      ]
+    },
+    {
+      "pair": "U4",
+      "sentence": "U4",
+      "one_fact": "a second answer to \"patient-reported past treatment\": none, or \"No\"",
+      "unsaid": true,
+      "patients": [
+        {
+          "patient": "U4 in",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-05",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["reported past treatment", "a regimen"],
+                ["return date", "2030-04-02"]
+              ]
+            }
+          ],
+          "counted": true,
+          "why": "Treatment in the past is reported",
+          "reason": "\"patient-reported past treatment\" was answered at this visit"
+        },
+        {
+          "patient": "U4 out",
+          "sex": "M",
+          "born": "1985-03-19",
+          "records": [
+            {
+              "on": "2030-03-05",
+              "kind": "adult return",
+              "place": "clinic one",
+              "answers": [
+                ["reported past treatment", "a regimen"],
+                ["reported past treatment", "No"],
+                ["return date", "2030-04-02"]
+              ]
+            }
+          ],
+          "counted": false,
+          "why": "A regimen and \"No\" are both ticked: the \"No\" sets the question aside",
+          "reason": "No regimen on record"
+        }
+      ]
+    }
+  ]
+}
