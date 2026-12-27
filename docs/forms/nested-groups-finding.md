@@ -511,3 +511,65 @@ _Recommendation:_ yes. The alternative is to leave the forms opening and losing 
 your standing rule forbids. Each change is the smallest one that lets the form be shut, each keeps
 what the check was guarding, and the list of shut forms is closed and written in the checks, so a
 ninth form that stopped opening would still turn them red.
+
+## 9. The hold for a date with a time, and four more green checks
+
+A fourth sitting of 27 Dec 2026. The project owner said yes to question 3 that day. The checks
+sitting then measured each hold with a stand-in. Its sweep over the 91 forms that open found no
+cause beyond the two of this page, in the same eight forms. The hold for a date with a time turned
+red four green core checks that section 8 does not name. This section reads the four on main
+`8f404f6` and rules on each. No product code and no check was changed, and no suite was run.
+
+### The four, one by one
+
+"Held for this alone" is as in section 8. The shape of the hold is section 8's: `datetime` stays
+on the closed list of kinds, since the kind is known and only its saving is not built, and the
+hold has a cause of its own, H11, never `H2`.
+
+| Check                       | What it asserts today                                                                                                                               | Does the hold contradict it                                                         | The exact change that keeps what it guards                                                                                                                             |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `s6-question-kinds`         | Every kind on the list of 22 is known, `datetime` among them, and the four off it are held with `H2`                                                | No. It is red only if the stand-in holds with `H2` or takes `datetime` off the list | **No change.** The builder holds with H11 and leaves the list of kinds as it is                                                                                        |
+| `s5-20d-disabled-encounter` | A provider and a place that cannot be typed in do not hold a form; in the made-up form both keep their answer; maternity admission v1.2 is not held | Only in its last line: that form has two questions of date and time                 | The last line says maternity admission v1.2 is held for this alone. The made-up half is untouched, and the line still shows that the two locked questions hold nothing |
+| `s5-Le-open-stay-open`      | The 27 forms that opened at sprint 5 still open; counselling v1.0 is held for `H8` alone                                                            | Yes, for the forms of the 27 that have a date with a time                           | Of the 27, every one that is held is on the closed list of section 8 and is held for this alone. The line on counselling v1.0 is untouched                             |
+| `s6-Dn-before`              | None of the 43 forms open before sprint 6 is held; counselling v1.0 is held for `H8` alone                                                          | Yes, the same way                                                                   | The same change, over the 43                                                                                                                                           |
+
+So three more checks must change, and one stays green by the shape of the hold.
+
+### Two steps without a third change
+
+The checks sitting changes the fourteen for the group hold now and leaves the time hold pending.
+That can be done so that no check is changed twice but one.
+
+- **`s7-Rm-open`, `s8-Na-open`, and the two above.** Each is written once, in this form: of the
+  forms open before, every one that is held is on the closed list of eight and is held for this
+  alone. It does not say that a listed form is held; the hold's own checks say that. Written so,
+  it is green after the group hold with six forms held, and stays green after the time hold with
+  eight, with no second edit. The first line of `s7-Rm-open`, on paediatric return v2.1 and ANC
+  return v1.0, is the group hold's alone and is written once.
+- **`s5-20d-disabled-encounter`.** It is changed at the second step only, with the time hold.
+- **`fd-ampath-census` and the kept findings.** These are exact, so they move twice: 8 / 77 / 40
+  with the findings of H10 in eight files, then 8 / 75 / 42 with the findings of H11 in three more.
+  The second move is the one the owner's yes already names, and is not a new kind of change. There
+  is no third.
+
+### The order of work, as it now stands
+
+1. Now: the checks sitting changes the fourteen for the group hold, the list checks in the form
+   above. The group hold's builder follows on the same branch.
+2. After the owner's yes to question 4: the checks sitting changes `s5-20d-disabled-encounter`,
+   `s5-Le-open-stay-open` and `s6-Dn-before`, and moves the census and the kept findings the
+   second time. The time hold's builder follows on the same branch.
+3. Each builder stops if a check outside sections 8 and 9 goes red.
+
+### For the project owner
+
+**Question 4.** Stopping the two forms that lose the time of a date and time from opening needs
+three more checks changed that pass today: `s5-20d-disabled-encounter`, `s5-Le-open-stay-open`
+and `s6-Dn-before`. An example: `s5-Le-open-stay-open` says today that the 27 forms that opened at
+an early stage of the work all still open. One of the forms to be shut is among them. After the
+change it says that any of the 27 that does not open is one of the eight forms named on this page,
+shut for the reason given here and for no other. As before, nothing a check looks at is taken
+away. May these three be changed in this way, and only in this way?
+
+_Recommendation:_ yes, for the same reason as question 3. A fourth check that went red,
+`s6-question-kinds`, needs no change: the hold is built so that it stays as it is.
