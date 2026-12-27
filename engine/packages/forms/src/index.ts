@@ -2,7 +2,8 @@
 // specs/o4-forms.md, specs/o4-forms-s1-amendment.md; the design note, section 10.
 export * from './model/model.js';
 export { KEY_TABLE } from './reader/key-table.js';
-export { conceptsNamed, readForm, type ReadResult } from './reader/read.js';
+export { KEY_TABLES, type O3KeyRow } from './reader/o3-key-table.js';
+export { conceptsNamed, readForm, type ReadOptions, type ReadResult } from './reader/read.js';
 export { type ConceptIds } from './model/ids.js';
 export { parseRule, type ParseResult } from './rules/parse.js';
 export {
@@ -15,6 +16,7 @@ export {
 export {
   HELPERS,
   HELPERS_NOT_BUILT,
+  MORE_HELPERS,
   NAMES_OUTSIDE,
   TABLE_NAMES,
   type HelperRow,

@@ -108,6 +108,17 @@ const listOf = (held: Held): string[] =>
       ? [held]
       : [];
 
+const PREGNANCY_DAYS = 280;
+function daysAfter(date: CalendarDate, days: number): CalendarDate {
+  const moved = new Date(Date.UTC(date.year, date.month - 1, date.day + days));
+  return { year: moved.getUTCFullYear(), month: moved.getUTCMonth() + 1, day: moved.getUTCDate() };
+}
+/** A real calendar day written year-month-day, and nothing after it. */
+export const isDay = (text: string): boolean => {
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(text) ? asDay(text) : null;
+  return day !== null && dayText(daysAfter(day, 0)) === text;
+};
+
 /** A date from `moment(x)` and its chain (table 3a). Days only; an empty or unreadable start is empty, never now. */
 function dateChain(
   node: Extract<RuleNode, { kind: 'dateOperation' }>,
@@ -585,6 +596,17 @@ function walk(node: RuleNode, scope: Scope, notes: Notes): Part {
       const given = walk(first, scope, notes);
       if (!given.ok) return given;
       if (node.name === 'isEmpty' || node.name === '_.isEmpty') return value(isEmpty(given.value));
+      if (node.name === 'calcEDD') {
+        const day = asDay(given.value);
+        return value(day === null ? null : dayText(daysAfter(day, PREGNANCY_DAYS)));
+      }
+      if (node.name === 'isDateBefore') {
+        if (!second) return cannot('isDateBefore with nothing to compare with');
+        const other = walk(second, scope, notes);
+        if (!other.ok) return other;
+        const [first, last] = [asDay(given.value), asDay(other.value)];
+        return value(first !== null && last !== null && dayText(first) < dayText(last));
+      }
       if (node.name === 'String') return value(isEmpty(given.value) ? null : String(given.value));
       if (['parseInt', 'Math.round', 'Math.floor'].includes(node.name)) {
         const n = asNumber(given.value);
