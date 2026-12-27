@@ -110,11 +110,20 @@ inside_site() { # path: fetch it from inside the site's container, as the test a
   $compose exec -T site wget -q -T 15 -O - --header "Authorization: Basic YWRtaW46QWRtaW4xMjM=" "http://127.0.0.1$1" 2>/dev/null
 }
 
-wait_for() { # what: backend | site
+# The stand-in for AMPATH's report server answers something, be it a refusal. It answers with
+# or without a copy of the record: reports/chart.sh takes the copy, by hand, afterwards.
+stand_in_answers() {
+  $compose exec -T etl-stand-in node -e \
+    'fetch("http://127.0.0.1:8081/openmrs/etl/").then(() => process.exit(0), () => process.exit(1))' \
+    >/dev/null 2>&1
+}
+
+wait_for() { # what: backend | site | stand-in
   local limit="${O4_AMPATH_WAIT_SECONDS:-1500}" began=$SECONDS failed
   while :; do
     case "$1" in
       backend) case "$(inside_site /openmrs/ws/rest/v1/session)" in *'"authenticated":true'*) return 0 ;; esac ;;
+      stand-in) stand_in_answers && return 0 ;;
       *) inside_site /openmrs/spa/ >/dev/null && port_answers "$port" && return 0 ;;
     esac
     failed="$($compose ps --all --status exited --status dead --format '{{.Service}}' 2>/dev/null)"
@@ -145,7 +154,7 @@ up() {
   read_copy
   need_images
   build_site
-  O4_AMPATH_PORT="$port" $compose up -d --no-build backend db site ||
+  O4_AMPATH_PORT="$port" $compose up -d --no-build backend db site replica etl-stand-in ||
     stop "Docker could not start everything. The reason is in the lines above."
   echo "Waiting until the test server answers (about a minute; longer the first time)..."
   wait_for backend
@@ -153,11 +162,13 @@ up() {
   $compose run --rm -T load ||
     stop "Everything is running, but the made-up data could not be loaded. The reason is in the lines above. Run ./start again to try once more."
   wait_for site
+  wait_for stand-in
   echo
   echo "Ready. It took ${SECONDS} seconds."
   echo "  The site:   ${url}"
   echo "  Log in as:  nurse / Nurse123   or   admin / Admin123   (test passwords; made-up data)"
   echo "  Clinic:     Mto Clinic (made up)"
+  echo "  Reminders:  the chart's reminders need a copy of the record: run reports/chart.sh (a minute)"
   echo "  Commit:     ${commit}$([ "$uncommitted" = yes ] && echo ' with uncommitted changes')"
   echo "  $(second_run "$commit")"
   echo "Demonstration. Made-up data. Not run by AMPATH. Not for patient care."

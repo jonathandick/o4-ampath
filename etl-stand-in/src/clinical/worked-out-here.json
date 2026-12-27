@@ -1,0 +1,13 @@
+{
+  "about": "Which of AMPATH's 25 predefined reminders the stand-in lets through: those whose every input the site's replica truly holds (docs/design/chart-from-the-replica.md, part 3). A title is written exactly as AMPATH's program writes it. Both were chosen by the project owner on 27 December 2026. Adding a title here shows that reminder to a clinician: it is the owner's to decide, line by line.",
+  "workedOutHere": ["TPT Initiation Reminder", "Contraception start reminder"],
+  "whyNot": {
+    "CD4 Reminder": "It is turned on by the date the regimen began, a column of AMPATH's summary that depends on which patient was built before, and it rests on CD4 results, which do not reach the replica.",
+    "Viral Load Reminder": "It rests on viral load results, which do not reach the replica, and on the date the regimen began, a column that depends on which patient was built before.",
+    "TPT Treatment Reminder": "It prints the date TPT began, a column of AMPATH's summary that can be lost because of the patient built before.",
+    "TPT Completion Reminder": "It prints the date TPT began, a column of AMPATH's summary that can be lost because of the patient built before.",
+    "Modern Contraception screening reminder": "No made-up patient has been seen with it and without it, so it has not been checked here.",
+    "Contraception discontinuation reminder": "No made-up patient has been seen with it and without it, so it has not been checked here."
+  },
+  "whyNotOtherwise": "Its rule reads a table that the replica does not hold, so here it would speak from an empty table."
+}
