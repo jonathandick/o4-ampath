@@ -119,6 +119,12 @@ export function noteWhenWords(instant: string, now: Date = new Date()): string {
   return day(at) === day(now) ? `today, ${clock}` : `${dayWords(day(at))}, ${clock}`;
 }
 
+/** `2026-12-21T10:35` as `21 Dec 2026, 10:35`; anything else as it is. */
+export function momentWords(value: string): string {
+  const found = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(value);
+  return found ? `${dayWords(found[1] ?? '')}, ${found[2] ?? ''}` : value;
+}
+
 /** `2026-09-01` as `1 Sep 2026`. */
 export function dayWords(day: string): string {
   const months = [
@@ -254,6 +260,7 @@ function shownValue(question: Question, value: Value, context: QuestionContext):
   if (choice) return choice.label;
   if (Array.isArray(value))
     return value.map((each) => shownValue(question, each, context)).join(', ');
+  if (question.kind === 'datetime' && typeof value === 'string') return momentWords(value);
   const answer = answersOf(question, context).find((each) => each.concept === value);
   return answer ? answer.label : (context.names.get(String(value)) ?? String(value));
 }
@@ -355,6 +362,59 @@ function TimeQuestion(props: KindProps): React.ReactElement {
       context.store.set(state.address, event.target.value === '' ? null : event.target.value);
     },
   });
+}
+
+/**
+ * A date with a time: the day's box and the time's box, each as the screen draws it elsewhere, and
+ * one answer, `YYYY-MM-DDTHH:MM`. With one box empty the answer is half of that, which the state
+ * refuses. The question counts as touched when the focus leaves both.
+ */
+function DateTimeQuestion(props: KindProps): React.ReactElement {
+  const { question, state, context } = props;
+  const held = typeof state.value === 'string' ? state.value : '';
+  const at = held.indexOf('T');
+  const day = at < 0 ? held : held.slice(0, at);
+  const time = at < 0 ? '' : held.slice(at + 1);
+  const put = (nextDay: string, nextTime: string): void => {
+    const next = nextTime === '' ? nextDay : `${nextDay}T${nextTime}`;
+    context.store.set(state.address, next === '' ? null : next);
+  };
+  const id = inputId(state.address);
+  const invalid = props.refusal['invalid'] === true;
+  return h(
+    'div',
+    {
+      'data-o4-moment': '',
+      style: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
+      onBlur: (event: React.FocusEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) props.touch();
+      },
+    },
+    h(TextInput, {
+      ...common(props),
+      onBlur: undefined,
+      type: 'date',
+      value: day,
+      ...(question.settings.allowFutureDates === false ? { max: context.today } : {}),
+      onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+        put(event.target.value, time);
+      },
+    }),
+    h(TextInput, {
+      id: `${id}-time`,
+      'data-o4-input': '',
+      type: 'text',
+      autoComplete: 'off',
+      labelText: WORDS.timeOf(question.label.trim().replace(/:$/, '')),
+      value: time,
+      ...(isRequired(question, state) ? { 'aria-required': 'true' } : {}),
+      // The refusal is said once, under the day's box; this one points to it.
+      ...(invalid ? { 'aria-invalid': true, 'aria-describedby': errorId(state.address) } : {}),
+      onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+        put(day, event.target.value);
+      },
+    }),
+  );
 }
 
 /** Calculated, or read-only: shown as a value that cannot be typed into but can be reached. */
@@ -806,6 +866,7 @@ function componentFor(
   if (question.settings.notKeptHere === true) return NotKeptHere;
   if (!state.enterable) return ReadOnlyQuestion;
   if (question.kind === 'time') return TimeQuestion;
+  if (question.kind === 'datetime' && question.save === 'obs') return DateTimeQuestion;
   if (isPlacePicker(question)) return PlaceQuestion;
   if (question.kind === 'drug' || question.kind === 'problem') return SearchedQuestion;
   if (question.kind === 'select-concept-answers' && question.answers.length === 0)

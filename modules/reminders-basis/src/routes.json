@@ -1,0 +1,12 @@
+{
+  "extensions": [
+    {
+      "name": "o4-reminders-basis-line",
+      "slot": "top-of-all-patient-dashboards-slot",
+      "component": "remindersBasisLine",
+      "order": -1,
+      "online": true,
+      "offline": true
+    }
+  ]
+}

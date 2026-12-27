@@ -36,6 +36,15 @@ for (const name of left)
 const replaced = left.filter((name) => name === '@openmrs/esm-form-entry-app');
 const added = inSite.filter((name) => !asked.includes(name));
 
+// ---- The chart's reminders: which of AMPATH's 25 the stand-in works out, and why not the others.
+const reminders = json('etl-stand-in/src/clinical/worked-out-here.json');
+const copied = read('etl-stand-in/ampath/SOURCE.md');
+const copiedCommit = /Commit: `([0-9a-f]{7})/.exec(copied)?.[1] ?? '';
+const workedOut = reminders.allOfAmpaths.filter((t) => reminders.workedOutHere.includes(t));
+const notWorkedOut = reminders.allOfAmpaths.filter((t) => !reminders.workedOutHere.includes(t));
+if (workedOut.length !== reminders.workedOutHere.length || copiedCommit === '')
+  throw new Error('the list of reminders worked out here names a title AMPATH does not have');
+
 // ---- The forms.
 const { forms, totals } = await formsHere();
 const shared = new Set(forms.map((f) => f.name).filter((n, i, all) => all.indexOf(n) !== i));
@@ -107,11 +116,21 @@ ${part('Not on this test server', noConcepts.map((f) => formLine(f, `${String(f.
 <h3>Refused by the forms engine</h3>
 ${part('Refused', refused.map((f) => formLine(f, f.reasons.join(' '))))}
 
+<h2>The chart’s reminders: AMPATH’s own, from a stand-in server on made-up data</h2>
+<p>When a chart is opened, AMPATH’s own reminders module asks AMPATH’s report server for the patient’s reminders. That server is not here. A small stand-in server of ours answers in its place, on made-up data, from a copy of the record that somebody takes by running <code>reports/chart.sh</code>. It is not AMPATH’s server.</p>
+<p>The words, the colours and the order of every reminder are AMPATH’s own. The stand-in runs unedited copies of three files of AMPATH’s public report server (<code>AMPATH/etl-rest-server</code> at commit <code>${escape(copiedCommit)}</code>): its query and its program. Nothing of ours is among the reminders. One plain grey line above them says when the copy was taken.</p>
+<p><b>A chart without a line here is not a chart AMPATH would leave empty.</b> AMPATH has ${String(reminders.allOfAmpaths.length)} reminders. The stand-in lets through only those whose rule reads nothing but what the copy truly holds: ${String(workedOut.length)} today. The others are held back, each for the reason beside it, and for some patients AMPATH’s own query turns one of them on (<code>CD4 Reminder</code>) which is then not shown.</p>
+<h3>Worked out here (${String(workedOut.length)})</h3>
+${list(workedOut.map((title) => item(`<code>${escape(title)}</code>`)))}
+<h3>Not worked out here (${String(notWorkedOut.length)}), and why</h3>
+${list(notWorkedOut.map((title) => item(`<code>${escape(title)}</code>: ${escape(reminders.whyNot[title] ?? reminders.whyNotOtherwise)}`)))}
+<p>AMPATH’s words are kept as written, odd spelling and spacing included. Three more things the stand-in does differently are listed in <code>etl-stand-in/README.md</code>: it asks the record itself whether the logged-in user may see the patient; it leaves <code>TPT Initiation Reminder</code> out, in silence, for a patient who is on TPT and whose start date was lost by a known fault of AMPATH’s summary program; and it never sends a query’s text.</p>
+
 <h2>Mocked, and absent</h2>
 <p>Mocked: nothing. What is absent is left out, not imitated:</p>
 ${list(
   [
-    'AMPATH’s data server: so there is no HIV summary, no reminders and no reports.',
+    'AMPATH’s data server: so there is no HIV summary and there are no reports. For the chart’s reminders alone, the stand-in server above answers in its place.',
     'AMPATH’s one-time login codes: OpenMRS’s own login stands in.',
     'The national health information exchange and its registry.',
     'The backend modules that AMPATH’s own screens need.',
@@ -126,7 +145,7 @@ ${list(
     'Use AMPATH’s own modules listed above as left out.',
     'See AMPATH’s chart menu and clinic pages: this is OpenMRS’s standard chart menu.',
     'Log in with AMPATH’s one-time codes.',
-    'See the HIV summary, reminders or reports.',
+    'See the HIV summary or reports, or any of AMPATH’s reminders but the two worked out here.',
     'Rely on the clinical content: the concepts that stand in for AMPATH’s (stand-ins) were matched by name, and no clinician has checked them.',
   ].map((words) => item(escape(words))),
 )}

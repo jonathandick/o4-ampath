@@ -97,9 +97,9 @@ open; it is not back on the site's list. The figures above are the hold's. Check
 hold are red until they are changed (`docs/forms/slice-a-progress.md`, at the top of the
 repository).
 
-The core suite's 25 skipped include the pending ones, which wait for slices A and B, the reading
-of holders, the hold and the build of a date with a time, and some sprint 11 rows
-(`e2e/forms/pending.json`). The core suite also prints what it did not go through: the questions
+The core suite's skipped ones are the pending ones (`e2e/forms/pending.json`): slice B, the
+reading of holders, the hold of a date with a time, and some sprint 11 rows.
+`docs/forms/datetime-build-progress.md` says what of a date with a time is built. The core suite also prints what it did not go through: the questions
 that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json`
 for `sweep-…`), and the two limits of the sweep.
 

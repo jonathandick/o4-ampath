@@ -8,6 +8,9 @@
 #   mariadb   the way before 25 Dec 2026, kept for comparison: two databases made in the test
 #             backend's own MariaDB. AMPATH's programs let one patient's value through to the next
 #             patient there (docs/reports/steps/start-date-crossing.md)
+#   site      the SITE's own replica: the service `replica` of test-backend/docker-compose.yml, MySQL
+#             8.0.46, fed from the site's own test backend. For the chart, never for a report: its
+#             patients' dates are shifted. Only reports/chart.sh sets this
 # docs/reports/steps/replica-on-mysql.md says more.
 export O4_REPLICA="${O4_REPLICA:-mysql}"
 REPLICA_COMPOSE=reports/replica/docker-compose.yml
@@ -26,6 +29,13 @@ LOCKED_LOGIN="create user if not exists 'replication'@'%' account lock"
   LOCKED_LOGIN="grant usage on *.* to 'replication'@'%' identified by password '*0000000000000000000000000000000000000000'"
 
 case "$O4_REPLICA" in
+  site)
+    REPLICA_COMPOSE=test-backend/docker-compose.yml
+    db() {
+      docker compose -f $REPLICA_COMPOSE exec -T -e MYSQL_PWD=openmrs replica \
+        mysql --default-character-set=utf8 -uroot "$@"
+    }
+    ;;
   mysql | mysql56 | mysql80)
     # The client's character set is named: AMPATH's own is read from its public files as utf8.
     CLIENT_SET=utf8
@@ -38,7 +48,7 @@ case "$O4_REPLICA" in
   mariadb)
     db() { docker compose -f engine/openmrs/docker-compose.yml exec -T db mysql -uroot -popenmrs "$@"; }
     ;;
-  *) echo "O4_REPLICA is mysql, mysql80, mysql56 or mariadb, not $O4_REPLICA"; exit 64 ;;
+  *) echo "O4_REPLICA is mysql, mysql80, mysql56, mariadb or site, not $O4_REPLICA"; exit 64 ;;
 esac
 
 # Brings the replica's server up and, on MySQL, copies the tables afresh. On MariaDB nothing is
@@ -80,7 +90,7 @@ replica_remove() {
 # run goes on.
 guard() {
   node reports/replica/guard.mjs && return 0
-  case "$O4_REPLICA" in mysql | mysql80) say "STOPPED: the guard refuses this build"; return 1 ;; esac
+  case "$O4_REPLICA" in mysql | mysql80 | site) say "STOPPED: the guard refuses this build"; return 1 ;; esac
   say "  ($O4_REPLICA, kept for comparison: the run goes on)"
 }
 

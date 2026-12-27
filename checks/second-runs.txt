@@ -1,3 +1,4 @@
 # Fresh second runs: one line for each commit that a session other than its author checked
 # whole. ./start reads this file. Format: <commit> <date> <what was run and its result>
 ceb5d633b5ba90412d31acf9159742913227ac64 2026-12-23 new clone; ./start from no images or volumes Ready (exit 0); ./check 53 of 53 green (exit 0); clean-start and guard exit 0; foundation check:quick RED (exit 1: forms, s5-4f alone); used by hand with faults found; not tried on a Mac: docs/second-run-ceb5d63.md
+79323b57a4b4768950a6a64ee3403d07c9536fc9 2026-12-27 chart alerts first slice, by a session that wrote neither it nor its checks; ./start Ready (exit 0); ./check chart-alerts 48 of 48 green once the three pending were seen green twice; ./check quick exit 0; ./check 53 of 53 green (exit 0); not run: clean-start, engine, a Mac; main has since changed only engine/, docs/ and specs/, and the site was not started again on the merged commit

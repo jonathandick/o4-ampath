@@ -11,6 +11,9 @@
 //   node reports/step-1a/make-records.mjs                              line 3.2's fourteen
 //   node reports/step-1a/make-records.mjs reports/step-4/patients.mjs  another line's, by a file of
 //                                    the same shape that also says, in LIST, what is its own
+//   node reports/step-1a/make-records.mjs reports/chart/patients.mjs   the site's, for the chart
+//                                    (reports/chart.sh): LIST also says the kind of visit, the
+//                                    clinic, a shift of every date in days, and who is on no page
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
@@ -39,6 +42,16 @@ const {
   idOf = (what) => what,
   familyName = 'Reportline',
   recordsFile = RECORDS_FILE,
+  /** The backend's kind of visit; the site's loader retires "Facility Visit". */
+  visitTypeName = 'Facility Visit',
+  /** A clinic by its name; without one, the first the fixtures find. */
+  clinic = null,
+  /** Every date, birthdays included, moved by so many days once it has been held to the page. */
+  shiftDays = 0,
+  /** Patients of this list that the patients file does not have, by letter. */
+  onNoPage = [],
+  /** What to say when the patients are there already; without it the run stops. */
+  alreadyThere = null,
   what: whatList = 'Step 1a: the fourteen invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
 } = LIST ?? {};
 
@@ -73,6 +86,7 @@ const dayOfWords = (words) => {
 };
 const page = readJson(PATIENTS_FILE);
 for (const p of PATIENTS) {
+  if (onNoPage.includes(p.patient)) continue;
   const paged = page.patients.find((x) => x.patient === p.patient);
   if (!paged) stopNow(`the patients file has no patient ${p.patient}`);
   const { facts } = paged;
@@ -91,20 +105,51 @@ for (const p of PATIENTS) {
   if (JSON.stringify(mine) !== JSON.stringify(theirs))
     stopNow(`patient ${p.patient}'s dates, ${mine}, are not the patients file's, ${theirs}`);
 }
-if (page.patients.length !== PATIENTS.length) stopNow('the patients file has other patients');
+if (page.patients.length !== PATIENTS.length - onNoPage.length)
+  stopNow('the patients file has other patients');
+
+// The dates, held to the page above, are now moved, all by the same number of days.
+if (shiftDays !== 0) {
+  const moved = (day) =>
+    new Date(Date.parse(`${day}T00:00:00Z`) + shiftDays * 86_400_000).toISOString().slice(0, 10);
+  const move = (value) => {
+    if (typeof value === 'string') return /^\d{4}-\d{2}-\d{2}$/.test(value) ? moved(value) : value;
+    if (Array.isArray(value)) return value.map(move);
+    if (value !== null && typeof value === 'object')
+      return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, move(v)]));
+    return value;
+  };
+  PATIENTS.splice(0, PATIENTS.length, ...PATIENTS.map(move));
+}
 
 // ---- What the backend must hold first.
 
 const session = await ok('GET', '/session');
 if (!Array.isArray(session.allowedLocales) || session.allowedLocales.some((x) => x === null))
   stopNow('the backend came up with a broken list of languages: reset it again');
-const found = await fixtures();
-await sprint7Fixtures(); // makes the adult return form's record and its kind of visit
+const there = [];
 for (const p of PATIENTS)
   if ((await call('GET', `/person/${fixedId(`patient ${p.patient}`)}`)).status === 200)
-    stopNow(
-      `patient ${p.patient} is there already: run reports/1a.sh, which resets the backend, first`,
-    );
+    there.push(p.patient);
+if (there.length === PATIENTS.length && alreadyThere) {
+  process.stdout.write(`${step}: ${alreadyThere}\n`);
+  process.exit(0);
+}
+if (there.length > 0)
+  stopNow(
+    alreadyThere
+      ? `patients ${there.join(', ')} are there and the others are not: ./start-over, then this again`
+      : `patient ${there[0]} is there already: run reports/1a.sh, which resets the backend, first`,
+  );
+const found = await fixtures();
+await sprint7Fixtures(); // makes the adult return form's record and its kind of visit
+if (clinic) {
+  const named = (await ok('GET', '/location?v=custom:(uuid,display,retired)&limit=100')).results.find(
+    (l) => !l.retired && l.display === clinic,
+  );
+  if (!named) stopNow(`the backend has no clinic called "${clinic}"`);
+  found.location = { uuid: named.uuid, display: named.display };
+}
 
 /** The concepts a form names that the backend lacks, from our copy of AMPATH's 2020 dictionary. */
 async function loadConcepts(text) {
@@ -209,9 +254,9 @@ for (const [key, form] of Object.entries(FORMS)) {
 }
 /** A kind of visit that neither form names in a rule. */
 const visitType = (await ok('GET', '/visittype?v=custom:(uuid,name,retired)')).results.find(
-  (t) => !t.retired && t.name === 'Facility Visit',
+  (t) => !t.retired && t.name === visitTypeName,
 );
-if (!visitType) stopNow('the backend has no kind of visit called "Facility Visit"');
+if (!visitType) stopNow(`the backend has no kind of visit called "${visitTypeName}"`);
 
 // ---- Filling a form.
 

@@ -3,7 +3,7 @@
 // (specs/o4-forms-s3-amendment.md, D1 to D8; the design note, section 14,
 // point 6, "As built by session 3F"). Pure: no network, no clock ("now" is an argument).
 import { heldAsWritten, type ConceptIds } from '../model/ids.js';
-import { clockOf } from '../model/time.js';
+import { clockOf, momentOf } from '../model/time.js';
 import { encounterDay } from '../state/visit.js';
 import { NUMBER_WRITTEN, nurseMayAnswer, type FormModel, type Question } from '../model/model.js';
 import type { Value } from '../rules/evaluate.js';
@@ -128,7 +128,7 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
     }
     case 'date': {
       const [first] = values;
-      return dayOf(String(first));
+      return question.kind === 'datetime' ? momentOf(String(first)) : dayOf(String(first));
     }
     default:
       return question.kind === 'time' ? clockOf(String(values[0])) : String(values[0]);
@@ -300,6 +300,8 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
       return held === null;
     case 'number':
       return typeof held === 'number' && held === planned.value;
+    case 'datetime':
+      return typeof held === 'string' && momentOf(held) === momentOf(String(planned.value));
     case 'time':
       return typeof held === 'string' && clockOf(held) === planned.value;
     case 'date':
@@ -700,7 +702,7 @@ export function cannotTake(
     if (held === 'n/a') return 'noAnswer';
     if (held === 'coded' && (kind === 'text' || kind === 'time')) return 'textOnList';
     if (held === 'coded' && kind === 'number') return 'numberOnList';
-    if (held === 'time' && kind === 'date') return 'dateOnTime';
+    if (held === 'time' && (kind === 'date' || kind === 'datetime')) return 'dateOnTime';
     if (held === 'numeric' && kind === 'text' && !NUMBER_WRITTEN.test(String(value)))
       return 'textOnNumber';
     return null;

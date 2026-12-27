@@ -1,5 +1,5 @@
 {
-  "packageLockSha256": "321343d743fe09bc4735a95e3b3fc4a0a8d1a25cadcba0160e54cba0ef4ab01a",
+  "packageLockSha256": "a3501466134a37b6406f34dfde145d73afe925a42fa19a4bb3a96b476e405f45",
   "packages": [
     {
       "name": "@babel/runtime",
@@ -32,11 +32,6 @@
       "under": "react-waypoint@10.3.0 (@openmrs/esm-form-engine-lib)"
     },
     {
-      "name": "@babel/runtime",
-      "version": "7.29.10",
-      "under": "yup@0.29.3 (@openmrs/esm-patient-registration-app)"
-    },
-    {
       "name": "@carbon/charts",
       "version": "1.27.18",
       "under": "@openmrs/esm-framework@11.0.0 (the app shell)"
@@ -44,12 +39,7 @@
     {
       "name": "@carbon/colors",
       "version": "11.60.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@carbon/colors",
-      "version": "11.60.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@carbon/colors",
@@ -84,7 +74,7 @@
     {
       "name": "@carbon/icon-helpers",
       "version": "10.84.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@carbon/icon-helpers",
@@ -99,7 +89,7 @@
     {
       "name": "@carbon/icons-react",
       "version": "11.90.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@carbon/icons-react",
@@ -279,12 +269,7 @@
     {
       "name": "@ibm/telemetry-js",
       "version": "1.12.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@ibm/telemetry-js",
-      "version": "1.12.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@ibm/telemetry-js",
@@ -454,12 +439,7 @@
     {
       "name": "@types/d3-array",
       "version": "3.2.2",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-array",
-      "version": "3.2.2",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-array",
@@ -469,12 +449,7 @@
     {
       "name": "@types/d3-dispatch",
       "version": "3.0.7",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-dispatch",
-      "version": "3.0.7",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-dispatch",
@@ -484,12 +459,7 @@
     {
       "name": "@types/d3-geo",
       "version": "3.1.1",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-geo",
-      "version": "3.1.1",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-geo",
@@ -499,12 +469,7 @@
     {
       "name": "@types/d3-random",
       "version": "3.0.4",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-random",
-      "version": "3.0.4",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-random",
@@ -514,12 +479,7 @@
     {
       "name": "@types/d3-selection",
       "version": "3.0.12",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-selection",
-      "version": "3.0.12",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-selection",
@@ -529,12 +489,7 @@
     {
       "name": "@types/d3-shape",
       "version": "3.2.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-shape",
-      "version": "3.2.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-shape",
@@ -544,12 +499,7 @@
     {
       "name": "@types/d3-zoom",
       "version": "3.0.9",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "@types/d3-zoom",
-      "version": "3.0.9",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "@types/d3-zoom",
@@ -565,11 +515,6 @@
       "name": "@types/hast",
       "version": "3.0.5",
       "under": "react-markdown@9.0.1 (@openmrs/esm-form-engine-lib)"
-    },
-    {
-      "name": "@types/hoist-non-react-statics",
-      "version": "3.3.7",
-      "under": "formik@2.4.6 (@openmrs/esm-patient-registration-app)"
     },
     {
       "name": "@types/ms",
@@ -609,12 +554,7 @@
     {
       "name": "d3-array",
       "version": "3.2.4",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-array",
-      "version": "3.2.4",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-array",
@@ -624,12 +564,7 @@
     {
       "name": "d3-cloud",
       "version": "1.2.9",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-cloud",
-      "version": "1.2.9",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-cloud",
@@ -639,12 +574,7 @@
     {
       "name": "d3-contour",
       "version": "4.0.2",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-contour",
-      "version": "4.0.2",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-contour",
@@ -654,12 +584,7 @@
     {
       "name": "d3-delaunay",
       "version": "6.0.4",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-delaunay",
-      "version": "6.0.4",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-delaunay",
@@ -669,12 +594,7 @@
     {
       "name": "d3-format",
       "version": "3.1.2",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-format",
-      "version": "3.1.2",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-format",
@@ -684,12 +604,7 @@
     {
       "name": "d3-geo",
       "version": "3.1.1",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-geo",
-      "version": "3.1.1",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-geo",
@@ -699,12 +614,7 @@
     {
       "name": "d3-path",
       "version": "3.1.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-path",
-      "version": "3.1.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-path",
@@ -714,12 +624,7 @@
     {
       "name": "d3-scale-chromatic",
       "version": "3.1.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-scale-chromatic",
-      "version": "3.1.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-scale-chromatic",
@@ -729,12 +634,7 @@
     {
       "name": "d3-shape",
       "version": "3.2.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-shape",
-      "version": "3.2.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-shape",
@@ -744,12 +644,7 @@
     {
       "name": "d3-time",
       "version": "3.1.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "d3-time",
-      "version": "3.1.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "d3-time",
@@ -759,12 +654,7 @@
     {
       "name": "date-fns",
       "version": "4.4.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "date-fns",
-      "version": "4.4.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "date-fns",
@@ -779,12 +669,7 @@
     {
       "name": "delaunator",
       "version": "5.1.0",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "delaunator",
-      "version": "5.1.0",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "delaunator",
@@ -794,12 +679,7 @@
     {
       "name": "dompurify",
       "version": "3.4.17",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "dompurify",
-      "version": "3.4.17",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "dompurify",
@@ -855,11 +735,6 @@
       "name": "lodash-es",
       "version": "4.18.1",
       "under": "@openmrs/esm-framework@11.0.0 (the app shell)"
-    },
-    {
-      "name": "luxon",
-      "version": "3.7.2",
-      "under": "@datasert/cronjs-matcher@1.4.0 (@openmrs/esm-reports-app)"
     },
     {
       "name": "mdast-util-from-markdown",
@@ -934,7 +809,7 @@
     {
       "name": "react-is",
       "version": "18.3.1",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "react-is",
@@ -945,11 +820,6 @@
       "name": "react-is",
       "version": "18.3.1",
       "under": "@openmrs/esm-framework@11.0.0 (the app shell)"
-    },
-    {
-      "name": "react-is",
-      "version": "18.3.1",
-      "under": "formik@2.4.6 (@openmrs/esm-patient-registration-app)"
     },
     {
       "name": "react-is",
@@ -979,12 +849,7 @@
     {
       "name": "robust-predicates",
       "version": "3.0.3",
-      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-growth-chart-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
-    },
-    {
-      "name": "robust-predicates",
-      "version": "3.0.3",
-      "under": "@carbon/charts@1.27.18 (@openmrs/esm-patient-growth-chart-app)"
+      "under": "@carbon/charts-react@1.27.18 (@openmrs/esm-generic-patient-widgets-app, @openmrs/esm-patient-tests-app, @openmrs/esm-patient-vitals-app)"
     },
     {
       "name": "robust-predicates",
@@ -1010,11 +875,6 @@
       "name": "style-to-object",
       "version": "1.0.14",
       "under": "react-markdown@9.0.1 (@openmrs/esm-form-engine-lib)"
-    },
-    {
-      "name": "synchronous-promise",
-      "version": "2.0.18",
-      "under": "yup@0.29.3 (@openmrs/esm-patient-registration-app)"
     },
     {
       "name": "tabbable",

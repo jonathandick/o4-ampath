@@ -92,6 +92,8 @@ export const WORDS = {
   detailCleared: (held: string): string =>
     `Clearing this box does not remove ${held} from the patient’s record.`,
   dateOf: (label: string): string => `Date of ${label}`,
+  /** The label of the time's box beside the day's, for a date with a time. */
+  timeOf: (label: string): string => `Time of ${label}`,
   detailTypeMissing: (label: string, type: string): string =>
     `This form cannot be opened: the server has no detail of the person of the kind “${label}” asks for (type ${type}), so it has been held back rather than shown. Nothing has been recorded. Tell your administrator.`,
   detailNotSaved: (labels: string): string => `The visit is saved. ${labels} is not.`,
