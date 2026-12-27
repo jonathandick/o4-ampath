@@ -503,6 +503,8 @@ function readNaming(
 
   /** The questions that are a group, or sit inside one. */
   const inGroups = new Set<Question>();
+  /** The plain groups that are in no group: a group may be written inside one of these (slice A). */
+  const outerPlain = new Set<Question>();
 
   function readQuestion(
     written: Json,
@@ -1317,9 +1319,10 @@ function readNaming(
         });
       }
     }
-    // A group inside a group is read, and held: the plan has no place for its answers.
+    // A group inside a plain group that is in none is saved. Inside a repeating group, or deeper, it
+    // is read, and held: the plan has no place for its answers.
     const underGroup = inside !== undefined && inGroups.has(inside);
-    if (question.save === 'obsGroup' && underGroup)
+    if (question.save === 'obsGroup' && underGroup && !outerPlain.has(inside))
       held.push({
         cause: 'H12',
         where: { ...at, key: `${Q}.questionOptions.rendering` },
@@ -1327,6 +1330,8 @@ function readNaming(
         toDo: `${AUTHOR} nothing is wrong in the form; it opens when the engine can save this.`,
       });
     if (question.save === 'obsGroup' || underGroup) inGroups.add(question);
+    if (question.save === 'obsGroup' && !underGroup && question.kind !== 'repeating')
+      outerPlain.add(question);
     questions.push({ question, repeat, where: at, groups, ...(inside ? { inside } : {}) });
     const innerRepeat = question.kind === 'repeating' ? id : repeat;
     for (const item of inner) {

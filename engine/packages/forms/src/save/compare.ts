@@ -230,10 +230,11 @@ export function compareSaved(
 
   // Every planned observation, members too, each with the path of its group.
   const plannedItems: PlannedItem[] = [];
-  for (const top of plan.observations) {
-    plannedItems.push({ planned: top, group: null });
-    for (const member of top.members ?? []) plannedItems.push({ planned: member, group: top.path });
-  }
+  const list = (observation: PlannedObservation, group: string | null): void => {
+    plannedItems.push({ planned: observation, group });
+    for (const member of observation.members ?? []) list(member, observation.path);
+  };
+  for (const top of plan.observations) list(top, null);
   const heldByUuid = new Map(held.observations.map((each) => [each.uuid, each]));
   const key = (path: string | null, concept: string): string => `${path ?? ''}\n${concept}`;
   // Only an observation under O4's namespace can match a planned one.

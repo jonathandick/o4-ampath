@@ -571,9 +571,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
           return;
         }
         setReport(report);
-        const detailQuestions = questionsOf(model)
-          .flatMap((each) => [each, ...each.questions])
-          .filter((each) => each.save === 'personAttribute');
+        const detailQuestions = everyQuestion(questionsOf(model)).filter(
+          (each) => each.save === 'personAttribute',
+        );
         const lacking = detailQuestions.find((each) =>
           gotDetails.missing.includes(each.settings.attributeType ?? ''),
         );
@@ -1116,9 +1116,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
   /** The label of the question that asks for this detail. */
   const detailLabel = (detail: PlannedDetail): string =>
     plain(
-      (opened ? questionsOf(opened.model) : [])
-        .flatMap((each) => [each, ...each.questions])
-        .find((each) => each.id === detail.question)?.label ?? detail.question,
+      everyQuestion(opened ? questionsOf(opened.model) : []).find(
+        (each) => each.id === detail.question,
+      )?.label ?? detail.question,
     );
 
   /** The last words of a good save, and the slot is closed. */
@@ -1177,9 +1177,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
 
   /** A detail's value as a person reads it. */
   const detailShown = (id: string, value: string): string => {
-    const question = (opened ? questionsOf(opened.model) : [])
-      .flatMap((each) => [each, ...each.questions])
-      .find((each) => each.id === id);
+    const question = everyQuestion(opened ? questionsOf(opened.model) : []).find(
+      (each) => each.id === id,
+    );
     return (
       question?.answers.find((each) => each.concept === value)?.label ??
       opened?.locations.find((each) => each.uuid === value)?.display ??
@@ -1316,7 +1316,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     as: 'saved' | 'lookFoundSame' = 'saved',
   ): void => {
     if (!opened) return;
-    const leaves = plan.observations.flatMap((each) => each.members ?? [each]);
+    const leavesOf = (each: SavePlan['observations'][number]): SavePlan['observations'] =>
+      each.members?.flatMap(leavesOf) ?? [each];
+    const leaves = plan.observations.flatMap(leavesOf);
     const calculated = leaves.filter(
       (each) =>
         opened.store.question(
@@ -1346,9 +1348,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
   const testNames = (orders: { question: string; concept: string }[]): string[] =>
     orders.map((order) =>
       wordsFor(
-        (opened ? questionsOf(opened.model) : [])
-          .flatMap((each) => [each, ...each.questions])
-          .find((each) => each.id === order.question),
+        everyQuestion(opened ? questionsOf(opened.model) : []).find(
+          (each) => each.id === order.question,
+        ),
         order.concept,
       ),
     );
@@ -1548,9 +1550,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       const begun = stops.filter((stop) => stop.kind === 'orderBegun');
       setHeldOrders(against.orders ?? []);
       for (const stop of begun) {
-        const question = questionsOf(model)
-          .flatMap((each) => [each, ...each.questions])
-          .find((each) => each.id === stop.question);
+        const question = everyQuestion(questionsOf(model)).find(
+          (each) => each.id === stop.question,
+        );
         if (!question) continue;
         const current = store.answers()[question.id];
         const list = Array.isArray(current) ? current : [];
@@ -1861,19 +1863,17 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
               ? {}
               : { searchDiagnosesInParts: calls.searchDiagnosesInParts }),
             choices: Object.fromEntries(
-              questionsOf(opened.model)
-                .flatMap((each) => [each, ...each.questions])
-                .flatMap((question) =>
-                  question.save === 'encounterProvider'
-                    ? [[question.id, opened.providers]]
-                    : question.save === 'encounterLocation'
+              everyQuestion(questionsOf(opened.model)).flatMap((question) =>
+                question.save === 'encounterProvider'
+                  ? [[question.id, opened.providers]]
+                  : question.save === 'encounterLocation'
+                    ? [[question.id, opened.locations]]
+                    : question.save === 'personAttribute' &&
+                        question.valueType === 'coded' &&
+                        question.answers.length === 0
                       ? [[question.id, opened.locations]]
-                      : question.save === 'personAttribute' &&
-                          question.valueType === 'coded' &&
-                          question.answers.length === 0
-                        ? [[question.id, opened.locations]]
-                        : [],
-                ),
+                      : [],
+              ),
             ),
           }
         : null,
@@ -2406,8 +2406,7 @@ function FilledLines(props: { context: QuestionContext }): React.ReactElement | 
 /** Diagnoses the visit holds that no question of this form entered: named, never changed. */
 function Elsewhere(props: { model: FormModel; saved: HeldEncounter }): React.ReactElement | null {
   const paths = new Set(
-    questionsOf(props.model)
-      .flatMap((each) => [each, ...each.questions])
+    everyQuestion(questionsOf(props.model))
       .filter((each) => each.save === 'diagnosis')
       .map((each) => pathOf(each.id)),
   );

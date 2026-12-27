@@ -127,7 +127,11 @@ export function printSaved(
   );
 
   const planned = new Map<string, PlannedObservation[]>();
-  for (const each of plan.observations.flatMap((one) => [one, ...(one.members ?? [])]))
+  const all = (one: PlannedObservation): PlannedObservation[] => [
+    one,
+    ...(one.members ?? []).flatMap(all),
+  ];
+  for (const each of plan.observations.flatMap(all))
     planned.set(each.path, [...(planned.get(each.path) ?? []), each]);
   const heldAt = new Map<string, HeldObservation[]>();
   const elsewhere: HeldObservation[] = [];
@@ -204,8 +208,7 @@ export function printSaved(
       `${show(each.value)} (concept ${each.concept.slice(0, 8)})`,
     ]);
 
-  const count = (list: { members?: unknown[] }[]): number =>
-    list.reduce((sum, one) => sum + 1 + (one.members?.length ?? 0), 0);
+  const count = (list: PlannedObservation[]): number => list.flatMap(all).length;
   const lines = [
     table(rows),
     '',

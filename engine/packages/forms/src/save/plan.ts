@@ -371,69 +371,75 @@ function allWithin(questions: Question[]): Question[] {
 }
 
 /**
- * A group inside a group is not built: its answers have no place in the plan. Every one that holds a
- * shown answer, at any depth and in any row, stops the save by name (H12 holds such a form).
+ * A group inside a repeating group is not built: its answers have no place in the plan. Every one
+ * that holds a shown answer, at any depth and in any row, stops the save by name (H12 holds such a
+ * form). `group` is the repeating one.
  */
-function stopInnerGroups(questions: Question[], walked: Walked): void {
-  for (const group of questions) {
-    if (group.save !== 'obsGroup') continue;
-    for (const inner of allWithin(group.questions)) {
-      if (inner.save !== 'obsGroup') continue;
-      const within = new Set(
-        allWithin(inner.questions).map((each) => walked.keys.get(each) ?? each.id),
-      );
-      const answered = [...walked.byAddress.keys()].some(
-        (address) => within.has(address.split('#')[0] ?? '') && valueAt(walked, address) !== null,
-      );
-      if (answered)
-        walked.stops.push({
-          question: inner.id,
-          address: walked.keys.get(inner) ?? inner.id,
-          kind: 'notBuilt',
-          message: `"${inner.label || inner.id}": a group inside a group is not built: its answers would not be saved.`,
-        });
-    }
+function stopGroupsInRows(group: Question, walked: Walked): void {
+  for (const inner of allWithin(group.questions)) {
+    if (inner.save !== 'obsGroup') continue;
+    const within = new Set(
+      allWithin(inner.questions).map((each) => walked.keys.get(each) ?? each.id),
+    );
+    const answered = [...walked.byAddress.keys()].some(
+      (address) => within.has(address.split('#')[0] ?? '') && valueAt(walked, address) !== null,
+    );
+    if (answered)
+      walked.stops.push({
+        question: inner.id,
+        address: walked.keys.get(inner) ?? inner.id,
+        kind: 'notBuilt',
+        message: `"${inner.label || inner.id}": a group inside a group is not built: its answers would not be saved.`,
+      });
   }
 }
 
-function planQuestions(questions: Question[], walked: Walked): PlannedObservation[] {
+/**
+ * A group as observations: one for each of its rows that has something in it, none when hidden.
+ * A group inside a plain group is its member, at any depth.
+ */
+function planGroup(group: Question, walked: Walked): PlannedObservation[] {
+  const repeating = group.kind === 'repeating';
+  if (repeating) stopGroupsInRows(group, walked);
+  if (walked.byAddress.get(walked.keys.get(group) ?? group.id)?.shown === false) return [];
+  const rows: (number | undefined)[] = repeating
+    ? Array.from({ length: rowsIn(group, walked) }, (_, row) => row)
+    : [undefined];
   const out: PlannedObservation[] = [];
-  // Asked apart from the rows below, which are counted by a group's own questions alone.
-  stopInnerGroups(questions, walked);
-  for (const question of questions) {
-    if (question.save !== 'obsGroup') {
-      out.push(...planOne(question, undefined, walked));
+  for (const row of rows) {
+    const members = group.questions.flatMap((child) => {
+      if (child.save !== 'obsGroup') return planOne(child, row, walked);
+      return repeating ? [] : planGroup(child, walked);
+    });
+    // A group with nothing in it is not saved.
+    if (members.length === 0) continue;
+    if (group.concept === undefined) {
+      walked.stops.push({
+        question: group.id,
+        kind: 'notBuilt',
+        message: `${group.id} has no concept to save to`,
+      });
       continue;
     }
-    if (walked.byAddress.get(walked.keys.get(question) ?? question.id)?.shown === false) continue;
-    const rows: (number | undefined)[] =
-      question.kind === 'repeating'
-        ? Array.from({ length: rowsIn(question, walked) }, (_, row) => row)
-        : [undefined];
-    for (const row of rows) {
-      const members = question.questions.flatMap((child) => planOne(child, row, walked));
-      // A group with nothing in it is not saved.
-      if (members.length === 0) continue;
-      if (question.concept === undefined) {
-        walked.stops.push({
-          question: question.id,
-          kind: 'notBuilt',
-          message: `${question.id} has no concept to save to`,
-        });
-        continue;
-      }
-      out.push({
-        question: question.id,
-        ...(row === undefined ? {} : { row }),
-        path: pathOf(walked.keys.get(question) ?? question.id, row),
-        concept: question.concept,
-        kind: 'group',
-        value: null,
-        members,
-      });
-    }
+    out.push({
+      question: group.id,
+      ...(row === undefined ? {} : { row }),
+      path: pathOf(walked.keys.get(group) ?? group.id, row),
+      concept: group.concept,
+      kind: 'group',
+      value: null,
+      members,
+    });
   }
   return out;
+}
+
+function planQuestions(questions: Question[], walked: Walked): PlannedObservation[] {
+  return questions.flatMap((question) =>
+    question.save === 'obsGroup'
+      ? planGroup(question, walked)
+      : planOne(question, undefined, walked),
+  );
 }
 
 function everyQuestion(model: FormModel): Question[] {

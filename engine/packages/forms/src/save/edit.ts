@@ -234,6 +234,8 @@ export interface Replacement {
   date?: string;
   /** The identity of its group, when it is a member of one. */
   group: string | null;
+  /** The identities of the groups that group is inside, outermost first; absent when in none. */
+  above?: string[];
 }
 
 /** An observation to void. */
@@ -259,7 +261,7 @@ export interface EditPlan {
   /** Answers whose value changed, by the old identity (D6: calculations that follow are here too). */
   replace: Replacement[];
   /** Answers newly given. */
-  add: (PlannedObservation & { inGroup?: string })[];
+  add: (PlannedObservation & { inGroup?: string; above?: string[] })[];
   /** Identities left as they are. */
   keep: string[];
   /** Only the encounter fields that changed (D5). */
@@ -453,10 +455,19 @@ export function planEdit(
 
   // The answers: every held one of O4's is matched by path and concept to what is wanted now.
   const wanted: Wanted[] = [];
-  for (const top of parts.observations) {
-    wanted.push({ planned: top, group: null });
-    for (const member of top.members ?? []) wanted.push({ planned: member, group: top.path });
-  }
+  const want = (observation: PlannedObservation, group: string | null): void => {
+    wanted.push({ planned: observation, group });
+    for (const member of observation.members ?? []) want(member, observation.path);
+  };
+  for (const top of parts.observations) want(top, null);
+  // The groups a held group is inside, outermost first: an edit of a member of it is sent inside them.
+  const groupOf = new Map(saved.observations.map((each) => [each.uuid, each.group]));
+  const aboveOf = (group: string | null): { above?: string[] } => {
+    const above: string[] = [];
+    for (let at = group === null ? null : groupOf.get(group); at; at = groupOf.get(at))
+      above.unshift(at);
+    return above.length === 0 ? {} : { above };
+  };
   const left = new Map<string, HeldObservation[]>();
   for (const each of saved.observations) {
     if (each.namespace !== FORM_FIELD_NAMESPACE || each.path === null) continue;
@@ -466,7 +477,7 @@ export function planEdit(
   const keep: string[] = [];
   const keptAs = new Map<string, { planned: PlannedObservation; held: HeldObservation }>();
   const replace: Replacement[] = [];
-  const add: (PlannedObservation & { inGroup?: string })[] = [];
+  const add: (PlannedObservation & { inGroup?: string; above?: string[] })[] = [];
   const heldGroups = new Map<string, string>();
   const unmatched: Wanted[] = [];
   for (const item of wanted) {
@@ -491,11 +502,14 @@ export function planEdit(
     const { path, concept, value, kind } = item.planned;
     const other = (left.get(keyOf(path, concept)) ?? []).shift();
     if (other === undefined) {
-      // A member of a group that is itself new is added with its group.
-      if (item.group !== null && addedGroups.has(item.group)) continue;
+      // A member of a group that is itself new is added with its group, a group among them too.
+      const within = item.group !== null && addedGroups.has(item.group);
       if (kind === 'group') addedGroups.add(path);
+      if (within) continue;
       const inGroup = item.group === null ? undefined : heldGroups.get(item.group);
-      add.push(inGroup === undefined ? item.planned : { ...item.planned, inGroup });
+      add.push(
+        inGroup === undefined ? item.planned : { ...item.planned, inGroup, ...aboveOf(inGroup) },
+      );
       continue;
     }
     if (value === null) {
@@ -511,6 +525,7 @@ export function planEdit(
       value,
       ...(item.planned.date === undefined ? {} : { date: item.planned.date }),
       group: other.group,
+      ...aboveOf(other.group),
     });
   }
   const voided: Voiding[] = [...left.values()]
@@ -573,6 +588,7 @@ export function planEdit(
         value,
         ...(kept.planned.date === undefined ? {} : { date: kept.planned.date }),
         group: kept.held.group,
+        ...aboveOf(kept.held.group),
       });
     }
     const resent = new Set(again.map((each) => each.uuid));

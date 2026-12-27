@@ -146,7 +146,9 @@ const READ_BACK =
   'custom:(uuid,encounterDatetime,voided,location:(uuid),form:(uuid),encounterType:(uuid,display),' +
   'visit:(uuid),patient:(uuid),encounterProviders:(uuid,provider:(uuid),encounterRole:(uuid)),' +
   'obs:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
-  'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath)),' +
+  // Members two levels down: a group may be a member of a group.
+  'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath,' +
+  'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath))),' +
   'diagnoses:(uuid,diagnosis:(coded:(uuid,display),nonCoded),certainty,rank,voided,formFieldNamespace,' +
   'formFieldPath),' +
   'orders:(uuid,voided,action,concept:(uuid,display),orderNumber,orderer:(uuid),careSetting:(uuid),' +
@@ -466,15 +468,15 @@ function heldFrom(raw: RestEncounter): HeldEncounter {
       ...(members === undefined ? {} : { members }),
     };
   };
-  for (const obs of raw.obs ?? []) {
-    if (obs.voided === true) continue;
+  const take = (obs: RestObs, group: string | null): void => {
     const members = (obs.groupMembers ?? []).filter((member) => member.voided !== true);
     // A group is told by having members; its own value is null.
     observations.push(
-      one(obs, null, members.length > 0 ? members.map((member) => member.uuid) : undefined),
+      one(obs, group, members.length > 0 ? members.map((member) => member.uuid) : undefined),
     );
-    for (const member of members) observations.push(one(member, obs.uuid));
-  }
+    for (const member of members) take(member, obs.uuid);
+  };
+  for (const obs of raw.obs ?? []) if (obs.voided !== true) take(obs, null);
   const diagnoses: HeldDiagnosis[] = (raw.diagnoses ?? [])
     .filter((each) => each.voided !== true)
     .map((each) => ({
@@ -560,9 +562,16 @@ export async function readEncounter(
 /** What an edit sends (an `EditPlan` of @o4/forms is one): the identities and values, nothing else. */
 export interface EditToSend {
   void: { uuid: string; group: string | null }[];
-  replace: { uuid: string; value: number | string; group: string | null; date?: string }[];
+  /** `above`: the groups that `group` is inside, outermost first. */
+  replace: {
+    uuid: string;
+    value: number | string;
+    group: string | null;
+    above?: string[];
+    date?: string;
+  }[];
   /** `inGroup`: the identity of a group already held that this one joins. */
-  add: (ObservationToSend & { inGroup?: string })[];
+  add: (ObservationToSend & { inGroup?: string; above?: string[] })[];
   encounter: {
     date?: { sent: string };
     location?: string;
@@ -636,24 +645,38 @@ export async function editEncounter(
 ): Promise<{ ok: true } | BackendRefusal> {
   const voidedUuids = new Set(edit.void.map((each) => each.uuid));
   const obs: Record<string, unknown>[] = [];
-  // A group being voided carries each of its members, named voided (trial 8).
+  // A group being voided carries each of its members, named voided (trial 8), to any depth.
+  const struck = (uuid: string): Record<string, unknown> => {
+    const members = edit.void.filter((other) => other.group === uuid);
+    return members.length > 0
+      ? { uuid, voided: true, groupMembers: members.map((member) => struck(member.uuid)) }
+      : { uuid, voided: true };
+  };
   for (const each of edit.void) {
     if (each.group !== null && voidedUuids.has(each.group)) continue;
-    const members = edit.void.filter((other) => other.group === each.uuid);
-    obs.push(
-      members.length > 0
-        ? {
-            uuid: each.uuid,
-            voided: true,
-            groupMembers: members.map((member) => ({ uuid: member.uuid, voided: true })),
-          }
-        : { uuid: each.uuid, voided: true },
-    );
+    obs.push(struck(each.uuid));
   }
-  // A member's new value, or a new member, goes inside its group (tried: a member sent alone is refused).
+  // A member's new value, or a new member, goes inside its group (tried: a member sent alone is
+  // refused), and that group inside the groups it is in.
   const nested = new Map<string, Record<string, unknown>[]>();
-  const inside = (group: string, entry: Record<string, unknown>): void => {
-    nested.set(group, [...(nested.get(group) ?? []), entry]);
+  const groups = new Map<string, Record<string, unknown>[]>();
+  const inside = (
+    above: string[] | undefined,
+    group: string,
+    entry: Record<string, unknown>,
+  ): void => {
+    const [outermost = group, ...rest] = [...(above ?? []), group];
+    let members = nested.get(outermost);
+    if (!members) nested.set(outermost, (members = []));
+    for (const uuid of rest) {
+      let next = groups.get(uuid);
+      if (!next) {
+        groups.set(uuid, (next = []));
+        members.push({ uuid, groupMembers: next });
+      }
+      members = next;
+    }
+    members.push(entry);
   };
   for (const each of edit.replace) {
     const entry = {
@@ -662,11 +685,11 @@ export async function editEncounter(
       ...(each.date === undefined ? {} : { obsDatetime: each.date }),
     };
     if (each.group === null) obs.push(entry);
-    else inside(each.group, entry);
+    else inside(each.above, each.group, entry);
   }
   for (const each of edit.add) {
     if (each.inGroup === undefined) obs.push(toSend(each));
-    else inside(each.inGroup, toSend(each));
+    else inside(each.above, each.inGroup, toSend(each));
   }
   for (const [group, members] of nested) obs.push({ uuid: group, groupMembers: members });
   // The one other request, and only when the provider changes.
