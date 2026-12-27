@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form building: mockups (made-up content)</title>
+    <style>
+      :root {
+        --ink: #1c2530;
+        --soft: #5b6775;
+        --line: #d5dbe2;
+        --paper: #ffffff;
+        --ground: #f3f5f7;
+        --stop: #a4262c;
+        --stop-bg: #fdeeee;
+        --warn: #8a5a00;
+        --warn-bg: #fff6df;
+        --ok: #1f6b3a;
+        --ok-bg: #e9f6ee;
+        --mark: #244c8f;
+        --mark-bg: #eaf0fb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--ground);
+        color: var(--ink);
+        font:
+          15px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      header.top {
+        background: var(--ink);
+        color: #fff;
+        padding: 18px 24px;
+      }
+      header.top h1 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+      header.top p {
+        margin: 0;
+        color: #cfd6de;
+        max-width: 70em;
+      }
+      nav {
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 24px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+      }
+      nav a {
+        color: var(--mark);
+        margin-right: 18px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 8px 24px 60px;
+      }
+      section.mock {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        margin: 28px 0;
+        overflow: hidden;
+      }
+      .banner {
+        background: #2b2b2b;
+        color: #ffe9a8;
+        padding: 6px 16px;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+      .mock > h2 {
+        margin: 0;
+        padding: 14px 16px 2px;
+        font-size: 18px;
+      }
+      .mock > p.what {
+        margin: 0;
+        padding: 0 16px 12px;
+        color: var(--soft);
+      }
+      .body {
+        padding: 4px 16px 18px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 18px 0 6px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 14px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #eef1f4;
+        font-weight: 600;
+      }
+      .scroll {
+        overflow-x: auto;
+      }
+      .sheet {
+        border: 1px solid var(--line);
+        background: #fcfcfa;
+        padding: 12px 14px;
+        margin: 10px 0;
+      }
+      .sheet dl {
+        display: grid;
+        grid-template-columns: 15em 1fr;
+        gap: 4px 12px;
+        margin: 0;
+      }
+      .sheet dt {
+        color: var(--soft);
+      }
+      .sheet dd {
+        margin: 0;
+      }
+      .tag {
+        display: inline-block;
+        border-radius: 3px;
+        padding: 0 6px;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .new {
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+      .same {
+        background: #eef1f4;
+        color: var(--soft);
+      }
+      .feeds {
+        background: var(--mark-bg);
+        color: var(--mark);
+      }
+      .stop {
+        background: var(--stop-bg);
+        color: var(--stop);
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn);
+      }
+      .q {
+        border: 1px solid var(--line);
+        border-left: 4px solid var(--mark);
+        padding: 10px 12px;
+        margin: 10px 0;
+      }
+      .q h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .q ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      .q .rec {
+        font-weight: 600;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 800px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .sheet dl {
+          grid-template-columns: 1fr;
+        }
+      }
+      .drawn {
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 10px 12px;
+        background: #fff;
+      }
+      .drawn label {
+        display: block;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .drawn .box {
+        display: inline-block;
+        border: 1px solid #9aa5b1;
+        border-radius: 3px;
+        padding: 3px 10px;
+        min-width: 6em;
+        margin: 3px 6px 3px 0;
+        background: #fff;
+      }
+      .drawn .chip {
+        display: inline-block;
+        border: 1px solid #9aa5b1;
+        border-radius: 12px;
+        padding: 1px 10px;
+        margin: 3px 4px 3px 0;
+        font-size: 13px;
+        color: var(--soft);
+      }
+      .finding {
+        border: 1px solid var(--line);
+        border-left-width: 5px;
+        padding: 10px 12px;
+        margin: 10px 0;
+      }
+      .finding.stopf {
+        border-left-color: var(--stop);
+        background: var(--stop-bg);
+      }
+      .finding.warnf {
+        border-left-color: var(--warn);
+        background: var(--warn-bg);
+      }
+      .finding h4 {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+      .finding p {
+        margin: 3px 0;
+      }
+      .result {
+        font-weight: 700;
+        padding: 8px 12px;
+        border-radius: 4px;
+        margin: 10px 0;
+      }
+      .result.no {
+        background: var(--stop);
+        color: #fff;
+      }
+      .small {
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .sign {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .sign span {
+        border: 1px dashed #9aa5b1;
+        border-radius: 4px;
+        padding: 6px 12px;
+        color: var(--soft);
+      }
+      footer {
+        color: var(--soft);
+        padding: 0 24px 40px;
+        max-width: 1180px;
+        margin: 0 auto;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <h1>Form building: five mockups</h1>
+      <p>
+        These are drawings for a design page, not a working program. Every form, question, concept,
+        line of a report, count, date and patient here is made up. The line "3.8" does not exist in
+        any report. Nothing here is built.
+      </p>
+    </header>
+    <nav>
+      <a href="#m1">1. The owner's document</a>
+      <a href="#m2">2. The agent's questions</a>
+      <a href="#m3">3. The review page</a>
+      <a href="#m4">4. Before publishing</a>
+      <a href="#m5">5. A change of version</a>
+    </nav>
+    <main>
+      <!-- 1 -->
+      <section class="mock" id="m1">
+        <div class="banner">MOCKUP. Made-up content. Not a real form, report or person.</div>
+        <h2>1. The owner's document, from the template</h2>
+        <p class="what">
+          What a form's owner fills in and sends. Plain words; no identifiers. Here: a change to a
+          form in use.
+        </p>
+        <div class="body">
+          <h3>Sheet 1. About this form</h3>
+          <div class="sheet">
+            <dl>
+              <dt>Name of the form</dt>
+              <dd>Adult return visit form</dd>
+              <dt>New, or a change?</dt>
+              <dd>A change to the form in use (version 2.1)</dd>
+              <dt>Who fills it, and when</dt>
+              <dd>The clinician, at every return visit of an adult in HIV care</dd>
+              <dt>Why this change is wanted</dt>
+              <dd>
+                The ministry's monthly report has a new line, 3.8: patients on ART given three
+                months of medicine or more. We do not record how much medicine is given.
+              </dd>
+              <dt>Reports or registers this form must serve, as far as you know</dt>
+              <dd>The ministry's monthly report. Others: I don't know.</dd>
+              <dt>Who to ask</dt>
+              <dd>The HIV programme's clinical lead (the form's owner)</dd>
+            </dl>
+          </div>
+
+          <h3>Sheet 2. The questions (for a change: only the rows that change)</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>Section</th>
+                  <th>The question, as the clinician reads it</th>
+                  <th>Kind of answer</th>
+                  <th>Choices, in order</th>
+                  <th>Must be answered?</th>
+                  <th>Shown when</th>
+                  <th>Who uses this answer</th>
+                  <th>Same as on another form?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>14 <span class="tag new">new</span></td>
+                  <td>With the medicines</td>
+                  <td>Medicine given today, to last how long?</td>
+                  <td>One choice</td>
+                  <td>1 month; 2 months; 3 months; 6 months</td>
+                  <td><em>(left empty)</em></td>
+                  <td>When the patient is given ART today</td>
+                  <td>The new ministry line 3.8</td>
+                  <td>I don't know</td>
+                </tr>
+                <tr>
+                  <td>15 <span class="tag new">new</span></td>
+                  <td>With the medicines</td>
+                  <td>If less than three months, why?</td>
+                  <td>One choice</td>
+                  <td>
+                    Not yet stable; Stock too low; Patient asked for less; Returning soon for
+                    another reason; Other (say)
+                  </td>
+                  <td>Yes, when shown</td>
+                  <td>When row 14 is 1 or 2 months</td>
+                  <td>The clinic's own review. No report that I know</td>
+                  <td>No</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Sheet 3. What changes, and why</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Row</th>
+                  <th>New, changed or removed</th>
+                  <th>Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>14</td>
+                  <td>New</td>
+                  <td>So the new line can be counted</td>
+                </tr>
+                <tr>
+                  <td>15</td>
+                  <td>New</td>
+                  <td>So we can see why patients are not being given three months</td>
+                </tr>
+                <tr>
+                  <td>all others</td>
+                  <td>As they are</td>
+                  <td></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            A document in another shape is not refused. The agent puts it into this shape and asks
+            for what is missing.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="mock" id="m2">
+        <div class="banner">MOCKUP. Made-up content. Not a real form, report or person.</div>
+        <h2>2. The agent's reading, sent back to the owner</h2>
+        <p class="what">
+          What was understood, what was decided without asking, and what must be asked. Nothing is
+          built until the four questions are answered.
+        </p>
+        <div class="body">
+          <h3>What I understood</h3>
+          <p>
+            Two new questions on the adult return visit form, placed with the medicines. The first
+            records how long today's medicine will last and is for the ministry's new line 3.8. The
+            second records why less than three months was given and is for the clinic. Nothing else
+            on the form changes. The result would be version 2.2.
+          </p>
+
+          <h3>What I decided, without asking (say if any is wrong)</h3>
+          <table>
+            <tbody>
+              <tr>
+                <td>Where the questions go</td>
+                <td>
+                  Straight after "ART regimen", because the document says "with the medicines"
+                </td>
+              </tr>
+              <tr>
+                <td>Their names inside the file</td>
+                <td>Chosen by me; nobody sees them on the form</td>
+              </tr>
+              <tr>
+                <td>Row 15, "Other (say)"</td>
+                <td>Opens a box for a few words, as the same choice does elsewhere on this form</td>
+              </tr>
+              <tr>
+                <td>"Other" and the other choices of row 15</td>
+                <td>
+                  Each already has an entry in the dictionary, except "Returning soon for another
+                  reason" (see question 3)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>What I must ask</h3>
+
+          <div class="q">
+            <h4>1. Months as a list, or days as a number?</h4>
+            <p>
+              The pharmacy refill form already records "days of medicine given" as a number. If this
+              form records months as a list, the same fact is kept in two ways, and a report would
+              have to read both.
+            </p>
+            <ul>
+              <li class="rec">
+                (a) Recommended: record the number of days, the same way as the pharmacy. The
+                clinician sees four buttons (1, 2, 3, 6 months) that fill in 30, 60, 90 or 180, and
+                may type another number.
+              </li>
+              <li>
+                (b) Record a list of months, as you wrote. This needs a new dictionary entry, and
+                the report must read two things.
+              </li>
+              <li>(c) Something else: say what.</li>
+            </ul>
+          </div>
+
+          <div class="q">
+            <h4>2. Must it be answered?</h4>
+            <p>
+              You left this empty. The new line would read an empty answer as "not given three
+              months". So every visit where it is skipped drops that patient from line 3.8.
+            </p>
+            <ul>
+              <li class="rec">
+                (a) Recommended: it must be answered whenever the ART plan is to start, continue or
+                change treatment.
+              </li>
+              <li>(b) It may be left empty.</li>
+            </ul>
+          </div>
+
+          <div class="q">
+            <h4>3. One choice has no entry in the dictionary</h4>
+            <p>
+              "Returning soon for another reason" was not found in the site's dictionary (searched
+              in the 2020 copy) or in CIEL. The nearest is "Scheduled visit", which does not say
+              why.
+            </p>
+            <ul>
+              <li class="rec">
+                (a) Recommended: I draft a new entry for the dictionary keeper. The form cannot be
+                published until the keeper has created it.
+              </li>
+              <li>(b) Leave this choice out; such patients are recorded under "Other (say)".</li>
+            </ul>
+          </div>
+
+          <div class="q">
+            <h4>4. Nothing in the reports reads this question yet</h4>
+            <p>
+              You wrote that row 14 is for the ministry's line 3.8. The register of report terms has
+              no term for it. I can build the question, and it will be recorded; but no report will
+              count it until the report's keeper has written the term.
+            </p>
+            <ul>
+              <li class="rec">
+                (a) Recommended: build it now, and I send the report's keeper a note saying what the
+                question records (days, a whole number, at every adult return visit).
+              </li>
+              <li>(b) Wait until the term is written, so the two are agreed together.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="mock" id="m3">
+        <div class="banner">MOCKUP. Made-up content. Not a real form, report or person.</div>
+        <h2>3. The review page: the built form beside the document</h2>
+        <p class="what">
+          What the owner signs. Each question as it will be drawn, the row of the document it came
+          from, where its dictionary entry was found, and the report terms it feeds.
+        </p>
+        <div class="body">
+          <div class="sheet">
+            <strong>Adult return visit form, version 2.2 (not published)</strong><br />
+            348 questions. 346 are as in version 2.1. 2 are new.<br />
+            <strong>5 questions feed a report term; 343 feed none.</strong> The reports: the
+            ministry's monthly report, lines 3.1, 3.2, 3.5, 3.6 and 3.8.<br />
+            It is the first form able to answer line 3.8. One warning touches lines 3.1 to 3.6: see
+            the report before publishing (mockup 4).
+          </div>
+
+          <h3>The new questions</h3>
+          <div class="pair">
+            <div>
+              <p class="small">From your document, row 14, and your answers 1(a) and 2(a)</p>
+              <div class="sheet">
+                "Medicine given today, to last how long?" One choice: 1, 2, 3, 6 months. For the new
+                ministry line 3.8.<br />
+                <em>Answer 1: record days, as the pharmacy does. Answer 2: must be answered.</em>
+              </div>
+            </div>
+            <div>
+              <p class="small">As built</p>
+              <div class="drawn">
+                <label>Medicine given today, to last how many days? *</label>
+                <span class="chip">1 month</span><span class="chip">2 months</span
+                ><span class="chip">3 months</span><span class="chip">6 months</span><br />
+                <span class="box">90</span> days
+              </div>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <tbody>
+                <tr>
+                  <th>Dictionary entry</th>
+                  <td>DAYS OF MEDICINE GIVEN. A whole number of days, 1 to 366.</td>
+                </tr>
+                <tr>
+                  <th>Found in</th>
+                  <td>
+                    The site's own dictionary (the 2020 copy; to be confirmed on the site's own at
+                    publishing). CIEL match: recorded.
+                  </td>
+                </tr>
+                <tr>
+                  <th>Why this one</th>
+                  <td>
+                    Same meaning and unit as the pharmacy refill form's question. Turned down: a new
+                    list of months (a second way to record one fact).
+                  </td>
+                </tr>
+                <tr>
+                  <th>Feeds</th>
+                  <td>
+                    <span class="tag feeds">given three months or more</span> sentence M1: "given
+                    three months or more if the days given at the month's visit are 84 or more";
+                    sentence M2: "where the days were not written, taken not to have been".<br />
+                    Used by: the ministry's monthly report, line 3.8.<br />
+                    <strong>To keep the count as it is:</strong> asked at every adult return visit;
+                    in days; cannot be left empty.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pair" style="margin-top: 16px">
+            <div>
+              <p class="small">From your document, row 15, and your answer 3(a)</p>
+              <div class="sheet">
+                "If less than three months, why?" Five choices. For the clinic's own review.
+              </div>
+            </div>
+            <div>
+              <p class="small">As built</p>
+              <div class="drawn">
+                <label>If less than three months, why? *</label>
+                <span class="box">Choose one</span>
+                <div class="small">Shown when the days given are fewer than 84.</div>
+              </div>
+            </div>
+          </div>
+          <div class="scroll">
+            <table>
+              <tbody>
+                <tr>
+                  <th>Dictionary entry</th>
+                  <td>
+                    <span class="tag new">new</span> REASON FEWER THAN THREE MONTHS OF MEDICINE
+                    GIVEN. A list of five.
+                  </td>
+                </tr>
+                <tr>
+                  <th>Found in</th>
+                  <td>
+                    Nowhere: not in the site's dictionary, CIEL, or the national dictionary. Draft
+                    sent to the dictionary keeper. Four of its five choices exist; one is new too.
+                  </td>
+                </tr>
+                <tr>
+                  <th>Feeds</th>
+                  <td><span class="tag same">no report</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Questions already on the form that feed a report</h3>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th>Found in</th>
+                  <th>Feeds</th>
+                  <th>Taken from the library?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Return to clinic date</td>
+                  <td>Site's dictionary; CIEL match recorded</td>
+                  <td><span class="tag feeds">active</span> lines 3.1, 3.2, 3.5, 3.6, 3.8</td>
+                  <td>"Return visit", version 3</td>
+                </tr>
+                <tr>
+                  <td>ART plan</td>
+                  <td>Site's dictionary; CIEL match recorded</td>
+                  <td>
+                    <span class="tag feeds">on ART</span> <span class="tag feeds">started ART</span>
+                    lines 3.1, 3.2
+                  </td>
+                  <td>"ART plan and regimen", version 2</td>
+                </tr>
+                <tr>
+                  <td>ART regimen started; Patient's ART regimen</td>
+                  <td>Site's dictionary; CIEL match recorded</td>
+                  <td><span class="tag feeds">on ART</span> lines 3.1, 3.2</td>
+                  <td>"ART plan and regimen", version 2</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small">
+            The other 343 questions feed no report. They are listed on the next page, each with its
+            dictionary entry.
+          </p>
+
+          <div class="sign">
+            <span>The owner: this form asks what I meant. Signed: ______</span>
+            <span>The second reader: the dictionary entries are right. Signed: ______</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section class="mock" id="m4">
+        <div class="banner">MOCKUP. Made-up content. Not a real form, report or person.</div>
+        <h2>4. The report before publishing</h2>
+        <p class="what">
+          What IT and the owner see when version 2.2 is offered for publishing. Two tools, one page.
+        </p>
+        <div class="body">
+          <div class="result no">
+            NOT PUBLISHED. 1 fault stops this form. 2 warnings stop nothing.
+          </div>
+
+          <h3>The form's own faults (the form checker, against the site's own dictionary)</h3>
+          <div class="finding stopf">
+            <h4><span class="tag stop">STOPS</span> An answer that could not be saved</h4>
+            <p>
+              <strong>Where:</strong> page "Medication", section "With the medicines", question "If
+              less than three months, why?"
+            </p>
+            <p>
+              <strong>What:</strong> the question's dictionary entry does not exist on the site's
+              dictionary. A clinician who answered it would be unable to save the visit.
+            </p>
+            <p>
+              <strong>Why:</strong> the entry is new. Its draft was sent to the dictionary keeper on
+              3 March 2031 and has not been created.
+            </p>
+            <p>
+              <strong>What would mend it:</strong> the keeper creates the entry and writes its
+              identifier into the draft; the form is rebuilt with it. Or the question is taken out
+              of this version.
+            </p>
+          </div>
+
+          <div class="finding warnf">
+            <h4>
+              <span class="tag warn">WARNING</span> A copied question differs from the library
+            </h4>
+            <p><strong>Where:</strong> "Return to clinic date".</p>
+            <p>
+              <strong>What:</strong> copied from the library's "Return visit", version 3. The
+              library's question must be answered; this form's copy may be left empty. The build
+              record gives no reason for the difference.
+            </p>
+            <p>
+              <strong>What would mend it:</strong> make it required, as the library has it; or have
+              the owner say the difference is meant, which is then written in the record.
+            </p>
+          </div>
+
+          <h3>The form and the reports (the weave tool; terms not yet confirmed: warnings only)</h3>
+          <div class="finding warnf">
+            <h4>
+              <span class="tag warn">WARNING</span> A question a report term reads can now be left
+              empty
+            </h4>
+            <p>
+              <strong>Term:</strong> active (sentences A1, A2). Used by lines 3.1, 3.2, 3.5, 3.6,
+              3.8.
+            </p>
+            <p>
+              <strong>What:</strong> "Return to clinic date" is not required on this version. Where
+              it is left empty, sentence A2 applies: the patient is taken to be due 30 days after
+              the visit. A patient given three months of medicine and no return date would leave
+              "Currently on ART" after two.
+            </p>
+            <p>
+              <strong>Shown by:</strong> made-up patients C and D of the term's sheet. D can be
+              entered through this version; on version 2.1 D could not.
+            </p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Also checked</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Every sentence of every term can be answered by some form in use</td>
+                <td>Yes, once this version is published (M1 and M2 could not be before)</td>
+              </tr>
+              <tr>
+                <td>The owner's stated purpose for each question is met</td>
+                <td>Yes: row 14 is read by "given three months or more"</td>
+              </tr>
+              <tr>
+                <td>No fact a term reads is asked twice</td>
+                <td>Yes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="mock" id="m5">
+        <div class="banner">MOCKUP. Made-up content. Not a real form, report or person.</div>
+        <h2>5. A change of version that would alter a count</h2>
+        <p class="what">
+          A year later the owner asks for version 2.3: "ask in months, because clinicians think in
+          months". The version report, as the owner sees it before signing.
+        </p>
+        <div class="body">
+          <div class="sheet">
+            <strong>Adult return visit form, version 2.2 to version 2.3</strong><br />
+            1 question changed. 0 added. 0 removed.<br />
+            <span class="tag stop">What a report reads has changed</span>
+          </div>
+
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th></th>
+                  <th>Version 2.2</th>
+                  <th>Version 2.3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3">Medicine given today</td>
+                  <td>Asked as</td>
+                  <td>"…to last how many days?"</td>
+                  <td>"…to last how many months?"</td>
+                </tr>
+                <tr>
+                  <td>Recorded as</td>
+                  <td>A whole number of days (90)</td>
+                  <td>A whole number of months (3), under the same dictionary entry</td>
+                </tr>
+                <tr>
+                  <td>Must be answered</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>What this does to the reports</h3>
+          <div class="finding warnf">
+            <h4><span class="tag warn">WARNING</span> Line 3.8 would fall to nothing</h4>
+            <p>
+              <strong>Term:</strong> given three months or more. <strong>Sentence M1:</strong>
+              "…if the days of medicine given at the month's visit are 84 or more."
+            </p>
+            <p>
+              Under version 2.3 the largest answer a clinician is likely to give is 6. No answer
+              reaches 84. Every patient seen on the new version leaves line 3.8 from the month the
+              form changes. No program fails and nothing looks wrong on the form.
+            </p>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Made-up patient (from the term's sheet)</th>
+                    <th>Given</th>
+                    <th>Saved under 2.2</th>
+                    <th>Counted in 3.8</th>
+                    <th>Saved under 2.3</th>
+                    <th>Counted in 3.8</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>P</td>
+                    <td>Three months</td>
+                    <td>90</td>
+                    <td>Yes</td>
+                    <td>3</td>
+                    <td><strong>No</strong></td>
+                  </tr>
+                  <tr>
+                    <td>Q</td>
+                    <td>One month</td>
+                    <td>30</td>
+                    <td>No</td>
+                    <td>1</td>
+                    <td>No</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <strong>Also:</strong> the dictionary entry is in days. A 3 saved under it will be
+              read as three days by the pharmacy's reports too.
+            </p>
+          </div>
+
+          <h3>Ways forward</h3>
+          <div class="q">
+            <ul>
+              <li class="rec">
+                (a) Recommended: keep recording days. Show the clinician months: the four buttons
+                stay, and the box shows "90 days (3 months)". Nothing a report reads changes; this
+                becomes a change of wording only.
+              </li>
+              <li>
+                (b) Record months under a new dictionary entry, and ask the report's keeper to add a
+                sentence to the term, with the month it holds from: "…or, from the adult return form
+                version 2.3, the months given are 3 or more."
+              </li>
+              <li>
+                (c) Go ahead as asked. The owner and the report's keeper both sign that they have
+                seen this page.
+              </li>
+            </ul>
+          </div>
+          <p class="small">
+            Records already saved under version 2.2 stay as saved, in days, and are opened with
+            version 2.2. A month already sent stays as sent.
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      Mockups for <code>docs/design/form-building.md</code>. Made-up content only. Nothing here is
+      built, and nothing is built from it before the project owner has seen it.
+    </footer>
+  </body>
+</html>
