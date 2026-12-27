@@ -2,14 +2,6 @@
   "about": "The form checker's checks written before what they check is built (specs/form-checker.md, part 11, and specs/form-checker-how.md, part 7). Each entry's test carries form-checker-pending, so `npm run check:form-checker` leaves it out and `CHECK_FORM_CHECKER_ONLY=pending npm run check:form-checker` runs exactly them. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
   "pending": [
     {
-      "id": "fc7-consent",
-      "needs": "batch 2: kind 5, shared-concept. Red: there is none."
-    },
-    {
-      "id": "fc8-groups",
-      "needs": "batch 2: kind 5. Red: a concept twice in one group, or twice outside any, is not found."
-    },
-    {
       "id": "fc22-get-only",
       "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
     },
@@ -24,10 +16,6 @@
     {
       "id": "fc22-cannot-reach",
       "needs": "batch 3: --server. Red: the command ends 1 for a server that answers too."
-    },
-    {
-      "id": "fc27-probably-meant",
-      "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
     },
     {
       "id": "fc24-same-faults",
