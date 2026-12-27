@@ -798,3 +798,225 @@ For the form's author: nothing is wrong in the form; it opens when the engine ca
   owner's answers, and it was not changed.
 - The reported line in the O3 dialect moved no other green check.
 - The second and third points of step 1 hold here too: six certain faults more, or a note.
+
+## 12. Rulings on what stops the two holds, and each hold's final list
+
+A sixth sitting of 27 Dec 2026, on branch `hold-checks` at `295cf8a`. It rules on the four points
+section 11 left open, by reading the checks. No product code and no check was changed, and no suite
+was run. Three checks need the project owner's yes; his three questions are at the end.
+
+### (a) `s10-Ra-again`: one line changes, for the made-up group in a group alone
+
+**What the line guards.** The check's title ends "Save is held for it until it is answered". The
+line `plan7(whole).planned` is `true` is the "until": with both questions answered, nothing still
+asks for an answer. It does not guard what the plan holds for the group in a group. The check has
+said since it was written that this is asked of the plain group alone.
+
+**Can it keep the line on a made-up form the hold does not touch?** It already does: the plain group
+keeps the line, and the plan's contents, unchanged. For the second form there is no such form. The
+check is about a group inside a hidden group, and the hold shuts every group inside a group.
+
+**Ruled: the checks sitting's proposal, made exact.** For the made-up group in a group only, the line
+becomes: the plan is refused, and every stop is of the kind `notBuilt`. So no stop is of the kind
+`required`, and none names `own`. One line is added for both forms: with both answered, the state of
+`own` and of `inside` holds no refusal. That is the same guard read where the hold does not reach. If
+the added line is red under the stand-in, it is left out and reported, and the rest stands.
+
+**What is taken away, said plainly:** the check no longer says that the made-up group in a group,
+answered, gives a plan. Under the hold it does not, and `nested-plan-never-silent` says so. Section
+8's row said every assertion stays. That was wrong for this one line, and it goes to the project
+owner as question 7.
+
+### (b) The form checker carries the hold as a note; `fc18-none-lost` changes
+
+**Is "the engine has not built this shape" a fault in AMPATH's form? No.** The form checker's own
+page settles it (`specs/form-checker.md`, part 2 and decision 8):
+
+- A certain fault is a file that contradicts itself or the engine's table of settings. These files do
+  neither: section 2 found them well formed.
+- "Something in the file the engine has not built" is on that page's list of things that are not
+  faults of the form and are listed under "Notes". Such parts "are this project's, not the form's
+  author's".
+- The checker already carries one finding of the reader as a note with its cause: `P11`, the stand-in
+  concepts.
+- The earlier ruling against moving findings into notes (`specs/form-checker-rulings.md`, B2) was
+  against changing what a form's owner had already been told. Here nothing moves. Each form's result
+  line reads as it read before the hold.
+
+So section 8's sentence, that the form checker carries the new causes as it carries every other, is
+corrected: **it carries H12 and H13 as a note, not as a fault.** `fc24-same-faults`, `fc31-totals`
+and `fc32-counts-every-form` do not move: 737 certain faults and 1,043 places stand.
+
+**The note.** One for each form and cause, of the kind `not judged`, with `readerCause`, and in
+`where` the place of every inner group (or every question of date and time). Only a note's words are
+printed, so the words name each group and say three things: the answers would not be saved, the form
+does not open in this engine until that is built, and nothing is wrong in the form. A note is never
+cut or hidden (B2, rule 5). **The hold is not hidden from the checker's report.**
+
+**Is there a way that moves none of the four? No.** Each was tried on paper:
+
+- Any fault, of any grade or kind, adds to a total that one of the three holds exactly.
+- A note is read by `fc18-none-lost` with no place, and the reader's finding has a place.
+- Taking the place off the reader's finding would say less to the form's author, and would move the
+  kept findings again.
+- Leaving the cause out of the checker hides the hold, and `fc18-none-lost` is red all the same.
+
+**The smallest change is to `fc18-none-lost` alone.** Its title already says "as a fault or a note,
+with its cause and its place"; its lines read a note's cause and not its place. The change: for a
+note whose cause is H12 or H13, each place in the note's `where` is read as a fault's place is. For
+every other cause it reads as today. It is written once, for both holds.
+
+**What changes in what it accepts, said plainly:** for these two causes it is satisfied by a note at
+the right place, where for any other finding with a place it asks for a fault. Nothing it looks at
+today is taken away. It was not named in any answer of the project owner's: question 8.
+
+If a green check counts notes and turns red for this note, the builder stops and reports.
+
+### (c) `fd-never-guessed` moves with the hold for a date with a time
+
+**What it guards.** A file with no mark is never guessed to be in the O3 dialect. It reads the five
+demonstration forms with no mark and asks that AMPATH's table reads them: 64 held entries for keys,
+21 for kinds, no other cause, and two forms not held.
+
+**Ruled: the check moves, and section 10 was wrong to say that all five dialect checks stay.**
+Section 10's ruling, and the project owner's answer 6, are about a form read in the O3 dialect. A
+file with no mark is read in AMPATH's dialect, and in that dialect a date with a time shuts the form.
+The surgery form has one such question, "Time of Procedure". Shut for H13 with no mark, and reported
+but open with the O3 mark, is exactly the difference this check exists to show. To let it open
+unmarked the reader would have to know the file as an O3 form without being told. That is the guess
+the check forbids.
+
+**The change.** The causes held are 64 of `H1`, 21 of `H2`, two or three of `H4`, one of `H13`, and
+no other. `ipd_admission_request-core_demo.json` opens. `surgery-core_demo.json` is held for H13
+alone. The other three are held as now.
+
+**What is taken away, said plainly:** the check no longer says that the surgery form opens when read
+with no mark. The experiment's own figure, three of five with the mark, does not move, and
+`fd-held-named`, `fd-held-twelve`, `fd-open-four` and `fd-three-features` stay as they are. Question 9.
+
+### (d) The corrections to section 8, and `fc25-forms-open`
+
+All three are confirmed, by reading the files and the checks.
+
+- **`s7-Rm-open`.** The check's "v2.1" is adult return v2.1. That file has no group inside a group
+  and no date with a time, and must open. Only ANC return v1.0 is held. Section 8's row named
+  paediatric return v2.1 in error.
+- **`s8-Na-eight`.** The paediatric form among its eight is paediatric initial v2.0, with neither
+  shape. Seven open, and PNC return v1.1 is held. Section 8's "two of the eight" was wrong.
+- **`fc25-forms-open`.** The count alone is blind to a hold that reaches a ninth form: that form
+  leaves one side of the sum and joins the other. The added line, that each form counted as held is
+  on the closed list, is what section 10 meant the count to do. It adds and takes nothing away.
+
+Each is the stricter reading and stays inside the project owner's answers to questions 3 and 5. None
+goes back to him.
+
+### The hold for a group inside a group (H12): the final list
+
+Approved already, and changed on this branch:
+
+1. The fourteen of question 3: `corrected-telecare`, `s10-Ra-not-required`, `s10-Ra-again` (as far
+   as section 8's row goes), `s10-Ra-answer`, `s10-Ra-pnc`, `s7-Rm-open`, `s7-Id-own-group`,
+   `s8-Na-settings`, `s8-Ae`, `s8-Na-eight`, `s8-Na-open`, `fd-ampath-findings`, `fd-no-leak`,
+   `fd-ampath-census`.
+2. Of question 5: `fc25-forms-open`; and the expected red of `s5-4f-date-rules-of-open-forms` in the
+   harness and the README, which is the builder's work. That check is not edited.
+
+Needs the project owner:
+
+1. `s10-Ra-again`, the one line of (a). Question 7.
+2. `fc18-none-lost`, as (b) says. Question 8.
+
+Not changed: `fc24-same-faults`, `fc31-totals`, `fc32-counts-every-form`, `s6-question-kinds`, and
+`s6-closed-lists` (the builder adds the cause's row to the page it reads). This list is closed. A
+check not on it that goes red stops the builder.
+
+### The hold for a date with a time (H13): the final list
+
+Approved already, and changed on this branch:
+
+1. Of question 6: `s5-20d-disabled-encounter`, `s5-Le-open-stay-open`, `s6-Dn-before`.
+2. Moving a second time, under question 3: `fd-ampath-census` to 8 / 75 / 42, and the kept findings
+   behind `fd-ampath-findings` and `fd-no-leak`.
+
+New, and waiting on the hold: `fd-time-reported`. It changes no check that was green.
+
+Needs the project owner:
+
+1. `fd-never-guessed`, as (c) says. Question 9.
+2. `fc18-none-lost` is not edited a second time. Question 8 covers both causes.
+
+Not changed: `s6-question-kinds`; `fc25-forms-open`, `s7-Rm-open` and `s8-Na-open`, written once;
+`fd-held-named`, `fd-held-twelve`, `fd-open-four`, `fd-three-features`; `fc24-same-faults`,
+`fc31-totals`, `fc32-counts-every-form`. This list is closed in the same way.
+
+### The builder of the group hold may start now
+
+Nothing ruled here touches the reader, the plan or the edit. The builder starts on section 8's item
+3: the cause H12 in the reader with section 11's words, its row in
+`engine/specs/o4-forms-s1-amendment.md`, the stop of the kind `notBuilt` in the plan, the same
+refusal in the edit, paediatric return v2.1 off the site's list, the harness and the README, and the
+figures. The form checker's note comes last, built as (b) says.
+
+Its stop:
+
+- It edits no check and no pending list, but to delete the entries its work turns green.
+- When its work is done, exactly two checks are red: `s10-Ra-again`, at the one line of (a), and
+  `fc18-none-lost`, for the places of H12. Any other red check, or either of these red for another
+  reason, is a stop and a report.
+- Nothing goes to main until questions 7 and 8 are answered and the checks sitting has changed those
+  two checks on the same branch.
+- If the answer to question 8 is no, the note becomes a fault, and `fc24-same-faults`, `fc31-totals`
+  and `fc32-counts-every-form` come back to the project owner by name, with 759 and 1,065.
+- It does not start the hold for a date with a time, and section 5's stops stand.
+
+### For the project owner
+
+**Question 7** (before the hold for a group inside a group lands). You approved changing the check
+`s10-Ra-again`, and I told you nothing it looks at would be taken away. For one line of it that was
+wrong. The check uses two made-up forms: one with a plain group, and one with a group inside a
+group. Among other things it says of each: once the required question is answered, the form can be
+saved. For the made-up form with a group inside a group that is no longer true. Refusing to save
+such a form is the whole purpose of the hold. An example: today the check fills in both required
+answers and expects the save to go ahead. After the change it expects, for that one made-up form,
+that the save is refused, and that the only reason given is "a group inside a group is not built",
+never "an answer is still missing". For the plain group everything stays as it is. So the check
+still shows that answering the question lifts the demand for an answer. It no longer says that this
+made-up form can be saved. May `s10-Ra-again` be changed in this way, and only in this way?
+
+_Recommendation:_ yes. The line that goes says something the hold makes false on purpose. What the
+check was written to guard is kept, on the plain group in full and on the other form as far as the
+hold allows.
+
+**Question 8** (before the hold for a group inside a group lands). The form checker is the tool that
+reads a form and lists what is wrong with it for the form's author. It must also say that these
+forms do not open. There are two ways. One is to list "a group inside a group" as a certain fault in
+AMPATH's form. Then three checks that hold the tool's totals must change, `fc24-same-faults`,
+`fc31-totals` and `fc32-counts-every-form`: certain faults 737 to 759, places 1,043 to 1,065. The
+other is to print it as a note: the form is sound, this engine has not built this yet, and the form
+does not open until it has. Then those three stay, and one check changes, `fc18-none-lost`. It makes
+sure nothing the engine found is missing from the tool's list. An example: for the ANC return form
+the engine finds three groups inside a group. Today that check would look for three faults at those
+three places. After the change it accepts, for this reason and for a date with a time only, one note
+that names the three places. I have ruled for the note. May `fc18-none-lost` be changed in this way,
+and only in this way?
+
+_Recommendation:_ yes. Nothing is wrong in AMPATH's forms here, and counting 22 certain faults
+against them would tell their authors to mend what is not broken. The note is printed with every
+place and can never be hidden or shortened. If you say no, it is carried as a fault, and the three
+other checks come back to you by name with the new totals.
+
+**Question 9** (before the hold for a date with a time lands). In question 6 I told you that none of
+the five checks of the experiment on the other form schema would change. One does:
+`fd-never-guessed`. It reads the five demonstration forms without telling the engine which schema
+they are in. It asks that the engine does not guess and reads them as AMPATH's, with the same
+findings as before, two of the five opening. One of those two is the surgery form, which asks "Time
+of Procedure" as a date and time. Read as an AMPATH form, it is now shut for that question, as any
+AMPATH form is. So after the change the check says: one of the five opens, and the surgery form is
+shut for its date and time and for nothing else. It no longer says that the surgery form opens when
+read that way. The experiment's own result does not change: told the schema, three of five open, and
+the surgery form's report says the time would not be saved. May `fd-never-guessed` be changed in
+this way, and only in this way?
+
+_Recommendation:_ yes. The only way to keep the check as it is would be for the engine to treat the
+surgery form differently without being told its schema, which is the guessing this check forbids.
+The other four checks stay unchanged.
