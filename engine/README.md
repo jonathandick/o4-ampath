@@ -23,6 +23,7 @@ The folder keeps the layout the engine was written in, so that its checks run un
 | `e2e/form-checker`                     | The form checker's checks (`specs/form-checker.md`), with their pending list |
 | `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults  |
 | `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once          |
+| `harness/forms/site-corrections.json`  | A link to the site's corrections, `forms/corrections.json`, kept once        |
 | `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest    |
 | `sites/forms-checks`                   | The made-up forms and settings of the site the browser suite runs on         |
 | `specs/`, `docs/proposals/`            | The four documents that a check reads, and the amendment for issues 8 and 9  |
@@ -58,13 +59,13 @@ contact no server but that one.
 
 ## The figures to expect
 
-| Suite   | What it prints                                                     | Exit code |
-| ------- | ------------------------------------------------------------------ | --------- |
-| Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
-| Backend | 146 passed, 1 pending                                              | 2         |
-| Screen  | 371 passed, 7 pending                                              | 2         |
-| Browser | 129 passed, 8 pending                                              | 2         |
-| Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
+| Suite   | What it prints                                    | Exit code |
+| ------- | ------------------------------------------------- | --------- |
+| Core    | 699 passed, 1 failed, 5 skipped                   | 1         |
+| Backend | 146 passed, 1 pending                             | 2         |
+| Screen  | 372 passed, 7 pending                             | 2         |
+| Browser | 129 passed, 8 pending                             | 2         |
+| Count   | 41 of 61 forms in use filled, saved and read back | 2         |
 
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
