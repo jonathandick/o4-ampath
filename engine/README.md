@@ -73,9 +73,9 @@ The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 84 passed, 0
-failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `e2e/form-checker`;
-the 26th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 87 passed, 0
+failed, 22 skipped and 23 pending, exit code 2. The 22 are the pending ones of `e2e/form-checker`;
+the 23rd, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
 
 The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
