@@ -32,9 +32,9 @@ page and the dictionary. It should stop reading this page here.
 The reasons are in the held-back page and are kept off this one.
 
 The file has 24 questions: 3 visit details, 16 boxes of free words (15 of them with a paragraph
-of guidance), 1 list to tick and 4 dates. Nothing on it is hidden by a rule and only the visit details are required. It
-is an easy form for this measure. It has no number, no unit, no skip rule and one list; a form
-with those would test the template harder than this one did.
+of guidance), 1 list to tick and 4 dates. Nothing on it is hidden by a rule and only the visit
+details are required. It is an easy form for this measure. It has no number, no unit, no skip
+rule and one list; a form with those would test the template harder than this one did.
 
 ## What the design's template could not hold
 
