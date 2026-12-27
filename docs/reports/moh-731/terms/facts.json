@@ -1,0 +1,325 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "what": "The recorded facts that the three term sheets of line 3.2 rest on, in the dictionary’s own terms. \"concept\" is the long identifier a form names; \"number\" is AMPATH’s, from the public 2020 dictionary export. \"form_question\" is one question that asks for it, of the forms in forms/files/; \"forms_that_ask\" is how many of the 125 do.",
+  "questions": [
+    {
+      "fact": "return date",
+      "concept": "a8a666ba-1350-11df-a1f1-0026b9348838",
+      "number": 5096,
+      "dictionary_name": "RETURN VISIT DATE",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "rtc",
+        "label": "Return to clinic date:"
+      },
+      "forms_that_ask": 54
+    },
+    {
+      "fact": "ART plan",
+      "concept": "a89b75d4-1350-11df-a1f1-0026b9348838",
+      "number": 1255,
+      "dictionary_name": "ANTIRETROVIRAL PLAN",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "arvPlan",
+        "label": "ART plan:"
+      },
+      "forms_that_ask": 24
+    },
+    {
+      "fact": "regimen started",
+      "concept": "a89b6a62-1350-11df-a1f1-0026b9348838",
+      "number": 1250,
+      "dictionary_name": "ANTIRETROVIRALS STARTED",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "artStartedAdult",
+        "label": "ART regimen started, adult:"
+      },
+      "forms_that_ask": 28
+    },
+    {
+      "fact": "current regimen",
+      "concept": "a899cf5e-1350-11df-a1f1-0026b9348838",
+      "number": 1088,
+      "dictionary_name": "CURRENT ANTIRETROVIRAL DRUGS USED FOR TREATMENT",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "current_art_regimen_adult",
+        "label": "Patient's ART regimen, adults:"
+      },
+      "forms_that_ask": 28
+    },
+    {
+      "fact": "reported current treatment",
+      "concept": "a8a3084e-1350-11df-a1f1-0026b9348838",
+      "number": 2154,
+      "dictionary_name": "PATIENT REPORTED CURRENT ANTIRETROVIRAL TREATMENT",
+      "form_question": {
+        "form": "poc medication refill encounter form v1.6",
+        "id": "current_art_regimen_ped",
+        "label": "Patient's ART regimen, peds:"
+      },
+      "forms_that_ask": 1
+    },
+    {
+      "fact": "reported past treatment",
+      "concept": "a8a318e8-1350-11df-a1f1-0026b9348838",
+      "number": 2157,
+      "dictionary_name": "PATIENT REPORTED PAST ANTIRETROVIRAL TREATMENT",
+      "form_question": {
+        "form": "poc adult initial encounter form v1.8",
+        "id": "pastArvDrugsAdult",
+        "label": "Past ART regimen, adult:"
+      },
+      "forms_that_ask": 14
+    },
+    {
+      "fact": "date of death",
+      "concept": "a89df3d6-1350-11df-a1f1-0026b9348838",
+      "number": 1570,
+      "dictionary_name": "DATE OF DEATH",
+      "form_question": {
+        "form": "poc defaulter tracing form v1.2",
+        "id": "deathDate",
+        "label": "Date of death:"
+      },
+      "forms_that_ask": 8
+    },
+    {
+      "fact": "death reported by",
+      "concept": "a89ef1f0-1350-11df-a1f1-0026b9348838",
+      "number": 1734,
+      "dictionary_name": "DEATH REPORTED BY",
+      "form_question": {
+        "form": "poc defaulter tracing form v1.2",
+        "id": "deathReport",
+        "label": "Death reported by:"
+      },
+      "forms_that_ask": 2
+    },
+    {
+      "fact": "cause of death",
+      "concept": "a89df750-1350-11df-a1f1-0026b9348838",
+      "number": 1573,
+      "dictionary_name": "CAUSE FOR DEATH",
+      "form_question": {
+        "form": "poc defaulter tracing form v1.2",
+        "id": "deathCause",
+        "label": "Cause of death"
+      },
+      "forms_that_ask": 3
+    },
+    {
+      "fact": "patient care status",
+      "concept": "7c579743-5ef7-4e2c-839f-5b95597cb01c",
+      "number": 9082,
+      "dictionary_name": "PATIENT CARE STATUS",
+      "form_question": {
+        "form": "poc defaulter tracing form v1.2",
+        "id": "careStatus",
+        "label": "Please indicate tracing outcome:"
+      },
+      "forms_that_ask": 21
+    },
+    {
+      "fact": "outcome of TB treatment",
+      "concept": "a8afe316-1350-11df-a1f1-0026b9348838",
+      "number": 6206,
+      "dictionary_name": "OUTCOME AT END OF TUBERCULOSIS TREATMENT",
+      "form_question": {
+        "form": "poc tb treatment form v1.1",
+        "id": "txOutcome",
+        "label": "Outcome:"
+      },
+      "forms_that_ask": 3
+    },
+    {
+      "fact": "transfer care to other centre",
+      "concept": "a89c2e5c-1350-11df-a1f1-0026b9348838",
+      "number": 1285,
+      "dictionary_name": "TRANSFER CARE TO OTHER CENTER",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "transferOut",
+        "label": "Transfer care to other centre:"
+      },
+      "forms_that_ask": 16
+    },
+    {
+      "fact": "reason for exit",
+      "concept": "a89e3f94-1350-11df-a1f1-0026b9348838",
+      "number": 1596,
+      "dictionary_name": "REASON EXITED CARE",
+      "form_question": {
+        "form": "poc adult return encounter form v2.1",
+        "id": "dcExit",
+        "label": "Reason for exit:"
+      },
+      "forms_that_ask": 10
+    },
+    {
+      "fact": "child's HIV status",
+      "concept": "a8a76cae-1350-11df-a1f1-0026b9348838",
+      "number": 5303,
+      "dictionary_name": "CHILDS CURRENT HIV STATUS",
+      "form_question": {
+        "form": "poc pediatric return encounter form v2.1",
+        "id": "hivStatus",
+        "label": "Child's HIV status:"
+      },
+      "forms_that_ask": 6
+    },
+    {
+      "fact": "days of medicine dispensed",
+      "concept": "a89fca44-1350-11df-a1f1-0026b9348838",
+      "number": 1791,
+      "dictionary_name": "NUMBER OF DAYS OF MEDICATION DISPENSED",
+      "form_question": {
+        "form": "POC pre exposure prophylaxis follow up form v1.4",
+        "id": "prepDurationDays",
+        "label": "Number of days:"
+      },
+      "forms_that_ask": 2,
+      "note": "Read by no sentence. Here for R7, which says that it is not asked."
+    }
+  ],
+  "answers": [
+    {
+      "answer": "a regimen",
+      "concept": "1c4a75d0-cc91-4752-b0a5-4b833326ff7a",
+      "number": 6964,
+      "note": "one of the 46 the page of line 3.2 lists; any of them would do"
+    },
+    {
+      "answer": "a child's regimen",
+      "concept": "a8afcf84-1350-11df-a1f1-0026b9348838",
+      "number": 6180,
+      "note": "one of the 46; chosen for its number, not as a treatment a child would be given"
+    },
+    {
+      "answer": "None",
+      "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+      "number": 1107
+    },
+    {
+      "answer": "No",
+      "concept": "a899b42e-1350-11df-a1f1-0026b9348838",
+      "number": 1066
+    },
+    {
+      "answer": "Continue",
+      "concept": "a89b7908-1350-11df-a1f1-0026b9348838",
+      "number": 1257
+    },
+    {
+      "answer": "Stop all",
+      "concept": "a89b7d36-1350-11df-a1f1-0026b9348838",
+      "number": 1260
+    },
+    {
+      "answer": "Not on ARVs",
+      "concept": "a899e0ac-1350-11df-a1f1-0026b9348838",
+      "number": 1107
+    },
+    {
+      "answer": "Start ARVs",
+      "concept": "a89b77aa-1350-11df-a1f1-0026b9348838",
+      "number": 1256
+    },
+    {
+      "answer": "Restart",
+      "concept": "a8a00220-1350-11df-a1f1-0026b9348838",
+      "number": 1850
+    },
+    {
+      "answer": "positive",
+      "concept": "a896f3a6-1350-11df-a1f1-0026b9348838",
+      "number": 703
+    },
+    {
+      "answer": "negative",
+      "concept": "a896d2cc-1350-11df-a1f1-0026b9348838",
+      "number": 664
+    },
+    {
+      "answer": "exposure to HIV",
+      "concept": "a897ff62-1350-11df-a1f1-0026b9348838",
+      "number": 822
+    },
+    {
+      "answer": "unknown",
+      "concept": "a899b50a-1350-11df-a1f1-0026b9348838",
+      "number": 1067
+    },
+    {
+      "answer": "HIV negative, no longer at risk",
+      "concept": "636b7246-51f7-4985-9430-431b09d39bea",
+      "number": 9036
+    },
+    {
+      "answer": "deceased",
+      "concept": "a89335d6-1350-11df-a1f1-0026b9348838",
+      "number": 159
+    },
+    {
+      "answer": "non-AMPATH",
+      "concept": "a89c301e-1350-11df-a1f1-0026b9348838",
+      "number": 1287
+    },
+    {
+      "answer": "someone else",
+      "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+      "number": 5622
+    }
+  ],
+  "kinds": [
+    {
+      "kind": "adult return",
+      "identifier": "8d5b2be0-c2cc-11de-8d13-0010c6dffd0f",
+      "number": 2,
+      "standing": "a clinician’s visit",
+      "tie": "by name: kinds-of-visit.json"
+    },
+    {
+      "kind": "paediatric return",
+      "identifier": "8d5b3108-c2cc-11de-8d13-0010c6dffd0f",
+      "number": 4,
+      "standing": "a clinician’s visit",
+      "tie": "by name: kinds-of-visit.json"
+    },
+    {
+      "kind": "outreach",
+      "identifier": "df5547bc-1350-11df-a1f1-0026b9348838",
+      "number": 21,
+      "standing": "read, and not a clinician’s visit",
+      "tie": "A GUESS by name: the defaulter tracing form’s kind is named OUTREACHFIELDFU, and AMPATH’s data_monitoring_v1.1.sql line 22 counts kind 21 as \"outreach\""
+    },
+    {
+      "kind": "transfer form",
+      "identifier": "b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c3b01",
+      "number": 116,
+      "standing": "read, and not a clinician’s visit",
+      "tie": "THE IDENTIFIER IS MADE UP: no form held here names this kind and AMPATH’s own identifier is not known. The number is the one labs_and_imaging_v2.6.sql line 11 names TRANSFERFORM"
+    },
+    {
+      "kind": "triage",
+      "identifier": "8a43b09b-2d9f-487c-a1c3-d6bf220671a7",
+      "number": null,
+      "standing": "on no list",
+      "tie": "AMPATH’s number is not known, so the replica shows it under a made-up one that is on no list. That it is on none of AMPATH’s own lists is ASSUMED"
+    }
+  ],
+  "places": [
+    {
+      "place": "clinic one",
+      "on_the_test_backend": "Outpatient Clinic"
+    },
+    {
+      "place": "clinic two",
+      "on_the_test_backend": "Site 1"
+    }
+  ],
+  "person": ["sex", "date of birth", "recorded death date", "marked dead"]
+}
