@@ -112,6 +112,17 @@ repository `o4-openmrs`)
   while this stands. No other check is covered.
 - **20:45, in the chat. The chart's first slice goes on main,** after its fresh second run
   (`checks/second-runs.txt`); the owner looks at it running afterwards.
+- **23:45, in the chat. No more headcount checks.** A check that only restates a count or a
+  list that follows from a decision (how many forms open, how many are held, that a named form
+  is shut, how many faults or warnings a tool lists) no longer decides pass or fail. Such
+  figures are printed as a report and kept in a file, with the difference from the last kept
+  figures shown; a changed figure is explained in one line to the project owner, and is not a
+  question. This is the owner's own decision to retire those checks as checks. What stays a
+  check, and still comes to him by name before it is changed: anything about what the app does
+  (what is saved, read back, refused, shown; that a held form names its cause; that nothing is
+  lost silently; that a form held for a cause not on the list turns a check red). Which check
+  is of which kind is decided by the coordinating session, listed in
+  `docs/checks-retired-as-figures.md`, and he can overturn any line.
 
 ### Decided in the owner's place, 27 December 2026
 
