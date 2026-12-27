@@ -2,6 +2,8 @@
 
 Status: **changed on 27 Dec 2026. The project owner approved the change of these two checks, by name, on 27 Dec 2026.** No other check was edited, and no code of the tool.
 
+**Since then, on the same day,** two things in the pending `fc24-same-faults` were brought to later rulings, and this page is otherwise left as it was written. The certain faults have 1,043 places over all the files, where this page says 960; and a place for an answer is printed with the answer after it (sixth sitting, F5), where this page says that a printed place is said as today. `recount.md` has both.
+
 The two are `fc24-same-faults` and `fc24-counts`, in `engine/e2e/form-checker/checks/every-form.check.ts`. Both run over AMPATH's 125 files. They held the words as they were before ruling B2 (`specs/form-checker-rulings.md`, second sitting), and `sorting-checks.md` showed that neither could stay green once the sorting is built.
 
 ## Where each stands now

@@ -61,6 +61,7 @@ import {
   shown,
   warnings,
   type SortedFault,
+  type SortedPlace,
 } from '../support/shelves.js';
 
 interface Runs {
@@ -459,69 +460,6 @@ describe('24: the data and the words', () => {
     return JSON.stringify([fault.heading, fault.number, plain(fault.first), fields]);
   };
 
-  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
-  // the new `fc24-same-faults` green, and by nobody else.
-  // Catches a fault printed and left out of the data, or in the data and not printed; a fault under
-  // another grade's heading; a place, a cause or a sentence that differs between the two.
-  test(
-    'fc24-same-faults-before-sorting: for every form, each fault of the data is in the words once, under the heading of its grade, with the same places and sentences, and nothing else is; each note too',
-    marks('fc24-same-faults-before-sorting'),
-    () => {
-      const { forms: printed } = readWords(runs.words.out);
-      expect(printed).toHaveLength(checks.length);
-      for (const [i, check] of checks.entries()) {
-        const block = printed[i]!;
-        const numbers = new Map<string, number>();
-        const wanted = check.faults.map((fault) => {
-          const { heading } = expected(fault, 0);
-          numbers.set(heading, (numbers.get(heading) ?? 0) + 1);
-          return flat(expected(fault, numbers.get(heading)!));
-        });
-        expect(block.faults.map(flat), check.form.file).toEqual(wanted);
-        expect(block.notes.map(plain), check.form.file).toEqual(
-          check.notes.map((note) => plain(note.what)),
-        );
-        expect(block.headings, check.form.file).toEqual([
-          ...numbers.keys(),
-          ...(check.notes.length > 0 ? ['NOTES'] : []),
-        ]);
-      }
-    },
-  );
-
-  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
-  // the new `fc24-counts` green, and by nobody else.
-  // Catches counts that are not those of the list, and a report that does not say whose dictionary
-  // it read or that no form was changed.
-  test(
-    'fc24-counts-before-sorting: each form’s result line, and the table that ends the report, count the faults of the data by grade',
-    marks('fc24-counts-before-sorting'),
-    () => {
-      const { forms: printed, table } = readWords(runs.words.out);
-      for (const [i, check] of checks.entries()) {
-        const { lines, title } = printed[i]!;
-        expect(title).toContain(check.form.name);
-        expect(lines['File']).toBe(check.form.file);
-        expect(lines['Checked against']).toBe(
-          `${EXPORT_NAME}. Not the form owner's own dictionary.`,
-        );
-        expect(lines['Result']).toBe(
-          `${check.result}: ${counts(check.faults)}. Not changed: this tool never edits a form.`,
-        );
-      }
-      const all = checks.flatMap((check) => check.faults);
-      const n = (list: Fault[], grade: string): string =>
-        String(list.filter((f) => f.certainty === grade).length);
-      expect(table).toEqual([
-        'Certain | Against the 2020 export | Warnings | Result | Form',
-        ...checks.map(({ faults, result, form }) =>
-          [...GRADES.map((grade) => n(faults, grade)), result, form.file].join(' | '),
-        ),
-        `Total: ${String(checks.length)} forms: ${counts(all)}.`,
-      ]);
-    },
-  );
-
   // ---- The two checks above as ruling B2 changes them (specs/form-checker-rulings.md, second
   // sitting). docs/form-checker/fc24-changed-for-sorting.md has the before and the after of each.
 
@@ -529,6 +467,18 @@ describe('24: the data and the words', () => {
   /** The words without what stands under WARNINGS: what the ruling leaves as it was. */
   const withoutWarnings = (words: string): string =>
     words.replaceAll(/^WARNINGS$[\s\S]*?(?=^NOTES$|^Form check: |^ALL FORMS$|(?![\s\S]))/gm, '');
+  /** A `Where:` line once the sorting is built: the line of today, whole, then which answer the
+   *  place is for (sixth sitting, F5). `placeSaid` is the check above's and stays as it is. */
+  const placeSaidSorted = (place: SortedPlace): string => {
+    const { answer } = place;
+    if (answer === undefined) return placeSaid(place);
+    const label = answer.label === undefined ? '' : ` "${answer.label}"`;
+    return `${placeSaid(place)}, answer${label} at ${answer.pointer}`;
+  };
+  const expectedSorted = (fault: SortedFault, number: number): PrintedFault => {
+    const said = expected(fault, number);
+    return { ...said, fields: { ...said.fields, Where: fault.where.map(placeSaidSorted) } };
+  };
   /** Where each text stands, one after the other; it throws at the first that is not there. */
   const inTurn = (words: string, texts: string[], what: string): [number, number][] => {
     let from = 0;
@@ -568,7 +518,7 @@ describe('24: the data and the words', () => {
       const all = checks.flatMap((check) => check.faults);
       expect(
         GRADES.slice(0, 2).map((grade) => placesOf(all.filter((f) => f.certainty === grade))),
-      ).toEqual([960, 50]);
+      ).toEqual([1043, 50]);
 
       const everything = await run([runs.folder, ...DICTIONARY, '--all']);
       for (const [name, words] of [
@@ -586,9 +536,9 @@ describe('24: the data and the words', () => {
           const wanted = check.faults
             .filter((fault) => fault.certainty !== 'warning')
             .map((fault) => {
-              const { heading } = expected(fault, 0);
+              const { heading } = expectedSorted(fault, 0);
               numbers.set(heading, (numbers.get(heading) ?? 0) + 1);
-              return flat(expected(fault, numbers.get(heading)!));
+              return flat(expectedSorted(fault, numbers.get(heading)!));
             });
           expect(block.faults.map(flat), file).toEqual(wanted);
           expect(block.notes.map(plain), file).toEqual(check.notes.map((note) => plain(note.what)));
@@ -613,7 +563,7 @@ describe('24: the data and the words', () => {
             const faults = on[shelf];
             const inFull = name === 'with --all';
             const oneLine = !inFull && (shelf === 'C' || shelf === 'D');
-            const places = (fault: SortedFault): FaultPlace[] =>
+            const places = (fault: SortedFault): SortedPlace[] =>
               inFull ? fault.where : oneLine ? [] : shown(fault);
             const lines = under[shelf];
             const text = plain(lines.join('\n'));
@@ -622,7 +572,9 @@ describe('24: the data and the words', () => {
             );
             const stands = inTurn(
               text,
-              faults.flatMap((fault) => places(fault).map((place) => plain(placeSaid(place)))),
+              faults.flatMap((fault) =>
+                places(fault).map((place) => plain(placeSaidSorted(place))),
+              ),
               `${file}, ${shelf}`,
             );
             // How many places are not printed is always said: after three, or as the line's count.

@@ -80,10 +80,9 @@ a date with a time. So was the eighth of the screen's. The core suite also print
 through: the questions that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`,
 `e2e/forms/sweep.json` for `sweep-…`), and the two limits of the sweep.
 
-The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 87 passed, 0
-failed, 22 skipped and 23 pending, exit code 2. The 22 are the pending ones of `e2e/form-checker`;
-the 23rd, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
-distribution's build.
+The form checker's checks (`npm run check:form-checker`, about 75 seconds) print 107 passed, 0
+failed and 1 pending, exit code 2. The one pending, `checks/form-checker/the-builds-line.test.ts`
+at the top of the repository, waits for the distribution's build.
 
 The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
 passed and none pending, exit code 0 (`docs/one-engine/experiment-checks.md`).

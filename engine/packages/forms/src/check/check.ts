@@ -15,6 +15,9 @@ import { findConcept } from '../rules/type.js';
 import { cannotTake, type CannotTake } from '../save/edit.js';
 import type { PlannedKind, PlannedObservation, SavePlan } from '../save/plan.js';
 
+/** Between the wordings of one folded warning, in its `what`. */
+export const OTHER_WORDING = ' Also: ';
+
 /** The 16 names of the spec's part 2, a closed list. */
 export const FAULT_KINDS = [
   'answer-kind',
@@ -78,6 +81,8 @@ export interface FaultPlace {
   label?: string;
   /** Where in the file: a JSON pointer (RFC 6901). The empty text is the whole file. */
   pointer: string;
+  /** The rule the reader quoted here, on a place of a folded warning of the reader's. */
+  rule?: string;
   /** Which of the question's answers, where the place is for an answer (rulings, F1). */
   answer?: { pointer: string; label?: string };
 }
@@ -92,7 +97,11 @@ export interface Fault {
   why: string;
   mend: string;
   probablyMeant?: boolean;
+  /** The engine reads the file as its author plainly meant: nothing to mend (the last shelf). */
+  enginesReading?: boolean;
   facts?: {
+    /** How many places a folded warning of the reader's has. */
+    count?: number;
     concept?: string;
     formDraws?: string;
     conceptHolds?: string;
@@ -407,20 +416,98 @@ const NO_ID_ALONE = /^A question has no id: /;
 const NO_ID_SEVERAL = /^The id "" is on /;
 const AUTHOR = /^For the form's author: /;
 
-/** What a user meets for each of the reader's "reported" causes. A held finding: the form does not open. */
-const REPORTED_MEETS: Readonly<Record<string, Meets>> = {
-  P1: 'wrong or lost record',
-  P2: 'nothing a user sees',
-  P3: 'nothing a user sees',
-  P4: 'wrong or lost record',
-  P5: 'wrong or lost record',
-  P6: 'nothing a user sees',
-  P7: 'shown badly',
-  P8: 'nothing a user sees',
-  P9: 'wrong or lost record',
-  P10: 'wrong or lost record',
-  P11: 'nothing a user sees',
-};
+/**
+ * What a user meets from a warning of the reader's, by its cause and the opening of its sentence
+ * (rulings, B2, the table by cause). `read` marks the engine's own reading of the form, with nothing
+ * to mend. A sentence that is in no line is taken as the gravest, so that it is seen first.
+ */
+const SHELF_TABLE: readonly { cause: string; says: RegExp; meets: Meets; read?: true }[] = [
+  {
+    cause: 'P10',
+    says: /^The rule compares a tick-box list with one answer by /,
+    meets: 'nothing a user sees',
+    read: true,
+  },
+  {
+    cause: 'P7',
+    says: /^The rule (asks for the last visit's value|asks the server for a note of this same visit|gives .+ from the last visit)/s,
+    meets: 'shown badly',
+  },
+  { cause: 'P7', says: /it is never yes\.$/, meets: 'nothing a user sees' },
+  { cause: 'P8', says: /^The rule may give /, meets: 'shown badly' },
+  {
+    cause: 'P4',
+    says: /^The rule compares a number with the text /,
+    meets: 'nothing a user sees',
+    read: true,
+  },
+  { cause: 'P4', says: /is listed twice; it is offered once/, meets: 'shown badly' },
+  { cause: 'P3', says: /its list is not kept on this server/, meets: 'wrong or lost record' },
+  { cause: 'P3', says: /./, meets: 'nothing a user sees', read: true },
+  { cause: 'P2', says: /^The rule's text is empty/, meets: 'nothing a user sees' },
+];
+const UNSORTED: { meets: Meets; read?: true } = { meets: 'wrong or lost record' };
+
+/** The reader's words with the rule, the quoted names and the figures set aside. */
+const sentenceOf = (what: string): string =>
+  (what.split(' The rule:')[0] as string)
+    .replace(/"[^"]*"/g, '""')
+    .replace(/`[^`]*`/g, '``')
+    .replace(/\d+/g, '#');
+
+/** One warning of the reader's before it is folded. */
+interface Warned {
+  fault: Fault;
+  spots: Located['spots'];
+  /** The reader's words, without the rule. */
+  said: string;
+}
+
+/**
+ * One fault for each cause and sentence in a form (rulings, B2, rule 1), with every place in the
+ * file's order and, at each, the rule quoted there. Wordings and mendings that differ (in a name, a
+ * figure) are all kept, each once.
+ */
+function fold(warned: readonly Warned[]): Ordered[] {
+  const groups = new Map<string, Warned[]>();
+  for (const each of warned) {
+    const key = JSON.stringify([each.fault.readerCause, each.fault.against, sentenceOf(each.said)]);
+    const group = groups.get(key);
+    if (group) group.push(each);
+    else groups.set(key, [each]);
+  }
+  const once = (words: string[]): string[] => [...new Set(words)];
+  return [...groups.values()].map((group) => {
+    const places = group
+      .flatMap(({ fault, spots }) =>
+        spots.map((spot, at) => {
+          const rule = fault.where[at]?.rule;
+          return {
+            order: spot.order,
+            place: rule === undefined ? spot.place : { ...spot.place, rule },
+          };
+        }),
+      )
+      .sort((a, b) => a.order - b.order);
+    const first = (group[0] as Warned).fault;
+    const settings = once(group.flatMap(({ fault }) => fault.facts?.setting ?? []));
+    return {
+      order: places[0]?.order ?? -1,
+      fault: {
+        ...first,
+        // One finding keeps its words as they were, its rule in them.
+        what:
+          group.length === 1 ? first.what : once(group.map(({ said }) => said)).join(OTHER_WORDING),
+        mend: once(group.map(({ fault }) => fault.mend)).join(' '),
+        where: places.map(({ place }) => place),
+        facts: {
+          count: places.length,
+          ...(settings.length > 0 ? { setting: settings.join(', ') } : {}),
+        },
+      },
+    };
+  });
+}
 
 const sameFinding = (finding: Finding): string =>
   JSON.stringify([finding.cause, finding.where, finding.what, finding.ruleText ?? null]);
@@ -875,6 +962,7 @@ export function checkForm(
       named: string;
     }
   >();
+  const warned: Warned[] = [];
   const lacked = new Set<string>();
   /** The texts kind 8 reports as no id, in small letters. */
   const malformed = new Set<string>();
@@ -1074,27 +1162,42 @@ export function checkForm(
       });
       return;
     }
-    found.push({
-      order,
-      fault: {
-        kind: 'reader',
-        certainty: !held ? 'warning' : dictionaryRead ? onDictionary : 'certain',
-        against: fileOrDictionary,
-        meets: held ? 'does not open' : (REPORTED_MEETS[finding.cause] ?? 'nothing a user sees'),
-        where,
-        // The reader speaks of a dictionary file; under --server it is the server that lacks it.
-        what: `${serverName === undefined ? finding.what : finding.what.replace('which the dictionary file does not have', 'which the server does not have')}${rule}${named}${among}`,
-        why: held
-          ? 'The engine holds a form that has this in it: the form does not open until it is mended.'
-          : 'The engine opens the form and reports this. It may not be what the form means.',
-        mend:
-          toDo !== undefined
-            ? toDo.charAt(0).toUpperCase() + toDo.slice(1)
-            : 'Nothing, if it is meant. A person who knows the form must say.',
-        ...(finding.where.key !== undefined ? { facts: { setting: finding.where.key } } : {}),
-        readerCause: finding.cause,
-      },
-    });
+    // The reader speaks of a dictionary file; under --server it is the server that lacks it.
+    const words =
+      serverName === undefined
+        ? finding.what
+        : finding.what.replace(
+            'which the dictionary file does not have',
+            'which the server does not have',
+          );
+    const row = held
+      ? undefined
+      : (SHELF_TABLE.find((each) => each.cause === finding.cause && each.says.test(finding.what)) ??
+        UNSORTED);
+    const fault: Fault = {
+      kind: 'reader',
+      certainty: !held ? 'warning' : dictionaryRead ? onDictionary : 'certain',
+      against: fileOrDictionary,
+      meets: row === undefined ? 'does not open' : row.meets,
+      ...(row?.read ? { enginesReading: true } : {}),
+      where:
+        held || finding.ruleText === undefined
+          ? where
+          : where.map((each) => ({ ...each, rule: finding.ruleText as string })),
+      what: `${words}${rule}${named}${among}`,
+      why: held
+        ? 'The engine holds a form that has this in it: the form does not open until it is mended.'
+        : 'The engine opens the form and reports this. It may not be what the form means.',
+      mend:
+        toDo !== undefined
+          ? toDo.charAt(0).toUpperCase() + toDo.slice(1)
+          : 'Nothing, if it is meant. A person who knows the form must say.',
+      ...(finding.where.key !== undefined ? { facts: { setting: finding.where.key } } : {}),
+      readerCause: finding.cause,
+    };
+    // Only warnings are folded: a certain fault, or one against the dictionary, stays its own.
+    if (held) found.push({ order, fault });
+    else warned.push({ fault, spots, said: `${words}${named}${among}` });
   };
   // Kind 8, the checker's own: a text of an id's length with a character no id has. The reader
   // tells an id by its length alone, so it is told here, from the concept as the model holds it.
@@ -1131,6 +1234,7 @@ export function checkForm(
 
   for (const finding of report.held) carry(finding, true);
   for (const finding of report.reported) carry(finding, false);
+  found.push(...fold(warned));
   for (const [key, each] of missing) {
     const [name] = JSON.parse(key) as [string];
     const spots = [...each.spots.values()].sort((a, b) => a.order - b.order);

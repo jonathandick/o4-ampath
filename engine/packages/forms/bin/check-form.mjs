@@ -3,7 +3,8 @@
 // The form checker's command. specs/form-checker.md; specs/form-checker-how.md has its exact
 // arguments and what it prints. From anywhere:
 //   node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictionary <file>]
-//     [--dictionary-name <words>] [--server <address>] [--owners-own] [--json] [--out <file>]
+//     [--dictionary-name <words>] [--server <address>] [--owners-own] [--json] [--all] [--out <file>]
+// Without --all the words show three places of a graver warning and one line of a lighter one.
 // It reads the files named and writes nothing but the file named by --out. It makes no network
 // request but with --server, and then only asks that server for concepts (GET). It ends 0 whatever
 // it finds, and 1 only when it could not do its work.
@@ -36,7 +37,7 @@ function couldNotRun(why) {
 }
 
 const TAKES_VALUE = ['--dictionary', '--dictionary-name', '--out', '--server'];
-const FLAGS = ['--owners-own', '--json'];
+const FLAGS = ['--owners-own', '--json', '--all'];
 const options = {};
 const named = [];
 const args = process.argv.slice(2);
@@ -151,7 +152,9 @@ const checks = files.map((file, at) =>
 );
 
 const report =
-  options['--json'] === true ? JSON.stringify(checks, null, 2) + '\n' : printChecks(checks);
+  options['--json'] === true
+    ? JSON.stringify(checks, null, 2) + '\n'
+    : printChecks(checks, { all: options['--all'] === true });
 if (options['--out'] !== undefined) {
   try {
     fs.writeFileSync(options['--out'], report);
