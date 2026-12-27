@@ -573,3 +573,127 @@ away. May these three be changed in this way, and only in this way?
 
 _Recommendation:_ yes, for the same reason as question 3. A fourth check that went red,
 `s6-question-kinds`, needs no change: the hold is built so that it stays as it is.
+
+## 10. The checks that remain, and each hold's closed list
+
+A fifth sitting of 27 Dec 2026. The checks sitting ran the core, form checker and dialect suites
+with a stand-in shaped as section 8 says. The fourteen moved as predicted, and it reported more.
+This section rules on those, on main `95600d9`. No product code and no check was changed, and no
+suite was run by this sitting. The backend and browser suites and the count were run by no one.
+
+**The causes' names.** H10 and H11 are taken. The hold for a group inside a group is **H12** and
+the hold for a date with a time is **H13**. Read sections 8 and 9 so.
+
+### `fc25-forms-open`
+
+It asserts that newborn admission v1.0 opens, and that 91 of the 125 files open, as before the
+form checker. It guards against the checker's work shutting a form. Both holds contradict the
+figure: 91 becomes 85, then 83.
+
+The change, written once for both steps: the forms that open, together with the forms held for
+this alone (H12 or H13 and no other cause), are 91 of the 125. Newborn admission v1.0 opens, as
+now. A form shut for any other reason still turns it red, and so would a hold that reached a form
+it should not: the six and the two are counted, not excused by name. No second edit at the time
+hold.
+
+### The time hold and the O3 dialect's demo form
+
+The experiment's surgery form has "Time of Procedure", a date with a time. Held, the experiment
+would read 2 of 5 and five of its green checks would move.
+
+**Ruled: in this step the time hold is for forms read in AMPATH's dialect. A form read in the O3
+dialect is not held for it; the reader reports it instead**, with the same words, as a thing
+reported. The grounds:
+
+- The rule protects a clinician from a form that cannot save truly. The five demo forms are on no
+  site's list, and no site reads the O3 dialect. No clinician can meet one.
+- The experiment asked whether the engine can read the other schema. It did not ask whether every
+  answer is saved, and its figure of 3 of 5 is a figure about reading.
+- It is said, not hidden: the report of that form carries the line, and the experiment's page
+  gains one sentence saying that one of its three forms asks for a time the engine would not save.
+
+Two stops go with it. No form read in the O3 dialect goes on any site's list while this stands:
+the hold reaches that dialect in the sitting that would first put one before a clinician, or when
+a date with a time is built, whichever comes first. And if the reported line itself moves a green
+dialect check, the checks sitting stops and reports it; the line then goes on the experiment's
+page alone.
+
+With that, `fd-held-named`, `fd-held-twelve`, `fd-never-guessed`, `fd-open-four` and
+`fd-three-features` do not move. This sets the letter of the standing rule aside for forms no
+clinician can open, so it is put to the project owner in question 6.
+
+### `s5-4f-date-rules-of-open-forms` turns green
+
+It is the one check that is red on purpose: two date rules in ANC return v1.0 cannot be worked
+out. It looks only at forms that open. The group hold shuts ANC return v1.0, so it turns green.
+**Nothing was mended. The fault is hidden behind the hold.**
+
+- The check is not edited.
+- `engine/harness/check-engine.sh` expects one red check by that name, and `engine/README.md` says
+  so. Both change with the group hold: the core suite is expected to have no red check, and the
+  README says in the same place that `s5-4f-date-rules-of-open-forms` is green because ANC return
+  v1.0 is shut, that its two date rules are not mended, and that it goes red again when that form
+  reopens.
+- The two rules are written by name on the list kept with the hold (the page's closed list of
+  forms), so that they are not lost while the form is shut.
+- Slice B's brief gains a line: when ANC return v1.0 reopens, this check is red again, the harness
+  and the README go back to expecting it, and that is not a regression.
+
+### The group hold: the complete list
+
+Approved by the project owner on 27 Dec 2026, fourteen: `corrected-telecare`,
+`s10-Ra-not-required`, `s10-Ra-again`, `s10-Ra-answer`, `s10-Ra-pnc`, `s7-Rm-open`,
+`s7-Id-own-group`, `s8-Na-settings`, `s8-Ae`, `s8-Na-eight`, `s8-Na-open`, `fd-ampath-findings`,
+`fd-no-leak`, `fd-ampath-census`.
+
+To be approved before the group hold lands, two:
+
+1. `fc25-forms-open`, changed as above.
+2. The expected red of `s5-4f-date-rules-of-open-forms`, in the harness and the README, as above.
+   The check itself is not changed.
+
+No change: `fc18-none-lost`.
+
+### The time hold: the complete list
+
+To be approved before the time hold lands: `s5-20d-disabled-encounter`, `s5-Le-open-stay-open`
+and `s6-Dn-before`, as section 9 says. Moving a second time, as already approved:
+`fd-ampath-census` (to 8 / 75 / 42) and the kept findings behind `fd-ampath-findings` and
+`fd-no-leak`. No change: `s6-question-kinds`; `fc25-forms-open`, `s7-Rm-open` and `s8-Na-open`,
+written once; and the five dialect checks, if question 6 is answered yes.
+
+### For the project owner
+
+**Question 5** (before the group hold lands). Two more things have to change for the forms that
+lose answers in a group inside a group to be shut.
+
+First, the check `fc25-forms-open` says today that 91 of AMPATH's 125 forms open. Six of them will
+be shut. After the change it says that the forms that open, together with the forms shut for the
+reasons on this page and no other, are 91. So a form shut for any other reason still turns it red.
+
+Second, one check, `s5-4f-date-rules-of-open-forms`, is red on purpose today: it shows two date
+rules in the ANC return form that cannot be worked out. It looks only at forms that open. When the
+ANC return form is shut, it will turn green, though nothing was mended. The check stays as it is.
+The command that runs the checks, and the page beside it, will say that it is green only because
+that form is shut, name the two rules, and expect it red again when the form reopens.
+
+May these two be done in this way, and only in this way?
+
+_Recommendation:_ yes to both. The first keeps what the check guards. The second is the honest
+way to carry a fault that the hold hides: said in the place where the figure is read.
+
+**Question 6** (before the time hold lands). Section 9's question 4 stands: three checks change
+for the two AMPATH forms that lose the time of a date and time. One more thing. The experiment on
+the other form schema has five made-up demonstration forms, on no site's list, which no clinician
+can open. One of them, a surgery form, asks "Time of Procedure" as a date and time. If the hold
+shut it too, the experiment's result would read 2 of 5 forms where it reads 3, and five of its
+checks would have to change. I have ruled that for now the hold applies to AMPATH's forms only,
+and that for a demonstration form the engine says in its report that the time would not be saved,
+without shutting it; and that no form of that schema may be offered to a clinician while this
+stands. That sets your rule aside for forms nobody can open. Is that acceptable?
+
+_Recommendation:_ yes. Your rule protects a clinician's record, and no clinician can reach these
+forms. The loss is stated in the form's report and on the experiment's page, and the bar on
+offering such a form is written down. If you say no, the surgery form is shut, the experiment
+reads 2 of 5, and the five checks `fd-held-named`, `fd-held-twelve`, `fd-never-guessed`,
+`fd-open-four` and `fd-three-features` come back to you by name.
