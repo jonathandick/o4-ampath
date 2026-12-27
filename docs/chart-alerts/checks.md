@@ -1,8 +1,12 @@
 # The checks for the chart's alerts, first slice
 
-27 Dec 2026. **47 checks, all pending, and 7 that run today and pass.** They were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
+27 Dec 2026. **48 checks. 45 are green on a started site (the builder's run) and off the pending list; 3 are pending.** 7 more need no site and pass.
 
-**The corrected scenarios are approved** (27 December 2026, the decisions page). They were not when these checks were written, and two choices of the project owner were open. Both answers are the values the checks already had, so no check was changed: the notice is one plain grey line on the chart, and both reminders are shown. Each is still one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
+- **Pending:** `ca5-the-rest` and `ca10-may-only-read`, which were wrong and are corrected ([below](#two-checks-corrected-after-the-build)), and `ca3-above`, which was pushed after the slice's branch was made. None of the three has met the real site as it now stands.
+
+The checks were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
+
+**The corrected scenarios are approved** (27 December 2026, the decisions page). They were not when these checks were written, and two choices of the project owner were open. Both answers are the values the checks already had, so no check was changed; one, `ca3-above`, was added for the grey line. **The project owner's answers of 27 December 2026:** the corrected wording is approved; both reminders are shown; the notice is one plain grey line on the chart, above AMPATH's reminders. Each is still one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
 
 ## Running them
 
@@ -17,10 +21,10 @@
 
 ## The two choices
 
-| Choice                                                             | Set now to                         | Checks that depend on it                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A) | Five: `ca3-said`, `ca3-not-a-reminder`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                   |
-| 2. Which reminders are worked out here: two, or the blue one alone | both                               | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
+| Choice                                                             | Set now to                         | Checks that depend on it                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A) | Six: `ca3-said`, `ca3-not-a-reminder`, `ca3-above`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                    |
+| 2. Which reminders are worked out here: two, or the blue one alone | both                               | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca3-above`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
 
 **What the other answers do, tried on a throwaway site** (below):
 
@@ -60,13 +64,14 @@
 | `ca2-own-evidence`  | **Another patient's row.** The newest visit named, and the visit of each fact, are that patient's in the record; a laboratory row is not taken for a visit  |
 | `ca2-no-cervical`   | **Another patient's row.** The cervical screening reminder, whose query AMPATH does not hold to the patient, is given to nobody and its program is not kept |
 
-### 3. Every chart says what its reminders rest on (3)
+### 3. Every chart says what its reminders rest on (4)
 
-| Check                | What it holds                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `ca3-basis`          | The answer names its table, when the copy was taken and built, the day asked and the state               |
-| `ca3-said`           | Chart, choice 1: "made up", "stand-in" and the hour of the copy, for A, C, T and a patient with no visit |
-| `ca3-not-a-reminder` | Chart, choice 1: it is outside AMPATH's lines and pop-ups; the grey line is grey and has no button       |
+| Check                | What it holds                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ca3-basis`          | The answer names its table, when the copy was taken and built, the day asked and the state                  |
+| `ca3-said`           | Chart, choice 1: "made up", "stand-in" and the hour of the copy, for A, C, T and a patient with no visit    |
+| `ca3-not-a-reminder` | Chart, choice 1: it is outside AMPATH's lines and pop-ups; the grey line is grey and has no button          |
+| `ca3-above`          | Chart, choice 1: it stands once, above AMPATH's lines, and nothing in it is bold but the age of an old copy |
 
 ### 4. Nobody could take it for AMPATH's server (5)
 
@@ -83,7 +88,7 @@
 | Check          | What it holds                                                                                        |
 | -------------- | ---------------------------------------------------------------------------------------------------- |
 | `ca5-notice`   | Chart, stand-in stopped: AMPATH's module's own notice, once; no reminder; nothing says "no reminder" |
-| `ca5-the-rest` | Chart, stand-in stopped: vitals, the list of forms and the visits are there                          |
+| `ca5-the-rest` | Chart, stand-in stopped, a visit under way for A: vitals, the list of forms and the visits are there |
 
 ### 6. An old copy (3)
 
@@ -109,15 +114,15 @@
 
 ### 8, 9 and 10. Who is answered, what is answered, and only reading (3, 2, 2)
 
-| Check                 | What it holds                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `ca8-not-logged-in`   | No cookie, or a made-up one: 401, and A is answered exactly as a patient who does not exist                         |
-| `ca8-may-not`         | A user with no role: 403, and nothing of A                                                                          |
-| `ca8-nobody`          | A patient who does not exist: 404 and not an empty list                                                             |
-| `ca9-other-addresses` | Clinical notes and four more: 404 with the sentence, never an empty list; something sent is refused                 |
-| `ca9-not-a-date`      | No identifier, no day, or a piece of a query in their place: 400                                                    |
-| `ca10-writes-nothing` | A sum over every table of the replica, and over nine tables of the record, is the same after every kind of question |
-| `ca10-may-only-read`  | The stand-in's login has the right to read single tables and nothing more; of the person table, named columns only  |
+| Check                 | What it holds                                                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ca8-not-logged-in`   | No cookie, or a made-up one: 401, and A is answered exactly as a patient who does not exist                                                                      |
+| `ca8-may-not`         | A user with no role: 403, and nothing of A                                                                                                                       |
+| `ca8-nobody`          | A patient who does not exist: 404 and not an empty list                                                                                                          |
+| `ca9-other-addresses` | Clinical notes and four more: 404 with the sentence, never an empty list; something sent is refused                                                              |
+| `ca9-not-a-date`      | No identifier, no day, or a piece of a query in their place: 400                                                                                                 |
+| `ca10-writes-nothing` | A sum over every table of the replica, and over nine tables of the record, is the same after every kind of question                                              |
+| `ca10-may-only-read`  | The stand-in's login may read the tables AMPATH's query names, in three named databases, and the copy's time; of the person table five columns; and nothing more |
 
 ### The mockups' states
 
@@ -134,7 +139,7 @@ W1 to W3 hold the 25 titles, their types and order, three messages and the colou
 
 ## What was seen red, and what was not
 
-**All 47 were seen red three times, and green once.** The site could not be built here: its foundation is a private repository outside this sitting's reach. So they were run from a copy of this repository, outside it, against an imitation of the site, its login and its chart, with a real MySQL 8.0.46 as the replica. All of it is deleted. **No check has been run on the real site, on the real chart, or with AMPATH's real module.**
+**All 48 were seen red and green.** What follows is of the 47 written first; `ca3-above` came after the owner's answers and is spoken of below the table. The site could not be built here: its foundation is a private repository outside this sitting's reach. So they were run from a copy of this repository, outside it, against an imitation of the site, its login and its chart, with a real MySQL 8.0.46 as the replica. All of it is deleted. **No check has been run on the real site, on the real chart, or with AMPATH's real module.**
 
 | Tried against                                                                              | Result                                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -142,6 +147,8 @@ W1 to W3 hold the 25 titles, their types and order, three messages and the colou
 | The same with the patients there                                                           | 47 red, each for the reason beside it on the pending list: no list of reminders, no service to ask or stop, no line on the chart, a refusal that is not the stand-in's |
 | A crude but right stand-in and chart                                                       | 47 green                                                                                                                                                               |
 | The same with one fault at a time                                                          | Every check red for at least one fault that its words name (the table below)                                                                                           |
+
+`ca3-above` was tried on a second, smaller imitation of the chart. It was green with a right line, over a new copy and an old one. It was red with nothing answering, and for each of five faults: no line, the line below AMPATH's, the line twice, a bold word over a new copy, and the age of an old copy not bold.
 
 The seven that run today are green. W7 was seen red, for an entry with no check. W1 to W6 were each seen red for one word or colour changed in the page, the design, the mockups or `choices.ts`.
 
@@ -216,6 +223,33 @@ Not tried here and worth trying:
 - A new version of AMPATH's module, with another word for its colour or its notice.
 - `reports/chart.sh` cut off half way.
 
+## Two checks corrected after the build
+
+The builder reported both as wrong in the check, and left them alone. Judged from the design and from AMPATH's unedited query, both reports are right.
+
+| Check                | What was wrong                                                                                                                                                                                 | What it does now                                                                                                                                                                                                                                                                                         |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ca10-may-only-read` | It allowed two databases, `etl` and `amrs`. That was read into the design; the design says "the tables that stand empty for AMPATH's query", and the query names one in a third, `predictions` | It allows three databases by name, and in them only the tables that AMPATH's kept query names, and `etl.o4_copy`. It is stricter than before in three ways: a table the query does not name is refused, a column of the person table beyond the five is refused, and so is a right that may be handed on |
+| `ca5-the-rest`       | It opened "Clinical forms" for patient A, who has no visit under way. The chart then asks for a visit and lists nothing, with the stand-in or without it                                       | It starts a visit for A by request, as the site's scenarios 6 to 10 do, and takes it away again. What it asserts is unchanged: vitals, more than five forms, her visit's form                                                                                                                            |
+
+**Tried on a throwaway, since deleted.** The rights were tried on a real MySQL 8.0.46 made by the slice's own `reports/chart/beside-the-summary.sql`, and the chart on a small imitation that asks for a visit as the real one does. Each check was green with a right answer. The old `ca5-the-rest` was red on that same right chart. **Not run: the real site,** which cannot be built here.
+
+| Planted                                                    | Seen by              |
+| ---------------------------------------------------------- | -------------------- |
+| The login may add rows to the summary                      | `ca10-may-only-read` |
+| It may delete rows of `predictions`                        | `ca10-may-only-read` |
+| It may read all of `predictions`, not the one table        | `ca10-may-only-read` |
+| It may read a fourth database (the server's list of users) | `ca10-may-only-read` |
+| It may read the table of names                             | `ca10-may-only-read` |
+| It may read one more column of a person                    | `ca10-may-only-read` |
+| It may read the whole person table                         | `ca10-may-only-read` |
+| It may hand on a right it has                              | `ca10-may-only-read` |
+| With the stand-in stopped, the vitals are gone             | `ca5-the-rest`       |
+| With the stand-in stopped, the list of forms is gone       | `ca5-the-rest`       |
+| With the stand-in stopped, the visits are gone             | `ca5-the-rest`       |
+
+A twelfth trial was of the check itself: where the backend refuses to erase the visit, it is marked as deleted instead, and does not stay behind.
+
 ## What is not checked, and why
 
 - **That the copied files are AMPATH's.** `ca4-copied-files` compares them with the fingerprints in `SOURCE.md`, and the builder writes both. Somebody else should compare them once with AMPATH's at `e2db4e4`.
@@ -246,6 +280,8 @@ Not tried here and worth trying:
 
 ## Questions
 
+_Questions 2 to 5 were settled by the builder of the slice: [the design](../design/chart-from-the-replica.md), after part 8. Question 1 stands as it was asked unless the decisions page says otherwise._
+
 ### For the owner
 
 1. **Must the grey line say "stand-in"?** Scenarios 3 and 4 say that it says so. The mockups' line says only "Demonstration, made-up data. Reminders from a copy of the record taken today at 09:10 …". The checks follow the scenarios, so a line built word for word from the mockup is red. Either the mockup gains a word, such as "Demonstration on a stand-in server, made-up data", or the scenarios lose one.
@@ -259,4 +295,4 @@ Not tried here and worth trying:
 
 ## Time
 
-By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; first pushed at 19:00:22; then main was merged and this page brought to the owner's answers. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. No figure of cost is shown to this sitting.
+By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; first pushed at 19:00:22; then main was merged, this page brought to the owner's answers, and `ca3-above` added by about 19:06. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. The two corrections: 19:32:49 to about 19:38. No figure of cost is shown to this sitting.

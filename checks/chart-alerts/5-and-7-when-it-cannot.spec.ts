@@ -17,7 +17,7 @@ import {
   readable,
   saidInThePlace,
 } from './screen.ts';
-import { addressOf, ask, made, noVisit, remindersOf } from './stand-in.ts';
+import { addressOf, ask, made, noVisit, remindersOf, whileOnAVisit } from './stand-in.ts';
 
 /** A failure as AMPATH's server gives one: status 500, and nothing that reads as "none". */
 async function expectFailure(uuid: string): Promise<void> {
@@ -58,17 +58,20 @@ test(
     test.setTimeout(180_000);
     await logIn(context);
     const { uuid } = await made('A');
-    await whileService(STAND_IN, 'stopped', async () => {
-      await goToChart(page, uuid);
-      await expectOneNotice(page);
-      await expect(page.getByRole('main').first()).toContainText(/vitals/i, { timeout: SLOW });
-      expect((await openFormsList(page)).length, 'forms offered').toBeGreaterThan(5);
-      await goToChart(page, uuid);
-      await openEncounters(page);
-      await expect(encounterRows(page, 'POC Adult Return Visit Form').first()).toBeVisible({
-        timeout: SLOW,
-      });
-    });
+    // The chart lists its forms only for a visit under way. That is so with or without the stand-in.
+    await whileOnAVisit(uuid, () =>
+      whileService(STAND_IN, 'stopped', async () => {
+        await goToChart(page, uuid);
+        await expectOneNotice(page);
+        await expect(page.getByRole('main').first()).toContainText(/vitals/i, { timeout: SLOW });
+        expect((await openFormsList(page)).length, 'forms offered').toBeGreaterThan(5);
+        await goToChart(page, uuid);
+        await openEncounters(page);
+        await expect(encounterRows(page, 'POC Adult Return Visit Form').first()).toBeVisible({
+          timeout: SLOW,
+        });
+      }),
+    );
   },
 );
 

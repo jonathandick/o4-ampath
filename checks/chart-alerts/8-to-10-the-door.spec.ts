@@ -3,6 +3,7 @@
 import { expect, test } from '@playwright/test';
 import { patient } from '../lib/backend.ts';
 import { PEOPLE } from '../lib/people.ts';
+import { text } from '../lib/repo.ts';
 import { ALL_REMINDERS, LETTERS } from './ampath.ts';
 import { named } from './pending.ts';
 import { rightsOfTheReader, sumsOfTheRecord, sumsOfTheReplica } from './replica.ts';
@@ -149,18 +150,39 @@ test(
 test(
   ...named(
     'ca10-may-only-read',
-    'the stand-in’s login may read what the design names and do nothing else',
+    'the stand-in’s login may read the tables AMPATH’s query names, and the copy’s time, and do nothing else',
   ),
   () => {
-    const rights = rightsOfTheReader();
-    const wrong = rights.filter(
-      (r) => !/^GRANT (USAGE ON \*\.\*|SELECT( \([^)]*\))? ON `(etl|amrs)`\.`\w+`) TO /i.test(r),
-    );
-    expect(wrong, 'more than reading one table').toEqual([]);
+    // The tables AMPATH's unedited query names, and the one that says when the copy was taken. They
+    // lie in three databases: `predictions` was added on 27 December 2026, for one empty table
+    // that the unchanged query is refused without (the design, part 2).
+    const databases = ['etl', 'amrs', 'predictions'];
+    const query = ['clinical-reminder-report.json', 'labs-and-imaging-dataset-base.json']
+      .map((file) => text(`etl-stand-in/ampath/${file}`))
+      .join('\n');
+    const named = new RegExp(`\\b(${databases.join('|')})\\.(\\w+)`, 'g');
+    const mayBeRead = new Set([
+      'etl.o4_copy',
+      ...[...query.matchAll(named)].map(
+        ([, database, table]) => `${String(database)}.${String(table)}`,
+      ),
+    ]);
+    // Each line whole: one named table, to read, and no right to hand the right on.
+    const reads = /^GRANT SELECT(?: \(([^)]*)\))? ON `(\w+)`\.`(\w+)` TO \S+$/i;
+    const rights = rightsOfTheReader().filter((r) => !/^GRANT USAGE ON \*\.\* TO \S+$/i.test(r));
+    const wrong = rights.filter((r) => {
+      const [, , database = '', table = ''] = reads.exec(r) ?? [];
+      return !databases.includes(database) || !mayBeRead.has(`${database}.${table}`);
+    });
+    expect(wrong, 'more than reading one of the tables that the query names').toEqual([]);
     expect(rights.some((r) => /ON `etl`\.`flat_hiv_summary_v15b`/.test(r))).toBe(true);
-    // Of a person: the columns named one by one, and never a table of names.
-    for (const r of rights.filter((one) => /ON `amrs`\.`person`/.test(one)))
-      expect(r).toMatch(/SELECT \([^)]+\)/i);
-    expect(rights.filter((r) => /`person_name`|`patient_identifier`|`users`/.test(r))).toEqual([]);
+    // Of a person: the four columns the design names, and `dead`, which the query also reads.
+    for (const r of rights.filter((one) => /ON `amrs`\.`person`/.test(one))) {
+      const columns = (reads.exec(r)?.[1] ?? 'every column').replaceAll('`', '').split(/,\s*/);
+      expect(
+        columns.filter((c) => !['person_id', 'uuid', 'birthdate', 'gender', 'dead'].includes(c)),
+        'columns of a person beyond the five',
+      ).toEqual([]);
+    }
   },
 );
