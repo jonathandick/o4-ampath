@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["*.ts", "lib", "quick", "scenarios"]
+  "include": ["*.ts", "lib", "quick", "scenarios", "chart-alerts"]
 }

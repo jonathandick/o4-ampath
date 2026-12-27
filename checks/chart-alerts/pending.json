@@ -1,0 +1,193 @@
+{
+  "about": "The checks of the chart's alerts, written before anything of it is built (docs/design/chart-from-the-replica.md, part 7; docs/chart-alerts/checks.md). While a check's id is here its test carries @chart-alerts-pending, so `./check chart-alerts` leaves it out and names it at the end, and `./check chart-alerts pending` runs exactly these. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a check to make it pass; never add an entry to take a failing check out of the run.",
+  "pending": [
+    {
+      "id": "ca1-answer",
+      "needs": "the design's step 4, the stand-in. Also patient A at the site (step 3). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca1-lines",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: the chart has no line; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca1-pop-ups",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: nothing pops up; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca1-colours",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: nothing pops up; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca1-close",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: the chart has no line; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca2-neighbours",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca2-T",
+      "needs": "the design's step 3, the new made-up patient T, and step 4, the stand-in. Red: there is no patient T; with one, no list of reminders."
+    },
+    {
+      "id": "ca2-the-rest",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca2-lines-C-H",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: nothing pops up; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca2-lines-T",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: the chart never asks for reminders; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca2-any-day",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca2-by-the-rule",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca2-guard",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca2-hidden-status",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca2-others-rows",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca2-all-at-once",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca2-own-evidence",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca2-no-cervical",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca3-basis",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca3-said",
+      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca3-not-a-reminder",
+      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: nothing pops up; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca4-nothing-of-ours",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca4-marked",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca4-withheld",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca4-what-this-is",
+      "needs": "the design's step 5, the page's row for the stand-in. Red: none of AMPATH's 25 reminders is named on the page."
+    },
+    {
+      "id": "ca4-copied-files",
+      "needs": "the design's step 1, AMPATH's three files copied. Red: there is no etl-stand-in/ampath/SOURCE.md."
+    },
+    {
+      "id": "ca5-notice",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: there is no service `etl-stand-in` to stop."
+    },
+    {
+      "id": "ca5-the-rest",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: there is no service `etl-stand-in` to stop."
+    },
+    {
+      "id": "ca6-same-reminders",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca6-a-day",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca6-said",
+      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca7-no-table",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca7-starts-without",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca7-replica-stopped",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca7-never-hangs",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca7-no-table-notice",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca7-no-table-said",
+      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca7-no-visit",
+      "needs": "the design's step 4, the stand-in. Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+    },
+    {
+      "id": "ca7-no-visit-chart",
+      "needs": "the design's steps 4 and 5, the stand-in and AMPATH's module in the site. Red: the chart never asks for reminders; AMPATH's module is not in the site."
+    },
+    {
+      "id": "ca7-no-visit-said",
+      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: nothing on the chart speaks of the copy."
+    },
+    {
+      "id": "ca8-not-logged-in",
+      "needs": "the design's step 4, the stand-in. Red: the refusal is the backend's and carries no mark of the stand-in."
+    },
+    {
+      "id": "ca8-may-not",
+      "needs": "the design's step 4, the stand-in. Red: the refusal is the backend's and carries no mark of the stand-in."
+    },
+    {
+      "id": "ca8-nobody",
+      "needs": "the design's step 4, the stand-in. Red: the refusal is the backend's and carries no mark of the stand-in."
+    },
+    {
+      "id": "ca9-other-addresses",
+      "needs": "the design's step 4, the stand-in. Red: the refusal is the backend's and carries no mark of the stand-in."
+    },
+    {
+      "id": "ca9-not-a-date",
+      "needs": "the design's step 4, the stand-in. Red: the backend's 404 and not a refusal of the date."
+    },
+    {
+      "id": "ca10-writes-nothing",
+      "needs": "the design's step 3, the site's replica, and step 4, the stand-in. Red: the site has no service `replica` to ask."
+    },
+    {
+      "id": "ca10-may-only-read",
+      "needs": "the design's step 3, the login `chart_reader`. Red: the site has no service `replica` to ask."
+    }
+  ]
+}
