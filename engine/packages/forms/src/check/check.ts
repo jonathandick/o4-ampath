@@ -127,7 +127,10 @@ export interface CheckGiven {
   fileName?: string;
   /** As printed: "the 2020 export" for the one kept in this repository. */
   dictionaryName?: string;
+  /** The server's address. With it, `dictionary` is what that server said of the form's concepts. */
   serverName?: string;
+  /** A dictionary file read beside a server (named by `dictionaryName`), for the note only. */
+  beside?: Dictionary;
   /** The caller states that the dictionary or server is the form owner's own. Default false. */
   ownersOwn?: boolean;
 }
@@ -418,6 +421,9 @@ const LACKED = /^The dictionary file does not have the concept (.+)\.$/s;
 // Kinds 6, 8, 10, 11 and 15: the reader's sentences that each have a kind of their own.
 const NO_SOURCE = /^The list of answers has no source: /;
 const MALFORMED = /^The form writes the concept `(.+)`, which is not an id of 36 characters/s;
+/** A last-visit lookup's concept: a rule may name one that no question or answer of the form has. */
+const LOOKED_UP =
+  /value(?: inside a group)? of concept (.+?), which the dictionary file does not have/s;
 /** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
 const MAPPING = /^[^\s:]+:[^\s:]+$/;
 const NAMES_MISSING = /names `([^`]+)`/;
@@ -555,6 +561,78 @@ interface Ordered {
   order: number;
 }
 
+/**
+ * The concepts the form's questions and answers name, as written, each once (ids compared without
+ * regard to capitals): what a caller with a server asks it for. None for a file that is not a form.
+ */
+export function conceptsNamed(fileText: string): string[] {
+  const named = new Map<string, string>();
+  const take = (concept: string | undefined): void => {
+    if (concept && !named.has(concept.toLowerCase())) named.set(concept.toLowerCase(), concept);
+  };
+  const walk = (questions: Question[]): void => {
+    for (const question of questions) {
+      take(question.concept);
+      for (const answer of question.answers) take(answer.concept);
+      walk(question.questions);
+    }
+  };
+  for (const page of readForm(fileText, { concepts: {} }).model?.pages ?? [])
+    for (const section of page.sections) walk(section.questions);
+  return [...named.values()];
+}
+
+/** The note on the concepts a dictionary file and a server say differently of; null if none. */
+function differences(
+  file: Dictionary,
+  server: Dictionary,
+  questions: readonly Placed[],
+  fileName: string,
+  serverName: string,
+): Note | null {
+  const answersOf = (answers: readonly string[] | undefined): string =>
+    JSON.stringify((answers ?? []).map((answer) => answer.toLowerCase()).sort());
+  const how = new Map<string, string | null>();
+  const compare = (concept: string): string | null => {
+    const inFile = findConcept(file, concept);
+    const onServer = findConcept(server, concept);
+    if (!inFile || !onServer) {
+      if (!inFile && !onServer) return null;
+      return `only the ${inFile ? 'dictionary file' : 'server'} has it`;
+    }
+    const parts = [
+      inFile.datatype?.toLowerCase() === onServer.datatype?.toLowerCase() ? '' : 'kind of answer',
+      answersOf(inFile.answers) === answersOf(onServer.answers) ? '' : 'answers',
+    ].filter((part) => part !== '');
+    return parts.length === 0 ? null : `${parts.join(' and ')} differ`;
+  };
+  const listed: string[] = [];
+  const where: FaultPlace[] = [];
+  const look = (concept: string | undefined, place: FaultPlace): void => {
+    if (!concept) return;
+    const key = concept.toLowerCase();
+    let differs = how.get(key);
+    if (differs === undefined) {
+      differs = compare(concept);
+      how.set(key, differs);
+      if (differs !== null) listed.push(`${concept} (${differs})`);
+    }
+    if (differs !== null) where.push(place);
+  };
+  for (const { question, place, answerPointers } of questions) {
+    look(question.concept, place);
+    question.answers.forEach((answer, a) =>
+      look(answer.concept, { ...place, pointer: answerPointers[a] ?? place.pointer }),
+    );
+  }
+  if (listed.length === 0) return null;
+  return {
+    kind: 'dictionary and server differ',
+    what: `${String(listed.length)} concept${listed.length === 1 ? ' differs' : 's differ'} between ${fileName} and ${serverName}, and the server's word is used: ${listed.join(', ')}.`,
+    where,
+  };
+}
+
 /** Checks one form file. The same text, dictionary and statements always give the same list. */
 export function checkForm(
   fileText: string,
@@ -562,10 +640,15 @@ export function checkForm(
   given: CheckGiven = {},
 ): FormCheck {
   const ownersOwn = given.ownersOwn === true;
-  const hasDictionary = Object.keys(dictionary.concepts).length > 0;
-  const dictionaryName = given.dictionaryName ?? 'the dictionary given';
+  // A server that has none of the form's concepts has still answered for each of them.
+  const { serverName, beside } = given;
+  const hasDictionary = serverName !== undefined || Object.keys(dictionary.concepts).length > 0;
+  const fileName = given.dictionaryName ?? 'the dictionary given';
+  const dictionaryName = serverName ?? fileName;
+  const consulted = serverName === undefined ? dictionary : beside;
+  const theDictionary = serverName === undefined ? 'the dictionary given' : 'the server given';
   const against: FormCheck['against'] = {
-    ...(hasDictionary ? { dictionary: dictionaryName } : {}),
+    ...(consulted && Object.keys(consulted.concepts).length > 0 ? { dictionary: fileName } : {}),
     ...(given.serverName !== undefined ? { server: given.serverName } : {}),
     ownersOwn,
   };
@@ -637,6 +720,15 @@ export function checkForm(
   const lacked = new Set<string>();
   let notJudgedForDictionary = 0;
 
+  const askedFor = new Set(
+    places.questions.flatMap(({ question }) =>
+      [question.concept ?? '', ...question.answers.map((answer) => answer.concept)].map((concept) =>
+        concept.toLowerCase(),
+      ),
+    ),
+  );
+  let notAsked = 0;
+
   // Kind 7: one fault for each concept, with a place for each time the form names it.
   const conceptMissing = (concept: string, finding: Finding): void => {
     const key = concept.toLowerCase();
@@ -660,7 +752,7 @@ export function checkForm(
       fault: {
         kind: 'concept-missing',
         certainty: onDictionary,
-        against: 'the dictionary given',
+        against: theDictionary,
         meets: 'does not open',
         where: named.length > 0 ? named : [at.place],
         what: `The concept ${concept} is not there. Read against ${dictionaryName}, there is no such concept.${times}`,
@@ -682,6 +774,16 @@ export function checkForm(
         what: `${finding.what.replace(/\.$/, '')}: concepts made in this repository's test dictionary (${dictionaryName}) because no source held here has them. That is a gap in the test data, not a fault of the form.`,
         readerCause: finding.cause,
       });
+      return;
+    }
+    // A server is asked for the concepts of questions and answers only: of one that only a rule
+    // names it has said nothing, so it is not called missing there.
+    const lookedUp =
+      serverName !== undefined && finding.cause === 'H10'
+        ? LOOKED_UP.exec(finding.what)?.[1]
+        : undefined;
+    if (lookedUp !== undefined && !askedFor.has(lookedUp.toLowerCase())) {
+      notAsked += 1;
       return;
     }
     const dictionaryRead = restsOnDictionary(finding, underEveryProbe);
@@ -709,7 +811,7 @@ export function checkForm(
         fault: {
           kind: 'repeated-id',
           certainty: dictionaryRead ? onDictionary : 'certain',
-          against: dictionaryRead ? 'the dictionary given' : 'the file itself',
+          against: dictionaryRead ? theDictionary : 'the file itself',
           meets: 'wrong or lost record',
           where: having.length > 0 ? having.map((each) => each.place) : where,
           what: `${finding.what}${named}`,
@@ -721,9 +823,7 @@ export function checkForm(
       return;
     }
     const among = unsure ? oneOf(spots.length) : '';
-    const fileOrDictionary: Fault['against'] = dictionaryRead
-      ? 'the dictionary given'
-      : 'the file itself';
+    const fileOrDictionary: Fault['against'] = dictionaryRead ? theDictionary : 'the file itself';
     // The grade of a kind the table calls certain: what rests on the dictionary never is, without
     // the statement.
     const sure: Certainty = !dictionaryRead ? 'certain' : held ? onDictionary : 'warning';
@@ -1085,7 +1185,7 @@ export function checkForm(
           fault: {
             kind: 'answer-kind',
             certainty: proven ? onDictionary : 'warning',
-            against: 'the dictionary given',
+            against: theDictionary,
             meets: 'cannot be saved',
             where: [place],
             what: `The form asks for ${draws}. Read against ${dictionaryName}, the concept (${question.concept}) holds ${holds}.`,
@@ -1138,5 +1238,15 @@ export function checkForm(
           : faults.length > 0
             ? 'warnings only'
             : 'no faults found';
+  if (notAsked > 0) {
+    notes.push({
+      kind: 'not judged',
+      what: `${String(notAsked)} finding${notAsked === 1 ? '' : 's'} of the reader on a concept that only a rule names, for which the server is not asked, so whether it has the concept was not judged.`,
+    });
+  }
+  if (serverName !== undefined && beside && Object.keys(beside.concepts).length > 0) {
+    const note = differences(beside, dictionary, places.questions, fileName, serverName);
+    if (note) notes.push(note);
+  }
   return { form, against, result, faults, notes };
 }
