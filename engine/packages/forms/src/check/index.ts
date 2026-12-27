@@ -2,6 +2,7 @@
 // nothing of the entry engine takes it in by importing `@o4/forms`. specs/form-checker-how.md.
 export {
   checkForm,
+  conceptsNamed,
   CERTAINTIES,
   FAULT_KINDS,
   KINDS_BUILT,

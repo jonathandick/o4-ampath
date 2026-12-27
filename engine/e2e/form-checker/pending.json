@@ -2,22 +2,6 @@
   "about": "The form checker's checks written before what they check is built (specs/form-checker.md, part 11, and specs/form-checker-how.md, part 7). Each entry's test carries form-checker-pending, so `npm run check:form-checker` leaves it out and `CHECK_FORM_CHECKER_ONLY=pending npm run check:form-checker` runs exactly them. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
   "pending": [
     {
-      "id": "fc22-get-only",
-      "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-not-found",
-      "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-both-given",
-      "needs": "batch 3: --server, and the note `dictionary and server differ`. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-cannot-reach",
-      "needs": "batch 3: --server. Red: the command ends 1 for a server that answers too."
-    },
-    {
       "id": "fc24-same-faults",
       "needs": "the sorting: rules 1, 4 and 5, over the 125 files, as the ruling changes this check. Red: no shelf has a heading, and the command has no `--all`. When green, delete `fc24-same-faults-before-sorting` in the same change."
     },

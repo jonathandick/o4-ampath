@@ -7,7 +7,7 @@ Status: **the first slice of `specs/form-checker.md` (part 11, step 1) was built
 - The code is in `engine/packages/forms/src/check/`, the command is `engine/packages/forms/bin/check-form.mjs`, and the checker is imported as `@o4/forms/check`, never from `@o4/forms`.
 - The tool looks for all 16 kinds. Where the reader reports something that has no kind of its own, it is listed under `reader` (kind 16).
 - Over AMPATH's 125 files against the 2020 export: **737 certain faults, 50 against the 2020 export, 2,044 warnings.** Part 5 has the counts by kind.
-- It reads form files and writes nothing but the file named by `--out`. It makes no network request; `--server` is not built and ends 1.
+- It reads form files and writes nothing but the file named by `--out`. It makes no network request unless given `--server` (batch 4, 27 Dec 2026), and then only asks that server for concepts.
 
 ## 1. Where the code lives
 
@@ -23,7 +23,7 @@ The checker imports three things of the form core: `readForm` (the one reader), 
 ## 2. The command
 
 ```
-node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictionary <file>] [--dictionary-name <words>] [--owners-own] [--json] [--out <file>]
+node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--server <address>] [--dictionary <file>] [--dictionary-name <words>] [--owners-own] [--json] [--out <file>]
 ```
 
 - **A form file or a folder,** one or more. A folder gives every file directly in it whose name ends `.json`, in the order of their names (capitals before small letters, as the computer orders them); folders inside it are not read. Files are checked in the order named.
@@ -33,9 +33,12 @@ node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictio
 - **`--json`:** the data in place of the words (part 3).
 - **`--out <file>`:** the report (words, or data with `--json`) is written to that file, and one line is printed instead:
   `Form check: 125 form(s) checked: 309 certain fault(s), 50 fault(s) against the 2020 export, 2208 warning(s). The report is in <file>. No form was changed.`
-- **`--server`** is not built. Given it, the tool ends 1 and says so.
+- **`--server <address>`:** the backend's root, as `http://127.0.0.1:8080/openmrs`, http or https, with no login, `?` or `#` in it. The login is read from `OPENMRS_USER` and `OPENMRS_PASSWORD`, sent as a basic login, and never printed or written.
+  - **What is asked:** each different concept the files name, on a question, on an answer or in a rule's last-visit lookup (ids compared without regard to capitals), once for the run, as written: `GET <address>/ws/rest/v1/concept/<concept>?v=custom:(uuid,display,retired,datatype:(display),answers:(uuid),allowDecimal,hiAbsolute,lowAbsolute)`. Nothing else, of that host or any other; no proxy and no redirect is followed; at most four at once. Every file is read first; a file that is not a form causes no request. (`.` and `..` are no concept and are not sent.) A rule's concept is taken from the reader's own finding, read with an empty dictionary (a lookup inside a group takes one reading more).
+  - **What is made of it:** `checkForm` is handed a dictionary made of the answers and stays pure. A 404 is a concept the server lacks, told as the reader tells it; in the reader's sentence about a lookup, "the dictionary file does not have" reads "the server does not have". Should a rule's concept not be one of those asked for, it is not called missing: it is left out and counted in a `not judged` note. No sentence speaks of "since the dictionary was made": the server has just been asked.
+  - **With `--dictionary` as well:** the server's word is used for every concept it was asked for; the file's stands only for concepts it was not asked for. One note, `dictionary and server differ`, lists each concept of a question or an answer whose kind of answer or answers differ, or that only one of the two has, with the places.
 
-**Exit codes.** 0 whenever it did its work, whatever it found; a file that is not JSON or not a form is work done (`result` "not a form"). 1 when it could not: no file named, a file or folder that is not there, a folder with no `.json` file, a dictionary file that cannot be read as JSON or has no `concepts`, an option it does not have, an option missing its value, `--server`, a report that cannot be written. Then it prints one line to the error stream, beginning `Form check could not run: `, and nothing to the output. No other code.
+**Exit codes.** 0 whenever it did its work, whatever it found; a file that is not JSON or not a form is work done (`result` "not a form"). 1 when it could not: no file named, a file or folder that is not there, a folder with no `.json` file, a dictionary file that cannot be read as JSON or has no `concepts`, an option it does not have, an option missing its value, a report that cannot be written, an address that is not as above, a server that cannot be reached, does not answer within ten seconds, refuses the login (401 or 403), answers a concept with anything but 200 or 404, answers 200 with no concept, or has none of the concepts asked for where two or more were asked (the address may not be the backend's root). Then it prints one line to the error stream, beginning `Form check could not run: `, and nothing to the output. No other code.
 
 ## 3. The output's exact shape
 
@@ -60,6 +63,7 @@ export function checkForm(
 export function printCheck(check: FormCheck): string; // one form's block
 export function printChecks(checks: FormCheck[]): string; // every block, then the table if more than one
 export function printSummary(checks: FormCheck[]): string; // the table alone
+export function conceptsNamed(fileText: string): string[]; // what a server is asked for
 export function countsOf(check: FormCheck): {
   certain: number;
   againstTheDictionary: number;
@@ -69,7 +73,8 @@ export function countsOf(check: FormCheck): {
 export interface CheckGiven {
   fileName?: string;
   dictionaryName?: string; // default "the dictionary given"
-  serverName?: string; // carried into `against.server`; nothing else is done with it yet
+  serverName?: string; // the server's address: `dictionary` is then what that server said
+  beside?: Dictionary; // a dictionary file read too, for the note only; `dictionaryName` names it
   ownersOwn?: boolean; // default false
 }
 
@@ -157,7 +162,7 @@ export const MEETS: readonly [/* the five, in the order above */];
 The fields, exactly:
 
 - **`form.file`** is `given.fileName`; the command gives the file's name without its folder. **`form.name`** is the form's `name`, and the empty text for a file that is not a form.
-- **`against.dictionary`** is the dictionary's name, and absent when the dictionary has no concept. **`against.ownersOwn`** is always there.
+- **`against.dictionary`** is the dictionary's name, and absent when the dictionary has no concept (with `--server`: when no dictionary file was given). **`against.server`** is the address as given. With it, a fault that rests on what the server said has `against` "the server given" and `against <the address>` in `what`, and the headings, the result line and the table name the address where they name a dictionary (the heading in capitals, the address with it). **`against.ownersOwn`** is always there.
 - **`result`** is "not a form" when the reader could not read the file as a form (not JSON, or no `pages`); else the gravest grade among `faults`; else "no faults found". Notes never change it.
 - **`faults` are in this order:** `certain`, then `against the dictionary`, then `warning`; within a grade, those marked `probablyMeant` after all others; then by `meets` in the order of the list above; within that by the form's order of the fault's first place (a fault of the form as a whole first); then by kind in the order of `FAULT_KINDS`; then in the reader's own order.
 - **`where[].pointer`** is a JSON pointer into the form's file, such as `/pages/0/sections/4/questions/1`, and for a question inside a group `/pages/1/sections/0/questions/0/questions/0`; a place for an answer's concept goes on to the answer (`…/questionOptions/answers/2`). The empty text is the whole file. A finding of the reader is pointed at its question when it names one, else at its section, else its page, else the whole file. Findings with one cause and one page, section and id are given, in the reader's order, to the questions alike in that place, in the file's order, one each; those left over go to the last. The checker does not narrow the questions further.
@@ -360,14 +365,13 @@ The first two are from newborn admission v1.0, whose result line is `Result: cer
 7. **A `no-id` fault only where the reader holds the form.** The spec says "does not open" of this kind, and that is true only there. Giving the fault to a lone group without an id would say of a form that opens that it does not.
 8. **Kind 1 leaves stand-in concepts alone,** and makes no fault of a list on a yes-or-no concept. The first is in part 4. The second: 172 questions draw a list of yes and no on such a concept; it is how these forms ask yes or no, and 172 warnings would bury the six that say something. It has not been tried against a server, so a note says so (part 8).
 9. **Which of the reader's findings rest on the dictionary is told by reading the file a second time with an empty dictionary,** not by a list of causes. One cause (`H5`) holds findings of both sorts, so a list by cause would be wrong one way or the other; the second reading asks the reader itself and stays right when the reader changes.
-10. **`--server` ends 1 in this slice** instead of being ignored: a builder who gave a server and got a report made without it would be misled.
+10. **A server that cannot be used ends the run with 1 and no report** (a report made of half the answers would look whole). The first slice ended 1 for `--server` itself, for the same reason. The requests are made by the command (`bin/_ask-server.mjs`), so nothing under `src/` uses the network.
 11. **`Note.readerCause` is added** to the spec's `Note`, so that scenario 18 can find the reader's `P11` in the list "with its cause".
 12. **No new dependency.** Nothing was added to any `package.json` but the `./check` entry and the script `forms:check`.
 
 ## 7. What is not built
 
 - Kind 8 with every place (rulings, D1, part 3). Tried and taken out: a place for an answer carries its question's id, and the check `fc24-shape` wants that id at the pointer.
-- `--server`, and the note "dictionary and server differ".
 - The line in the distribution's build.
 - The checks of what is not built are on `engine/e2e/form-checker/pending.json`.
 
