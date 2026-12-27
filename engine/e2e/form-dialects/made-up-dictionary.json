@@ -1,0 +1,881 @@
+{
+  "about": "Made up, for the checks of e2e/form-dialects and nothing else. One entry for every concept the five demo forms and the worked example name. The identifiers are the forms’; the names, datatypes, answers and sets are guessed from the forms, not read from any dictionary. Written by make-dictionary.mjs. No person.",
+  "concepts": {
+    "00000000-0000-4000-8000-00000000d001": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Cough today?"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["00000000-0000-4000-8000-00000000d002", "00000000-0000-4000-8000-00000000d003"]
+    },
+    "00000000-0000-4000-8000-00000000d002": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Yes"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "00000000-0000-4000-8000-00000000d003": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: No"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "00000000-0000-4000-8000-00000000d004": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: For how many weeks?"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "00000000-0000-4000-8000-00000000d005": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Medicines given today"
+      },
+      "datatype": "N/A",
+      "class": "ConvSet",
+      "setMembers": ["00000000-0000-4000-8000-00000000d006", "00000000-0000-4000-8000-00000000d009"]
+    },
+    "00000000-0000-4000-8000-00000000d006": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Medicine"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["00000000-0000-4000-8000-00000000d007", "00000000-0000-4000-8000-00000000d008"]
+    },
+    "00000000-0000-4000-8000-00000000d007": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Cough syrup"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "00000000-0000-4000-8000-00000000d008": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Antibiotic"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "00000000-0000-4000-8000-00000000d009": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: For how many days?"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "08f1f638-b3c7-4040-8ae9-c95a5df59755": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Specimens"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "0934658e-fee3-44e3-a8f2-292dc3587f54": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Time of Procedure"
+      },
+      "datatype": "Datetime",
+      "class": "Misc"
+    },
+    "0b21ca75-2fab-4c34-bf4c-f66ae2415829": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Surgeon(s)"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "0f087406-b092-419c-a9ae-bd32c9e29a43": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Interscalene Block"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1015AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["orderable"],
+      "names": {
+        "fullySpecified": "Made up: Hemoglobin"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Yes"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: No"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Unknown"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Normal"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Abnormal"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1193AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Current medications (multiple, searchable)"
+      },
+      "datatype": "Coded",
+      "class": "Misc"
+    },
+    "121375AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Headache"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "121AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Abdominal pain"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "122496AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Cough"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: BMI (computed)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "1427AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Last menstrual period"
+      },
+      "datatype": "Date",
+      "class": "Misc"
+    },
+    "159576AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: HIV status"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "159948AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Onset date (future dates not allowed)"
+      },
+      "datatype": "Date",
+      "class": "Misc"
+    },
+    "160170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["set"],
+      "names": {
+        "fullySpecified": "Made up: the set of Primary diagnosis"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Not at all"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "160221AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Read-only informational field (always disabled)"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "160530AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: New client"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "160531AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Pregnancy notes (disabled until the anchor above is answered)"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "160554AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Date of HIV diagnosis (required when HIV status is Positive)"
+      },
+      "datatype": "Date",
+      "class": "Misc"
+    },
+    "160563AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Revisit"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "160753AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Screening Date"
+      },
+      "datatype": "Date",
+      "class": "Misc"
+    },
+    "161602AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Primary diagnosis"
+      },
+      "datatype": "Coded",
+      "class": "Misc"
+    },
+    "162737AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Findings (searchable checkbox group)"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+    },
+    "163191AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Months since HIV test (warns if > 24)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "164181AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Visit type (required)"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["160530AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "160563AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+    },
+    "165095AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Clinician Notes"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "165137AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: PHQ-9 Total Score (Questions 1-9)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "165656AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: History of recent travel?"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+    },
+    "165959AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Upload operative note (PDF or image)"
+      },
+      "datatype": "Complex",
+      "class": "Misc"
+    },
+    "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Several days"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: More than half the days"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Nearly every day"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "167006AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 1. Little interest or pleasure in doing things"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167007AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 2. Feeling down, depressed or hopeless"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167068AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 3. Trouble falling asleep, staying asleep, or sleeping too much"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167069AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 4. Feeling tired or having little energy"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167070AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 5. Poor appetite or overeating"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167071AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 6. Feeling bad about yourself - or that you're a failure or have let yourself or your family down"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167072AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 7. Trouble concentrating on things, such as reading the newspaper or watching television"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167073AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 8. Moving or speaking so slowly that other people could have noticed. Or, the opposite - being so fidgety or restless that you have been moving around a lot more than usual"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "167074AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: 9. Thoughts that you would be better off dead or of hurting yourself in some way"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "160215AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167000AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167001AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "167002AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "1731AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Travel duration in days (validator-enforced when travel = Yes)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "20fafddb-bfd4-421e-acfb-639454741e94": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Intravenous Block"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "2554a66d-46fe-4f5f-813a-2b491716bddf": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Post-Operative Instructions"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "27fe6714-0bc6-4435-adb0-818538abe42c": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Procedure"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "3017f680-5c3c-4f7b-94e1-6afda9e07eaf": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Anesthesia Type"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "3ca389b4-6b9d-487c-bdd9-73d2cfeeab0c",
+        "5392d074-eed3-4f88-a8e9-5bae333e7589",
+        "84ba7929-3714-4023-843a-2b1814563207",
+        "7dd25939-b4e5-4657-8c69-ac4993f183b5",
+        "0f087406-b092-419c-a9ae-bd32c9e29a43",
+        "20fafddb-bfd4-421e-acfb-639454741e94",
+        "3dbb2d82-ee96-43a5-a905-0401c2d8b1a9",
+        "ea6ac7de-d7cf-4105-aadb-b1e489536a7e"
+      ]
+    },
+    "3ca389b4-6b9d-487c-bdd9-73d2cfeeab0c": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: General"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "3dbb2d82-ee96-43a5-a905-0401c2d8b1a9": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Local Anesthesia and Sedation"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Temperature"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Weight (kg)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Height (cm)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "5219AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Primary symptom (with onset date)"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": [
+        "121375AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "121AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "122496AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      ]
+    },
+    "5272AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Is the patient pregnant?"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+    },
+    "5392d074-eed3-4f88-a8e9-5bae333e7589": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Monitored Anesthesia Care"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "5497AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["orderable"],
+      "names": {
+        "fullySpecified": "Made up: CD4"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "5596AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Expected date of delivery"
+      },
+      "datatype": "Date",
+      "class": "Misc"
+    },
+    "59185273-c5b8-4e73-8ba2-c68710f6c507": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Drains"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "64fe56e6-5b52-4cdb-adc2-b6d50bfdee63": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Complications"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Negative"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Positive"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "7dd25939-b4e5-4657-8c69-ac4993f183b5": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Axillary Block"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "84ba7929-3714-4023-843a-2b1814563207": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Knee Block"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "856AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA": {
+      "source": "made-up",
+      "namedAs": ["orderable"],
+      "names": {
+        "fullySpecified": "Made up: Viral load"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "CIEL:168619": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: CIEL:168619"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "CIEL:169402": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: disposition"
+      },
+      "datatype": "Coded",
+      "class": "Misc",
+      "answers": ["CIEL:168619"]
+    },
+    "CIEL:169403": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: admitToLocation"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "CIEL:169405": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: inpatientDispositionConstruct"
+      },
+      "datatype": "N/A",
+      "class": "ConvSet",
+      "setMembers": ["CIEL:169402", "CIEL:169403"]
+    },
+    "a1da87f9-c4af-4598-accd-489268a2d325": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Condition upon discharge from OR"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "a957ff9c-80f1-4f31-8937-3bef0cfb8c0e": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Pre-Operative Diagnosis"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "acda413c-56cc-48ab-825d-af58cb947f15": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Assistants"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    },
+    "b5ab7bc0-bffb-4dc8-b832-2e1713f06944": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Estimated Blood Loss (mls)"
+      },
+      "datatype": "Numeric",
+      "class": "Misc",
+      "allowDecimal": true
+    },
+    "ea6ac7de-d7cf-4105-aadb-b1e489536a7e": {
+      "source": "made-up",
+      "namedAs": ["answer"],
+      "names": {
+        "fullySpecified": "Made up: Local Anesthesia"
+      },
+      "datatype": "N/A",
+      "class": "Misc"
+    },
+    "f348e4b5-4124-4169-966a-2dff2a944566": {
+      "source": "made-up",
+      "namedAs": ["question"],
+      "names": {
+        "fullySpecified": "Made up: Post-Operative Diagnosis"
+      },
+      "datatype": "Text",
+      "class": "Misc"
+    }
+  }
+}

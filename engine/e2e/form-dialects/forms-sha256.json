@@ -1,0 +1,10 @@
+{
+  "about": "sha256 of each form file of openmrs/openmrs-content-referenceapplication-demo at commit 820387ccefa82b2370ed089875bae8e38b65e754, path configuration/backend_configuration/ampathforms/, computed from a plain clone on 27 Dec 2026. e2e/form-dialects/forms/ must hold exactly these files, byte for byte.",
+  "files": {
+    "form-engine-cookbook-core_demo.json": "0ff9c672351ab3a90a62ba9143ad53905ff81fc90b023041ca3b6b1c07cac463",
+    "form-engine-cookbook-library-core_demo.json": "21434992511fbfb5ae39ca5e0ed15892ac7afc1804fce841b60c9b3f83191c4a",
+    "ipd_admission_request-core_demo.json": "874276596997876fe5b9c5c480c2abcd1684dd7f23c1a140903f10ccff8dd82f",
+    "mental_health_assessment_form-core_demo.json": "f7930d50323a8771ffab0de6b75db1f1c4da8a4d3cdae6cefed433df093925a5",
+    "surgery-core_demo.json": "c2bc04a090a6c606bbb29cd3ad5861cc5029013579ba4abe9c21703414b7e35a"
+  }
+}

@@ -7,10 +7,12 @@ Status: **planted on 27 Dec 2026 by a session that did not build batch 2, on `ma
 - **Nine of the seventeen were caught** by the 62 checks as they stood (3, 5, 6, 7, 9, 11, 12, 16 and 17). **Eight slipped, whole or in part:** 1, 2, 4, 8, 10, 13, 14 and 15. The ruling had said that 14 and 15 would.
 - **Of twenty more of this sitting's own, 3 were caught and 17 slipped.**
 - In patches: 50 planted, 18 caught, 32 slipped. **With the 15 green checks added here, all 50 are caught.** Each of the 32 was shown green, red and green again.
-- **Three more checks are red on the code as built, with nothing planted.** They are findings for the architect, and are on the pending list.
+- **Three more checks are red on the code as built, with nothing planted.** The architect has since ruled that the checks are right and the code is wrong; they are on the pending list until it is mended.
 - **Why so many slipped:** the checks written before the build ask whether the right fault is there, mostly at one question of one AMPATH form. Few ask that nothing else is there, or how many faults there are.
 
 ## For the architect: three checks that are red with nothing planted
+
+**Ruled on the same day** (`specs/form-checker-rulings.md`, fourth sitting, D2a, D2b and D2c): all three checks are right as written and the code is wrong. A builder mends it, and until then they stay on the pending list. What follows is as it was found, before the ruling.
 
 Each is on `engine/e2e/form-checker/pending.json` with what red looks like. The code was left as it is. A run over AMPATH's 125 files shows none of the three today; each was seen on a made-up form.
 
@@ -176,4 +178,4 @@ And the three red ones above.
 
 ## The figures after this sitting
 
-With nothing planted, `npm run check:form-checker` prints 77 passed, 0 failed, 30 skipped and 31 pending, exit code 2. Before, it was 62, 0, 27 and 28. `engine/README.md` still gives the figures from before the sorting's checks were written (7 and 8), and was left as it is.
+With nothing planted, `npm run check:form-checker` prints 77 passed, 0 failed, 32 skipped and 33 pending, exit code 2, with `main` as it was at 5d06947 merged in. That `main` alone gives 62, 0, 29 and 30. `engine/README.md` still gives the figures from before the sorting's checks were written (7 and 8), and was left as it is.

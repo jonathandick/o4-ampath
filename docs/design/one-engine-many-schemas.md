@@ -7,9 +7,11 @@ Two of this repository's own commands were run to count (the census and a form's
 read files and print. No server of AMPATH or of OpenMRS was contacted, nobody was asked
 anything, and nobody is named. Every patient and every concept in the examples is made up.
 
-This page is for the project owner to judge. Every position is written with its reason so that
-it can be overturned. This project is not a fork of OpenMRS and does not speak for it; what is
-said of the O3 form engine is what its public source says at the commit named at the foot.
+This page is for the project owner to judge. The three questions of part 7 were decided on
+27 December 2026, each as recommended, and the answers are written there. Every
+position is written with its reason so that it can be overturned. This project is not a fork of
+OpenMRS and does not speak for it; what is said of the O3 form engine is what its public source
+says at the commit named at the foot.
 
 **The question, in paraphrase.** Can one form builder and one form engine load different
 schemas, so that AMPATH's forms and those written for the O3 React form engine are both
@@ -73,7 +75,10 @@ trees of fifteen closed kinds.
   fewer, each named as not carried, and AMPATH's census does not move by one figure. The steps
   after come to about $255 in all, predicted now in part 5. None of it raises the engine's
   $2,500; whether to spend it is the owner's decision.
-- **Three questions for the owner** are in part 7.
+  _Decided, 27 December 2026: the experiment is run now, and nothing after it until AMPATH's forms
+  in use are done._
+- **Three questions for the owner** are in part 7, each with the answer given on
+  27 December 2026.
 
 ## The worked example, used throughout
 
@@ -593,9 +598,22 @@ the form checker, and the checker's line has grown to about $110
 (`specs/form-checker-rulings.md`). This page raises nothing. The work below would cost about
 $255 if every step took its whole budget. Whether that is taken from what remains, set against
 the sprints still owed to AMPATH's own forms (20 of 61 forms in use are not yet saved and read
-back), or not spent at all, is the owner's decision.
+back), or not spent at all, is the owner's decision. _Decided, 27 December 2026: the experiment
+now, and none of the steps after it until AMPATH's forms in use are done._
 
 ### The experiment: can the reader here read the O3 dialect without the model moving?
+
+_Ruled, 27 December 2026 (`docs/one-engine/experiment-rulings.md`), after the checks were written
+(`docs/one-engine/experiment-checks.md`). The figures below are as first written and are kept so
+that the change can be seen. Three of them are restated there: today 2 of 5 open, not 1, because
+the made-up dictionary no longer masks the surgery form; the keys are 25 and 2 refused values,
+not 23; and the prediction is 3 of 5, not 4, because `calcPHQ9Score` has no definition this
+project has read and does not join until step 2. Also ruled there: what a form writes for every
+intent is acted on, as a re-spelling of plain keys, and named intents are reported; patient
+identifier, programme `meta`, post-submission action and comment hold the cookbook beside the
+widget and the content switcher; a kind of question the model gains is accepted by the O3 table
+only, so that AMPATH's census cannot move; and the stop is counted over the lines the command
+prints. One short checks sitting, about $3, restates the checks before the builder starts._
 
 - **What is done.** A second key table, for the O3 dialect, in which every key of the five
   public demo forms is classed as the AMPATH table classes its own: acted on, read and not
@@ -693,8 +711,8 @@ tells its author about anything it cannot carry. Under the second, AMPATH's form
 to the O3 engine's schema once, AMPATH's missing features are proposed to that engine's
 maintainers one at a time, and the engine here becomes a checker and a proving ground.
 
-- (i) One engine at a site, reading both. _Recommended._ It keeps AMPATH's forms untouched and
-  never makes AMPATH wait on anyone.
+- (i) One engine at a site, reading both. **_Decided, 27 December 2026._** It keeps
+  AMPATH's forms untouched and never makes AMPATH wait on anyone.
 - (ii) The community's engine only, with AMPATH's forms converted. About 470 questions would have nowhere to go on the day, and each converted form in use needs its
   owner's signature.
 - (iii) Neither: AMPATH's dialect only, as today.
@@ -708,7 +726,7 @@ engine reads; the long way (a rule in words) is read by both.
 
 - (i) The spelling both read, and where there is none, the O3 engine's; with AMPATH-only
   features (an alert, say) written as AMPATH writes them and listed at the head of the form.
-  _Recommended._ A new form then opens in the O3 engine with nothing lost but what the list
+  **_Decided, 27 December 2026._** A new form then opens in the O3 engine with nothing lost but what the list
   names. The cost: a new AMPATH form using none of those features may no longer open correctly
   in AMPATH's old Angular application.
 - (ii) AMPATH's old spelling throughout, so that new forms still open in the Angular
@@ -723,8 +741,8 @@ not yet saved and read back, and each sprint adds to it. If it has quietly taken
 spellings into its shape, that is cheapest to learn now and dearest to learn after five more
 sprints.
 
-- (i) The experiment now, and nothing after it until AMPATH's 61 are done. _Recommended._ $25,
-  one figure, and the owner knows whether the idea holds.
+- (i) The experiment now, and nothing after it until AMPATH's 61 are done. **_Decided,
+  27 December 2026._** $25, one figure, and the owner knows whether the idea holds.
 - (ii) Nothing now. The whole question waits until AMPATH's forms are finished.
 - (iii) The experiment and steps 1 and 2 now ($125), because a form from elsewhere is wanted
   soon.

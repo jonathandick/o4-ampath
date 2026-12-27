@@ -6,7 +6,7 @@
 
 **How this page was changed.** This section is new. Below it the page of 25 Dec stands as it was written. Where a claim there was measured false, a note beginning "Corrected 27 Dec 2026" stands beside it and the claim is left to be read; where a recommendation is changed by this section, a note beginning "Revised 27 Dec 2026" points here. No sentence was taken out. (The tables' spacing was made regular by the formatter, in a commit of its own, with no word changed.)
 
-For the project owner to judge. Nothing here is decided. "The walk" is what the page below calls the fold: one function that goes through one patient's visits once, oldest first.
+For the project owner to judge. **The three questions of part 6 were decided on 27 December 2026,** and the answers are written there; the rest of this page is still a proposal. "The walk" is what the page below calls the fold: one function that goes through one patient's visits once, oldest first.
 
 ### In short
 
@@ -135,9 +135,11 @@ So the honest sentence is: **AMPATH's chain, cheaply mended, is fast enough; it 
 | 6   | The patient put on the summary's list when a flat row is rebuilt because an answer was struck out                                                                                                                                                       | The lone struck-out answer corrected at the next round                                             | A change inside a program          |
 | 7   | **Not worth doing:** bringing the nine orderings down to two                                                                                                                                                                                            | About a tenth of the summary's time at most, for the riskiest rewrite on this page                 |                                    |
 
-**Which of these our own replica may adopt without editing AMPATH's programs: 1, 2 and 3, and no others.** The two indexes are on our copy of the record's tables. The third is one statement in our own script, between two of AMPATH's programs. None changes a line AMPATH wrote. Each must first be shown to change no cell of the referee (step 2 of the plan), because these programs lean on the order the server happens to give rows back, and an index can change that order. Whether the replica should carry them is question 1.
+**Which of these our own replica may adopt without editing AMPATH's programs: 1, 2 and 3, and no others.** The two indexes are on our copy of the record's tables. The third is one statement in our own script, between two of AMPATH's programs. None changes a line AMPATH wrote. Each must first be shown to change no cell of the referee (step 2 of the plan), because these programs lean on the order the server happens to give rows back, and an index can change that order. Whether the replica should carry them is question 1. _Decided, 27 December 2026: it may, once they are shown to change no cell._
 
 **Which it may not, without the owner's yes:** 4, 5 and 6 are changes inside AMPATH's programs. This design does not ask for that yes now. Nothing in the plan needs them, and a referee that has been mended is weaker evidence of what AMPATH's programs do. Item 6 could be done from outside, by a statement of ours that adds patients to AMPATH's list; that too would make the referee show something AMPATH's programs do not, and is not recommended. The right value is shown by `visit_state`, beside the referee's, with the difference named.
+
+**Decided, 27 December 2026, by the project owner:** our copy of AMPATH's summary program stays exactly as AMPATH's, because it is the referee. Corrections belong in our own summary. So 4, 5 and 6 are not made in the replica.
 
 ### 4. The plan from here
 
@@ -155,7 +157,7 @@ Small steps. Each has a measure, a stop, a budget of time and reported cost, and
 | **8** | **Harder terms.** A looked-ahead column (the next clinical visit), which needs the backward step. The viral load terms, which need laboratory answers that have no visit record. And two of the columns AMPATH has wrong after a round (`visit_num`, `arv_start_date`)                                                                                            | Cells equal to AMPATH's from nothing; each differing cell laid to a named fault. The full build timed with these columns, so that "four to six times" is replaced by a number                                                                                                 | A cell differing with no named cause at budget: list, stop                                                                                               | Checks 45 min, $12; builder 90 min, $25 | Checks, then builder                          | Reports (the viral load lines); lists (next visit)                                                       |
 | **9** | **The large size.** The walk reading from the record at 100,000 patients, beside AMPATH's summary there: one patient on demand, a round, a full build. The full build tried in MySQL alone and by the column store loaded back; the packed table from the store beside AMPATH's own for every row                                                                 | Thousandths of a second for one patient, median and worst. Minutes for a full build each way. Rows of the packed table that differ                                                                                                                                            | Six hours of machine time. A full build in MySQL alone not done in three: stop it, and that is the answer                                                | 90 min, $25                             | Builder                                       | A site of real size: **needed before the product is offered at that size, not before the demonstration** |
 
-**In all:** about twelve and a quarter hours and $196 if each step keeps its budget. Steps 1 and 2 need no answer from the owner. Step 5 needs question 2 and the chart design's own slice. Steps 6 and 7 are E3's first-named next step, cut in two. Step 9 is E3's second, widened by E4. Step 8 is its third, step 3 its fourth, step 4 its fifth.
+**In all:** about twelve and a quarter hours and $196 if each step keeps its budget. Steps 1 and 2 need no answer from the owner. Step 5 needs question 2 and the chart design's own slice. Steps 6 and 7 are E3's first-named next step, cut in two. Step 9 is E3's second, widened by E4. Step 8 is its third, step 3 its fourth, step 4 its fifth. _27 December 2026: question 2 is answered yes, so step 5 waits only for steps 3 and 4 and the chart design's own slice. The column store stays out of the plan (question 3), so step 9 is the walk and MySQL alone, without the column store._
 
 **What must be done before anything is built into the product:** steps 3 and 4, always. For the chart's on-demand alert, nothing more. For a list or a report that reads `visit_state`: steps 6 and 7 as well. For a site of real size: step 9.
 
@@ -177,10 +179,12 @@ Made now, before either step is begun. Each is a guess.
 - **Step 5 finds no allowed road to one patient's answers under a second.** The chart keeps its table and says "a visit was saved since"; the fallback in the page below (the table's last row as the starting state, and only visits saved since walked) is designed then.
 - **Step 9 finds one patient read from the record slow or heavy at the large size** (worst case over a tenth of a second, or the copy falling behind). The narrow table returns to MySQL, mended by visit record, and holds only the questions the terms read.
 - **The night's comparison, once running, keeps finding what dates should have caught.** The database's own log replaces the noticer, as the page below holds back.
-- **The owner answers that everything was rebuilt often, or that a night was not enough.** The column store moves from step 9 to straight after step 4.
+- **The owner answers that everything was rebuilt often, or that a night was not enough.** The column store moves from step 9 to straight after step 4. _Answered, 27 December 2026: rebuilds were rare and a night was enough, so this does not arise._
 - **AMPATH's team changes the summary programs.** The replica follows their new commit, steps 2 and 8 are run again, and the case in part 1 is read again against the new figures. Its first three legs do not depend on them.
 
 ### 6. Three questions for the owner
+
+_All three were answered on 27 December 2026. The questions are left as they were asked, each with its answer._
 
 **Question 1. May our replica carry two indexes and one statement that AMPATH's public files do not have?**
 
@@ -190,7 +194,7 @@ Example: at 100,000 made-up patients, bringing the tables up to date after one c
 - _No: the replica is AMPATH's public files and nothing else._ Nothing suffers at the demonstration's size of a few dozen patients. At a real site rounds would be slow, and our own noticing, which needs the same indexes, would need a second copy of the record's tables.
 - _Yes, and only after AMPATH's team has been told._ Courteous; but there is no date for that, and nobody at AMPATH has been asked anything so far.
 
-**Recommended: the first.**
+**Decided, 27 December 2026, by the project owner: the first.** The replica may carry the two indexes and the statistics statement once step 2 has shown that no cell changes, and from then on the three are listed wherever the replica is described.
 
 **Question 2. May the chart read a fact from the new summary as soon as that one fact is shown equal, before all 153 are?**
 
@@ -200,7 +204,7 @@ Example: the alert "Return date passed" turns on one fact, the return date in fo
 - _Not until all 153 are equal._ One source on the screen. The chart stays as old as the last copy for as long as that work takes, and the lone struck-out answer stays wrong on it.
 - _Never: the chart reads AMPATH's table only,_ and the walk serves lists and report evidence. Closest to AMPATH today; gives up the one thing no mending of AMPATH's chain can give.
 
-**Recommended: the first.**
+**Decided, 27 December 2026, by the project owner: the first.** The chart may read a fact from the new summary as soon as that one fact is shown equal to AMPATH's, and the screen says which source.
 
 **Question 3. When everything had to be rebuilt from nothing, was a night enough?**
 
@@ -210,7 +214,7 @@ Example: a new column is wanted for every patient, so every row must be made aga
 - _It was often, or took far longer than a night at AMPATH's true size._ The second database comes in early, for the full rebuild and the night's comparison, and never as the table people query.
 - _Not known._ Then a rough count of AMPATH's patients and visits at the time would do instead: it turns "large" from a guess into a target for step 9.
 
-**Recommended until answered: assume the first.** This reverses the page below, whose first question recommended assuming days and often.
+**Decided, 27 December 2026, by the project owner: the first.** A full rebuild was rare and a night was enough, and the column store stays out of the plan. This reverses the page below, whose first question recommended assuming days and often.
 
 ### What I am unsure of in this revision
 
@@ -1218,7 +1222,7 @@ happen a few times a year, or most months?
   the single-file column store (part 5, E4) moves from a side trial to the front.
 
 **Recommended until answered: assume days and often,** and measure the full build first (E1 and
-E2 do). _**Revised 27 Dec 2026:** measured, the full build is about three hours at 100,000 made-up patients: a night. The assumption is reversed in "Revision after the measurements", question 3._ A rough figure for how many patients and visits AMPATH held at the time would also turn
+E2 do). _**Revised 27 Dec 2026:** measured, the full build is about three hours at 100,000 made-up patients: a night. The assumption is reversed in "Revision after the measurements", question 3, **and decided there the same day: rare, and a night was enough.**_ A rough figure for how many patients and visits AMPATH held at the time would also turn
 the "large size" from a guess into a target.
 
 **2. What went wrong most often, and how did anyone find out?**

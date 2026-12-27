@@ -4,6 +4,17 @@
 
 **For a physician.** Two of our programs work out, from a patient's visits, whether the patient is on treatment at a month's end and when treatment began. [Sitting E3](extraction-e3.md) showed them equal to AMPATH's own program on ten thousand invented patients, but those were fourteen patterns repeated, and several situations never came up. This sitting invented 46 patients for those situations (and three plain ones to compare with), wrote down from the definition pages what must be true of each, and only then asked the programs. **Our two programs are wrong for six of these patients, and their answer is not settled for three more. AMPATH's own program gave the pages' answer every time.** The faults are about which kinds of visit record count, not about regimens or dates. Nothing here has been checked by anyone who knows the report or the clinic.
 
+> **Added later on 27 Dec 2026: both questions below are answered,** and our calculators and walk now follow the answers. The rules are on [the definition page](../moh-731/currently-on-art.md#the-order-of-records-within-a-day). `day-3`, `day-4` and `minute-2` are no longer red: 14 checks are still expected to fail, from causes 1 to 4 below. The rest of this page is as it was written before that.
+>
+> **What was changed in the checks, so that it can be seen and overturned.** The three marks were taken off, and the three checks pass with their assertions untouched. With them went two lines of the test "every check marked red is still red", which said that the same pairs still differ:
+>
+> ```ts
+> for (const way of WAYS) assert.notDeepEqual(...pair(way));
+> assert.notDeepEqual(...listed("the calculators"));
+> ```
+>
+> They were the "still red" half of those three marks: the exact opposite of what the three checks ask, so both could not pass. The rest of that test, every expected answer and every other mark are as they were. `same-day.test.ts` is new and asks which answer each rule gives.
+
 ## In short
 
 - **49 patients, 310 answers stated by the pages** (each asked of the calculators and of the walk), and six checks more.
@@ -11,7 +22,7 @@
 - **AMPATH's newer summary and monthly dataset, run unchanged on MySQL 5.7.44: 146 of 146 answers are the pages',** and 9 of 9 for the three late patients before their late visit was typed in.
 - **The walk read straight from that same database differs from the pages in 8,** the same 8 as in the checks.
 - **Green everywhere:** a visit record left out whole, the late-entered visits, start rules 2, 5 and 6 and "replaced", and every way of knowing a death from a visit but one.
-- **Two questions for the project owner,** where the pages do not say what must be true. In both, the walk and AMPATH's program give different answers today. By the plan's own stop for this step, **the walk's columns `regimen_on_record` and `art_start_date` should not go into the product until they are answered.**
+- **Two questions for the project owner,** where the pages do not say what must be true. In both, the walk and AMPATH's program give different answers today. By the plan's own stop for this step, **the walk's columns `regimen_on_record` and `art_start_date` should not go into the product until they are answered.** _Both were answered on 27 December 2026; see the questions below. The calculators, the walk and the marks on the checks were changed with them later the same day; see the note at the top._
 
 ## Run it
 
@@ -88,7 +99,11 @@ Two further tests keep the marks and the names in order: 316 in all.
 
 ## Questions for the project owner
 
+**Both answered, 27 December 2026.** The calculators and the walk were changed with the answers later the same day; the note at the top says what changed in the checks. The answers are also on [the definition page](../moh-731/currently-on-art.md#the-order-of-records-within-a-day), part 2.
+
 The pages do not settle these, and no rule was made up. Neither is asked of AMPATH here.
+
+**Where our programs now differ from AMPATH's, on purpose:** two clinic visits at the same clock time, where AMPATH's took the lower record number. For `minute-2` ours say on treatment, AMPATH's not.
 
 **Question 1. When a clinic visit and another kind of record fall on the same day, does the other record count towards that visit?**
 
@@ -97,7 +112,7 @@ Example: a woman is seen in the clinic on 5 March at 10:00. Nobody writes down h
 - _Yes, whatever the hour,_ as AMPATH's program does. The page then says "records that are not clinical come first in their day".
 - _Only if it was written before the clinic visit._ Our programs stay as they are, the page changes, and our counts will differ from AMPATH's for such patients.
 
-**Recommended: the first,** so that our count is AMPATH's.
+**Decided, 27 December 2026, by the project owner: the first,** so that our count is AMPATH's. The other record counts towards that visit whatever the hour: records that are not clinical come first in their day. The checks on `day-3` and `day-4` already ask for one answer whatever the hour.
 
 **Question 2. When a patient has two clinic visits on one day and they disagree, which one stands?**
 
@@ -107,7 +122,7 @@ Example: on 5 March a man's treatment is stopped at one visit and written down a
 - _The later by the clock; if the clock is the same, "Stop all" stands,_ because it is the graver thing to miss.
 - _Show such a patient on a list for a person to look at,_ and count by the first rule meanwhile.
 
-**Recommended: the first.** Two visits saved with the same time and opposite plans should be rare, and any fixed rule is better than an answer that changes between runs. How rare is not known.
+**Decided, 27 December 2026, by the project owner: the first.** The later by the clock; if the clock is the same, the one saved later. In the run above, with one time on both, the walk took the visit with the higher number, which is the one saved later if numbers are given in the order of saving; AMPATH's program took the other. Two visits saved with the same time and opposite plans should be rare, and any fixed rule is better than an answer that changes between runs. How rare is not known.
 
 ## What came out other than was thought
 

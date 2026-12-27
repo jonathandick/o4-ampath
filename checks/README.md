@@ -4,14 +4,15 @@ Written from the thirteen scenarios this demonstration was approved on and from 
 slice said of itself, not from its code. They hold what must be true for the person at the
 screen. They are run in a coding session, against the test backend; never on GitHub Actions.
 
-| Command               | What it runs                                                                      | Time               |
-| --------------------- | --------------------------------------------------------------------------------- | ------------------ |
-| `./check guard`       | The guard of this public repository                                               | 1 s                |
-| `./check quick`       | The guard; the checks' own types; what needs no browser and no backend (`quick/`) | under a minute     |
-| `./check`             | The guard, `quick`, then the thirteen scenarios on the site `./start` brought up  | a few minutes      |
-| `./check only 6 8`    | The guard, then the scenarios of those numbers                                    | seconds each       |
-| `./check clean-start` | The guard, then `./start` from a fresh clone in an empty folder                   | as long as a start |
-| `./check engine`      | The guard, then the forms engine's own suites in `engine/` (`engine/README.md`)   | half an hour       |
+| Command                | What it runs                                                                                                        | Time                                  |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `./check guard`        | The guard of this public repository                                                                                 | 1 s                                   |
+| `./check quick`        | The guard; the checks' own types; what needs no browser and no backend (`quick/`)                                   | under a minute                        |
+| `./check`              | The guard, `quick`, then the thirteen scenarios on the site `./start` brought up                                    | a few minutes                         |
+| `./check only 6 8`     | The guard, then the scenarios of those numbers                                                                      | seconds each                          |
+| `./check clean-start`  | The guard, then `./start` from a fresh clone in an empty folder                                                     | as long as a start                    |
+| `./check engine`       | The guard, then the forms engine's own suites in `engine/` (`engine/README.md`)                                     | half an hour                          |
+| `./check chart-alerts` | The guard, then the checks of the chart's alerts, in `chart-alerts/` ([their page](../docs/chart-alerts/checks.md)) | seconds today; two minutes when built |
 
 **`./check` begins with `./start-over`: what you entered on this computer's test backend is thrown
 away.** It has to: the scenarios speak of five patients with a known history. It also stops the
@@ -20,6 +21,11 @@ made-up entries behind; `./start-over` removes them.
 
 Each ends with exit code 0 only when everything it ran passed, and says what it did not run. A
 check that is red is red: nothing is tried twice, and nothing is marked as expected to fail.
+
+`./check chart-alerts` alone has a third ending. Its checks were written before what they check is
+built. Those that wait are on `chart-alerts/pending.json`, are left out and are named at the end;
+while any is there it ends with exit code 2, never 0. `./check chart-alerts pending` runs exactly
+those. Plain `./check` runs none of them, and says so.
 
 `./check` refuses to judge a site that was built from other files than the ones in this copy (the
 checks and the documents aside): run `./start` first. If the site was built with uncommitted

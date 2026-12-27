@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { WAYS, ask, checksOf, factsOf, type Answers } from "./ask.ts";
 import { PATIENTS, type MadeUp } from "./patients.ts";
-import { BY_LISTING, DAY_BY_TIME, knownRed } from "./red.ts";
+import { knownRed } from "./red.ts";
 
 const WORDS = {
   visit: "the month's visit",
@@ -35,14 +35,10 @@ const pair = (way: (typeof WAYS)[number]): [Answers, Answers] => [
   ask(factsOf(patient("day-4"), way), way, "2030-03"),
 ];
 for (const way of WAYS)
-  test(
-    `day-3 and day-4 have the same answer by ${way}: two records of one day are ordered by their kind, so the time of day decides nothing`,
-    { todo: DAY_BY_TIME },
-    () => {
-      const [afternoon, morning] = pair(way);
-      assert.deepEqual(afternoon, morning);
-    },
-  );
+  test(`day-3 and day-4 have the same answer by ${way}: two records of one day are ordered by their kind, so the time of day decides nothing`, () => {
+    const [afternoon, morning] = pair(way);
+    assert.deepEqual(afternoon, morning);
+  });
 
 // Not a page's sentence but the calculators' own word: reports/step-3/facts.ts says a patient's
 // records are given "in any order".
@@ -58,14 +54,10 @@ const listed = (way: (typeof WAYS)[number]): [Answers, Answers] => {
   ];
 };
 for (const way of WAYS)
-  test(
-    `minute-2 has the same answer by ${way} in whatever order its records are handed over`,
-    way === "the calculators" ? { todo: BY_LISTING } : {},
-    () => {
-      const [one, other] = listed(way);
-      assert.deepEqual(one, other);
-    },
-  );
+  test(`minute-2 has the same answer by ${way} in whatever order its records are handed over`, () => {
+    const [one, other] = listed(way);
+    assert.deepEqual(one, other);
+  });
 
 test("every check marked red is still red: a mark on a green one must be taken off", () => {
   assert.deepEqual(
@@ -74,8 +66,6 @@ test("every check marked red is still red: a mark on a green one must be taken o
       .map((c) => `${c.patient}, ${c.question}, ${c.way}`),
     [],
   );
-  for (const way of WAYS) assert.notDeepEqual(...pair(way));
-  assert.notDeepEqual(...listed("the calculators"));
 });
 test("every patient has a name of its own, a branch, and something the pages say of it", () => {
   assert.equal(new Set(PATIENTS.map((p) => p.id)).size, PATIENTS.length);
