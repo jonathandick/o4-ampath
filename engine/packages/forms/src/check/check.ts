@@ -493,6 +493,8 @@ const LOOKED_UP =
   /value(?: inside a group)? of concept (.+?), which the dictionary file does not have/s;
 /** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
 const MAPPING = /^[^\s:]+:[^\s:]+$/;
+/** An id is 36 characters, each a letter, a figure or a hyphen (rulings, D2b). */
+const NOT_OF_AN_ID = /[^A-Za-z0-9-]/g;
 const NAMES_MISSING = /names `([^`]+)`/;
 const MISPLACED =
   /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
@@ -891,7 +893,8 @@ export function checkForm(
   // Kind 7: one fault for each concept, with a place for each time the form names it.
   const conceptMissing = (concept: string, finding: Finding): void => {
     const key = concept.toLowerCase();
-    if (lacked.has(key)) return;
+    // A text that is no id is kind 8's alone, not a concept that is missing.
+    if (lacked.has(key) || malformed.has(key)) return;
     lacked.add(key);
     const written = writings(places.questions, (each) => each.toLowerCase() === key);
     const named = written.map((each) => each.place);
@@ -1093,6 +1096,39 @@ export function checkForm(
       },
     });
   };
+  // Kind 8, the checker's own: a text of an id's length with a character no id has. The reader
+  // tells an id by its length alone, so it is told here, from the concept as the model holds it.
+  const unlike = new Set(
+    places.questions
+      .flatMap(({ question }) => [
+        question.concept ?? '',
+        ...question.answers.map((answer) => answer.concept),
+      ])
+      .filter((text) => text.length === 36 && !MAPPING.test(text) && text.match(NOT_OF_AN_ID)),
+  );
+  for (const text of unlike) {
+    malformed.add(text.toLowerCase());
+    const every = writings(places.questions, (each) => each === text);
+    const characters = [...new Set(text.match(NOT_OF_AN_ID))]
+      .map((each) => (each === ' ' ? 'a space' : `"${each}"`))
+      .join(' and ');
+    const times = every.length > 1 ? ` The form writes it ${String(every.length)} times.` : '';
+    found.push({
+      order: every[0]?.order ?? -1,
+      fault: {
+        kind: 'concept-id-malformed',
+        certainty: 'certain',
+        against: 'the file itself',
+        meets: 'cannot be saved',
+        where: every.map((each) => each.place),
+        what: `The form writes the concept \`${text}\`, which has ${characters} in it and is not an id: an id is 36 letters, figures and hyphens. It is asked of the server as written.${times}`,
+        why: 'The server has no concept by that id, so the answer cannot be saved.',
+        mend: "Write the concept's id as the dictionary has it.",
+        facts: { concept: text },
+      },
+    });
+  }
+
   for (const finding of report.held) carry(finding, true);
   for (const finding of report.reported) carry(finding, false);
   for (const [key, each] of missing) {
