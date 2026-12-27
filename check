@@ -9,11 +9,16 @@
 #                          ON THIS COMPUTER'S TEST BACKEND IS THROWN AWAY.
 #   ./check only 6 8       the guard, then the scenarios of those numbers (13 is ./start-over)
 #   ./check clean-start    the guard, then ./start in a fresh clone in an empty folder
+#   ./check chart-alerts   the guard, then the checks of the chart's alerts (docs/chart-alerts/).
+#                          Exit code 2 while any of them waits for what is not built yet.
+#   ./check chart-alerts pending
+#                          the guard, then exactly those that wait, on the site ./start brought up
 #   ./check engine         the guard, then the forms engine's own suites in engine/, on the
 #                          engine's own Docker backend, which it resets (engine/README.md).
 #                          Half an hour. Not part of plain ./check.
 #
-# Exit code 0: everything it ran passed. 1: something was red, or could not be run.
+# Exit code 0: everything it ran passed. 1: something was red, or could not be run. 2, from
+# ./check chart-alerts only: everything it ran passed, and checks are pending, so no full pass.
 set -u
 case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
 case "${1:-}" in
@@ -22,7 +27,7 @@ case "${1:-}" in
     node checks/guard.mjs || exit 1
     exec engine/harness/check-engine.sh
     ;;
-  quick | only | clean-start | "")
+  quick | only | clean-start | chart-alerts | "")
     node checks/guard.mjs || exit 1
     if [ ! -d checks/node_modules ] || [ checks/package-lock.json -nt checks/node_modules ]; then
       echo "Installing the checks' own packages (checks/package-lock.json)..."
@@ -31,5 +36,5 @@ case "${1:-}" in
     fi
     exec node checks/run.ts "${@:-all}"
     ;;
-  *) echo "Usage: ./check guard | ./check quick | ./check | ./check only <scenario numbers> | ./check clean-start | ./check engine"; exit 64 ;;
+  *) echo "Usage: ./check guard | ./check quick | ./check | ./check only <scenario numbers> | ./check clean-start | ./check chart-alerts [pending] | ./check engine"; exit 64 ;;
 esac

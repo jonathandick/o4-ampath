@@ -1,0 +1,24 @@
+# Kind 6 takes only "written in the wrong place"; a key no engine reads stays under `reader`.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..604af87 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -421,8 +421,7 @@ const MALFORMED = /^The form writes the concept `(.+)`, which is not an id of 36
+ /** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
+ const MAPPING = /^[^\s:]+:[^\s:]+$/;
+ const NAMES_MISSING = /names `([^`]+)`/;
+-const MISPLACED =
+-  /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
++const MISPLACED = /^`([^`]+)` is written in the wrong place\./;
+ const NUMBER_LENGTH = /^The rule asks the length of a number: /;
+ 
+ // ---------------------------------------------------------------------------------------------
+@@ -787,7 +786,7 @@ export function checkForm(
+     }
+     // Kind 6: a setting written where it is not read, or one no engine reads.
+     const moved = finding.cause === 'P3' ? MISPLACED.exec(finding.what) : null;
+-    const setting = moved?.[1] ?? moved?.[2];
++    const setting = moved?.[1];
+     if (setting !== undefined) {
+       own({
+         kind: 'setting-misplaced',

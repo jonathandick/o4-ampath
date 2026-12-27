@@ -1,0 +1,393 @@
+# An answer in a group inside a group is not saved, and nothing says so
+
+An architect's sitting of 27 Dec 2026, on a report from the session that mended two forms through
+the corrections list (branch `corrections-two-forms`, commit `1bf75b1`). No product code and no
+check was changed. Everything here was tried on the engine's copy in `engine/`, at main `752c4ac`.
+
+**The finding is confirmed.** A form with a group inside a group opens today. The questions inside
+the inner group are asked. Their answers are left out of what is saved, Save goes through, and
+nothing tells the user. That breaks the project owner's standing rule for a form that cannot save
+truly: nothing is saved, the specific error is shown, no workaround, no partial save; and a form is
+never opened on a weaker reading.
+
+## 1. What was tried, and what it showed
+
+### The four questions, for each form named
+
+"Core only" means the engine's core was driven from a throwaway script outside the repository:
+`readForm` with the dictionary copy, `workOut` on the answers, then the plan's parts
+(`planParts` of `engine/packages/forms/src/save/plan.ts`, which `planSave` returns unchanged). No
+screen, no browser and no server was run by this sitting.
+
+| Form                   | In use | Opens today | On the site's list | Is the answer in the save plan                                            | Does the screen draw the question                 | Does reading back show it             | Does anything tell the user |
+| ---------------------- | ------ | ----------- | ------------------ | ------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------- | --------------------------- |
+| Paediatric return v2.1 | yes    | yes         | yes                | No: 8 of its 9 tried, all 8 shown and answered, none in the plan          | Yes, by reading the screen's code                 | No: nothing was sent, so none is held | No stop, no finding         |
+| ANC initial v1.0       | yes    | yes         | no                 | No: 3 of its 9 shown and answered, none in the plan; 6 could not be shown | Yes, wrongly: rows are shared (below), by reading | No                                    | No stop, no finding         |
+| ANC return v1.0        | yes    | yes         | no                 | The same                                                                  | The same                                          | No                                    | No stop, no finding         |
+| PNC initial v1.0       | yes    | yes         | no                 | The same                                                                  | The same                                          | No                                    | No stop, no finding         |
+| PNC return v1.1        | yes    | yes         | no                 | The same                                                                  | The same                                          | No                                    | No stop, no finding         |
+| ANC encounter v1.1     | no     | yes         | no                 | The same                                                                  | The same                                          | No                                    | No stop, no finding         |
+| Telecare v1.4          | yes    | no          | yes                | No: 2 of 6 shown and answered at the core, none in the plan               | Not drawn: the form does not open                 | No                                    | The form is shut            |
+
+One correction to the report: by the survey the engine's count uses, **ANC encounter v1.1 is not a
+form in use**. It has the shape and loses the answers the same way.
+
+**How each was tried.**
+
+- _The save plan: core only._ In each form the answers that show the inner group were given first
+  (paediatric return: "Mental health disorders" ticked at "Comorbid illness:"; ANC and PNC: "Yes" to
+  other illnesses, then "Hypertension" in a row of "Record any illness:"). Each question of the
+  inner group was then answered. The state says each is shown and holds the answer. The plan holds
+  the outer group and the questions written directly in it, and nothing of the inner group. There
+  is no stop naming the question or either group, and no finding in the state. A question written
+  directly in a group of the same form, answered the same way, is in the plan.
+- _Why: by reading the code._ `planQuestions` (`save/plan.ts`) takes a group's members with
+  `planOne`, which plans one question's own answer. An inner group has no answer of its own, so it
+  comes back empty, and its questions are never visited. No stop is raised on that path.
+- _The screen: by reading the code only, not run._ A plain group draws each of its questions
+  through the same row component as any other (`PlainGroup` in
+  `engine/packages/forms-ui/src/questions.ts`), an inner group among them. So paediatric return's
+  inner groups are drawn, with their "Add" button and rows.
+- _Reading back: by reading the code only._ What is read back is what was sent. The comparison is
+  between the plan and what the server holds, and the plan does not have these answers, so the
+  save is called confirmed. Opened again, the questions are empty.
+
+**A second gap, found on the way: a repeating group inside a repeating group** (ANC and PNC:
+"Hypertension drugs started, detailed" inside a row of "Record any illness:"). The state gives an
+inner question the address `question#row` with the inner row alone (`lay` in
+`state/work-out.ts`), and the screen keeps the inner group's rows by the group's id alone
+(`RepeatingGroup`). So the inner rows of every outer row are one and the same: by the code, a drug
+entered under the first illness is drawn again under the second. At the core, with "Hypertension"
+in the first outer row and "Diabetes" in the second, the diabetes questions came out hidden,
+because the inner group is worked out once and not for each outer row. This shape cannot be put
+right in the plan alone.
+
+**Seen in passing in AMPATH's files, not checked further.** In the four ANC and PNC forms the
+inner group "Mental health drugs started, detailed" is shown only when "Chronic Illness:" holds an
+answer that its list does not offer, so its three questions can never be shown; and "Other" in
+that list has the concept of "Hypertension". Neither is this finding. A later sitting may confirm
+them and list them for AMPATH.
+
+### The count
+
+A read-only script walked every question of the 125 files in `forms/files/`. A question has the
+shape when it holds no questions itself and sits inside two or more questions that do.
+
+| Which forms                        | Forms | Questions |
+| ---------------------------------- | ----- | --------- |
+| All 125 files                      | 8     | 71        |
+| In use, by the survey (72 forms)   | 6     | 53        |
+| In use, and open today (61 forms)  | 5     | 45        |
+| On the site's list                 | 2     | 17        |
+| On the site's list, and open today | 1     | 9         |
+
+- In use and open: paediatric return v2.1, ANC initial v1.0, ANC return v1.0, PNC initial v1.0, PNC
+  return v1.1: nine questions each.
+- In use and shut: telecare v1.4, eight. Six sit in a group inside a group. Two sit in a group
+  inside a holder (section 3), and are one group deep once the holder is read through.
+- Not in use: ANC encounter v1.1 (opens) and MNCH clinical encounter v1.1 (shut), nine each.
+
+Three shapes are in the 53: a repeating group in a plain group (paediatric return, 9), a plain
+group in a plain group (telecare, 6), and a repeating group in a repeating group (ANC and PNC, 36).
+
+### Why the suites did not catch it
+
+This is a miss. The gap was known and written down, and no check was made red or pending for it.
+
+- `engine/e2e/forms/checks/s10-hidden-group.check.ts` builds a group inside a group and asks the
+  state about it. Its comment says that an answer in a group inside a plain group is in no plan
+  today, and the check steps over the plan for that form (`if (what !== PLAIN) continue`). It
+  points to a page of the old home that has not moved here.
+- `docs/engine-move.md` records the planted fault R1a, "in a group inside a group only the outer
+  one is looked at", as slipping in the old home and here.
+- The count has the right step: "every question shown and answered is in the plan"
+  (`notSent` in `engine/e2e/forms-count/support/one-form.ts`). It stops each form at its first
+  failure. All five forms are on `failing.json` for an earlier cause (an answer the form's own
+  rule refuses, or one the test server refuses), so none reached that step.
+- `engine/e2e/forms/features.json` has rows for groups and for repeating groups, and none for a
+  group inside a group. The reader holds a form for a kind of question it does not know; a shape
+  it does not know passes.
+- The form checker has no rule for it.
+
+**The check that would have caught it:** one that goes question by question, not form by form. For
+every form in use that opens, and every question in it, give the answers that show the question,
+answer it, and hold that the answer is in the plan or that a stop names it. It needs no server and
+does not end at a form's first failure. The checks brief in section 5 asks for it.
+
+## 2. The ruling
+
+**The fault is the engine's.** AMPATH's files are well formed here: a group inside a group is
+ordinary in its schema, and its own engine saves one (section 3). Nothing is added to the list
+kept for AMPATH.
+
+**The rule the engine must keep, from now on:** an answer that is shown and given is in what is
+sent, or the save is refused and names it. No path of the plan may drop one silently. And a form
+with a shape whose saving is not built does not open: it is held, with the reason.
+
+Two first steps were weighed.
+
+|                           | (i) Hold such forms until nested groups are built                                                                                                              | (ii) Build the saving of nested groups now                                                                                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What it is                | The reader holds a form that has a group inside a group, with the reason. The plan refuses, by name, any answer it would otherwise leave out                   | The plan, the state, the screen's rows, the edit, the reading back and the comparison learn two levels                                                                                                                          |
+| Cost                      | One sitting. Small and certain: one held reason and one stop                                                                                                   | Three sittings or more. A repeating group in a repeating group needs new addresses and paths through the state, the store, the screen, the plan, the edit and the reading back; the data layer reads one level of members today |
+| Forms in use it takes off | Paediatric return v2.1 off the site's list; ANC initial, ANC return, PNC initial and PNC return no longer open (the count's 61 become 56). Telecare stays shut | None, once done. Until done, all five stay open and go on losing answers                                                                                                                                                        |
+| Against the standing rule | Keeps it at once                                                                                                                                               | Breaks it for as long as the building takes                                                                                                                                                                                     |
+
+**Chosen: (i) first, then (ii) in two slices.** The rule is broken today, on a form on the site's
+list, and (i) ends that in one sitting. Building under a deadline while the form loses answers is
+the workaround the rule forbids. (ii) follows at once, the smaller slice first:
+
+- **Slice A:** a plain or repeating group inside a plain group. The addresses the state gives are
+  already distinct. It brings paediatric return v2.1 back, and is half of what telecare needs.
+- **Slice B:** a repeating group inside a repeating group. It brings the four ANC and PNC forms
+  back. None is on the site's list, so it can wait for slice A.
+
+Taking paediatric return v2.1 off the site's list is the project owner's to decide (section 6).
+The plan's refusal needs no decision: it takes nothing off and only stops a silent loss.
+
+**The site does not run `engine/` yet;** it builds from the pinned foundation. A change in
+`engine/` does not reach the site by itself. Until the move is done, the site's own list
+(`forms/forms.json`) is where a form is taken off.
+
+## 3. Telecare's holders
+
+Telecare v1.4 writes three entries that have a label and questions and nothing else: no id, no
+`type`, no `questionOptions`, so no concept. They are "Reproductive and Breastfeeding History",
+"Child Breastfeeding History" and "Next appointment". Two other files have the same thing, and
+neither opens today: Ebola screening v1.0 (in use, two holders) and post exposure prophylaxis
+follow up v1.0 (not in use, one).
+
+**What AMPATH's Angular engine does, from reading its code, never run.** Read in
+`openmrs/openmrs-ngx-formentry` at commit `47469a3`, the copy that
+`engine/docs/proposals/ampath-forms-engine-needs.md` names as the one AMPATH's O3 site runs.
+
+- `getQuestions` in `projects/ngx-formentry/src/form-entry/form-factory/question.factory.ts`
+  (lines 879 to 915) makes a question only of an entry that has `questionOptions`. For any other
+  entry it walks what the entry holds, and adds the questions it finds to the same list. So a
+  holder is not a question. Its label is not drawn. The questions inside it are drawn where the
+  holder stands, as if written directly in the section.
+- It saves nothing for the holder. Each question inside is saved as it would be in the section: an
+  observation of the encounter, with no group above it. A group inside the holder ("Family
+  planning, detailed") is saved as an ordinary group.
+- A group inside a group is saved as a group whose member is a group: `getGroupPayload` takes each
+  child's payload through `getObsNodePayload`, which handles a group again
+  (`form-entry/value-adapters/obs-adapter-helper.ts`, lines 498 to 542 and 602 to 667).
+
+**What O4's engine should do.** Read a holder as that engine does: the questions inside it stand
+in the place the holder stands in, and are saved as written there. The holder saves nothing and
+has no answer. This is not a weaker reading: every question in it is asked and every answer saved,
+on the concept AMPATH wrote, where AMPATH's own engine puts it. The one thing O4 may add is the
+holder's label as a heading over its questions, which AMPATH's engine does not draw; that is for
+the project owner (section 6). The reader says in the form's report that it read a holder, for the
+list kept for AMPATH: an entry with no id and no kind is still a slip in AMPATH's file, and the
+corrections branch already lists it there.
+
+**It is not the same piece of work.** A holder is the reader's alone, and small: it adds no level
+to what is saved. Nested groups are in the plan, the state, the screen and the edit. Telecare
+needs both: after its holders are read through, "Chronic illness, detailed" and "Problem taking
+medication detailed:" are still plain groups inside the plain group "Reason for calling patient:".
+So telecare opens after the holder's reading and slice A, not before. It also needs its correction
+from the corrections branch.
+
+## 4. What was not tried
+
+- The screen, in a browser: nothing was drawn. What the screen does is from its code.
+- A save on a server, and reading back from one. The plan is what is sent, and the plan was tried.
+- The engine's copy the site runs (the pinned foundation). `engine/` at main was tried.
+- Opening to edit an encounter that another engine saved with a group inside a group. By the code,
+  the data layer reads a group's members one level deep.
+- "Drug" in paediatric return's "Additional medication orders": its list comes from the server.
+- The mental health and diabetes questions of the ANC and PNC forms could not be shown at the
+  core, for the two reasons given in section 1.
+- AMPATH's Angular engine was read, not run. AMPATH's own older copy
+  (`AMPATH/ngx-openmrs-formentry`) was not read.
+- The suites were not run by this sitting; their figures are the ones `engine/README.md` gives.
+
+## 5. The briefs
+
+### The checks sitting, which comes first
+
+One sitting, 60 minutes. Checks only: no product code. Written from this page and the engine's
+exported names, not from the engine's code.
+
+1. **No answer left out, question by question** (core suite, no server). For each of the forms in
+   use that open, and each question that is saved as an observation: give the answers that show
+   it, answer it, and hold that it is in the plan at its place, or that a stop names it. Where a
+   question cannot be shown by answers alone, say so in a list the check prints, not a pass. Red
+   today for the 5 forms and the questions section 1 counts; it goes on the pending list by name.
+2. **Made-up forms, one for each shape:** a plain group in a plain group, a repeating group in a
+   plain group, a repeating group in a repeating group with two outer rows and different inner
+   rows in each. For each: shown; answered; in the plan as a group that is a member of a group;
+   two outer rows keep their own inner rows; an answer cleared is gone. Pending, for slices A
+   and B.
+3. **For the hold:** a made-up form with a group in a group does not open, and the held reason
+   names the inner group; and a plan never returns "planned" while a shown, given answer is
+   missing from it. Pending, for the hold's builder.
+4. **For the holder:** a made-up form with an entry that has only a label and questions: its
+   questions are asked in its place and saved with no group above them; the report says a holder
+   was read. Pending.
+5. A row in `features.json` for a group inside a group, and one for a holder.
+
+Stops: do not edit an existing check, `s10-hidden-group` among them; do not shrink `failing.json`;
+if check 1 finds a question outside this page's count, stop and report it as a finding.
+
+### The builder of the hold: option (i)
+
+One sitting, 90 minutes, after the checks sitting and after the project owner's answer to
+question 1.
+
+- In the plan: a member of a group that is itself a group raises a stop of the kind `notBuilt`
+  that names the inner group, where today it returns nothing. No answer is dropped without a stop.
+- In the reader: a form with a group inside a group is held, with the words "a group inside a
+  group is not built: its answers would not be saved", naming the inner group.
+- If the owner says yes to question 1: paediatric return v2.1 comes off `forms/forms.json`, with a
+  line in `forms/SOURCE.md` saying why and when it returns.
+- The count's figures change: 56 forms open, and the five leave `failing.json` as forms that do
+  not open. Say each change in `engine/README.md`.
+
+Stops: if a form that has no group in a group stops opening, stop. If the pending checks of
+section 5, item 3 do not go green by this change alone, stop. Do not start slice A in this sitting.
+Do not make the held reason softer than a hold.
+
+### The builders of option (ii), after the hold
+
+- **Slice A**, two sittings: plain and repeating groups inside a plain group. The plan walks a
+  group's members to any depth; the edit voids an inner group with its members; reading back
+  finds a member of a member; the data layer reads members two levels deep. Sent as AMPATH's
+  engine sends it: a group that is a member of a group. Done when the made-up forms' checks and
+  check 1 are green for paediatric return v2.1, and the hold lets that shape open. Stop if the
+  server refuses a group inside a group; stop if an existing check changes its figure.
+- **Slice B**, an architect's sitting first: the address and the path of a row inside a row is a
+  design choice that touches every saved path, and is not to be made by a builder alone.
+- **The holder**, one sitting, apart from both: the reader only.
+
+## 6. For the project owner
+
+**Question 1.** The paediatric return visit form (v2.1) is on the site's list and opens today.
+When a clinician ticks "Mental health disorders" under "Comorbid illness" and records the mental
+health drug, how often it is taken and the number of mg, or adds a row under "Additional
+medication orders", the form saves and says nothing, and those answers are not kept. Everything
+else on the form is kept. Until the engine can save these answers, should the form be taken off
+the site's list, so that it cannot be opened at all?
+
+_Recommendation:_ yes, take it off now. Your standing rule says a form that cannot save truly is
+not opened, and a clinician cannot tell today that part of what was entered is gone. It comes back
+when slice A is built and checked, which is the next work after the hold. The cost is that no
+paediatric return visit can be recorded on this form in O4 until then.
+
+**Question 2.** The telecare form (v1.4) has three headings that AMPATH's file writes in the place
+of a question: "Reproductive and Breastfeeding History", "Child Breastfeeding History" and "Next
+appointment". AMPATH's own engine does not show these headings; it shows the questions under
+them, such as "Next appointment" date, straight in the section. When O4 opens this form, should it
+show each heading above its questions, or show the questions without it, as AMPATH's engine does?
+
+_Recommendation:_ show the heading. It is AMPATH's own wording, it changes nothing that is saved,
+and a clinician reads the form more easily with it. Either way the form stays shut until its
+groups inside a group can be saved.
+
+## 7. A second silent loss: the time of a date with a time
+
+A later sitting of the same day, on a report from the checks sitting that followed this page.
+Tried on `engine/` at main `38bc4e2`, the same way as section 1: core only, by a throwaway script
+outside the repository. No product code and no check was changed.
+
+**The finding is confirmed.** A question drawn as a date with a time
+(`"rendering": "datetime"`) is read as a date. Given 21 Dec 2026 at 10:30, the state holds the
+answer with its time, refuses nothing, and the plan sends the day alone: `2026-12-21`, or
+`2026-12-21T00:00:00.000Z` when the server says the concept holds a date and time. There is no
+stop and no finding. On a concept that holds a date and time, a midnight nobody entered is saved
+in place of the time that was.
+
+| Form                         | In use | Opens today | On the site's list | Questions | Tried at the core                                   |
+| ---------------------------- | ------ | ----------- | ------------------ | --------- | --------------------------------------------------- |
+| Pre operation checklist v1.0 | yes    | yes         | no                 | 3         | All 3 shown and answered: the time is cut from each |
+| Maternity admission v1.2     | no     | yes         | no                 | 2         | Both shown and answered: the time is cut from each  |
+| CWC follow up v1.1           | no     | no          | no                 | 1         | Not tried: the form is held for another reason      |
+
+**The count:** 6 questions in 3 of the 125 files; 3 questions in 1 form in use, which opens; none
+on the site's list. The questions were made to show first ("Yes" to pre-medication and to regular
+medication in the pre operation checklist; the referral and membrane answers in maternity
+admission).
+
+**Why: by reading the code.** The reader's table gives the kind `datetime` the value type of a
+date (`reader/read.ts`). The plan sends the first ten characters of a date
+(`value.slice(0, 10)` in `save/plan.ts`). The comparison after a save holds a date equal when the
+days are equal (`save/edit.ts`), so a save is called confirmed.
+
+**The screen, by reading the code only:** a question with the value type of a date is drawn as a
+day picker (`DateQuestion`, an input of type `date`). So on the screen "Time given:" takes a day
+and no time. The loss at the core needs an answer with a time, which the screen cannot give; what
+a clinician meets is a question that asks for a time and has no place for one. Both are a weaker
+reading, and neither is said.
+
+**AMPATH's engine, read, not run** (the same copy and commit as section 3): `datetime` is not on
+the list of kinds in `toModel` and falls to a text box; its date picker shows a time when a
+question of kind `date` has `showTime`. What AMPATH means by `datetime` is a thing to ask AMPATH,
+with the three questions of the pre operation checklist as the example. It is not listed as a
+fault in AMPATH's file by this sitting.
+
+**Not this finding.** 48 questions in 29 files (27 in 19 forms in use) are of kind `date` on a
+concept that holds a date and time. The clinician gives a day and the day is sent at midnight,
+which is decided already. Nothing entered is lost there.
+
+### Why the suites did not catch it
+
+A miss of the same kind as section 1: known, written down, and not made a check.
+
+- `engine/e2e/forms/features.json`, row F008, says in its own words that `datetime` has no check
+  that asks about it.
+- The count answers such a question with a time (`T10:30` in `support/answer.ts`), then asks only
+  whether something is in the plan at that place, not whether it is what was given. The server's
+  comparison is by day.
+- The pre operation checklist is on `failing.json` for the test data, and stops before that step.
+
+### The ruling
+
+The engine's fault, under the same standing rule. **Hold first, then build.**
+
+- **The hold** is small and goes into the same builder's sitting as the hold of section 5, with 20
+  minutes added to its budget. The reader holds a form with a question of kind `datetime`, with
+  the words "a date with a time is not built: the time would not be saved", naming the question.
+  The plan refuses, by name, a date answer that carries a time it would cut. It takes the pre
+  operation checklist and maternity admission v1.2 out of the forms that open. Neither is on the
+  site's list, so nothing a clinician is offered today changes and there is no question for the
+  project owner.
+- **The build** is one sitting, after slice A, since no form on the site's list waits for it: the
+  screen takes a day and a time; the state refuses a malformed one; the plan sends the instant;
+  reading back, the edit and the comparison keep the time. Before it, one architect's line is
+  needed on which clock the time is on. The engine already settled that for a time of day (the
+  `s9-Fc-zones` check); the build follows it and stops if it does not fit.
+- **Stops for both:** a form with no such question changes nothing; no existing check is edited;
+  kind `date` on a concept of date and time stays as decided.
+- **Checks first.** The checks session has this form's check pending under its own name. It also
+  needs: a made-up form whose date with a time is held at opening; and, for the build, entered
+  with a time, sent with it, read back with it, an edit that changes only the time.
+
+### One sweep for the rest
+
+Two silent losses came by one road: the engine read a form's question more coarsely than the form
+wrote it, and no check compared what was given with what was sent. One sweep finds the rest of
+that family. It is the check of section 5, item 1, **widened from presence to the whole value**:
+
+- over every form that opens, in use or not, question by question, with the answers that show it;
+- the answer given is the fullest its kind allows: a date with a time that is not midnight, a
+  number with decimals where the question takes them, digits that begin with 0, every tick of a
+  list, a row in every level of rows, the answer's own date where it has one;
+- what the plan holds at the question's place equals what was given, by the question's kind, or a
+  stop names the question. "Something is there" is not a pass.
+
+As section 5 words it ("in the plan at its place"), the check is the presence half only. It would
+have found section 1 and not this. So it should be widened, by the checks session, in its own
+file and under its own pending names, not by editing another check. The count's `notSent` has the
+same half, and is left as it is.
+
+The sweep has two limits, to be said where it prints. It finds what is cut between the state and
+the plan, not what the screen never lets a clinician enter: that needs the reader's table read
+beside the screen's, kind by kind, once. And it sees no server. A third thing costs nothing and
+would have found both: every row of `features.json` whose own words admit that nothing checks a
+thing becomes a pending check or a hold. F008 said so in plain words.
+
+### What was not tried
+
+The screen in a browser; a server; the foundation's copy; CWC follow up v1.1; the checks
+session's new check, which is not on main and was not read; AMPATH's engine was read, not run.

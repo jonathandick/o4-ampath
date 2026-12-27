@@ -204,13 +204,13 @@
   "unsaid": [
     {
       "id": null,
-      "does": "Of two clinician’s visits at the same moment, the calculator takes the later in the list it is given; the programs state no order.",
+      "does": "Of two clinician’s visits on one day, the calculator takes the later by the clock and, at the same clock time, the one with the higher record number; a record of another kind on that day comes before them, whatever its hour (the project owner’s rules of 27 December 2026). Between two clinician’s visits of one day the programs state no order.",
       "rule": [
         {
           "file": "reports/step-3/shared-rules.ts",
           "line": 271,
-          "has": ".sort((a, b) => ms(a.at) - ms(b.at));",
-          "does": "orders by day and time only"
+          "has": ".sort(inOrder(kinds));",
+          "does": "orders by day, then other kinds before clinician’s visits, then the clock, then the record number"
         }
       ],
       "programs": [],

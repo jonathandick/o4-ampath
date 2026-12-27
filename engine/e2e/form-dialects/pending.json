@@ -1,0 +1,4 @@
+{
+  "about": "The checks of the experiment in docs/design/one-engine-many-schemas.md, part 5, written before it is built (docs/one-engine/experiment-checks.md). Each entry's test carries form-dialects-pending, so `npm run check:form-dialects` leaves it out and `CHECK_FORM_DIALECTS_ONLY=pending npm run check:form-dialects` runs exactly them. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run. If the prediction is not met, its entries stay, and the builder reports.",
+  "pending": []
+}

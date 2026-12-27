@@ -5,12 +5,17 @@
 //   node checks/run.ts all            quick, then the thirteen scenarios
 //   node checks/run.ts only 6 8 ...   only the scenarios of those numbers
 //   node checks/run.ts clean-start    ./start from a fresh clone in an empty folder
+//   node checks/run.ts chart-alerts   the checks of the chart's alerts, but for those on
+//                                     checks/chart-alerts/pending.json, which are named at the end
+//   node checks/run.ts chart-alerts pending   exactly those
 //
-// Exit code 0: everything it ran passed. 1: something was red, or could not be run.
+// Exit code 0: everything it ran passed. 1: something was red, or could not be run. 2, from
+// chart-alerts only: everything it ran passed, and checks are pending.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pending, PENDING_TAG } from './chart-alerts/pending.ts';
 import { clinicId, SITE, SPA } from './lib/backend.ts';
 import { backendAnswers, run, version } from './lib/docker.ts';
 import { changedSince, git, root, RUN_FOLDER } from './lib/repo.ts';
@@ -41,11 +46,15 @@ interface Suite {
   }[];
 }
 /** One stage of scenarios in the browser; what Playwright printed for people stays on the screen. */
-function stage(name: 'start-over' | 'scenarios' | 'no-server', only: string[] = []): void {
+function stage(
+  name: 'start-over' | 'scenarios' | 'no-server' | 'chart-alerts',
+  only: string[] = [],
+  choose: string[] = [],
+): void {
   const report = path.join(RUN_FOLDER, `${name}.json`);
   rmSync(report, { force: true });
   const grep = only.length > 0 ? ['--grep', `@s(${only.join('|')})(?!\\d)`] : [];
-  step(bin('playwright'), ['test', `--project=${name}`, '--trace', 'off', ...grep], {
+  step(bin('playwright'), ['test', `--project=${name}`, '--trace', 'off', ...grep, ...choose], {
     O4_CHECK_STAGE: name,
   });
   if (!existsSync(report))
@@ -136,6 +145,30 @@ async function cleanStart(): Promise<void> {
   }
 }
 
+/** The chart's alerts: what needs no site; then those that are built, or exactly those that wait. */
+async function chartAlerts(waiting: boolean): Promise<void> {
+  if (!waiting) {
+    say('\n-- the checks’ own types');
+    if (!step(bin('tsc'), ['-p', '.'])) troubles.push('the type check of checks/ failed');
+    say('\n-- the words, the mockups and the pending list');
+    if (!step(process.execPath, ['--test', '--test-reporter=spec', 'chart-alerts/*.test.ts']))
+      troubles.push('a check of checks/chart-alerts/words.test.ts is red');
+  }
+  const listed = spawnSync(
+    bin('playwright'),
+    ['test', '--project=chart-alerts', '--list', '--reporter=line', '--grep-invert', PENDING_TAG],
+    { cwd: here, encoding: 'utf8' },
+  );
+  const built = listed.status === 0;
+  if (!built && !`${listed.stdout}${listed.stderr}`.includes('No tests found'))
+    troubles.push('the checks of the chart’s alerts could not be read');
+  if (waiting ? pending.length === 0 : !built) {
+    say(waiting ? 'No check is pending.' : 'No check of the chart’s alerts needs the site yet.');
+    return;
+  }
+  if (await ready()) stage('chart-alerts', [], [waiting ? '--grep' : '--grep-invert', PENDING_TAG]);
+}
+
 rmSync(RUN_FOLDER, { recursive: true, force: true });
 mkdirSync(RUN_FOLDER, { recursive: true });
 const began = Date.now();
@@ -152,6 +185,9 @@ else if (what === 'only' && rest.length > 0 && rest.every((n) => /^([1-9]|1[0-3]
     if (rest.includes('11')) stage('no-server');
   }
   notRun.push('everything but the scenarios asked for');
+} else if (what === 'chart-alerts' && (rest.length === 0 || rest.join() === 'pending')) {
+  await chartAlerts(rest.length > 0);
+  notRun.push('the thirteen scenarios (./check)');
 } else if (what === 'all') {
   quick();
   if (await ready()) {
@@ -167,9 +203,10 @@ else if (what === 'only' && rest.length > 0 && rest.every((n) => /^([1-9]|1[0-3]
     }
   }
   notRun.push('a start from a clean folder (./check clean-start)');
+  notRun.push('the chart’s alerts (./check chart-alerts)');
 } else {
   say(
-    'Usage: ./check guard | ./check quick | ./check | ./check only <scenario numbers> | ./check clean-start',
+    'Usage: ./check guard | ./check quick | ./check | ./check only <scenario numbers> | ./check clean-start | ./check chart-alerts [pending]',
   );
   process.exit(64);
 }
@@ -189,4 +226,16 @@ for (const t of troubles) say(`TROUBLE: ${t}.`);
 say(
   `check ${what}: ${bad + troubles.length === 0 ? 'everything it ran passed' : 'NOT passed'}; ${String(results.length - bad)} of ${String(results.length)} scenario checks green, ${String(Math.round((Date.now() - began) / 1000))} seconds. Not run: ${notRun.join('; ') || 'nothing'}.`,
 );
-process.exit(bad + troubles.length === 0 ? 0 : 1);
+const wait = what === 'chart-alerts' && rest.length === 0 ? pending : [];
+if (wait.length > 0) {
+  say(`${String(wait.length)} checks pending, not run (checks/chart-alerts/pending.json):`);
+  for (const e of wait) say(`  ${e.id}: ${e.needs}`);
+}
+if (bad + troubles.length > 0) process.exit(1);
+if (wait.length > 0) {
+  say(
+    'check chart-alerts: everything that ran passed; not a full pass while checks are pending (exit 2).',
+  );
+  process.exit(2);
+}
+process.exit(0);

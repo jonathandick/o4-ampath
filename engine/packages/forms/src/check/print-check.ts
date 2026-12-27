@@ -87,6 +87,10 @@ function placeWords(place: FaultPlace): string {
     place.id !== undefined ? `id ${place.id}` : '',
     place.label !== undefined && place.id === undefined ? `label "${place.label}"` : '',
     `at ${place.pointer === '' ? 'the whole file' : place.pointer}`,
+    // A place for an answer is its question's line, then which answer (rulings, F5).
+    place.answer !== undefined
+      ? `answer${place.answer.label !== undefined ? ` "${place.answer.label}"` : ''} at ${place.answer.pointer}`
+      : '',
   ].filter((part) => part !== '');
   return parts.join(', ');
 }

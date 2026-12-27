@@ -45,6 +45,7 @@ export const KINDS_BUILT: readonly FaultKind[] = [
   'visit-field-kind',
   'no-id',
   'repeated-id',
+  'shared-concept',
   'setting-misplaced',
   'concept-missing',
   'concept-id-malformed',
@@ -82,6 +83,8 @@ export interface FaultPlace {
   pointer: string;
   /** The rule the reader quoted here, on a place of a folded warning of the reader's. */
   rule?: string;
+  /** Which of the question's answers, where the place is for an answer (rulings, F1). */
+  answer?: { pointer: string; label?: string };
 }
 
 export interface Fault {
@@ -136,7 +139,10 @@ export interface CheckGiven {
   fileName?: string;
   /** As printed: "the 2020 export" for the one kept in this repository. */
   dictionaryName?: string;
+  /** The server's address. With it, `dictionary` is what that server said of the form's concepts. */
   serverName?: string;
+  /** A dictionary file read beside a server (named by `dictionaryName`), for the note only. */
+  beside?: Dictionary;
   /** The caller states that the dictionary or server is the form owner's own. Default false. */
   ownersOwn?: boolean;
 }
@@ -151,10 +157,12 @@ interface Placed {
   place: FaultPlace;
   /** Its turn in the form's order, from 0. */
   order: number;
-  /** Where each of the model's answers is in the file; the question's own place where unsure. */
-  answerPointers: string[];
+  /** Each of the model's answers as the file has it; absent where unsure which it is. */
+  answers: FaultPlace['answer'][];
   /** The rules of the page and the section that hold the question. */
   holders: Rule[];
+  /** The turn of the nearest group saved in the record that holds it; -1 outside any group. */
+  group: number;
 }
 
 interface Places {
@@ -184,6 +192,7 @@ function placesOf(file: Json, model: FormModel): Places {
     base: FaultPlace,
     pointer: string,
     holders: Rule[],
+    group: number,
   ): void => {
     const found = objects(raws);
     const aligned = found.length === questions.length;
@@ -199,17 +208,24 @@ function placesOf(file: Json, model: FormModel): Places {
       };
       const options = raw?.item['questionOptions'];
       const answers = objects(isObject(options) ? options['answers'] : undefined);
-      const answerPointers = question.answers.map((_, a) => {
+      const inFile = question.answers.map((_, a): FaultPlace['answer'] => {
         const answer = answers.length === question.answers.length ? answers[a] : undefined;
-        return answer ? `${own}/questionOptions/answers/${token(answer.index)}` : own;
+        if (!answer) return undefined;
+        const label = answer.item['label'];
+        return {
+          pointer: `${own}/questionOptions/answers/${token(answer.index)}`,
+          ...(typeof label === 'string' ? { label } : {}),
+        };
       });
-      out.questions.push({ question, place, order: order++, answerPointers, holders });
+      const turn = order++;
+      out.questions.push({ question, place, order: turn, answers: inFile, holders, group });
       walk(
         raw?.item['questions'],
         question.questions,
         { ...base, pointer: own },
         `${own}/questions`,
         holders,
+        question.save === 'obsGroup' ? turn : group,
       );
     });
   };
@@ -246,10 +262,33 @@ function placesOf(file: Json, model: FormModel): Places {
         sectionPlace,
         `${sectionPointer}/questions`,
         [...page.rules, ...section.rules],
+        -1,
       );
     });
   });
   return out;
+}
+
+/** A place for one of a question's answers: the question's place, and which answer (rulings, F1). */
+function answerPlace({ place, answers }: Placed, at: number): FaultPlace {
+  const answer = answers[at];
+  return answer ? { ...place, answer } : place;
+}
+
+/** A place for each time a concept is written, on a question or on an answer, in the file's order. */
+function writings(
+  questions: readonly Placed[],
+  writes: (concept: string) => boolean,
+): { place: FaultPlace; order: number }[] {
+  return questions.flatMap((placed) => {
+    const { question, place, order } = placed;
+    return [
+      ...(question.concept !== undefined && writes(question.concept) ? [{ place, order }] : []),
+      ...question.answers.flatMap((answer, a) =>
+        writes(answer.concept) ? [{ place: answerPlace(placed, a), order }] : [],
+      ),
+    ];
+  });
 }
 
 /** The questions a finding could be about: those of its page and section with its id. */
@@ -300,18 +339,28 @@ function showsFault(finding: Finding): ((question: Question) => boolean) | null 
   return null;
 }
 
-/** What the model is asked about: findings alike in this, cause and place are one run. */
+/** What the model is asked about. */
 const evidenceOf = (finding: Finding): string =>
   KIND_NOT_LISTED.test(finding.what) ? 'kind' : (finding.ruleText ?? finding.what);
 
 interface Located {
   spots: { place: FaultPlace; order: number }[];
-  /** True where the model cannot show which of the spots has the fault. */
-  unsure: boolean;
+  /** Where the model cannot show which of the spots has the fault. */
+  doubt?: Doubt;
+}
+
+interface Doubt {
+  /** The questions given as places. */
+  listed: number;
+  /** The questions of that page and section with that id. */
+  alike: number;
+  /** They are alike in having no id. */
+  noId: boolean;
 }
 
 /**
- * A pointer is never a guess (rulings, B1a). The findings of a run go to the questions the model
+ * A pointer is never a guess (rulings, B1a). A run is the findings of one cause, place, rule or
+ * other evidence, and sentence (D2c). Its findings go to the questions the model
  * shows to have the fault, one each in the file's order, where the two counts are the same; where
  * they are not, or the model cannot show it, each finding takes every question it could be about.
  */
@@ -319,7 +368,14 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
   const runs = new Map<string, Finding[]>();
   for (const finding of findings) {
     const { page, section, question } = finding.where;
-    const key = JSON.stringify([finding.cause, page, section, question, evidenceOf(finding)]);
+    const key = JSON.stringify([
+      finding.cause,
+      page,
+      section,
+      question,
+      evidenceOf(finding),
+      finding.what,
+    ]);
     const run = runs.get(key);
     if (run) run.push(finding);
     else runs.set(key, [finding]);
@@ -329,7 +385,7 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
     run.forEach((finding, turn) => {
       const alike = alikeQuestions(finding.where, places);
       if (alike.length <= 1) {
-        out.set(finding, { spots: [placeOfFinding(finding.where, places)], unsure: false });
+        out.set(finding, { spots: [placeOfFinding(finding.where, places)] });
         return;
       }
       const shows = showsFault(finding);
@@ -337,13 +393,21 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
       const own = shown.length === 1 || shown.length === run.length;
       const found = own ? shown[Math.min(turn, shown.length - 1)] : undefined;
       const spots = found ? [found] : shown.length > 0 ? shown : alike;
-      out.set(finding, { spots, unsure: spots.length > 1 });
+      const noId = finding.where.question === '';
+      out.set(finding, {
+        spots,
+        ...(spots.length > 1 ? { doubt: { listed: spots.length, alike: alike.length, noId } } : {}),
+      });
     });
   return out;
 }
 
-const oneOf = (spots: number): string =>
-  ` (One of the ${String(spots)} questions with this id in this section; the reader does not say which.)`;
+/** The sentence that says the doubt: its number is of the questions the sentence names. */
+function oneOf({ listed, alike, noId }: Doubt): string {
+  const which = `${String(alike)} questions with ${noId ? 'no' : 'this'} id in this section`;
+  const of = listed === alike ? `the ${which}` : `the ${String(listed)} listed, of the ${which}`;
+  return ` (One of ${of}; the reader does not say which.)`;
+}
 
 // ---------------------------------------------------------------------------------------------
 // Kind 16: everything the reader reports, carried with its cause.
@@ -483,14 +547,20 @@ function madeUnderEveryProbe(
   return made ?? new Set();
 }
 
+/** A finding's sentence without what the form's author wrote: the rule, and what is quoted. */
+function readersOwnWords({ what, ruleText }: Finding): string {
+  const unruled = ruleText !== undefined && ruleText !== '' ? what.split(ruleText).join(' ') : what;
+  return unruled.replace(/`[^`]*`|"[^"]*"/g, ' ');
+}
+
 /**
- * A finding of the reader rests on the dictionary when its words name the dictionary, when it is
- * the one kind of question the reader tells by the dictionary, or when the reader does not make it
- * under every probe dictionary.
+ * A finding of the reader rests on the dictionary when the reader's own words name the dictionary,
+ * when it is the one kind of question the reader tells by the dictionary, or when the reader does
+ * not make it under every probe dictionary. A grade is never told from the form's words (D2a).
  */
 function restsOnDictionary(finding: Finding, underEveryProbe: ReadonlySet<string>): boolean {
   return (
-    /dictionary|its concept holds/i.test(finding.what) ||
+    /dictionary|its concept holds/i.test(readersOwnWords(finding)) ||
     (finding.cause === 'H2' && finding.what.includes('"encounterLocation"')) ||
     !underEveryProbe.has(sameFinding(finding))
   );
@@ -505,18 +575,92 @@ const LACKED = /^The dictionary file does not have the concept (.+)\.$/s;
 // Kinds 6, 8, 10, 11 and 15: the reader's sentences that each have a kind of their own.
 const NO_SOURCE = /^The list of answers has no source: /;
 const MALFORMED = /^The form writes the concept `(.+)`, which is not an id of 36 characters/s;
+/** A last-visit lookup's concept: a rule may name one that no question or answer of the form has. */
+const LOOKED_UP =
+  /value(?: inside a group)? of concept (.+?), which the dictionary file does not have/s;
 /** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
 const MAPPING = /^[^\s:]+:[^\s:]+$/;
+/** An id is 36 characters, each a letter, a figure or a hyphen (rulings, D2b). */
+const NOT_OF_AN_ID = /[^A-Za-z0-9-]/g;
 const NAMES_MISSING = /names `([^`]+)`/;
 const MISPLACED =
   /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
 const NUMBER_LENGTH = /^The rule asks the length of a number: /;
 
 // ---------------------------------------------------------------------------------------------
-// Kind 9: a programmer's identifier shown as a heading or a label: one word with a capital in its
-// middle, or with an underscore.
+// Kind 5: which questions that share a concept are plainly never shown together (rulings, C5). Five
+// wordings of a pair of hide rules and no other: a wrong mark puts a real fault under a soft heading,
+// so what is not plain is not marked.
 
-const IDENTIFIER = /^(?=\S+$)(?=.*(?:[a-z][A-Z]|_))/;
+const NAME_WORD = String.raw`([A-Za-z_$][\w$]*)`;
+const TEXT_WRITTEN = String.raw`('[^']*'|"[^"]*")`;
+const BY_FIGURE = new RegExp(String.raw`^${NAME_WORD}(<=|>=|<|>)(-?\d+(?:\.\d+)?)$`);
+const BY_TEXT = new RegExp(String.raw`^${NAME_WORD}(===|!==)${TEXT_WRITTEN}$`);
+const EMPTY = new RegExp(String.raw`^isEmpty\(${NAME_WORD}\)$`);
+const OPPOSITE: Readonly<Record<string, string>> = { '<': '>=', '>=': '<', '>': '<=', '<=': '>' };
+
+/** The rule with the spaces set aside, those inside a quoted text kept. */
+const tight = (rule: string): string =>
+  rule.replace(/('[^']*'|"[^"]*")|\s+/g, (_, quoted: string | undefined) => quoted ?? '');
+
+/** Whether the second of two tight rules is the first written `!(…)`. */
+const negation = (rule: string, other: string): boolean => other === `!(${rule})`;
+
+/** Whether one of the two hide rules is yes whenever the other is no, told by their wording. */
+function opposed(a: string, b: string, oneAnswer: (name: string) => boolean): boolean {
+  if (negation(a, b) || negation(b, a)) return true;
+  if (a === `!${b}` ? EMPTY.test(b) : b === `!${a}` && EMPTY.test(a)) return true;
+  const [p, q] = [BY_FIGURE.exec(a), BY_FIGURE.exec(b)];
+  if (p && q) return p[1] === q[1] && Number(p[3]) === Number(q[3]) && OPPOSITE[p[2]!] === q[2];
+  const [x, y] = [BY_TEXT.exec(a), BY_TEXT.exec(b)];
+  if (x && y && x[1] === y[1]) {
+    const same = x[3]!.slice(1, -1) === y[3]!.slice(1, -1);
+    if (x[2] !== y[2]) return same;
+    return x[2] === '!==' && !same && oneAnswer(x[1]!);
+  }
+  return false;
+}
+
+/** The question's own hide rules that the engine acts on. */
+const ownHides = (question: Question): Rule[] =>
+  question.rules.filter((rule) => rule.site === 'R1' && rule.acts && rule.tree !== null);
+
+/** A shared name in either rule that does not stand for the same one question in both. */
+function namesApart(a: Rule, b: Rule): boolean {
+  const meant = (rule: Rule): Map<string, string> =>
+    new Map((rule.shared ?? []).map((one) => [one.name, one.keys.join(' ')]));
+  const [first, second] = [meant(a), meant(b)];
+  return [...first, ...second].some(
+    ([name, keys]) => keys.includes(' ') || first.get(name) !== second.get(name),
+  );
+}
+
+/** True when every two of the questions are plainly never shown together. */
+function neverTogether(questions: Question[], oneAnswer: (name: string) => boolean): boolean {
+  return questions.every((question, at) =>
+    questions
+      .slice(at + 1)
+      .every((other) =>
+        ownHides(question).some((a) =>
+          ownHides(other).some(
+            (b) => !namesApart(a, b) && opposed(tight(a.text), tight(b.text), oneAnswer),
+          ),
+        ),
+      ),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Kind 9: a programmer's identifier shown as a heading or a label (rulings, C2): one word, with a
+// closing `:`, `?` or `.` set aside, that has an underscore between two letters, or begins with a
+// small letter and later begins a new word with a capital. `eGFR`, `CrAg` and `PrEP` are neither.
+
+const UNDERSCORED = /\p{L}_\p{L}/u;
+const JOINED = /^\p{Ll}.*\p{Lu}\p{Ll}/u;
+const isIdentifier = (label: string): boolean => {
+  const word = label.replace(/[:?.]+$/, '');
+  return !/\s/.test(word) && (UNDERSCORED.test(word) || JOINED.test(word));
+};
 
 // ---------------------------------------------------------------------------------------------
 // Kind 14: which of the visit's date, place and provider a form asks for.
@@ -571,7 +715,7 @@ const FITS: Readonly<Record<Exclude<PlannedKind, 'group'>, readonly string[]>> =
   date: ['date', 'datetime'],
   time: ['time'],
   text: ['text'],
-  coded: ['coded', 'boolean'],
+  coded: ['coded'],
 };
 const COUNT_WORDS = [
   'no',
@@ -642,6 +786,98 @@ interface Ordered {
   order: number;
 }
 
+/**
+ * The concepts the form names, on its questions, its answers and in its rules' last-visit lookups,
+ * as written, each once (ids compared without regard to capitals): what a caller with a server asks
+ * it for. None for a file that is not a form.
+ */
+export function conceptsNamed(fileText: string): string[] {
+  const named = new Map<string, string>();
+  const take = (concept: string | undefined): void => {
+    if (concept && !named.has(concept.toLowerCase())) named.set(concept.toLowerCase(), concept);
+  };
+  const walk = (questions: Question[]): void => {
+    for (const question of questions) {
+      take(question.concept);
+      for (const answer of question.answers) take(answer.concept);
+      walk(question.questions);
+    }
+  };
+  const { model, report } = readForm(fileText, { concepts: {} });
+  for (const page of model?.pages ?? [])
+    for (const section of page.sections) walk(section.questions);
+  // A rule's concept is taken from the reader, which names each one it looks up and does not find.
+  // Of a lookup inside a group it names the group first, so it is read again with what was found
+  // until it names nothing new.
+  // A Map, so that no text a rule writes (`__proto__`) can fail to count as found.
+  const found = new Map<string, { source: string }>();
+  let held = report.held;
+  for (;;) {
+    const lookedUp = held.flatMap((finding) => {
+      const concept = finding.cause === 'H10' ? LOOKED_UP.exec(finding.what)?.[1] : undefined;
+      return concept !== undefined && !found.has(concept) ? [concept] : [];
+    });
+    if (lookedUp.length === 0) return [...named.values()];
+    for (const concept of lookedUp) {
+      take(concept);
+      found.set(concept, { source: 'made-up' });
+    }
+    held = readForm(fileText, { concepts: Object.fromEntries(found) }).report.held;
+  }
+}
+
+/** The note on the concepts a dictionary file and a server say differently of; null if none. */
+function differences(
+  file: Dictionary,
+  server: Dictionary,
+  questions: readonly Placed[],
+  fileName: string,
+  serverName: string,
+): Note | null {
+  const answersOf = (answers: readonly string[] | undefined): string =>
+    JSON.stringify((answers ?? []).map((answer) => answer.toLowerCase()).sort());
+  const how = new Map<string, string | null>();
+  const compare = (concept: string): string | null => {
+    const inFile = findConcept(file, concept);
+    const onServer = findConcept(server, concept);
+    if (!inFile || !onServer) {
+      if (!inFile && !onServer) return null;
+      return `only the ${inFile ? 'dictionary file' : 'server'} has it`;
+    }
+    const parts = [
+      inFile.datatype?.toLowerCase() === onServer.datatype?.toLowerCase() ? '' : 'kind of answer',
+      answersOf(inFile.answers) === answersOf(onServer.answers) ? '' : 'answers',
+    ].filter((part) => part !== '');
+    return parts.length === 0 ? null : `${parts.join(' and ')} differ`;
+  };
+  const listed: string[] = [];
+  const where: FaultPlace[] = [];
+  const look = (concept: string | undefined, place: FaultPlace): void => {
+    if (!concept) return;
+    const key = concept.toLowerCase();
+    let differs = how.get(key);
+    if (differs === undefined) {
+      differs = compare(concept);
+      how.set(key, differs);
+      if (differs !== null) listed.push(`${concept} (${differs})`);
+    }
+    if (differs !== null) where.push(place);
+  };
+  for (const placed of questions) {
+    look(placed.question.concept, placed.place);
+    placed.question.answers.forEach((answer, a) => look(answer.concept, answerPlace(placed, a)));
+  }
+  if (listed.length === 0) return null;
+  return {
+    kind: 'dictionary and server differ',
+    what: `${String(listed.length)} concept${listed.length === 1 ? ' differs' : 's differ'} between ${fileName} and ${serverName}, and the server's word is used: ${listed.join(', ')}.`,
+    where,
+  };
+}
+
+const plural = (count: number, one: string, many: string): string =>
+  `${String(count)} ${count === 1 ? one : many}`;
+
 /** Checks one form file. The same text, dictionary and statements always give the same list. */
 export function checkForm(
   fileText: string,
@@ -649,10 +885,15 @@ export function checkForm(
   given: CheckGiven = {},
 ): FormCheck {
   const ownersOwn = given.ownersOwn === true;
-  const hasDictionary = Object.keys(dictionary.concepts).length > 0;
-  const dictionaryName = given.dictionaryName ?? 'the dictionary given';
+  // A server that has none of the form's concepts has still answered for each of them.
+  const { serverName, beside } = given;
+  const hasDictionary = serverName !== undefined || Object.keys(dictionary.concepts).length > 0;
+  const fileName = given.dictionaryName ?? 'the dictionary given';
+  const dictionaryName = serverName ?? fileName;
+  const consulted = serverName === undefined ? dictionary : beside;
+  const theDictionary = serverName === undefined ? 'the dictionary given' : 'the server given';
   const against: FormCheck['against'] = {
-    ...(hasDictionary ? { dictionary: dictionaryName } : {}),
+    ...(consulted && Object.keys(consulted.concepts).length > 0 ? { dictionary: fileName } : {}),
     ...(given.serverName !== undefined ? { server: given.serverName } : {}),
     ownersOwn,
   };
@@ -717,30 +958,35 @@ export function checkForm(
       cause: string;
       certainty: Certainty;
       against: Fault['against'];
-      among: number;
+      doubt?: Doubt;
       named: string;
     }
   >();
   const warned: Warned[] = [];
   const lacked = new Set<string>();
+  /** The texts kind 8 reports as no id, in small letters. */
+  const malformed = new Set<string>();
   let notJudgedForDictionary = 0;
+
+  // A server has just been asked, so under --server nothing speaks of a dictionary's age.
+  const mayBeOlder =
+    serverName === undefined
+      ? ' If the concept has changed since the dictionary was made, the form may be right.'
+      : '';
+  const askedFor = new Set(
+    serverName === undefined ? [] : conceptsNamed(fileText).map((concept) => concept.toLowerCase()),
+  );
+  let notAsked = 0;
 
   // Kind 7: one fault for each concept, with a place for each time the form names it.
   const conceptMissing = (concept: string, finding: Finding): void => {
     const key = concept.toLowerCase();
-    if (lacked.has(key)) return;
+    // A text that is no id is kind 8's alone, not a concept that is missing.
+    if (lacked.has(key) || malformed.has(key)) return;
     lacked.add(key);
-    const named: FaultPlace[] = [];
-    let first: number | undefined;
-    for (const { question, place, order, answerPointers } of places.questions) {
-      const before = named.length;
-      if (question.concept?.toLowerCase() === key) named.push(place);
-      question.answers.forEach((answer, a) => {
-        if (answer.concept.toLowerCase() === key)
-          named.push({ ...place, pointer: answerPointers[a] ?? place.pointer });
-      });
-      if (named.length > before) first ??= order;
-    }
+    const written = writings(places.questions, (each) => each.toLowerCase() === key);
+    const named = written.map((each) => each.place);
+    const first = written[0]?.order;
     const at = placeOfFinding(finding.where, places);
     const times = named.length > 1 ? ` The form names it ${String(named.length)} times.` : '';
     found.push({
@@ -748,7 +994,7 @@ export function checkForm(
       fault: {
         kind: 'concept-missing',
         certainty: onDictionary,
-        against: 'the dictionary given',
+        against: theDictionary,
         meets: 'does not open',
         where: named.length > 0 ? named : [at.place],
         what: `The concept ${concept} is not there. Read against ${dictionaryName}, there is no such concept.${times}`,
@@ -761,7 +1007,7 @@ export function checkForm(
   };
   const carry = (finding: Finding, held: boolean): void => {
     if (finding === readerNoId) return;
-    const { spots, unsure } = located.get(finding) as Located;
+    const { spots, doubt } = located.get(finding) as Located;
     const { place, order } = spots[0] as Located['spots'][number];
     const where = spots.map((spot) => spot.place);
     if (finding.cause === 'P11') {
@@ -770,6 +1016,15 @@ export function checkForm(
         what: `${finding.what.replace(/\.$/, '')}: concepts made in this repository's test dictionary (${dictionaryName}) because no source held here has them. That is a gap in the test data, not a fault of the form.`,
         readerCause: finding.cause,
       });
+      return;
+    }
+    // Of a concept the server was not asked for it has said nothing, so it is not called missing.
+    const lookedUp =
+      serverName !== undefined && finding.cause === 'H10'
+        ? LOOKED_UP.exec(finding.what)?.[1]
+        : undefined;
+    if (lookedUp !== undefined && !askedFor.has(lookedUp.toLowerCase())) {
+      notAsked += 1;
       return;
     }
     const dictionaryRead = restsOnDictionary(finding, underEveryProbe);
@@ -797,7 +1052,7 @@ export function checkForm(
         fault: {
           kind: 'repeated-id',
           certainty: dictionaryRead ? onDictionary : 'certain',
-          against: dictionaryRead ? 'the dictionary given' : 'the file itself',
+          against: dictionaryRead ? theDictionary : 'the file itself',
           meets: 'wrong or lost record',
           where: having.length > 0 ? having.map((each) => each.place) : where,
           what: `${finding.what}${named}`,
@@ -808,10 +1063,8 @@ export function checkForm(
       });
       return;
     }
-    const among = unsure ? oneOf(spots.length) : '';
-    const fileOrDictionary: Fault['against'] = dictionaryRead
-      ? 'the dictionary given'
-      : 'the file itself';
+    const among = doubt ? oneOf(doubt) : '';
+    const fileOrDictionary: Fault['against'] = dictionaryRead ? theDictionary : 'the file itself';
     // The grade of a kind the table calls certain: what rests on the dictionary never is, without
     // the statement.
     const sure: Certainty = !dictionaryRead ? 'certain' : held ? onDictionary : 'warning';
@@ -843,14 +1096,24 @@ export function checkForm(
     // Kind 8: a concept that is not written as an id.
     const written = finding.cause === 'P4' ? MALFORMED.exec(finding.what)?.[1] : undefined;
     if (written !== undefined && !MAPPING.test(written)) {
-      own({
-        kind: 'concept-id-malformed',
-        certainty: sure,
-        meets: 'cannot be saved',
-        what: `The form writes the concept \`${written}\`, which is ${String(written.length)} characters long and not an id of 36: it is asked of the server as written.`,
-        why: 'The server has no concept by that id, so the answer cannot be saved.',
-        mend: "Write the concept's id as the dictionary has it.",
-        facts: { concept: written },
+      malformed.add(written.toLowerCase());
+      // Every place that writes the text (rulings, D1 and F2).
+      const every = writings(places.questions, (each) => each === written);
+      const times = every.length > 1 ? ` The form writes it ${String(every.length)} times.` : '';
+      found.push({
+        order: every[0]?.order ?? order,
+        fault: {
+          kind: 'concept-id-malformed',
+          certainty: sure,
+          against: fileOrDictionary,
+          meets: 'cannot be saved',
+          where: every.length > 0 ? every.map((each) => each.place) : where,
+          what: `The form writes the concept \`${written}\`, which is ${String(written.length)} characters long and not an id of 36: it is asked of the server as written.${named}${times}`,
+          readerCause: finding.cause,
+          why: 'The server has no concept by that id, so the answer cannot be saved.',
+          mend: "Write the concept's id as the dictionary has it.",
+          facts: { concept: written },
+        },
       });
       return;
     }
@@ -864,13 +1127,12 @@ export function checkForm(
         cause: finding.cause,
         certainty: sure,
         against: fileOrDictionary,
-        among: 0,
         named,
       };
       missing.set(key, each);
       for (const spot of spots) each.spots.set(spot.place.pointer, spot);
       if (finding.ruleText !== undefined) each.rules.add(finding.ruleText);
-      if (unsure) each.among = Math.max(each.among, spots.length);
+      if (doubt && doubt.listed > (each.doubt?.listed ?? 0)) each.doubt = doubt;
       return;
     }
     // Kind 6: a setting written where it is not read, or one no engine reads.
@@ -900,6 +1162,14 @@ export function checkForm(
       });
       return;
     }
+    // The reader speaks of a dictionary file; under --server it is the server that lacks it.
+    const words =
+      serverName === undefined
+        ? finding.what
+        : finding.what.replace(
+            'which the dictionary file does not have',
+            'which the server does not have',
+          );
     const row = held
       ? undefined
       : (SHELF_TABLE.find((each) => each.cause === finding.cause && each.says.test(finding.what)) ??
@@ -914,7 +1184,7 @@ export function checkForm(
         held || finding.ruleText === undefined
           ? where
           : where.map((each) => ({ ...each, rule: finding.ruleText as string })),
-      what: `${finding.what}${rule}${named}${among}`,
+      what: `${words}${rule}${named}${among}`,
       why: held
         ? 'The engine holds a form that has this in it: the form does not open until it is mended.'
         : 'The engine opens the form and reports this. It may not be what the form means.',
@@ -927,8 +1197,41 @@ export function checkForm(
     };
     // Only warnings are folded: a certain fault, or one against the dictionary, stays its own.
     if (held) found.push({ order, fault });
-    else warned.push({ fault, spots, said: `${finding.what}${named}${among}` });
+    else warned.push({ fault, spots, said: `${words}${named}${among}` });
   };
+  // Kind 8, the checker's own: a text of an id's length with a character no id has. The reader
+  // tells an id by its length alone, so it is told here, from the concept as the model holds it.
+  const unlike = new Set(
+    places.questions
+      .flatMap(({ question }) => [
+        question.concept ?? '',
+        ...question.answers.map((answer) => answer.concept),
+      ])
+      .filter((text) => text.length === 36 && !MAPPING.test(text) && text.match(NOT_OF_AN_ID)),
+  );
+  for (const text of unlike) {
+    malformed.add(text.toLowerCase());
+    const every = writings(places.questions, (each) => each === text);
+    const characters = [...new Set(text.match(NOT_OF_AN_ID))]
+      .map((each) => (each === ' ' ? 'a space' : `"${each}"`))
+      .join(' and ');
+    const times = every.length > 1 ? ` The form writes it ${String(every.length)} times.` : '';
+    found.push({
+      order: every[0]?.order ?? -1,
+      fault: {
+        kind: 'concept-id-malformed',
+        certainty: 'certain',
+        against: 'the file itself',
+        meets: 'cannot be saved',
+        where: every.map((each) => each.place),
+        what: `The form writes the concept \`${text}\`, which has ${characters} in it and is not an id: an id is 36 letters, figures and hyphens. It is asked of the server as written.${times}`,
+        why: 'The server has no concept by that id, so the answer cannot be saved.',
+        mend: "Write the concept's id as the dictionary has it.",
+        facts: { concept: text },
+      },
+    });
+  }
+
   for (const finding of report.held) carry(finding, true);
   for (const finding of report.reported) carry(finding, false);
   found.push(...fold(warned));
@@ -946,7 +1249,7 @@ export function checkForm(
         against: each.against,
         meets: 'wrong or lost record',
         where: spots.map((spot) => spot.place),
-        what: `A rule names \`${name}\`, and no question in the form has that id.${said}${each.named}${each.among > 0 ? oneOf(each.among) : ''}`,
+        what: `A rule names \`${name}\`, and no question in the form has that id.${said}${each.named}${each.doubt ? oneOf(each.doubt) : ''}`,
         why: 'The rule cannot act as its author meant: what it asks about is never there.',
         mend: 'Correct the name in the rule, or give the question it means that id.',
         facts: { names: [name] },
@@ -1016,6 +1319,53 @@ export function checkForm(
       }
     }
 
+    // Kind 5: questions saved as observations with one concept at one place in the record: all
+    // outside any group, or all inside the same group.
+    const sharing = new Map<string, Placed[]>();
+    for (const placed of places.questions) {
+      const { question, group } = placed;
+      if (question.save !== 'obs' || question.questions.length > 0) continue;
+      if (question.valueType === 'empty' || question.settings.notKeptHere === true) continue;
+      const concept = question.concept?.toLowerCase();
+      if (concept === undefined || concept === '') continue;
+      // Malformed and missing are kinds 8 and 7's alone. Where the dictionary had a concept from
+      // plays no part: a stand-in is judged like any other (rulings, D1).
+      if (malformed.has(concept) || lacked.has(concept)) continue;
+      const key = JSON.stringify([group, concept]);
+      const alike = sharing.get(key);
+      if (alike) alike.push(placed);
+      else sharing.set(key, [placed]);
+    }
+    /** Whether a name's answer is one thing, never several ticks at once. */
+    const oneAnswer = (name: string): boolean => {
+      const named = places.questions.filter(({ question }) => question.id === name);
+      return named.length > 0 && named.every(({ question }) => question.valueType === 'coded');
+    };
+    for (const alike of sharing.values()) {
+      const [first] = alike;
+      if (first === undefined || alike.length < 2) continue;
+      const concept = first.question.concept as string;
+      const marked = neverTogether(
+        alike.map(({ question }) => question),
+        oneAnswer,
+      );
+      found.push({
+        order: first.order,
+        fault: {
+          kind: 'shared-concept',
+          certainty: 'warning',
+          against: 'the file itself',
+          meets: 'wrong or lost record',
+          where: alike.map(({ place }) => place),
+          what: `${String(alike.length)} questions${first.group === -1 ? '' : ' of one group'} are saved with one concept (${concept}).`,
+          why: 'The record keeps only the concept, so an answer may be shown again under another of these questions, and a report cannot tell which was asked.',
+          mend: 'Give each question a concept of its own. Nothing, if only one of them is ever asked.',
+          facts: { concept },
+          ...(marked ? { probablyMeant: true } : {}),
+        },
+      });
+    }
+
     // Kind 12: the same concept written twice in one question's own list, whatever the labels.
     for (const { question, place, order } of places.questions) {
       const written = new Map<string, string[]>();
@@ -1067,15 +1417,21 @@ export function checkForm(
     const shown = new Map<string, { places: FaultPlace[]; order: number }>();
     const labels = [
       ...places.headings,
-      ...places.questions.map(({ question, place, order }) => ({
-        label: question.label,
-        place,
-        order,
-      })),
+      ...places.questions.flatMap((placed) => {
+        const { question, place, order } = placed;
+        return [
+          { label: question.label, place, order },
+          ...question.answers.map((answer, a) => ({
+            label: answer.label,
+            place: answerPlace(placed, a),
+            order,
+          })),
+        ];
+      }),
     ];
     for (const { label, place, order } of labels) {
       const word = label.trim();
-      if (!IDENTIFIER.test(word)) continue;
+      if (!isIdentifier(word)) continue;
       const each = shown.get(word) ?? { places: [], order };
       shown.set(word, each);
       each.places.push(place);
@@ -1137,6 +1493,7 @@ export function checkForm(
     // it, so it proves nothing and is not judged.
     if (hasDictionary) {
       let unknownKinds = 0;
+      const onYesNo: FaultPlace[] = [];
       for (const { question, place, order } of places.questions) {
         if (question.save !== 'obs' || question.concept === undefined) continue;
         if (question.settings.notKeptHere === true) continue;
@@ -1174,6 +1531,11 @@ export function checkForm(
           observations: [probe],
         };
         const refused = cannotTake(plan, { [question.concept]: held })[0]?.why;
+        // A list on a yes-or-no concept is untried: neither a fit nor a fault.
+        if (refused === undefined && sent === 'coded' && held === 'boolean') {
+          onYesNo.push(place);
+          continue;
+        }
         if (refused === undefined && FITS[sent].includes(held)) continue;
         const draws = DRAWS[sent];
         const proven = refused !== undefined;
@@ -1182,7 +1544,7 @@ export function checkForm(
           fault: {
             kind: 'answer-kind',
             certainty: proven ? onDictionary : 'warning',
-            against: 'the dictionary given',
+            against: theDictionary,
             meets: 'cannot be saved',
             where: [place],
             what: `The form asks for ${draws}. Read against ${dictionaryName}, the concept (${question.concept}) holds ${holds}.`,
@@ -1193,12 +1555,18 @@ export function checkForm(
               : `Whether the server takes ${draws} for a concept that holds ${holds} has not been tried. It may refuse the answer, or keep it in a way a report cannot read.`,
             mend:
               held === 'n/a'
-                ? `Point the question at a concept that holds ${draws}. If the concept has changed since the dictionary was made, the form may be right.`
-                : `Draw the question as ${holds}; or point it at a concept that holds ${draws}. If the concept has changed since the dictionary was made, the form may be right.`,
+                ? `Point the question at a concept that holds ${draws}.${mayBeOlder}`
+                : `Draw the question as ${holds}; or point it at a concept that holds ${draws}.${mayBeOlder}`,
             facts: { concept: question.concept, formDraws: draws, conceptHolds: holds },
           },
         });
       }
+      if (onYesNo.length > 0)
+        notes.push({
+          kind: 'not judged',
+          what: `A list is drawn on a concept that holds yes or no, ${plural(onYesNo.length, 'time', 'times')}. This pair has not been tried against a server, so it is called neither a fit nor a fault.`,
+          where: onYesNo,
+        });
       if (unknownKinds > 0)
         notes.push({
           kind: 'not judged',
@@ -1218,6 +1586,7 @@ export function checkForm(
     .sort(
       (a, b) =>
         grade(a.fault) - grade(b.fault) ||
+        Number(a.fault.probablyMeant === true) - Number(b.fault.probablyMeant === true) ||
         MEETS.indexOf(a.fault.meets) - MEETS.indexOf(b.fault.meets) ||
         a.order - b.order ||
         FAULT_KINDS.indexOf(a.fault.kind) - FAULT_KINDS.indexOf(b.fault.kind) ||
@@ -1235,5 +1604,15 @@ export function checkForm(
           : faults.length > 0
             ? 'warnings only'
             : 'no faults found';
+  if (notAsked > 0) {
+    notes.push({
+      kind: 'not judged',
+      what: `${String(notAsked)} finding${notAsked === 1 ? '' : 's'} of the reader on a concept in a rule that could not be read out to ask the server for, so whether it has the concept was not judged.`,
+    });
+  }
+  if (serverName !== undefined && beside && Object.keys(beside.concepts).length > 0) {
+    const note = differences(beside, dictionary, places.questions, fileName, serverName);
+    if (note) notes.push(note);
+  }
   return { form, against, result, faults, notes };
 }

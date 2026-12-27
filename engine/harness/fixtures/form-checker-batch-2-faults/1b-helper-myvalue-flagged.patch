@@ -1,0 +1,32 @@
+# Kind 10 flags myValue as a name no question has.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..bc190ac 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -835,6 +835,26 @@ export function checkForm(
+   };
+   for (const finding of report.held) carry(finding, true);
+   for (const finding of report.reported) carry(finding, false);
++  // Kind 10: every name a rule uses, looked for among the form's questions.
++  const idsHere = new Set(places.questions.map(({ question }) => question.id));
++  for (const spot of places.questions)
++    for (const rule of spot.question.rules)
++      for (const [, name = ''] of rule.text.matchAll(/\b(myValue)\b/g)) {
++        if (idsHere.has(name)) continue;
++        const key = JSON.stringify([name, 'certain']);
++        const each = missing.get(key) ?? {
++          spots: new Map<string, { place: FaultPlace; order: number }>(),
++          rules: new Set<string>(),
++          cause: 'P1',
++          certainty: 'certain' as const,
++          against: 'the file itself' as const,
++          among: 0,
++          named: '',
++        };
++        missing.set(key, each);
++        each.spots.set(spot.place.pointer, spot);
++        each.rules.add(rule.text);
++      }
+   for (const [key, each] of missing) {
+     const [name] = JSON.parse(key) as [string];
+     const spots = [...each.spots.values()].sort((a, b) => a.order - b.order);

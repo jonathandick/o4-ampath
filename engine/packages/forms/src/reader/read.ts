@@ -13,6 +13,7 @@ import type {
   Page,
   Place,
   Question,
+  MoreQuestionKind,
   QuestionKind,
   Rule,
   RuleNode,
@@ -22,25 +23,34 @@ import type {
   ValueType,
 } from '../model/model.js';
 import { returnDateUnit } from '@o4/clinical';
-import { QUESTION_KINDS } from '../model/model.js';
 import { constantOf, liveNames, rings } from '../rules/fold.js';
 import { parseNoteLookup, parseRule } from '../rules/parse.js';
 import { findConcept, typeRule } from '../rules/type.js';
 import { DATA_SOURCES } from '../rules/vocabulary.js';
 import { questionKeys } from '../save/plan.js';
-import { KEY_TABLE } from './key-table.js';
+import { DIALECTS, type Dialect } from './o3-key-table.js';
 import { misplacedSettings } from './misplaced.js';
 
 export interface ReadResult {
   /** Null when the file is not a form at all (H11). */
   model: FormModel | null;
-  report: FormReport;
+  /** `dialect`: which of the two tables the file was read through. */
+  report: FormReport & { dialect: Dialect['name'] };
+}
+
+export interface ReadOptions {
+  /** Said by the caller, never guessed from the file. None is AMPATH's. */
+  dialect?: string;
 }
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 type JsonObject = { [key: string]: Json };
 
-const KIND_TYPES: Record<QuestionKind, ValueType> = {
+const KIND_TYPES: Record<QuestionKind | MoreQuestionKind, ValueType> = {
+  markdown: 'empty',
+  toggle: 'coded',
+  'fixed-value': 'coded',
+  'checkbox-searchable': 'codedList',
   number: 'number',
   decimal: 'number',
   text: 'text',
@@ -150,8 +160,14 @@ function markNotKept(model: FormModel): void {
 }
 
 /** Reads one form file. The same text and dictionary always give the same result. */
-export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
-  return readNaming(fileText, dictionary, new Map());
+export function readForm(
+  fileText: string,
+  dictionary: Dictionary,
+  options: ReadOptions = {},
+): ReadResult {
+  const mark = options.dialect ?? 'ampath';
+  if (mark !== 'ampath' && mark !== 'o3') throw new Error(`There is no dialect "${mark}".`);
+  return readNaming(fileText, dictionary, new Map(), DIALECTS[mark]);
 }
 
 /**
@@ -160,7 +176,7 @@ export function readForm(fileText: string, dictionary: Dictionary): ReadResult {
  */
 export function conceptsNamed(fileText: string): string[] {
   const namedConcepts = new Map<string, Place>();
-  readNaming(fileText, { concepts: {} }, namedConcepts);
+  readNaming(fileText, { concepts: {} }, namedConcepts, DIALECTS.ampath);
   // And every one written on a question, whether or not the reader took the question.
   const written = (concept: unknown): void => {
     if (typeof concept === 'string' && concept.trim() !== '') namedConcepts.set(concept, {});
@@ -209,6 +225,7 @@ function readNaming(
   fileText: string,
   dictionary: Dictionary,
   namedConcepts: Map<string, Place>,
+  dialect: Dialect,
 ): ReadResult {
   const held: Finding[] = [];
   const reported: Finding[] = [];
@@ -218,9 +235,15 @@ function readNaming(
   const shortHides: { field: string; where: Place }[] = [];
   const questions: Entry[] = [];
   const concepts = new Set<string>();
-  const rows = new Map(KEY_TABLE.map((row) => [row.key, row]));
+  const rows = new Map(dialect.rows.map((row) => [row.key, row]));
+  const o3 = dialect.name === 'o3';
+  /** "Required when" rules written as a text, to be checked once every question is known. */
+  const requiredTexts: { name: string; where: Place }[] = [];
+  /** Keys laid over an object from its `behaviours`: counted where the file wrote them. */
+  const laidOver = new WeakMap<object, Set<string>>();
 
-  const emptyReport = (name: string): FormReport => ({
+  const emptyReport = (name: string): ReadResult['report'] => ({
+    dialect: dialect.name,
     form: { name },
     state: 'held',
     held,
@@ -269,7 +292,8 @@ function readNaming(
   // The closed list is not read in a form that names sub-forms: it cannot be opened either way, and
   // reading it there turns `s2-unknown-held` red (reported for the architect's ruling).
   const subForms = Array.isArray(file['referencedForms']) && file['referencedForms'].length > 0;
-  const misplaced = misplacedSettings(file, subForms);
+  // AMPATH's list of misplaced settings is a matter of its dialect alone.
+  const misplaced = misplacedSettings(o3 ? {} : file, subForms);
   /** Where the file wrote each setting that is read elsewhere. */
   const writtenAt = new WeakMap<object, Map<string, string>>();
   /**
@@ -289,7 +313,8 @@ function readNaming(
     for (const [key, value] of Object.entries(object)) {
       // A question inside a group has the same place as any other question (the key table's rule).
       const path = place === '' ? key : place === Q && key === 'questions' ? Q : `${place}.${key}`;
-      if (!misplaced.isCopy(object)) keysMet[path] = (keysMet[path] ?? 0) + 1;
+      if (!misplaced.isCopy(object) && !laidOver.get(object)?.has(key))
+        keysMet[path] = (keysMet[path] ?? 0) + 1;
       if (key === 'type' && asGroups.has(object)) continue;
       const moved = misplaced.of(object);
       const row = moved?.unknown.has(key) ? undefined : rows.get(path);
@@ -305,13 +330,15 @@ function readNaming(
         inside(true);
         continue;
       }
-      if (!row || row.class === 'unknown') {
+      if (!row || row.class === 'unknown' || row.class === 'notCarried') {
         if (!quiet)
           hold(
             at,
-            row
-              ? `The key \`${key}\` is not understood here. ${row.note}`
-              : `The key \`${key}\` is on no row of the key table.`,
+            o3
+              ? `The key \`${key}\` is not carried. ${row?.note ?? 'It has no row in the key table.'}`
+              : row
+                ? `The key \`${key}\` is not understood here. ${row.note}`
+                : `The key \`${key}\` is on no row of the key table.`,
           );
         inside(true);
         continue;
@@ -320,7 +347,9 @@ function readNaming(
         reported.push({
           cause: 'P3',
           where: at,
-          what: `No engine reads the key \`${key}\`; it does nothing, as today.`,
+          what: o3
+            ? `The key \`${key}\` is not acted on. ${row.note}.`
+            : `No engine reads the key \`${key}\`; it does nothing, as today.`,
         });
       }
       const reader = readers[key];
@@ -349,6 +378,56 @@ function readNaming(
     });
   }
 
+  /**
+   * `behaviours` (O3): an entry for "*" is laid over the object's own keys, each then read as if
+   * written there; an entry for a named intent is reported and not acted on.
+   */
+  function overlay(object: JsonObject, place: string, where: Place): JsonObject {
+    const written = object['behaviours'];
+    const path = `${place}.behaviours`;
+    if (!o3 || written === undefined) return object;
+    const { behaviours, ...own } = object;
+    const out: JsonObject = own;
+    const over = new Set<string>();
+    keysMet[path] = (keysMet[path] ?? 0) + 1;
+    const count = (value: Json, at: string): void => {
+      for (const one of Array.isArray(value) ? value : [value])
+        if (isObject(one))
+          for (const [key, inner] of Object.entries(one)) {
+            keysMet[`${at}.${key}`] = (keysMet[`${at}.${key}`] ?? 0) + 1;
+            count(inner, `${at}.${key}`);
+          }
+    };
+    count(behaviours as Json, path);
+    /** A copy whose keys are not counted a second time. */
+    const copy = (value: Json): Json => {
+      if (Array.isArray(value)) return value.map(copy);
+      if (!isObject(value)) return value;
+      const made = Object.fromEntries(Object.entries(value).map(([k, v]) => [k, copy(v)]));
+      laidOver.set(made, new Set(Object.keys(made)));
+      return made;
+    };
+    for (const entry of Array.isArray(written) ? written : [written]) {
+      const intent = isObject(entry) ? entry['intent'] : undefined;
+      if (!isObject(entry) || typeof intent !== 'string') {
+        hold({ ...where, key: path }, 'This entry of `behaviours` names no intent: not carried.');
+      } else if (intent !== '*') {
+        reported.push({
+          cause: 'P3',
+          where: { ...where, key: path },
+          what: `What is written for the intent "${intent}" is not carried: the form is read as "*".`,
+        });
+      } else
+        for (const [key, value] of Object.entries(entry))
+          if (key !== 'intent') {
+            out[key] = copy(value);
+            over.add(key);
+          }
+    }
+    laidOver.set(out, over);
+    return out;
+  }
+
   const stringsOf = (value: Json): string[] =>
     (Array.isArray(value) ? value : [value]).filter(
       (one): one is string => typeof one === 'string',
@@ -358,7 +437,9 @@ function readNaming(
     held.push({
       cause: 'H1',
       where: { ...where, key: path },
-      what: `The value ${JSON.stringify(value)} is not one the key's row accepts.`,
+      what: o3
+        ? `The value ${JSON.stringify(value)} is not carried: the key's row does not accept it.`
+        : `The value ${JSON.stringify(value)} is not one the key's row accepts.`,
       toDo: `${AUTHOR} correct the form.`,
     });
   };
@@ -421,18 +502,19 @@ function readNaming(
   }
 
   function readQuestion(
-    raw: Json,
+    written: Json,
     where: Place,
     repeat: string | undefined,
     groups: string[] = [],
     inside?: Question,
   ): Question | null {
-    if (!isObject(raw)) {
-      refuse(where, Q, raw);
+    if (!isObject(written)) {
+      refuse(where, Q, written);
       return null;
     }
-    const id = typeof raw['id'] === 'string' ? raw['id'] : '';
+    const id = typeof written['id'] === 'string' ? written['id'] : '';
     const at: Place = { ...where, question: id };
+    const raw = overlay(written, Q, at);
     const question: Question = {
       id,
       label: '',
@@ -448,7 +530,7 @@ function readNaming(
     let type: string | undefined;
     let byDefault: string | number | string[] | undefined;
     // Read where the question's type and kind are known (S8-Sb, S8-Se).
-    const marked = { simpleValue: false };
+    const marked = { simpleValue: false, multiple: false };
     let units: Json | undefined;
     let inner: Json[] = [];
     const list: { name?: string; has: boolean; elsewhere?: true } = { has: false };
@@ -484,8 +566,12 @@ function readNaming(
           places?: number;
           waitsOn?: string;
           answers?: string[];
+          warning?: string;
         } = {};
         meet(item, V, at, {
+          ...(o3
+            ? { warningMessage: text((v) => (check.warning = v), at, `${V}.warningMessage`) }
+            : {}),
           decimalPlace: number((v) => (check.places = v), at, `${V}.decimalPlace`),
           referenceQuestionId: text((v) => (check.waitsOn = v), at, `${V}.referenceQuestionId`),
           referenceQuestionAnswers: (v) => (check.answers = stringsOf(v)),
@@ -500,10 +586,18 @@ function readNaming(
             `${V}.allowFutureDates`,
           ),
         });
+        const warns = check.warning !== undefined;
+        if (warns && (datePart || check.type !== 'js_expression' || check.message !== undefined))
+          hold(
+            { ...at, key: `${V}.warningMessage` },
+            'A `warningMessage` here is not carried: only a rule of its own can warn.',
+          );
         if (check.type === 'js_expression') {
+          // A check that only warns is an alert: it refuses nothing.
+          if (warns) check.message ??= check.warning as string;
           const rule = addRule(
             question.rules,
-            site,
+            warns && !datePart ? 'R5' : site,
             check.text ?? '',
             at,
             `${V}.failsWhenExpression`,
@@ -589,7 +683,48 @@ function readNaming(
       // Read and reported with the other misplaced settings; here only noted for the screen.
       for (const key of ['useMostRecentValue', 'autoPopulateWithMostRecentValue'])
         if (value[key] === true || value[key] === 'true') question.settings.mostRecentValue = true;
+      const D = `${O}.diagnosis`;
+      const T = `${O}.toggleOptions`;
+      const added: Record<string, (value: Json) => void> = {
+        defaultValue: text((v) => (byDefault = v), at, `${O}.defaultValue`),
+        locationTag: text((v) => (question.settings.locationTag = v), at, `${O}.locationTag`),
+        allowMultiple: yesNo((v) => (marked.multiple = v), at, `${O}.allowMultiple`),
+        allowedFileTypes: (v) => {
+          if (Array.isArray(v) && v.every((one) => typeof one === 'string'))
+            question.settings.fileTypes = stringsOf(v);
+          else refuse(at, `${O}.allowedFileTypes`, v);
+        },
+        toggleOptions: (v) => {
+          if (!isObject(v)) {
+            refuse(at, T, v);
+            return;
+          }
+          const labels = { yes: '', no: '' };
+          meet(v, T, at, {
+            labelTrue: text((t) => (labels.yes = t), at, `${T}.labelTrue`),
+            labelFalse: text((t) => (labels.no = t), at, `${T}.labelFalse`),
+          });
+          question.settings.toggleLabels = labels;
+        },
+        diagnosis: (v) => {
+          if (!isObject(v)) {
+            refuse(at, D, v);
+            return;
+          }
+          const from: NonNullable<Question['settings']['diagnosisFrom']> = {};
+          meet(v, D, at, {
+            rank: number((n) => (question.settings.rank = n), at, `${D}.rank`),
+            isConfirmed: (c) => {
+              if (c !== true && c !== 'true') refuse(at, `${D}.isConfirmed`, c);
+            },
+            conceptClasses: (c) => (from.conceptClasses = stringsOf(c)),
+            conceptSet: text((c) => (from.conceptSet = c), at, `${D}.conceptSet`),
+          });
+          if (Object.keys(from).length > 0) question.settings.diagnosisFrom = from;
+        },
+      };
       meet(value, O, at, {
+        ...(o3 ? added : {}),
         rendering: text((v) => (kind = v), at, `${O}.rendering`),
         concept: text((v) => (question.concept = v), at, `${O}.concept`),
         min: limit((v) => (question.settings.min = v), at, `${O}.min`),
@@ -741,7 +876,65 @@ function readNaming(
         },
       });
     };
+    const more: Record<string, (value: Json) => void> = {
+      value: (v) => {
+        const words = Array.isArray(v) ? v : [v];
+        if (words.every((one) => typeof one === 'string')) question.settings.words = stringsOf(v);
+        else refuse(at, `${Q}.value`, v);
+      },
+      isDisabled: yesNo((v) => (question.settings.disabled = v), at, `${Q}.isDisabled`),
+      readonly: yesNo((v) => (question.settings.readOnly = v), at, `${Q}.readonly`),
+      disabled: (v) => {
+        const D = `${Q}.disabled`;
+        for (const one of objects(v, D))
+          meet(one, D, at, {
+            disableWhenExpression: (x) =>
+              void addRule(
+                question.rules,
+                'R2',
+                x,
+                at,
+                `${D}.disableWhenExpression`,
+                question,
+                repeat,
+              ),
+          });
+      },
+    };
+    /** O3: `required` as a rule that says only that a coded question's answer is one concept. */
+    const requiredText = (value: string): void => {
+      const parsed = parseRule(value);
+      const tree = parsed.ok ? parsed.tree : null;
+      if (
+        tree?.kind !== 'comparison' ||
+        (tree.op !== '===' && tree.op !== '==') ||
+        tree.left.kind !== 'questionValue' ||
+        tree.left.part !== 'answer' ||
+        tree.right.kind !== 'value' ||
+        typeof tree.right.value !== 'string'
+      ) {
+        refuse(at, `${Q}.required`, value);
+        return;
+      }
+      const where = `${Q}.required`;
+      const name = tree.left.name;
+      const rule = addRule(
+        question.rules,
+        'R3',
+        name,
+        at,
+        where,
+        question,
+        repeat,
+        true,
+        false,
+        true,
+      );
+      if (rule) rule.answers = [tree.right.value];
+      requiredTexts.push({ name, where: { ...at, key: where } });
+    };
     meet(raw, Q, at, {
+      ...(o3 ? more : {}),
       id: text(() => undefined, at, `${Q}.id`),
       questionInfo: (v) => {
         if (typeof v === 'string' && v.trim() !== '') question.settings.help = v;
@@ -750,6 +943,10 @@ function readNaming(
       type: text((v) => (type = v), at, `${Q}.type`),
       required: (value) => {
         if (!isObject(value)) {
+          if (o3 && typeof value === 'string' && value !== 'true' && value !== 'false') {
+            requiredText(value);
+            return;
+          }
           yesNo((v) => (question.settings.required = v), at, `${Q}.required`)(value);
           return;
         }
@@ -910,15 +1107,17 @@ function readNaming(
           ? 'encounter-location'
           : kind;
     let kindIsHeld = false;
-    if (rendering !== undefined && (QUESTION_KINDS as readonly string[]).includes(rendering)) {
-      question.kind = rendering as QuestionKind;
+    if (rendering !== undefined && dialect.kinds.includes(rendering)) {
+      question.kind = rendering as QuestionKind | MoreQuestionKind;
       question.valueType = KIND_TYPES[question.kind];
     } else {
       kindIsHeld = true;
       held.push({
         cause: 'H2',
         where: { ...at, key: `${Q}.questionOptions.rendering` },
-        what: `The kind of question "${kind ?? '(none)'}" is not on the closed list.`,
+        what: o3
+          ? `The kind of question "${kind ?? '(none)'}" is not carried: it is not on the closed list.`
+          : `The kind of question "${kind ?? '(none)'}" is not on the closed list.`,
         toDo: `${AUTHOR} correct the form, or ask for the kind's meaning to be added to the engine.`,
       });
     }
@@ -946,6 +1145,8 @@ function readNaming(
       question.kind = 'encounter-location';
       question.valueType = 'coded';
     }
+    // A question that only shows words may say so as its `type` too.
+    if (question.kind === 'markdown' && type === 'markdown') type = undefined;
     const save = type === undefined ? undefined : SAVE_WAYS_READ[type];
     if (save !== undefined) question.save = save;
     else if (type === undefined) {
@@ -992,6 +1193,22 @@ function readNaming(
     }
     // A button that opens a part of the patient's chart takes no answer. One for a panel off the
     // closed list (the screen holds the same one) is read and not acted on (S7-Ki, S8-Pa).
+    if (question.kind === 'markdown') question.save = 'notSaved';
+    if (marked.multiple) {
+      if (question.kind === 'drug') question.valueType = 'codedList';
+      else
+        hold(
+          { ...at, key: `${O}.allowMultiple` },
+          'The key `allowMultiple` is not carried on this kind of question.',
+        );
+    }
+    // The answer of a fixed value is one concept; any other kind of value is not carried.
+    const holds = findConcept(dictionary, question.concept ?? '')?.datatype;
+    if (question.kind === 'fixed-value' && holds !== undefined && holds !== 'Coded')
+      hold(
+        { ...at, key: `${O}.concept` },
+        'A `fixed-value` that is not a coded answer is not carried.',
+      );
     if (question.kind === 'workspace-launcher') {
       question.save = 'notSaved';
       const panel = (raw['questionOptions'] as JsonObject | undefined)?.['workspaceName'];
@@ -1040,7 +1257,9 @@ function readNaming(
       });
     else if (
       !list.has &&
-      ['select', 'radio', 'checkbox', 'multiCheckbox'].includes(question.kind) &&
+      ['select', 'radio', 'checkbox', 'multiCheckbox', 'checkbox-searchable'].includes(
+        question.kind,
+      ) &&
       question.answers.length === 0 &&
       !kindIsHeld
     )
@@ -1116,6 +1335,25 @@ function readNaming(
       version: text((v) => (model.version = v), {}, 'version'),
       encounterType: text((v) => (model.encounterType = v), {}, 'encounterType'),
       processor: text((v) => (model.processor = v), {}, 'processor'),
+      ...(o3
+        ? {
+            availableIntents: (list: Json) => {
+              const offered = (Array.isArray(list) ? list : [list]).map((one) =>
+                isObject(one) ? one['intent'] : undefined,
+              );
+              const where = { key: 'availableIntents' };
+              reported.push({
+                cause: 'P3',
+                where,
+                what: 'Intents are not carried: the form is read as "*".',
+              });
+              if (!offered.includes('*'))
+                hold(where, 'A form that does not offer the intent "*" is not carried.');
+              for (const one of Array.isArray(list) ? list : [list])
+                if (isObject(one)) meet(one, 'availableIntents', {}, {});
+            },
+          }
+        : {}),
       referencedForms: (list) => {
         if (!Array.isArray(list)) {
           refuse({}, 'referencedForms', list);
@@ -1131,11 +1369,13 @@ function readNaming(
         for (const item of list) if (isObject(item)) meet(item, 'referencedForms', {}, {}, true);
       },
       pages: (pages) => {
-        for (const rawPage of pages as Json[]) {
-          if (!isObject(rawPage)) {
-            refuse({}, 'pages', rawPage);
+        for (const writtenPage of pages as Json[]) {
+          if (!isObject(writtenPage)) {
+            refuse({}, 'pages', writtenPage);
             continue;
           }
+          const label = typeof writtenPage['label'] === 'string' ? writtenPage['label'] : '';
+          const rawPage = overlay(writtenPage, 'pages', { page: label });
           const page: Page = {
             label: typeof rawPage['label'] === 'string' ? rawPage['label'] : '',
             rules: [],
@@ -1435,7 +1675,7 @@ function readNaming(
       rulesTyped += 1;
       continue;
     }
-    const parsed = parseRule(rule.text);
+    const parsed = parseRule(rule.text, dialect.helpers);
     if (!parsed.ok) {
       held.push({
         cause: parsed.cause === 'notBuilt' ? 'H4' : parsed.cause,
@@ -1443,7 +1683,9 @@ function readNaming(
         what:
           parsed.cause === 'H3'
             ? `The rule cannot be read: ${parsed.reason}.`
-            : `The rule reaches outside what a rule may do: ${parsed.reason}.`,
+            : o3
+              ? `Not carried: the rule reaches outside what a rule may do: ${parsed.reason}.`
+              : `The rule reaches outside what a rule may do: ${parsed.reason}.`,
         toDo: `${AUTHOR} correct the rule.`,
         ruleText: rule.text,
       });
@@ -1514,6 +1756,7 @@ function readNaming(
           ? { myValueIsTime: true }
           : {}),
         dictionary,
+        moreHelpers: dialect.helpers,
       });
     const typed = ways.map((way) => {
       const typesNow = new Map(typesHere);
@@ -1718,6 +1961,14 @@ function readNaming(
       toDo: `${AUTHOR} change one of the hide rules, so that the ring is broken.`,
     });
   }
+  for (const { name, where } of requiredTexts) {
+    const waited = byId.get(name)?.question;
+    if (waited?.valueType !== 'coded' || sharing.get(name)?.length !== 1)
+      hold(
+        where,
+        `A \`required\` rule that asks \`${name}\` is not carried: it is no one coded question.`,
+      );
+  }
   for (const short of shortHides)
     if (!byId.has(short.field))
       reported.push({
@@ -1795,7 +2046,8 @@ function readNaming(
     });
   }
 
-  const report: FormReport = {
+  const report: ReadResult['report'] = {
+    dialect: dialect.name,
     form: {
       name: model.name,
       ...(model.uuid !== undefined ? { uuid: model.uuid } : {}),

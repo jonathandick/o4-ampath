@@ -8,7 +8,7 @@ import jsepObject from '@jsep-plugin/object';
 import type { ComparisonOp, PatientFact, RuleNode } from '../model/model.js';
 import { DATE_METHODS, PATIENT_FACTS } from '../model/model.js';
 import { parsePattern } from './pattern.js';
-import { HELPERS, NAMES_OUTSIDE, TABLE_NAMES } from './vocabulary.js';
+import { HELPERS, NAMES_OUTSIDE, TABLE_NAMES, type HelperRow } from './vocabulary.js';
 
 const jsep = jsepDefault;
 jsep.plugins.register(jsepNew, jsepRegex, jsepArrow, jsepObject);
@@ -36,7 +36,11 @@ const COMPARISONS = ['===', '!==', '<', '<=', '>', '>=', '==', '!='];
 const ARITHMETIC = ['+', '-', '*', '/', '%'];
 
 /** Parses a rule's text and lowers it. An empty text is not given to this function (P2 is the reader's). */
-export function parseRule(text: string): ParseResult {
+/** Helpers this one reading allows besides the vocabulary's own. */
+let allowed: readonly HelperRow[] = [];
+
+export function parseRule(text: string, more: readonly HelperRow[] = []): ParseResult {
+  allowed = more;
   let raw: Raw;
   try {
     raw = jsep(text);
@@ -275,7 +279,7 @@ function lower(node: Raw): RuleNode {
           throw new Refused('H4', 'a last-visit lookup must name exactly one concept, written out');
       }
       const name = calleeName(callee);
-      if (name !== null && HELPERS.some((row) => row.name === name)) {
+      if (name !== null && [...HELPERS, ...allowed].some((row) => row.name === name)) {
         // A z-score helper may name the host's table first; the helper already says which table.
         const first = args[0];
         const named = first?.type === 'Identifier' && TABLE_NAMES.includes(first['name'] as string);

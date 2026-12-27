@@ -11,7 +11,8 @@ import type {
   RuleSite,
   ValueType,
 } from '../model/model.js';
-import { HELPERS } from './vocabulary.js';
+import { isDay } from './evaluate.js';
+import { HELPERS, type HelperRow } from './vocabulary.js';
 
 export interface TypeFinding {
   cause: HeldCause | ReportedCause;
@@ -22,6 +23,8 @@ export interface TypeFinding {
 
 /** What the type step needs to know about the rule's place. */
 export interface TypeContext {
+  /** Helpers this form's key table allows besides the vocabulary's own. */
+  moreHelpers?: readonly HelperRow[];
   site: RuleSite;
   /** The type of "my value" at this site (the amendment's rule-site table); null where there is none. */
   myValueType: ValueType | null;
@@ -314,7 +317,9 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
         return { ...node, parts, types: mayBeEmpty ? ['empty', 'number'] : ['number'] };
       }
       case 'helper': {
-        const row = HELPERS.find((helper) => helper.name === node.name);
+        const row = [...HELPERS, ...(context.moreHelpers ?? [])].find(
+          (helper) => helper.name === node.name,
+        );
         const args = node.args.map((arg) => visit(arg, false));
         if (!row) {
           findings.push({
@@ -336,6 +341,11 @@ export function typeRule(tree: RuleNode, context: TypeContext): TypeResult {
               );
           }
         });
+        const day = node.name === 'isDateBefore' ? node.args[1] : undefined;
+        if (day?.kind === 'value' && typeof day.value === 'string' && !isDay(day.value))
+          held(
+            `gives \`isDateBefore\` the text "${day.value}", which is not a date written year-month-day`,
+          );
         return { ...node, args, types: [...row.gives] };
       }
       case 'lastVisit': {

@@ -12,10 +12,12 @@ import {
   check,
   formOf,
   group,
+  madeUpId,
   marks,
   pointerTo,
   question,
   written,
+  type Dictionary,
 } from '../support/made-up.js';
 import {
   SHELVES,
@@ -64,7 +66,32 @@ import {
   weeks,
 } from '../support/warned.js';
 
+/**
+ * The form with a concept of its own on each question that has one of HOLDS, and the dictionary with
+ * each of them held as the first was. The made-up questions were written before kind 5 was built, and
+ * give one concept to many: a true `shared-concept` fault beside those a form is made for. So the
+ * form is corrected and no line of what a check expects is (rulings, E1).
+ */
+function apart(form: Json): [Json, Dictionary] {
+  const { concepts } = warnedDictionary();
+  const own: Record<string, Json> = {};
+  const holds = new Set<unknown>(Object.values(HOLDS));
+  const copy = JSON.parse(
+    JSON.stringify(form, (key, value: unknown) => {
+      if (key !== 'questionOptions') return value;
+      const options = value as Json;
+      const entry = holds.has(options['concept']) && concepts[options['concept'] as string];
+      if (!entry) return value;
+      const concept = madeUpId(5000 + Object.keys(own).length);
+      own[concept] = entry;
+      return { ...options, concept };
+    }),
+  ) as Json;
+  return [copy, warnedDictionary(own)];
+}
+
 const checked = (form: Json): FormCheck => check(form, warnedDictionary());
+const checkedApart = (form: Json): FormCheck => check(...apart(form));
 const words = (result: FormCheck): Block => only(blocksOf(checker.printCheck(result)), 'the words');
 const at = (result: FormCheck, id: string): SortedFault[] =>
   warnings(result).filter((fault) => fault.where.some((place) => place.id === id));
@@ -228,7 +255,7 @@ describe('32: the shelves', () => {
         ['C', [noText('c1'), neverYes('c2')]],
         ['D', [ticked('d1'), noLimit('d2'), numberAsText('d3', '5'), twoKeys('d4')]],
       ];
-      const result = checked(
+      const result = checkedApart(
         formWithoutProvider([TICKS, CHOICE, A_NUMBER, ...wanted.flatMap(([, each]) => each)]),
       );
       for (const [shelf, questions] of wanted)
@@ -247,7 +274,7 @@ describe('32: the shelves', () => {
     'fc32-unknown: a sentence that is not in the table is on shelf A, whatever its cause, and is printed there',
     marks('fc32-unknown'),
     () => {
-      const result = checked(
+      const result = checkedApart(
         formOf([
           TICKS,
           ticked('t1'),
@@ -286,7 +313,7 @@ describe('32: the words by default, and with --all', () => {
     'fc32-default: shelves A to D in order under WARNINGS; on A and B each warning’s count, its first three places and how many more; on C and D one line for each warning with its count and no place',
     marks('fc32-default'),
     () => {
-      const result = checked(everyShelf());
+      const result = checkedApart(everyShelf());
       const { headings, under } = words(result);
       expect(headings).toEqual(['WARNINGS', 'A', 'B', 'C', 'D']);
       const on = shelved(result);
@@ -334,7 +361,7 @@ describe('32: the words by default, and with --all', () => {
     'fc32-all: --all prints every place of every warning on every shelf and cuts nothing; the data is the same with it and without it, and holds every place',
     marks('fc32-all'),
     async () => {
-      const files = written(everyShelf(), warnedDictionary());
+      const files = written(...apart(everyShelf()));
       const given = [files.form, '--dictionary', files.dictionary];
       const [all, data, allData] = await Promise.all([
         run([...given, '--all']),
@@ -399,13 +426,13 @@ describe('32: the words by default, and with --all', () => {
     },
   );
 
-  // The kind is not built, so the two faults are written here and given to printCheck. Catches the
+  // The two faults are written here and given to printCheck: no form has to give them. Catches the
   // cut to three put to shared concepts, and "probably meant" printed out of its place.
   test(
     'fc32-shared-whole: a shared concept is printed with every one of its places, among the warnings of shelf A; one probably meant too, under its own heading after shelf C and before shelf D',
     marks('fc32-shared-whole'),
     () => {
-      const result = checked(
+      const result = checkedApart(
         formOf([
           TICKS,
           ...ids('a', 5).map(alwaysHidden),
@@ -453,7 +480,7 @@ describe('32: the words by default, and with --all', () => {
     marks('fc32-result-line'),
     () => {
       const said = (form: Json): [string, ReturnType<typeof warningsSaid>] => {
-        const { result } = words(checked(form));
+        const { result } = words(checkedApart(form));
         return [result.split(': ')[1] ?? '', warningsSaid(result)];
       };
       expect(said(everyShelf())).toEqual(['warnings only', { faults: 9, places: 37, mislead: 3 }]);
@@ -468,7 +495,7 @@ describe('32: the words by default, and with --all', () => {
     'fc32-result-kept: a form whose only warnings are "how O4 reads this form" still has them among its faults and still reads "warnings only"',
     marks('fc32-result-kept'),
     () => {
-      const result = checked(formOf([TICKS, ticked('d1'), ticked('d2'), noLimit('d3')]));
+      const result = checkedApart(formOf([TICKS, ticked('d1'), ticked('d2'), noLimit('d3')]));
       expect(sorted(result).map((fault) => [fault.certainty, shelfOf(fault)])).toEqual(
         Array(2).fill(['warning', 'D']),
       );

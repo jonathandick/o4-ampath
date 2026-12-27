@@ -43,6 +43,21 @@ export const HELPERS: readonly HelperRow[] = [
   { name: 'calcBSA', takes: [NUM, NUM], gives: NUM },
   { name: 'calcGravida', takes: [NUM, NUM], gives: NUM },
   { name: 'String', takes: [ANY], gives: ['text', 'empty'] },
+  // The date 280 days after the date given; no date gives no date.
+  { name: 'calcEDD', takes: [['date', 'empty']], gives: ['date', 'empty'] },
+];
+
+/** Helpers a rule may call only where the key table in use says so. */
+export const MORE_HELPERS: readonly HelperRow[] = [
+  // Yes when the first date is a calendar day strictly before the second; no where either is empty.
+  {
+    name: 'isDateBefore',
+    takes: [
+      ['date', 'empty'],
+      ['date', 'text', 'empty'],
+    ],
+    gives: ['yesNo'],
+  },
 ];
 
 /** Every helper in the spec's vocabulary now has a row above; nothing is left to build. Kept so the export stays. */
