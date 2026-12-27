@@ -100,8 +100,17 @@ repository `o4-openmrs`)
   `s7-Rm-open`, `s7-Id-own-group`, `s8-Na-settings`, `s8-Ae`, `s8-Na-eight`, `s8-Na-open`,
   `fd-ampath-findings`, `fd-no-leak` and `fd-ampath-census` (the same page, question 3). No
   other check is covered by this answer.
-- **Not yet answered:** whether the chart's first slice goes on main; and question 4 of that
-  page (three more checks, for the forms that drop the time of a date and time).
+- **20:30, in the chat. Yes to questions 5 and 6 of that page (section 10), each in the way
+  written there and only in that way.** Question 5, before the hold for a group inside a
+  group: `fc25-forms-open` is changed as section 10 says; `s5-4f-date-rules-of-open-forms` is
+  not edited, and the command that runs the checks and the page beside it say that it is green
+  only because the ANC return form is shut, name its two date rules, and expect it red again
+  when the form reopens. Question 6, before the hold for a date with a time:
+  `s5-20d-disabled-encounter`, `s5-Le-open-stay-open` and `s6-Dn-before` are changed as section
+  9 says; the hold applies to forms read in AMPATH's dialect only, a demonstration form of the
+  other dialect is reported and not shut, and no form of that dialect is offered to a clinician
+  while this stands. No other check is covered.
+- **Not yet answered:** whether the chart's first slice goes on main.
 
 ### Decided in the owner's place, 27 December 2026
 
