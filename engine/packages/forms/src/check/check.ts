@@ -920,7 +920,8 @@ export function checkForm(
         against: fileOrDictionary,
         meets: held ? 'does not open' : (REPORTED_MEETS[finding.cause] ?? 'nothing a user sees'),
         where,
-        what: `${finding.what}${rule}${named}${among}`,
+        // The reader speaks of a dictionary file; under --server it is the server that lacks it.
+        what: `${serverName === undefined ? finding.what : finding.what.replace('which the dictionary file does not have', 'which the server does not have')}${rule}${named}${among}`,
         why: held
           ? 'The engine holds a form that has this in it: the form does not open until it is mended.'
           : 'The engine opens the form and reports this. It may not be what the form means.',
