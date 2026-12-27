@@ -874,3 +874,157 @@ Not questions.
 - **D2a's stop at five** is a guess: how many findings over the 125 files owe their grade to a word of the form's own was not counted.
 - **D2c's part 1** was reasoned from the code's reading of a run, not run. It is possible that the reader makes one finding for a rule on two questions, not two; then the counts still differ, part 1 alone does not clear the doubt, and the builder stops as the brief says.
 - **The pass counts in the briefs** are sums made from `main`'s run at this sitting (62 passed) and the branches' lists, not runs of the merged branches.
+
+---
+
+# Fifth sitting, 27 Dec 2026: two planted checks that batch 3 turns red, what a place for an answer is, three matters of `--server`, and the order now
+
+Status: **ruled by the forms engine's architect at a fifth short sitting, the same day as the fourth, with batch 3 finished on its branch, batch 4 and the sorting built on theirs, and the planted-faults work on `main`. Documents only: no code was committed, no check was edited, and nothing above this line was rewritten.** Each ruling gives the ruling, its reason and what it gives up, and is the project owner's to overturn. Where this section and anything above it differ, this section stands. Its rulings are numbered E1 to E6.
+
+The state it was ruled on: `main` at 54809bd gives 77 passed, 33 pending, exit 2 (the coordinating session's run). `form-checker-batch-3` at 45d420b gives 65 passed and 27 pending on its own; merged with `main` it gives 78 passed and **2 failed.** `form-checker-batch-4` is at 580ba92 and `form-checker-sorting` at b581f14 (82 passed there). **Nothing was run at this sitting:** the rulings rest on the checks' text, the code of the three branches and the runs reported.
+
+## In short
+
+| #   | Ruling                                                                                                                                                                                                                                                |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| E1  | The code is right and the two checks' made-up forms are wrong: each gives two questions one concept by accident. One question in each gets a concept of its own; no assertion changes. **A question for the owner,** because both are green on `main` |
+| E2  | A place for an answer points at the answer, carries the answer's own label and **no id**, and names its question in a new part, `answerOf`. Kinds 7, 8 and 9 all make it so; D1's "every place" and D2b's brief stand, read with this                 |
+| E3  | `--server` asks for a concept that only a rule names too, where the concept can be told surely; the "not judged" note stays for what is left                                                                                                          |
+| E4  | A server that has none of the concepts asked for, where two or more were asked, ends the run with 1 and no report. Under `--server` no sentence speaks of "since the dictionary was made"                                                             |
+| E5  | Of questions that have no id the doubt's sentence says "with no id", not "with this id"                                                                                                                                                               |
+| E6  | The order: the owner's answer; batch 3 with the two fixtures; batch 4; the mends; the recount; the sorting. Five briefs                                                                                                                               |
+
+**One question for the owner** (E1), and nothing else for him to decide. No ruling here loosens, removes or skips a check.
+
+## E1. `fc-one-finding-one-fault` and `fc9-other-settings`: the code is right
+
+**The case.** Both checks are in `engine/e2e/form-checker/checks/planted-batch-2.check.ts`, were written before D1 and before kind 5 was on any branch they ran against, and have been green on `main` since today. With batch 3 merged in:
+
+- `fc-one-finding-one-fault` builds a form of five questions, one fault planted in each, and asks for "those five faults, each once, and no other". Its first question (`misplaced`) and its fifth (`code`) are both made by the helper `number(…)`, which gives every question it makes the one made-up concept for a number. Two questions outside any group with one concept: a sixth fault, `shared-concept`.
+- `fc9-other-settings` builds a form of two questions, `a` and `b`, both by `number(…)`, and asks that every fault at `a` be `reader, warning, P3`. The same shared concept has `a` as a place, so a `shared-concept, warning` stands beside it.
+
+**Alternatives considered.** (1) The code is wrong: kind 5 should pass over these. (2) The checks' assertions change, to allow a shared concept. (3) The made-up forms change, so that they hold only the faults they were written to hold; the assertions stay word for word. (4) The helper `number(…)` gives each question a concept of its own everywhere.
+
+**The ruling: the third.** The code is right, by D1 and by the owner's own decision that two questions writing one concept at one place in the record is a fault to be told: that is exactly what each of these two made-up forms does. Neither check was written about kind 5; the sharing is an accident of a helper, made when no kind 5 existed to see it. The second alternative would loosen "and no other", which is the whole of what `fc-one-finding-one-fault` is for. The fourth changes the form of every check that uses the helper, some of which may rest on the shared concept without saying so, for no gain.
+
+**The change to each, exactly.** In both, `held` is the helper the file already has, and `madeUpId(31)` is an id no other made-up form uses.
+
+1. `fc-one-finding-one-fault`: the fifth question, `number('code', failsWhen('myValue.length !== 5'))`, becomes `question('code', 'number', madeUpId(31), failsWhen('myValue.length !== 5'))`, and the dictionary given gains `[madeUpId(31)]: held('Numeric')` beside its one entry. The five expected faults, their causes and their pointers are not touched.
+2. `fc9-other-settings`: the second question, `number('b', { rows: 3 })`, becomes `question('b', 'number', madeUpId(31), { rows: 3 })`, and the check is given `dictionaryOf({ [madeUpId(31)]: held('Numeric') })` where it now takes the made-up dictionary as it comes. The three expectations are not touched.
+
+Each question keeps its drawing, its kind of concept and its planted fault; only the accident goes. **This is judged a correction of a fixture that changes nothing either check asserts:** not a word of either check's name, and not a line of either `expect`, changes; and every patch that either check was written to catch (faults 4, 4a to 4d and 10 of the planted-faults page) must still turn it red, which the one who makes the change shows by planting them again.
+
+_Reason._ A check that says "and no other" must be given a form with no other fault in it. When the tool learns to see a fault the form always had, the form is what was wrong. _What it gives up:_ the rule that a check green on `main` is not touched without the owner is kept, at the cost of batch 3 waiting for his word.
+
+**Who makes the change.** Not a builder. The session that wrote the planted checks, or the coordinating session if that one has ended, on the branch `form-checker-batch-3`, as its own commit, after the owner's yes (brief 1).
+
+### The question for the owner
+
+> Two of the checks added today build a small made-up form and ask that the tool find exactly the faults planted in it and nothing more. By accident, both forms give two different questions the same concept. The tool could not see that until now; with shared concepts built (your decision: two questions that write one concept at one place in the record are told as a fault), it sees it, rightly, and both checks go red because of one fault more than they expect.
+>
+> An example: one form has a question `a` (a number, with an empty limit) and a question `b` (a number, with `rows` in the wrong place). Both were given the same made-up concept. The check wants only one warning at `a`; now there is a second, "shares its concept with `b`", and it is true.
+>
+> May the two made-up forms be corrected, so that in each the second question has a made-up concept of its own? Nothing either check asks for changes, not a word; only the form it is given.
+>
+> Recommended: **yes.** The other ways are to make the checks accept a fault they were written to forbid, or to make the tool blind to a fault you asked it to see. If no: batch 3 cannot land, and the matter comes back to the architect.
+
+## E2. What a place for an answer is
+
+**The case.** D1's part 3 gave kind 8's fault every place, answers among them. Batch 3's builder built it and took it out, as the brief allowed: a place made for an answer is the question's place with the pointer moved on to the answer, so it carries the question's `id` and the question's `label` at a pointer where the file has an answer, and the green check `fc24-shape` asks that the part of the file at a place's pointer have the place's `id` and `label`. Kinds 7 and 9 make their answers' places the same way; no file of the 125 happens to show it today for them. `concept needed` is written 84 times in the SGBV form, most of them on answers.
+
+**The ruling. `fc24-shape` is right, and the places were wrong.** A place says what is at its pointer.
+
+1. **A place for an answer:** `pointer` is the answer's; `page` and `section` are its question's; `label` is the **answer's own** label, as written (absent if it has none); **`id` is absent,** because an answer has none, as the interface already says of "a place that is no question"; and a new part, `answerOf`, holds the question it is an answer of: `{ id?: string; label?: string }`, the question's id and label as written.
+2. **Where the checker cannot tell which answer in the file a model's answer is** (the two lists differ in length), the place is the question's own place, whole and unchanged, as now.
+3. **Kinds 7, 8 and 9 all make their answers' places so,** by one function. Kind 8 takes every place again (D1's part 3, word for word). D2b's brief stands as written; its "every place" is read with this ruling.
+4. **In print** such a place reads `"<the answer's label>", an answer of "<the question's label>"`, with the question's id where a question's place would print its own.
+
+_Reason._ The pointer is what a tool follows and the label is what a person searches the file for; a place whose label is not at its pointer sends both wrong. The id was borrowed so that the reader of the report could find the question; `answerOf` gives that without saying an answer has an id. A new optional part breaks nothing that reads the old ones. _What it gives up:_ anything already reading `where[].id` to find the question of an answer's place (kind 7's, since the first slice) must read `answerOf.id`; nothing in the repository does. And the interface grows by one part, which the how page must say.
+
+**Checks.** None changes. Nothing green asks for a question's id on an answer's place that this sitting could find; if one does, the builder stops (brief 3).
+
+## E3. `--server`: a concept that only a rule names
+
+**The case.** A rule may look up the last visit's answer to a concept that no question or answer of the form has. The reader asks the dictionary for it and calls it missing if it is not there. Batch 4 asks the server only for the concepts of questions and answers (C4's interface said so), leaves the reader's finding out, and counts it in a `not judged` note.
+
+**The ruling: ask for them too.** The server is asked for every concept the form names, in a rule as on a question, by the same one GET; a concept the server lacks is then told as the reader tells it, against the server. The `not judged` note stays, for whatever concept in a rule the command cannot read out surely (it is not guessed at), and is absent when there is none. C4's "nothing else, of that host" is unchanged: these are concepts, asked for the same way.
+
+_Reason._ The engine will ask the live server for that very concept when the form is filled, and a lookup of a concept that is not there finds nothing, silently, for ever. That is a fault the tool can settle for one request; "not judged" where the answer is one request away is a miss the user cannot see the cost of. The builder's note was the right thing to do within C4's words; C4's words were too narrow. _What it gives up:_ a few more requests in a run, and the interface of C4 widened by a clause.
+
+## E4. `--server`: a wrong address, and one sentence
+
+**(a) Every concept answered 404.** An address with a wrong path answers 404 to everything; today that reads as a form whose every concept is missing, exit 0. **Ruled: where the run asked for two or more concepts and the server had none of them, the command ends 1 with no report,** and its one line says that the server at the address has none of the concepts asked for, how many were asked, and that the address may not be the backend's root. Where only one concept was asked for, the report is made as now. No request is added to find out. _Reason:_ batch 4's own decision 10: a report that cannot be told from a whole one, and is not, is worse than none. A server that truly holds none of a form's concepts is the wrong server for that form, and the line says as much. _What it gives up:_ a report of "everything missing" against a truly empty server cannot be had with `--server`; it can with an empty dictionary file.
+
+**(b) "since the dictionary was made".** Under `--server`, a fault against the server given never says "If the concept has changed since the dictionary was made, the form may be right", nor any other words about a dictionary's age: the server has just been asked. The sentence is left out, not reworded. With `--dictionary` as well, faults against the dictionary file keep it. _Reason:_ the sentence tells the author to doubt the finding for a cause that cannot hold. _What it gives up:_ nothing.
+
+## E5. Questions that have no id
+
+**The case.** Cancer screening v1.0 has seven questions in one section with no id, and two faults that end "One of the 7 questions with this id in this section; the reader does not say which."
+
+**The ruling.** Where the questions alike in a place have no id, the sentence is ` (One of the <n> questions with no id in this section; the reader does not say which.)`, and D2c's longer sentence likewise: ` (One of the <m> listed, of the <n> questions with no id in this section; the reader does not say which.)`. Nothing else about the fault changes; the missing ids are kind `no-id`'s to tell, as now. _Reason:_ a sentence must be true of what it points at. _What it gives up:_ nothing.
+
+## E6. The order now, and the five briefs
+
+D3's order stands with its first step done; what is new is that batch 3 waits on the owner (E1), that batch 4 and the sorting are built, and that E2 to E5 need homes. **One branch at a time onto `main`; each merges `main` into itself first, resolves what collides, and runs the whole of `npm run check:form-checker` before it lands. The branch that lands later does the merging: nobody resolves another branch's conflicts for it.** No pull request for any of them.
+
+The counts below are sums from `main`'s run (77 passed, 33 pending) and the lists, not runs.
+
+| Step | What                             | Branch                                              | Passed, pending after |
+| ---- | -------------------------------- | --------------------------------------------------- | --------------------- |
+| 0    | The owner's answer to E1         |                                                     | 77, 33                |
+| 1    | Batch 3, with the two fixtures   | `form-checker-batch-3`, continued                   | 80, 30                |
+| 2    | Batch 4, with E3 and E4          | `form-checker-batch-4`, continued                   | 84, 26                |
+| 3    | The mends: D2a, D2b, D2c, E2, E5 | new, `form-checker-mends`, from `main` after step 1 | 87, 23                |
+| 4    | The recount of totals            | `form-checker-sorting-checks`, continued            | 87, 23                |
+| 5    | The sorting                      | `form-checker-sorting`, continued                   | 107, 1                |
+
+Steps 2 and 3 may be built side by side, since batch 4's part of `check.ts` is beside the rest; whichever of the two lands second merges first. Step 4 waits for both, step 5 for step 4. The planting for batches 3 and 4 (C6) follows each onto `main` and adds checks only; it writes the checks for E2, E3, E4 and E5, none of which has one today.
+
+### Brief 1: batch 3 lands
+
+For the session that wrote the planted checks (the coordinating session if that one has ended), on `form-checker-batch-3`. **Only after the owner's yes to E1.**
+
+1. Merge `main` in. Make E1's two changes to `planted-batch-2.check.ts`, exactly as written there, as one commit that touches that file alone.
+2. Plant faults 4, 4a to 4d and 10 again with `harness/plant-form-checker-fault.sh`: each must still be caught by the check that caught it.
+3. The whole run: **80 passed, 0 failed, 30 pending,** exit 2. `engine/README.md`'s figures to match.
+
+Budget: 15 minutes and $2. **Stop** if either check stays red after its change (say what the extra fault is; change nothing more), if a planted fault is no longer caught, or if any other check turns red. Kind 8 stays at one place here: that is brief 3's.
+
+### Brief 2: batch 4 lands
+
+For batch 4's builder, on `form-checker-batch-4`, once brief 1 is on `main`.
+
+1. Merge `main` in and resolve the four files yourself: in `check.ts` both sides' code stays (batch 3's kind 5 and your server's words); in `pending.json` every entry either side deleted stays deleted; in `engine/README.md` and `specs/form-checker-how.md` keep both sides' text and take the figures from your own run, not from either side.
+2. E3: ask for the concepts that only a rule names. If `fc22-get-only` or any other green check turns red for it, take it out again, keep the note as built, say so, and go on.
+3. E4 (a) and (b).
+4. The how page: the interface of C4 as widened, the new cause of exit 1, the sentence left out.
+
+At the end: **84 passed, 0 failed, 26 pending,** exit 2; type-checked, Prettier, `./check guard` green, the 125 files unmodified, no request made by anything under `src/`. Budget: 35 minutes and $5; two tries at one fix. **Stop** when the merge leaves any check red that was green on both sides; when E4 (a) turns `fc22-not-found` red (say how many concepts its form asks for, and hand back); when any login or anything a server sent would appear in a message.
+
+### Brief 3: the mends
+
+For a builder of the ordinary kind, on a new branch `form-checker-mends` from `main` once brief 1 is on it. D2's brief holds word for word, with these added, in this order: D2a; **E2** (the place for an answer, for kinds 7, 8 and 9, and kind 8 with every place); D2b; D2c, with **E5** as its third part. Each step ends with the whole run and nothing else red.
+
+At the end, with brief 2 landed: **87 passed, 0 failed, 23 pending,** exit 2 (83 and 27 if batch 4 is not yet on `main`). Over the 125 files: certain 737, against the 2020 export 50, warnings 2,044 unless D2a moves a grade; kind 8 still 12 faults; SGBV v1.0 still one `concept-id-malformed` for `concept needed`, now with every place, each answer's place as E2 has it. The report says how many places kind 8 gained and how many faults changed their closing sentence. Budget: 50 minutes and $7; two tries at one fix; stopping with some steps done and reported is a good outcome. **Stop,** beside D2's stops: when `fc24-shape` is red after E2 (say at which form and pointer); when any green check asks for a question's id on an answer's place.
+
+### Brief 4: the recount
+
+For the session that wrote the sorting's checks, on `form-checker-sorting-checks` with `main` merged in, once briefs 2 and 3 are on `main`. It edits only checks on the pending list, which have never been green on `main`, so nothing here is the owner's. Run the tool as it stands on `main` over the 125 files and bring every total the pending `fc24`, `fc31` and `fc32` checks hold up to date: 1,686 warnings becomes 2,044 unless brief 3 reports otherwise; the counts of forms with each result, the places, the shelves and the table's last line, from the run. Every figure changed is listed in a short page with its old and new value and the ruling that moved it. No green check is edited; no figure is taken from the sorting's branch. Budget: 25 minutes and $3. **Stop** if certain is not 737 or against the export not 50 without brief 3 having said so, or if a total would have to change in a check that is green.
+
+### Brief 5: the sorting lands
+
+For the sorting's builder, on `form-checker-sorting`, once brief 4 is on `main`. Merge `main` in, resolve `check.ts`, `print-check.ts`, `pending.json` and the how page yourself; the places for answers (E2) are shown as E2's part 4 has them. The data's half and the words' half as built, the words still waiting on the owner's answer to C8's question 1 where they did. At the end: **107 passed, 0 failed, 1 pending** (`fc-builds-line`), exit 2, the two `-before-sorting` checks deleted in the same change as their entries. Budget: 40 minutes and $6; two tries at one fix. **Stop** when a recounted total is not met (say the figure found; do not tune, and do not edit the check); when any check green on `main` turns red.
+
+## For the owner's eye, at the fifth sitting
+
+- **The one question is E1's,** above, with the recommendation yes.
+- **Not a question:** C4's interface for `--server` was too narrow by the architect's own wording, and E3 widens it. The builder had flagged it with a note instead of guessing.
+
+## Unsure, at the fifth sitting
+
+- **Nothing was run.** That the sixth fault in `fc-one-finding-one-fault` and the second at `a` in `fc9-other-settings` are the shared concept of the two `number(…)` questions is read from the fixtures and from kind 5's rules, and agrees with the run reported; that the two changes turn both green was not tried. Brief 1 stops if they do not.
+- **Whether kind 15 or the planted `rows` fault reads the dictionary's limits** for the concept was not looked at; the new concept is entered as a number with nothing more, as the made-up dictionary's own number is, so it should not matter.
+- **E2's "nothing in the repository reads `where[].id` of an answer's place"** was read from the checks' file names and one search, not from every check.
+- **E4 (a)'s "two or more"** is chosen so that a check with one lacked concept and nothing else would still pass; what `fc22-not-found` asks of the server was not read. Hence brief 2's stop.
+- **E3:** whether the command can read a rule's concept out as surely as the reader does was not tried. Hence the leave to take it out.
+- **The pass counts** are sums. The sorting's 107 supposes its 22 entries come off the list and two checks are deleted, as on its branch.
