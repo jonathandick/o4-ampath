@@ -90,10 +90,6 @@
       "needs": "the sorting: rule 4, over the 125 files. Red: the table has no column for shelf A."
     },
     {
-      "id": "fc14-name-says-dictionary",
-      "needs": "the code is not yet right (specs/form-checker-rulings.md, ruling D2a; found in docs/form-checker/planted-faults-batch-2.md). Red: a missing name or a malformed id with the word \"dictionary\" in it is a warning against the dictionary, not a certain fault of the file; with no dictionary given it is not listed."
-    },
-    {
       "id": "fc12-wrong-character",
       "needs": "the code is not yet right (specs/form-checker-rulings.md, ruling D2b; found in docs/form-checker/planted-faults-batch-2.md). Red: an id of 36 characters with a question mark or a space in it is not found; the reader tells an id by its length alone."
     },
