@@ -30,13 +30,27 @@ The month's visit and the meaning of **active** are in [the index](index.md): th
 
 - **"Answered" means answered with a regimen the program knows.** The answer goes through a routine that knows 46 of AMPATH's numbers (listed below). If the first question that fits was answered with any other number, "None" (1107) included, the patient has **no regimen from that visit on**, whatever they had before. [N 795–804; `functions/normalize_arvs.sql` 1–160] **Read.**
 - Several answers to one of these questions at one visit are taken together, as the drugs of them all. [the same routine] **Read.**
-- **"The previous record"** is the one before in time, of any kind the program reads, clinical or not. [N 482–486, 806, 2032] **Read.** Two records of one day are ordered by their kind; two clinical ones of one day are in no stated order.
+- **"The previous record"** is the one before in time, of any kind the program reads, clinical or not. [N 482–486, 806, 2032] **Read.** Two records of one day are ordered by their kind; two clinical ones of one day are in no stated order. What our own programs do is decided: see [the order of records within a day](#the-order-of-records-within-a-day).
 - So a regimen once recorded stays until a visit says "Not on ARVs" or "Stop all", or names one the program does not know. The code's comment calls this a "liberal definition". [M 418–420]
 - The patient is counted in the cell for their sex and their age at the month's end. [R art/art-monthly-base.json 285–389; M 258–262] The age is in whole years, or under one year in months divided by twelve. The ages of the eight were as expected in the run; the cells were not run.
 - The place is the month's visit's, with two exceptions: a patient whose first-regimen start date falls in the month is placed where that start was recorded [M 295–299]; and where the kind of whole visit is one of eleven (23, 24, 43, 80, 118, 119, 120, 123, 124, 129, 140) and the patient has an earlier month, the last place not of such a visit is used [M 895–898, 978; N 680–684]. That the report counts by that place: [R art/art-monthly-base.json 435]. **Read.**
 - A person whose record has been voided is left out. [R art/art-monthly-base.json 448] **Read.**
 
 **The 46 numbers the regimen routine knows:** 625, 628, 630, 631, 633, 635, 749, 791, 792, 794, 795, 796, 797, 802, 814, 817, 1400, 5424, 5811, 6095, 6156, 6157, 6158, 6159, 6160, 6180, 6467, 6679, 6964, 6965, 8435, 8587, 8588, 9026, 9050, 9051, 9052, 9053, 9055, 9435, 9615, 9759, 9905, 10090, 10268, 12053.
+
+### The order of records within a day
+
+**Two rules, decided by the project owner on 27 December 2026.** They are what our own calculators and walk do, for every line. They are not a reading of AMPATH's code, and they say nothing of what the ministry means.
+
+1. **A record that is not a clinic visit comes first in its day, whatever its hour.** So it counts towards a clinic visit of the same day even if it was written after that visit: a regimen written down at 14:00 is on record at the clinic visit of 10:00. This is what AMPATH's program does; five kinds (129, 212, 214, 218 and 220) have a place of their own in its order of a day, and those were not tried.
+2. **Of two clinic visits on one day that disagree, the later by the clock stands. If the clock is the same, the one saved later stands,** which is the one with the higher record number. The first half is what AMPATH's program gave on made-up patients. **The second half is not:** at the same clock time AMPATH's program took the lower record number ([step 3](../steps/extraction-step-3.md)). For such patients our answer can differ from AMPATH's summary, on purpose.
+
+Example of 1: seen in the clinic on 5 March at 10:00 with no regimen written down; at 14:00 the same day another kind of record has it. On treatment at the end of March: yes. Example of 2: two clinic visits on 5 March, both at 10:00, the first saved says "Stop all", the second continues a regimen. On treatment at the end of March: yes by our programs, no by AMPATH's.
+
+- "Stands" means it is taken last: a question it does not answer keeps what the visit before it said.
+- The clock is read to the minute, as our programs hold it. Two visits in one minute have the same clock.
+- Several records of one day that are not clinic visits are taken among themselves by the clock and then by record number. AMPATH's program orders them by their kind; nobody has decided this for ours.
+- A record number is needed for the second half of rule 2. The walk reads it from the copy of the record. The calculators' own reader asks the backend's ordinary interface, which gives a long identifier and no number: at the same clock time it takes a fixed one of the two, and cannot say which was saved later.
 
 ## 3. The facts it needs, and the form questions that supply them
 
@@ -97,7 +111,7 @@ All have a clinical visit as their last visit before the month's end, and are ad
 - The items at the foot of [the index](index.md#what-i-could-not-determine-for-every-line).
 - **Which clock AMPATH's database keeps.** The code takes a visit record's time as it finds it. Only a patient like N turns on it.
 - **How often a form's answer is a regimen the routine does not know.** The four regimen questions offer 69 different answers over the 125 forms; the public 2020 dictionary gives a number for 18, of which the routine knows 16 (the other two are "None" and "Other"). The other 51, the first-listed regimen with dolutegravir among them, have no public number.
-- **What happens at two clinical visits on one day.** The code orders records of a day by their kind and gives no further order.
+- **What happens at two clinical visits on one day.** The code orders records of a day by their kind and gives no further order. For our own programs it is decided: [rule 2](#the-order-of-records-within-a-day).
 - **The report definition's own lines, [R …],** were not read again in this sitting.
 
 Settled since the page was first written: the return date carries no time of day (the flattening program keeps the date alone, `flat_tables/flat_obs_v1.3.sql` 120, 162, 217; read and run: A and B); "Restart" always brings the regimen question on AMPATH's forms (step 1a); the transfer-out rules are now read ([the index](index.md#transferred-out)); and a regimen recorded at a non-clinical record after the month's last clinical visit is not seen until the next clinical visit, since the month's row is the clinical visit's own ([N 806; M 817–821], read).

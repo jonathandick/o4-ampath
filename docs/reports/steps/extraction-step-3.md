@@ -4,6 +4,17 @@
 
 **For a physician.** Two of our programs work out, from a patient's visits, whether the patient is on treatment at a month's end and when treatment began. [Sitting E3](extraction-e3.md) showed them equal to AMPATH's own program on ten thousand invented patients, but those were fourteen patterns repeated, and several situations never came up. This sitting invented 46 patients for those situations (and three plain ones to compare with), wrote down from the definition pages what must be true of each, and only then asked the programs. **Our two programs are wrong for six of these patients, and their answer is not settled for three more. AMPATH's own program gave the pages' answer every time.** The faults are about which kinds of visit record count, not about regimens or dates. Nothing here has been checked by anyone who knows the report or the clinic.
 
+> **Added later on 27 Dec 2026: both questions below are answered,** and our calculators and walk now follow the answers. The rules are on [the definition page](../moh-731/currently-on-art.md#the-order-of-records-within-a-day). `day-3`, `day-4` and `minute-2` are no longer red: 14 checks are still expected to fail, from causes 1 to 4 below. The rest of this page is as it was written before that.
+>
+> **What was changed in the checks, so that it can be seen and overturned.** The three marks were taken off, and the three checks pass with their assertions untouched. With them went two lines of the test "every check marked red is still red", which said that the same pairs still differ:
+>
+> ```ts
+> for (const way of WAYS) assert.notDeepEqual(...pair(way));
+> assert.notDeepEqual(...listed("the calculators"));
+> ```
+>
+> They were the "still red" half of those three marks: the exact opposite of what the three checks ask, so both could not pass. The rest of that test, every expected answer and every other mark are as they were. `same-day.test.ts` is new and asks which answer each rule gives.
+
 ## In short
 
 - **49 patients, 310 answers stated by the pages** (each asked of the calculators and of the walk), and six checks more.
@@ -89,6 +100,8 @@ Two further tests keep the marks and the names in order: 316 in all.
 ## Questions for the project owner
 
 The pages do not settle these, and no rule was made up. Neither is asked of AMPATH here.
+
+**Answered by the project owner on 27 Dec 2026, both as recommended:** 1, the other record counts towards the clinic visit whatever the hour; 2, the later by the clock stands, and at the same clock time the one saved later. In 2 our programs now differ from AMPATH's on purpose where the clock is the same: AMPATH's took the lower record number. For `minute-2` ours say on treatment, AMPATH's not.
 
 **Question 1. When a clinic visit and another kind of record fall on the same day, does the other record count towards that visit?**
 
