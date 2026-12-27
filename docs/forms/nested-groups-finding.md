@@ -284,3 +284,110 @@ show each heading above its questions, or show the questions without it, as AMPA
 _Recommendation:_ show the heading. It is AMPATH's own wording, it changes nothing that is saved,
 and a clinician reads the form more easily with it. Either way the form stays shut until its
 groups inside a group can be saved.
+
+## 7. A second silent loss: the time of a date with a time
+
+A later sitting of the same day, on a report from the checks sitting that followed this page.
+Tried on `engine/` at main `38bc4e2`, the same way as section 1: core only, by a throwaway script
+outside the repository. No product code and no check was changed.
+
+**The finding is confirmed.** A question drawn as a date with a time
+(`"rendering": "datetime"`) is read as a date. Given 21 Dec 2026 at 10:30, the state holds the
+answer with its time, refuses nothing, and the plan sends the day alone: `2026-12-21`, or
+`2026-12-21T00:00:00.000Z` when the server says the concept holds a date and time. There is no
+stop and no finding. On a concept that holds a date and time, a midnight nobody entered is saved
+in place of the time that was.
+
+| Form                         | In use | Opens today | On the site's list | Questions | Tried at the core                                   |
+| ---------------------------- | ------ | ----------- | ------------------ | --------- | --------------------------------------------------- |
+| Pre operation checklist v1.0 | yes    | yes         | no                 | 3         | All 3 shown and answered: the time is cut from each |
+| Maternity admission v1.2     | no     | yes         | no                 | 2         | Both shown and answered: the time is cut from each  |
+| CWC follow up v1.1           | no     | no          | no                 | 1         | Not tried: the form is held for another reason      |
+
+**The count:** 6 questions in 3 of the 125 files; 3 questions in 1 form in use, which opens; none
+on the site's list. The questions were made to show first ("Yes" to pre-medication and to regular
+medication in the pre operation checklist; the referral and membrane answers in maternity
+admission).
+
+**Why: by reading the code.** The reader's table gives the kind `datetime` the value type of a
+date (`reader/read.ts`). The plan sends the first ten characters of a date
+(`value.slice(0, 10)` in `save/plan.ts`). The comparison after a save holds a date equal when the
+days are equal (`save/edit.ts`), so a save is called confirmed.
+
+**The screen, by reading the code only:** a question with the value type of a date is drawn as a
+day picker (`DateQuestion`, an input of type `date`). So on the screen "Time given:" takes a day
+and no time. The loss at the core needs an answer with a time, which the screen cannot give; what
+a clinician meets is a question that asks for a time and has no place for one. Both are a weaker
+reading, and neither is said.
+
+**AMPATH's engine, read, not run** (the same copy and commit as section 3): `datetime` is not on
+the list of kinds in `toModel` and falls to a text box; its date picker shows a time when a
+question of kind `date` has `showTime`. What AMPATH means by `datetime` is a thing to ask AMPATH,
+with the three questions of the pre operation checklist as the example. It is not listed as a
+fault in AMPATH's file by this sitting.
+
+**Not this finding.** 48 questions in 29 files (27 in 19 forms in use) are of kind `date` on a
+concept that holds a date and time. The clinician gives a day and the day is sent at midnight,
+which is decided already. Nothing entered is lost there.
+
+### Why the suites did not catch it
+
+A miss of the same kind as section 1: known, written down, and not made a check.
+
+- `engine/e2e/forms/features.json`, row F008, says in its own words that `datetime` has no check
+  that asks about it.
+- The count answers such a question with a time (`T10:30` in `support/answer.ts`), then asks only
+  whether something is in the plan at that place, not whether it is what was given. The server's
+  comparison is by day.
+- The pre operation checklist is on `failing.json` for the test data, and stops before that step.
+
+### The ruling
+
+The engine's fault, under the same standing rule. **Hold first, then build.**
+
+- **The hold** is small and goes into the same builder's sitting as the hold of section 5, with 20
+  minutes added to its budget. The reader holds a form with a question of kind `datetime`, with
+  the words "a date with a time is not built: the time would not be saved", naming the question.
+  The plan refuses, by name, a date answer that carries a time it would cut. It takes the pre
+  operation checklist and maternity admission v1.2 out of the forms that open. Neither is on the
+  site's list, so nothing a clinician is offered today changes and there is no question for the
+  project owner.
+- **The build** is one sitting, after slice A, since no form on the site's list waits for it: the
+  screen takes a day and a time; the state refuses a malformed one; the plan sends the instant;
+  reading back, the edit and the comparison keep the time. Before it, one architect's line is
+  needed on which clock the time is on. The engine already settled that for a time of day (the
+  `s9-Fc-zones` check); the build follows it and stops if it does not fit.
+- **Stops for both:** a form with no such question changes nothing; no existing check is edited;
+  kind `date` on a concept of date and time stays as decided.
+- **Checks first.** The checks session has this form's check pending under its own name. It also
+  needs: a made-up form whose date with a time is held at opening; and, for the build, entered
+  with a time, sent with it, read back with it, an edit that changes only the time.
+
+### One sweep for the rest
+
+Two silent losses came by one road: the engine read a form's question more coarsely than the form
+wrote it, and no check compared what was given with what was sent. One sweep finds the rest of
+that family. It is the check of section 5, item 1, **widened from presence to the whole value**:
+
+- over every form that opens, in use or not, question by question, with the answers that show it;
+- the answer given is the fullest its kind allows: a date with a time that is not midnight, a
+  number with decimals where the question takes them, digits that begin with 0, every tick of a
+  list, a row in every level of rows, the answer's own date where it has one;
+- what the plan holds at the question's place equals what was given, by the question's kind, or a
+  stop names the question. "Something is there" is not a pass.
+
+As section 5 words it ("in the plan at its place"), the check is the presence half only. It would
+have found section 1 and not this. So it should be widened, by the checks session, in its own
+file and under its own pending names, not by editing another check. The count's `notSent` has the
+same half, and is left as it is.
+
+The sweep has two limits, to be said where it prints. It finds what is cut between the state and
+the plan, not what the screen never lets a clinician enter: that needs the reader's table read
+beside the screen's, kind by kind, once. And it sees no server. A third thing costs nothing and
+would have found both: every row of `features.json` whose own words admit that nothing checks a
+thing becomes a pending check or a hold. F008 said so in plain words.
+
+### What was not tried
+
+The screen in a browser; a server; the foundation's copy; CWC follow up v1.1; the checks
+session's new check, which is not on main and was not read; AMPATH's engine was read, not run.
