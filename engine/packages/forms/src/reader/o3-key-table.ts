@@ -118,7 +118,10 @@ const inside = (place: string, keys: readonly string[]): O3KeyRow[] =>
 
 const OWN: readonly O3KeyRow[] = [
   unlike(
-    { ...shared(`${O}.rendering`) },
+    {
+      ...shared(`${O}.rendering`),
+      note: `${shared(`${O}.rendering`).note}. The kinds markdown, toggle, fixed-value and checkbox-searchable are held in the model; nothing draws them yet`,
+    },
     'The O3 dialect also has the kinds markdown, toggle, fixed-value and checkbox-searchable',
   ),
   unlike(
@@ -135,7 +138,7 @@ const OWN: readonly O3KeyRow[] = [
   ),
   acted(
     `${Q}.value`,
-    'The words a markdown question shows, kept on the question; no screen draws them yet',
+    'The words a markdown question shows, held in the model; nothing draws or applies them yet',
   ),
   acted(`${Q}.disabled`, "The O3 engine's way of writing a rule that disables"),
   acted(`${Q}.disabled.disableWhenExpression`, 'The rule that disables the question'),
@@ -144,13 +147,22 @@ const OWN: readonly O3KeyRow[] = [
     `${Q}.validators.warningMessage`,
     'A check that only warns: read as an alert with these words, and refuses nothing',
   ),
-  acted(`${O}.toggleOptions`, 'The words on the two sides of a toggle'),
-  acted(`${O}.toggleOptions.labelTrue`, 'The word for yes, kept on the question'),
-  acted(`${O}.toggleOptions.labelFalse`, 'The word for no, kept on the question'),
+  acted(
+    `${O}.toggleOptions`,
+    'The words on the two sides of a toggle, held in the model; nothing draws or applies them yet',
+  ),
+  acted(
+    `${O}.toggleOptions.labelTrue`,
+    'The word for yes, held in the model; nothing draws or applies it yet',
+  ),
+  acted(
+    `${O}.toggleOptions.labelFalse`,
+    'The word for no, held in the model; nothing draws or applies it yet',
+  ),
   acted(`${O}.defaultValue`, 'The answer a fixed-value question of a new form holds'),
   acted(
     `${O}.locationTag`,
-    'Which places may be chosen. Kept on the question; a screen must narrow its list by it before an O3 form is filled in',
+    'Which places may be chosen. Held in the model; nothing draws or applies it yet: a screen must narrow its list by it before an O3 form is filled in',
   ),
   acted(`${O}.diagnosis`, 'How a diagnosis question is asked and saved'),
   acted(`${O}.diagnosis.rank`, 'The rank the diagnosis is sent with'),
@@ -160,16 +172,16 @@ const OWN: readonly O3KeyRow[] = [
   ),
   acted(
     `${O}.diagnosis.conceptClasses`,
-    'Which concepts may be chosen. Kept on the question; a screen must narrow its list by it',
+    'Which concepts may be chosen. Held in the model; nothing draws or applies it yet: a screen must narrow its list by it',
   ),
   acted(
     `${O}.diagnosis.conceptSet`,
-    'Which concepts may be chosen. Kept on the question; a screen must narrow its list by it',
+    'Which concepts may be chosen. Held in the model; nothing draws or applies it yet: a screen must narrow its list by it',
   ),
   acted(`${O}.allowMultiple`, 'A drug question that takes several answers holds a list'),
   acted(
     `${O}.allowedFileTypes`,
-    'Which files may be attached. Kept on the question; a screen must refuse others',
+    'Which files may be attached. Held in the model; nothing draws or applies it yet: a screen must refuse others',
   ),
   told(`${O}.orientation`, 'A way of drawing the choices'),
   told(`${O}.isSearchable`, 'A search box on a list: a convenience'),

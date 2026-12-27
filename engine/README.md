@@ -78,8 +78,8 @@ failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `
 the 26th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
 
-The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 17
-passed and 14 pending, exit code 2 (`docs/one-engine/experiment-checks.md`).
+The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
+passed and none pending, exit code 0 (`docs/one-engine/experiment-checks.md`).
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).
