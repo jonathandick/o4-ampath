@@ -78,13 +78,13 @@ what they wait for is built (`docs/forms/nested-groups-finding.md`, section 5): 
 and B, the reading of holders, and one ruling. The core suite also prints the questions of the forms
 in use that `in-plan-…` could not go through; `e2e/forms/not-shown.json` keeps that list.
 
-The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 84 passed, 0
-failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `e2e/form-checker`;
-the 26th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 87 passed, 0
+failed, 22 skipped and 23 pending, exit code 2. The 22 are the pending ones of `e2e/form-checker`;
+the 23rd, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
 
-The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 17
-passed and 14 pending, exit code 2 (`docs/one-engine/experiment-checks.md`).
+The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
+passed and none pending, exit code 0 (`docs/one-engine/experiment-checks.md`).
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).

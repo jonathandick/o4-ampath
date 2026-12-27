@@ -204,6 +204,15 @@ export const QUESTION_KINDS = [
 ] as const;
 export type QuestionKind = (typeof QUESTION_KINDS)[number];
 
+/** Kinds the model has gained since: a key table says whether a file may write them. */
+export const MORE_QUESTION_KINDS = [
+  'markdown',
+  'toggle',
+  'fixed-value',
+  'checkbox-searchable',
+] as const;
+export type MoreQuestionKind = (typeof MORE_QUESTION_KINDS)[number];
+
 /** Ways of being saved (the file's `type`), "not saved" among them. Only triage's are here yet. */
 export const SAVE_WAYS = [
   'obs',
@@ -242,7 +251,7 @@ export interface Question {
   /** Exactly as written; never tidied. */
   id: string;
   label: string;
-  kind: QuestionKind;
+  kind: QuestionKind | MoreQuestionKind;
   save: SaveWay;
   /** The type of the question's own answer, from its kind. */
   valueType: ValueType;
@@ -294,6 +303,16 @@ export interface Question {
     notKeptHere?: boolean;
     /** A second question of the encounter's date, place or provider: its answer is not saved. */
     notKept?: 'date' | 'place' | 'provider';
+    /** The words a question that only shows text holds, as written. */
+    words?: string[];
+    /** The words on the two sides of a toggle. */
+    toggleLabels?: { yes: string; no: string };
+    /** Only places with this tag may be chosen. */
+    locationTag?: string;
+    /** Only these concepts may be chosen as a diagnosis: by their classes, or by the set. */
+    diagnosisFrom?: { conceptClasses?: string[]; conceptSet?: string };
+    /** Only files of these kinds may be attached. */
+    fileTypes?: string[];
   };
   /** The short hide: shown only when `field`'s answer is among `values` (a tick list: every tick). */
   /** `keys`: where `field` is an id several share, the questions it could mean (one if told by place). */
