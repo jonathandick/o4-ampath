@@ -1,5 +1,230 @@
 # Extraction: from the record's tables to flat tables
 
+## Revision after the measurements
+
+27 Dec 2026. A design sitting. Documents only: nothing was built and nothing was run. It reads the four timing sittings ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md), [E3](../reports/steps/extraction-e3.md), [E4](../reports/steps/extraction-e4.md); side by side in [one page](../reports/steps/extraction-measurements.md)) and says what they change in this design. Every figure below is from those pages: made-up patients only, each a varied copy of one of fourteen invented ones, on MySQL 5.7.44 held to 2 processors and 4 GB. None says how long anything takes at AMPATH. AMPATH's report server repository was not opened and no AMPATH server was contacted.
+
+**How this page was changed.** This section is new. Below it the page of 25 Dec stands as it was written. Where a claim there was measured false, a note beginning "Corrected 27 Dec 2026" stands beside it and the claim is left to be read; where a recommendation is changed by this section, a note beginning "Revised 27 Dec 2026" points here. No sentence was taken out. (The tables' spacing was made regular by the formatter, in a commit of its own, with no word changed.)
+
+For the project owner to judge. Nothing here is decided. "The walk" is what the page below calls the fold: one function that goes through one patient's visits once, oldest first.
+
+### In short
+
+- **The owner's memory holds, and the design's explanation of it did not.** Building the HIV summary is the slow part: 87 of about 176 minutes for 100,000 made-up patients, against 35 for the flat tables and 53 for the monthly dataset. But the nine re-orderings this design put at the centre are about a tenth of that time. More than half is searching the packed text, and a quarter is one stored function that works out the regimen.
+- **For reports alone, AMPATH's chain with two indexes and that one function rewritten would be fast enough.** A round falls from about 75 seconds to about 3; a full build is a night's work. That is said plainly in part 1, with what it would leave unsolved: wrong rows that nothing ever corrects, no evidence behind a count, rules that exist only as text searches, and a chart no fresher than a round.
+- **So the case for the new way no longer rests on speed.** It rests on being right, on one written rule for each term, and on giving one patient's state the moment a chart asks. Speed is a second gain and partly unproven: equal answers were shown for five facts of 153.
+- **The architecture is smaller than the one first recommended** (part 2). AMPATH's own programs go on writing AMPATH's own tables, unchanged, and are the referee. Beside them: a list of what changed, and one wide table of one row a visit, written by the walk. **The narrow table of answers is no longer kept in MySQL:** it was the slowest thing we built, and the walk reads one patient straight from the record in thousandths of a second. The column store is kept out of the product for now.
+- **The chart's on-demand state needs the least of all:** no list, no table of ours. It can be shown first.
+- **Nine small steps** (part 4), about twelve hours and $196 in all if each keeps its budget. The first shows the owner a working list with its evidence, both ways side by side.
+- **Three questions** (part 6): may our replica carry the two indexes; may the chart read a fact from the new summary before all 153 are done; was a night enough for a full rebuild.
+
+### What held and what did not
+
+| This design said (25 Dec)                                                | Measured                                                                                                                                                                        | Verdict                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| The summary, not the packing, is the slow part                           | 87 minutes of 176 at the large size; flat tables 35, monthly 53 (E2)                                                                                                            | Held                                                   |
+| The nine sorts and thirteen tables a batch are a main cost               | About 10% at the small size, 12% at the large (E1, E2)                                                                                                                          | **False**                                              |
+| Searching text is a cost, third on the list                              | It is the cost: 53% in the main pass's own searches, 25% more in `normalize_arvs` (E2)                                                                                          | Understated                                            |
+| Rebuilding a whole patient for one change is the central cost            | One patient's rebuild is 0.1 second. A round costs the same whether anything changed (E1, E2)                                                                                   | **False**                                              |
+| One unindexed search dominates an ordinary round                         | 57 of 75 seconds; a second search of the same kind is most of the rest. One index: about 16 seconds. Two: about 3, on three rounds with nothing changed (E2)                    | Held; "under 2 seconds with an index" was false        |
+| An answer struck out alone never reaches the summary                     | So, 3 of 3 and 6 of 6; the monthly dataset then counts patient-months "active" that a build from nothing does not (E1, E2)                                                      | Held                                                   |
+| AMPATH's packed table can be made from a narrow table, letter for letter | 201,609 rows of 201,609, with no laboratory rows or orders (E3)                                                                                                                 | Held, at the small size                                |
+| The first hop (the narrow table) is the easy part                        | 139 to 159 seconds against 97 to 108 for AMPATH's packing. Never built in MySQL at the large size (E3, E4)                                                                      | **False**                                              |
+| The walk gives AMPATH's answers                                          | Five columns equal in all 201,609 rows; the other 148 not tried. A lone struck-out answer right at once, 3 of 3, where AMPATH's stays wrong (E3)                                | Held, for five columns                                 |
+| One patient on demand in under a tenth of a second                       | 2.5 thousandths of a second from a narrow table, 7.7 straight from the copy of the record (medians; worst 7 and 24). Through the backend's ordinary interface: not timed (E3)   | Held                                                   |
+| The walk fills the wide table in 5 to 15 minutes at the large size       | Five columns: 6 seconds at the small size. All 153: an estimate only, one to two minutes there, four to six times quicker than AMPATH's (E3)                                    | Not shown                                              |
+| A single-file column store is the fastest full build                     | Narrow, packed and five columns: 27 to 30 seconds small, 333 seconds large. It follows no changes. At the large size its packed table was checked for one patient in fifty (E4) | Held, for a full build only                            |
+| A full build may take days                                               | About three hours at 100,000 made-up patients, one worker (E2)                                                                                                                  | **False** here; AMPATH's own size and server not known |
+
+Two things nobody predicted. **The monthly step can fall into a slow state,** about 22 hours in place of one at the large size, when the server's stored figures about the summary table are stale (met by chance in E1, made on purpose in E2). And **some summary columns depend on which patients were built alongside:** `visit_num` and `prev_clinical_datetime_hiv` are lost for every patient in the first batch of a call, which is every patient of a small round, and `prev_arv_end_date` can hold another patient's day (E1, E2).
+
+**Why the comparison between the two ways is unfair,** as E3 and E4 say themselves: five columns against 153; no looked-ahead column; laboratory answers and orders absent from E1 and E3; the walk was handed the changed patient and looked for nothing; fourteen patterns of patient repeated, which flatters every figure and a column store most of all; one machine, one to three runs.
+
+### 1. What the case for the new way rests on now
+
+**It rests on four things, in this order.**
+
+1. **Being right, in ways that can be shown.** AMPATH's chain leaves a lone struck-out answer in the summary until something else touches the patient, and the monthly dataset counts by it. A round changes columns of every patient it touches. One column can carry another patient's day. The walk starts every patient from empty and reads only what stands in the record, so none of these can arise in it. **Honestly:** only the first has been shown (3 of 3). The others are true of the walk by how it is made, and are in columns it has not yet taken on.
+2. **One written rule for each term, in place of text searches.** A rule in the walk is a few lines that can be tested alone on a made-up patient of three visits. It keeps the number of the answer that decided, so a count can open into its patients with the evidence and a link to the chart, which the decisions page puts first among improvements. AMPATH's packed text has lost that number, the group and the form, so no mending of AMPATH's summary can give the evidence. [Step 4](../reports/steps/4.md) showed a second report line reusing three terms unchanged.
+3. **One patient's state at the moment a chart asks.** The walk for one patient takes thousandths of a second and needs no table. AMPATH's table can be no fresher than a round, and says nothing of its own age.
+4. **Speed, as a second and partly unproven gain.** For a full build the walk is perhaps four to six times quicker than AMPATH's summary; that is an estimate from five columns. For one changed patient it is not quicker in any way that matters: both take about a tenth of a second.
+
+**It no longer rests on:** the nine re-orderings; the whole patient rebuilt for one change; a fixed cost for each batch; a first hop cheaper than AMPATH's; a full build that takes days.
+
+**Would AMPATH's chain with two indexes and one function rewritten be enough, for reports alone?** For speed, yes. Reports are counted from the monthly dataset, which is rebuilt at night. With the two indexes a round is about 3 seconds at the large size. A full build is about three hours and would be nearer two and a half with the function mended (not tried). One statement between the summary and the monthly program guards against the slow state. Nothing in the new way is needed to make reports arrive on time.
+
+**What that would leave unsolved:**
+
+- **Rows that are wrong and stay wrong.** The lone struck-out answer; the columns that depend on a patient's company, one of which (`arv_start_date`) the monthly program reads for the viral load lines. Each needs a change inside AMPATH's programs.
+- **No evidence behind a count.** The packed text cannot say which answer decided.
+- **The rules stay unwritten.** They remain 395 text searches in one statement of 1,400 lines, where "active" has meant 30 days late, 28, none at all and 90 in different programs and versions ([the semantic-layer design](semantic-layer.md)).
+- **No proof that nothing was missed.** Nothing compares the tables with the record.
+- **The chart.** An alert as old as the last round, with no word of its age.
+
+So the honest sentence is: **AMPATH's chain, cheaply mended, is fast enough; it is not trustworthy enough, and it cannot explain itself.** That is the case for building beside it.
+
+### 2. The architecture now recommended
+
+**In one picture.** The record's copy is read by two things that do not depend on each other. AMPATH's programs, unchanged, write AMPATH's tables as they always did. Beside them a small program of ours notices what changed, walks each changed patient from the record, and writes one wide table. The chart asks the walk directly and reads no table.
+
+```
+ the copy of the record (answers, visit records, persons, orders)
+   │
+   ├─► AMPATH's programs, unchanged, every round and nightly      ── THE REFEREE ──
+   │     flat_obs, flat_lab_obs, flat_orders ─► the summary's list ─► HIV summary ─► monthly dataset
+   │     (reports are counted from here until a line is shown equal on the new side)
+   │
+   ├─► ours, every round
+   │     the noticer ─► changed_visit_record ─► the walk, one whole patient at a time,
+   │     (four searches by date,                 reading that patient's standing answers
+   │      each with an index)                    from the record ─► visit_state (only rows that differ)
+   │                                                                  │
+   │                                                                  └─► working lists, quick questions,
+   │                                                                      the evidence behind a report's count
+   ├─► ours, when a chart opens
+   │     the same walk, for that one patient, from the record; nothing written ─► the chart's alerts
+   │
+   └─► ours, nightly
+         every patient walked again from nothing and set beside visit_state;
+         a patient that differs goes on the list, with the reason
+```
+
+**The tables, who writes each, and when.**
+
+| Table                                                                                                                                        | Written by                                                     | When                                                                | Read by                                                                                               |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `flat_obs`, `flat_lab_obs`, `flat_orders`, the summary's list, the HIV summary, the monthly dataset                                          | AMPATH's own programs at the fixed commit, unchanged           | Every round; the monthly nightly                                    | AMPATH's reports; our comparisons; the chart and the lists for any fact the walk has not yet taken on |
+| `changed_visit_record` (the list)                                                                                                            | The noticer. Also the nightly comparison, and a person by hand | Every round                                                         | The walk. It is also the account of what was noticed, why, when, and what was done                    |
+| `visit_state` (one row a visit record, and one for a patient's day of laboratory answers that have no visit record, as AMPATH's summary has) | The walk                                                       | Every round, for listed patients; only rows that came out different | Working lists, quick questions, report evidence                                                       |
+| `concept_map`                                                                                                                                | By hand, from the dictionary                                   | When a term is added                                                | The walk                                                                                              |
+| When the copy was taken, and how far the noticer has read                                                                                    | The command that copies; the noticer                           | Every copy; every round                                             | Every screen that shows a fact from a table, to say its age                                           |
+
+**Which is the referee.** AMPATH's HIV summary, built from nothing by AMPATH's own programs in the replica. A column of `visit_state` is compared with it cell by cell on every made-up patient before anything reads that column, and until then AMPATH's column is the one in use. For the columns that depend on a patient's company, the referee is the same program run for each patient alone, and the difference from a round's result is listed by name and never passed in silence.
+
+**What changed from the recommendation of 25 Dec, and why.**
+
+- **AMPATH's flat tables stay AMPATH's own.** The page below would have made them from our narrow table. Measured, AMPATH's own packing is quicker than our narrow table and costs under 2 seconds a round once the index is there. Replacing it would put our program under the referee for no gain. Making the packed table from our rows is kept as a **check** (it came out letter for letter the same), not as the source.
+- **The narrow table of answers is not kept in MySQL.** It took 139 to 159 seconds where everything after it took 6; it was nine tenths of the time after one change; it is a second copy of every answer; and at the large size it was never built. The walk needs one patient's standing answers in order, typed, with the visit record's facts beside them. That is one stated question to the record for one patient, and E3 timed it: 7.7 thousandths of a second at the median. So the narrow table lives on as the **shape the walk is handed,** not as a table to keep up. _Given up:_ about 5 thousandths of a second a patient; a plain typed table of answers that a person could question in MySQL; a cheap count-and-sum comparison with the record.
+- **The column store is not in the product yet.** E4 showed it is the fastest way to build everything from nothing, and that it follows no changes. Its place, if it comes, is beside the live tables: a full rebuild loaded back into MySQL, and the from-nothing side of the nightly comparison. It costs a new dependency, a second dialect of every statement, and a plain file with every answer in it that must be guarded like the database. Whether that is worth paying turns on how often everything is rebuilt (question 3) and on what the large-size step finds. Until then the night's comparison is done in MySQL alone.
+
+**How a change is noticed** (the piece no sitting built). The noticer runs each round on the copy and asks four things, each answered by an index: answers created since; answers struck out since; visit records created, changed or struck out since; persons changed since. "Since" is the newest date it has already seen, less an overlap of some minutes, because a slow save can arrive with an old date. The overlap is safe: doing a patient twice writes nothing the second time. Each thing found becomes a row of the list: the visit record (or, for a laboratory answer with none, the patient and day), the patient, the reason, and when. A lone struck-out answer is found by its own date of striking out, which is what AMPATH's chain reads and then loses. **What dates cannot see** (a row mended or deleted by hand; whatever a merge of two patients does) is left to the night's comparison, and the list says "found by the nightly comparison" when it catches one. The database's own log, and a note written at the moment of saving, stay held back as the page below has them: either would replace the noticer alone.
+
+**How the chart asks for one patient.** The chart's stand-in ([the chart design](chart-from-the-replica.md), stage 3 of its road) is asked for a patient. It checks, as it already must, that the record would show that patient to this user. It reads the patient's standing answers from the record, runs the walk, and hands the rows to the alert rules, which do not know where rows come from. Nothing is written, and neither the list nor `visit_state` is needed. It says "from visits saved up to 10:02 today", taken from the newest answer it read. Two roads to the record are to be timed before one is chosen: a read-only login to the database (thousandths of a second, measured) and the backend's ordinary interface with the user's own session (not timed; guessed at one to three seconds for thirty visits).
+
+**How working lists are served.** From `visit_state`: each patient's newest row, found by an index on place and return date as AMPATH's table has. What is true only as of a day ("31 days past the return date today") is worked out when the list is asked for and is not stored. Every row of a list carries the number of the answer its return date came from, so it opens into the chart. A list says how old it is, from the noticer's mark. Until `visit_state` has the columns a list needs and they are shown equal, the list comes from AMPATH's summary.
+
+**Alternatives, and why not.**
+
+- _AMPATH's chain mended, and nothing beside it._ Fast enough; fails on everything in "what that would leave unsolved" above.
+- _The walk on demand only, with no table._ Serves the chart and fails the third use, lists and quick questions.
+- _Keep the narrow table in MySQL, mended by visit record_ (E3's own next step). It may yet be needed: if reading one patient from the record is slow at the large size, or burdens the copy, this is the fallback, and the large-size step decides. Not the first choice, for the reasons above.
+- _The walk written as SQL window functions._ E4 did it as a check: 0.6 seconds against 2.8. It is one more writing of rules that should have one, has no test on a patient of three visits, and knowingly leaves a case out.
+- _The column store as the table people query._ It follows no changes, one writer locks out every reader, and nothing reaches it over the network.
+
+### 3. Cheap improvements inside AMPATH's own design
+
+**For AMPATH's team. The owner's alone to pass on or not.** Nobody at AMPATH has been asked anything. Each is what was seen on made-up patients with AMPATH's public programs; whether AMPATH's own server already has any of them is not known. The fuller wording, with what each rests on, is in [the list for the reports team](../reports/moh-731/for-the-reports-team.md).
+
+| #   | What                                                                                                                                                                                                                                                    | What it bought here                                                                                | Kind                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| 1   | An index on the date an answer was struck out (`obs.date_voided`)                                                                                                                                                                                       | A round from about 75 seconds to about 16 at the large size. 85 seconds to make, 1 GB              | An index                           |
+| 2   | An index on the visit record's date of change                                                                                                                                                                                                           | With the first, a round of about 3 seconds (three rounds, nothing changed). 2 seconds to make      | An index                           |
+| 3   | The server's figures of the summary table renewed (`analyze table`) between the summary and the monthly program, at least after a rebuild from empty                                                                                                    | Guards against the slow state: about 22 hours in place of one. Under a second. Not timed as a cure | One statement between two programs |
+| 4   | `normalize_arvs` with its patterns fixed, or reading one table of drug numbers, in place of twenty-one patterns put together afresh for each row                                                                                                        | It is a quarter of the summary's time. Not tried                                                   | A change inside one function       |
+| 5   | A first value for the variables behind `visit_num` and `prev_clinical_datetime_hiv` (and `prev_month_arvs_names` in the monthly program); a branch for a new patient at `prev_arv_end_date`; the start-date rules that test for "empty" before emptying | Rows that no longer depend on which patients were built alongside                                  | Changes inside the programs        |
+| 6   | The patient put on the summary's list when a flat row is rebuilt because an answer was struck out                                                                                                                                                       | The lone struck-out answer corrected at the next round                                             | A change inside a program          |
+| 7   | **Not worth doing:** bringing the nine orderings down to two                                                                                                                                                                                            | About a tenth of the summary's time at most, for the riskiest rewrite on this page                 |                                    |
+
+**Which of these our own replica may adopt without editing AMPATH's programs: 1, 2 and 3, and no others.** The two indexes are on our copy of the record's tables. The third is one statement in our own script, between two of AMPATH's programs. None changes a line AMPATH wrote. Each must first be shown to change no cell of the referee (step 2 of the plan), because these programs lean on the order the server happens to give rows back, and an index can change that order. Whether the replica should carry them is question 1.
+
+**Which it may not, without the owner's yes:** 4, 5 and 6 are changes inside AMPATH's programs. This design does not ask for that yes now. Nothing in the plan needs them, and a referee that has been mended is weaker evidence of what AMPATH's programs do. Item 6 could be done from outside, by a statement of ours that adds patients to AMPATH's list; that too would make the referee show something AMPATH's programs do not, and is not recommended. The right value is shown by `visit_state`, beside the referee's, with the difference named.
+
+### 4. The plan from here
+
+Small steps. Each has a measure, a stop, a budget of time and reported cost, and who does it: a _design_ or _checks_ sitting (top tier, writes no product code), a _builder_ (middle tier, against checks it did not write), or a _fresh_ sitting that built none of it. A step that reaches its budget stops and reports, finished or not. Steps 1 to 4 and 6 to 9 are experiments under `reports/measure/`; only step 5 puts anything into the product.
+
+| Step  | What                                                                                                                                                                                                                                                                                                                                                              | Measure                                                                                                                                                                                                                                                                       | Stop                                                                                                                                                     | Budget                                  | Who                                           | Serves                                                                                                   |
+| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **1** | **A working list with its evidence, both ways side by side.** One command at the small size, after E3's twelve changes: the patients more than 30 days past the return date as of a stated day, from AMPATH's summary and from `visit_state`, each row with the visit, the answer the date came from, and the chart's address                                     | The two lists set side by side, and every difference named with its cause. **The first thing the owner can look at**                                                                                                                                                          | A difference with no known cause: write it down with both values and stop                                                                                | 45 min, $12                             | Builder                                       | Lists; the evidence behind a report                                                                      |
+| **2** | **The two indexes and the statistics statement shown to change nothing.** AMPATH's chain from nothing on the 24 definition-page patients and at the small size, with and without them                                                                                                                                                                             | Cells of the summary and the monthly dataset that differ: the number, and which columns                                                                                                                                                                                       | Any cell differing outside the columns already known to depend on company: stop, and the replica does not carry them                                     | 30 min, $8                              | Builder                                       | The replica; reports                                                                                     |
+| **3** | **Made-up patients for the branches never met:** a visit of a kind that is not clinical; a record left out whole; a death known from a visit; a start by rule 5; two visits on one day; a late visit that changes later rows. Entered through the real forms where they allow it. Expected answers written from the definition pages first, by the checks sitting | Each branch: the walk beside the page and beside AMPATH's newer summary, cell by cell                                                                                                                                                                                         | A form that refuses: written directly and marked. A difference the page cannot settle: it becomes a question to the page, and the column is not taken on | 75 min, $20                             | Checks, then builder                          | Chart and reports: **needed before anything is built into the product**                                  |
+| **4** | **The two writings of the rules brought to one.** The report calculators ask the walk's rows; the words for a person are kept beside the step that sets a value                                                                                                                                                                                                   | The calculators' existing tests pass with none changed; 288 patient-months of [step 4](../reports/steps/4.md) still differ in none                                                                                                                                            | A test that must change to pass: stop and report it                                                                                                      | 60 min, $15                             | Design sitting writes; fresh sitting runs     | Chart and reports: **needed before anything is built into the product**                                  |
+| **5** | **The walk behind the chart's first alert.** After the chart design's own first slice is built and question 2 is answered yes. The stand-in reads one patient from the site's record, both roads timed, and rule 1 takes its rows from the walk                                                                                                                   | A nurse saves a visit for made-up patient B with a new return date; the chart, opened again, shows no alert and says up to when it has read. Thousandths of a second for each road, thirty visits                                                                             | The interface road over a second at the median and the database road not allowed: stop; the chart keeps stage 1 of its road                              | Checks 45 min, $12; builder 60 min, $15 | Checks, then builder, then a fresh second run | **The chart's alerts**                                                                                   |
+| **6** | **The noticer and the list,** at the small size; its four searches alone at the large size                                                                                                                                                                                                                                                                        | A round with nothing changed, in seconds. After each of E1's four kinds of change, a laboratory answer arriving, and a save in the same second as a round: `visit_state` beside a build from nothing, rows that differ. From the save to a correct row, the noticing included | A row that differs at budget: list it, stop. A search over a second at the large size: stop and say which                                                | Checks 45 min, $12; builder 90 min, $25 | Checks, then builder                          | Lists and reports: **needed before any list or report in the product reads `visit_state`**               |
+| **7** | **The night's comparison,** in MySQL alone                                                                                                                                                                                                                                                                                                                        | Five faults planted where no date records them (a row deleted in the record, a value mended by hand, a row lost from `visit_state`, a row too many, a state wrong): each found, each once. A night with none planted finds none. Minutes at the small size                    | A planted fault not found: stop                                                                                                                          | 60 min, $15                             | Builder                                       | Lists and reports: **needed before any claim that nothing was missed**                                   |
+| **8** | **Harder terms.** A looked-ahead column (the next clinical visit), which needs the backward step. The viral load terms, which need laboratory answers that have no visit record. And two of the columns AMPATH has wrong after a round (`visit_num`, `arv_start_date`)                                                                                            | Cells equal to AMPATH's from nothing; each differing cell laid to a named fault. The full build timed with these columns, so that "four to six times" is replaced by a number                                                                                                 | A cell differing with no named cause at budget: list, stop                                                                                               | Checks 45 min, $12; builder 90 min, $25 | Checks, then builder                          | Reports (the viral load lines); lists (next visit)                                                       |
+| **9** | **The large size.** The walk reading from the record at 100,000 patients, beside AMPATH's summary there: one patient on demand, a round, a full build. The full build tried in MySQL alone and by the column store loaded back; the packed table from the store beside AMPATH's own for every row                                                                 | Thousandths of a second for one patient, median and worst. Minutes for a full build each way. Rows of the packed table that differ                                                                                                                                            | Six hours of machine time. A full build in MySQL alone not done in three: stop it, and that is the answer                                                | 90 min, $25                             | Builder                                       | A site of real size: **needed before the product is offered at that size, not before the demonstration** |
+
+**In all:** about twelve and a quarter hours and $196 if each step keeps its budget. Steps 1 and 2 need no answer from the owner. Step 5 needs question 2 and the chart design's own slice. Steps 6 and 7 are E3's first-named next step, cut in two. Step 9 is E3's second, widened by E4. Step 8 is its third, step 3 its fourth, step 4 its fifth.
+
+**What must be done before anything is built into the product:** steps 3 and 4, always. For the chart's on-demand alert, nothing more. For a list or a report that reads `visit_state`: steps 6 and 7 as well. For a site of real size: step 9.
+
+**What this plan does not include:** the community's flattening tool, the other half of E4, which still waits for the owner; and any change inside AMPATH's programs.
+
+### 5. Predictions, and when the plan must change course
+
+Made now, before either step is begun. Each is a guess.
+
+**Step 1.** Asked as of 31 March 2026 at the small size, the two lists hold the same patients, with the same return date in every row, but for at most the three patients whose return date was struck out alone in E3's changes; for those the walk shows the patient's earlier date and AMPATH's summary the struck-out one. Every row of the walk's list that has a return date names the answer it came from. Each list is made in under a second. Likeliest to be wrong: the three may not appear as differences on that day at all, if their struck-out visit is not their newest; then the command must also be asked as of a day soon after each such visit, and it shows them there.
+
+**Step 2.** No cell differs: about four chances in five. If any does, it is in the columns already known to depend on company (`visit_num`, `prev_clinical_datetime_hiv`, `prev_arv_end_date`, the start dates), because an index changed the order patients were gathered in. The monthly program's batches take the fast time, about 2.4 seconds each at the small size, at every start once the statistics statement is there.
+
+**The plan must change course if:**
+
+- **Step 2 finds a cell changed outside the known columns.** Then AMPATH's programs lean on row order more deeply than is known. The replica stays as its files came, the finding goes on the team's list, and the noticer's searches need a copy of their own or a different way of asking.
+- **Step 3 or step 8 finds the walk and AMPATH's summary differing where no named fault explains it and the page cannot say which is right.** No further column is taken on until the page is settled; that is the semantic layer's work, not this design's.
+- **Step 8 puts the walk's full build for all columns at under twice AMPATH's speed.** Speed leaves the case altogether. The walk is kept for the chart and for evidence, `visit_state` is narrowed to the columns lists and evidence need, and AMPATH's summary remains the wide table people question.
+- **Step 5 finds no allowed road to one patient's answers under a second.** The chart keeps its table and says "a visit was saved since"; the fallback in the page below (the table's last row as the starting state, and only visits saved since walked) is designed then.
+- **Step 9 finds one patient read from the record slow or heavy at the large size** (worst case over a tenth of a second, or the copy falling behind). The narrow table returns to MySQL, mended by visit record, and holds only the questions the terms read.
+- **The night's comparison, once running, keeps finding what dates should have caught.** The database's own log replaces the noticer, as the page below holds back.
+- **The owner answers that everything was rebuilt often, or that a night was not enough.** The column store moves from step 9 to straight after step 4.
+- **AMPATH's team changes the summary programs.** The replica follows their new commit, steps 2 and 8 are run again, and the case in part 1 is read again against the new figures. Its first three legs do not depend on them.
+
+### 6. Three questions for the owner
+
+**Question 1. May our replica carry two indexes and one statement that AMPATH's public files do not have?**
+
+Example: at 100,000 made-up patients, bringing the tables up to date after one corrected answer takes about 75 seconds with the files as they come, and about 3 with both indexes. A monthly build that would take an hour can take most of a day without the one statement. None of the three edits a line of AMPATH's programs. But the replica would then be AMPATH's files and three things more.
+
+- _Yes, once step 2 shows that no cell of any table changes,_ and the three are listed wherever the replica is described.
+- _No: the replica is AMPATH's public files and nothing else._ Nothing suffers at the demonstration's size of a few dozen patients. At a real site rounds would be slow, and our own noticing, which needs the same indexes, would need a second copy of the record's tables.
+- _Yes, and only after AMPATH's team has been told._ Courteous; but there is no date for that, and nobody at AMPATH has been asked anything so far.
+
+**Recommended: the first.**
+
+**Question 2. May the chart read a fact from the new summary as soon as that one fact is shown equal, before all 153 are?**
+
+Example: the alert "Return date passed" turns on one fact, the return date in force. The walk's return date equalled AMPATH's on all 201,609 made-up visits. Read from the walk when the chart opens: a nurse saves a visit at 10:02 with a new return date, and at 10:03 the alert is gone. Read from AMPATH's table: the alert stays until the next copy and build. But a chart would then show some facts worked out our way and others AMPATH's way, for many months.
+
+- _Fact by fact._ A fact is read from the walk once steps 3 and 4 are done and its column is shown equal on every made-up patient; every other fact comes from AMPATH's table with its age. The screen says which. Where the two differ by a fault of AMPATH's that has a name, ours is shown and the difference is listed.
+- _Not until all 153 are equal._ One source on the screen. The chart stays as old as the last copy for as long as that work takes, and the lone struck-out answer stays wrong on it.
+- _Never: the chart reads AMPATH's table only,_ and the walk serves lists and report evidence. Closest to AMPATH today; gives up the one thing no mending of AMPATH's chain can give.
+
+**Recommended: the first.**
+
+**Question 3. When everything had to be rebuilt from nothing, was a night enough?**
+
+Example: a new column is wanted for every patient, so every row must be made again. At 100,000 made-up patients AMPATH's programs take about three hours with one worker: begun in the evening, done by morning. A second kind of database made the same rebuild, for the five facts tried, in about five and a half minutes; it costs a new dependency and a file holding every answer, to be guarded like the database itself. The page below assumed rebuilds took days and came often. The measurement says a night, at this guess of AMPATH's size.
+
+- _It was rare and a night was enough._ The second database stays out of the product. The work goes on being right and on the chart.
+- _It was often, or took far longer than a night at AMPATH's true size._ The second database comes in early, for the full rebuild and the night's comparison, and never as the table people query.
+- _Not known._ Then a rough count of AMPATH's patients and visits at the time would do instead: it turns "large" from a guess into a target for step 9.
+
+**Recommended until answered: assume the first.** This reverses the page below, whose first question recommended assuming days and often.
+
+### What I am unsure of in this revision
+
+- **Dropping the narrow table from MySQL.** It rests on one figure, 7.7 thousandths of a second for one patient straight from the record, taken at the small size where everything fits in memory. At the large size the record's answers do not fit, and one patient's rows may each need the disk. Step 9 is the test; the fallback is written above.
+- **That the walk cannot have the company faults.** True by how it is made. Shown for none of those columns yet.
+- **The night's comparison without a narrow table.** Walking every patient again each night is dearer than a count and a sum. At the large size, only reading every row took MySQL 18 minutes with four sessions (E4, with other work beside it). A night is long, but this is a guess until step 7 and step 9.
+- **That an index changes no cell.** E2's rounds with the index showed only known causes, on 2,300 patients. Step 2 is the proper test.
+- **"Does not fit memory at the large size,"** said of our narrow table: the pages do not show it. It was never built in MySQL at that size (E4 says so). What was seen is that the record's own answers, 12.5 GB, do not fit the server's 2 GB store (E2), and that the column store ran out of memory making the narrow table as one statement (E4).
+- **The budgets.** Step 6's is the least sure: the noticer is the one part with no sitting behind it.
+- **Every figure's meaning for AMPATH.** Fourteen patterns of patient, light visits, an old server, nothing else running. The shares of time are likelier to carry over than the times.
+- **The clock.** This machine's clock moves only while a command runs, as earlier sittings found, so the time this sitting took cannot be read from it. Reported cost is not visible to this sitting.
+
+## The page as written on 25 Dec 2026
+
 25 Dec 2026. A design sitting. Documents only, with one exception said in part 6: AMPATH's own
 flattening and summary programs were timed, unchanged, on the test backend's made-up records. No
 new program was written. No patient's record was met; every patient spoken of here is invented.
@@ -77,6 +302,7 @@ line given), **[run]** (seen in a run here or in steps 1b to 2b), or **[judgemen
   forwards and two backwards,** carrying the row before in 139 session variables, through
   thirteen temporary tables; and it searches the packed text 395 times a row (part 1). By
   reading, one forward and one backward ordering would do.
+  _**Corrected 27 Dec 2026:** measured, the nine orderings with their tables and column changes are about a tenth of the summary's time (10% at the small size, 12% at the large). The searches of the packed text are 53% and one stored function, `normalize_arvs`, 25%. Two orderings in place of nine would save little. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
 - **Any alternative must solve that problem for three users at once** (part 3): reports; the
   alert shown when one patient's chart is opened; and a wide, plain table of one row a visit
   that a person can question directly and make working lists from.
@@ -115,6 +341,9 @@ line given), **[run]** (seen in a run here or in steps 1b to 2b), or **[judgemen
      says what differed. It is what makes "nothing was missed" a thing shown and not hoped.
   6. What notices a change is a part that can be swapped: at first the dates, mended; later, if
      measurement or the owner's answers call for it, the database's own log of changes.
+
+  _**Revised 27 Dec 2026:** items 2 and 3 are changed. The narrow table kept in MySQL was slower to make than AMPATH's own packing ([E3](../reports/steps/extraction-e3.md)), so it is no longer kept there, and AMPATH's flat tables stay made by AMPATH's own programs. See "Revision after the measurements", part 2._
+
 - **What it gives up:** freshness in seconds; catching a change that leaves no date before the
   night's comparison; a ready-made community tool; and it keeps a second copy of the answers.
 - **A first, small, honest number (part 6):** see the table there. It was taken on about a
@@ -202,6 +431,8 @@ patients at a time (B 299–2601). Every line below is of `B` and was **[read]**
 a session variable is set on one row and read on the next, and a second pair (`@prev_id`,
 `@cur_id`) tells whether the next row is still the same patient (for example B 617–618).
 
+_**Corrected 27 Dec 2026:** the table below stands as a description of the program. As an account of where the time goes it is wrong. Pass 5 alone is 79% of the summary's time, nearly all of it searching the packed text; passes 1 to 4 and 6 to 10 together, with their sorts, tables and column changes, are about 10% at the small size and 12% at the large. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
+
 | #   | Lines     | Table made                      | Order asked for                                                                                      | Direction      | What is carried from the row before                                                                                                                                                                        | Why this order                                                                                                                      |
 | --- | --------- | ------------------------------- | ---------------------------------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | 0   | 315–382   | `flat_hiv_summary_0a`           | none                                                                                                 |                | Nothing. Gathers the batch's packed rows, laboratory rows and orders; two pattern searches a row to leave rows out (348–349)                                                                               |                                                                                                                                     |
@@ -276,6 +507,8 @@ flattening reads the whole table of answers each round (below) is **against** hi
 the flattening was fast; his memory is evidence that AMPATH had an index for it, or that I am
 wrong, and I have marked that item down accordingly.
 
+_**Corrected 27 Dec 2026:** three things. (1) "Over a hundred times" came from nine rows; at size the summary costs 2.5 to 5 times what the flat tables cost (5,204 seconds against 2,071 at the large size; 495 against 104 at the small). The summary is still the largest part, 87 of about 176 minutes, so the owner's account holds. (2) The re-orderings are in the program as he describes, and are about a tenth of its time; the rest is searching text. (3) On a copy of the record with the indexes it comes with and the one AMPATH is known to have added, the search for struck-out answers does read every answer, every round: 57 of a round's 75 seconds. That does not go against his account of the packing, which was the quick part of a full build here too. Whether AMPATH's own copy has an index for it is still not known. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
+
 ### What happens when one answer changes, is struck out, or arrives late
 
 Followed through the files; not run. A, B and so on are no one's patients.
@@ -328,6 +561,8 @@ and his account weighs against it.
 5. **A first build.** One statement packs every answer in the record (F 203–242): a sort of the
    whole table. Then every patient through item 1.
 
+_**Corrected 27 Dec 2026:** by measurement. **Item 1 is false as a cost:** one patient's whole rebuild takes about a tenth of a second, at either size. **Item 2 is false:** the batch's sorts, tables and column changes are about a tenth of the summary. **Item 3 is the cost:** 53% of the summary in the main pass's own searches, and 25% more in one function, `normalize_arvs`, that puts twenty-one patterns together afresh for each row. **Item 4 held:** 57 of a round's 75 seconds at the large size, and a second search of the same kind, over the visit records, most of the rest. **Item 5:** the packing grew in proportion; the statement before it, which lists the visit records that have answers, grew 48 times for ten times the data once the answers no longer fitted in the server's memory. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
+
 The small timing agrees in kind: see part 6.
 
 ## 2. What a good extraction must do
@@ -341,6 +576,7 @@ Each property is followed by how today's does against it.
 2. **Incremental, and in proportion.** The work done is in proportion to what changed, at the
    smallest unit that is safe: the visit record for facts as recorded, the patient only for facts
    that are carried forward. _Today:_ the first hop yes; from the queue on, the whole patient.
+   _**Corrected 27 Dec 2026:** not in proportion at either hop, and not for the reason given. A round costs the same whether one answer changed or none, 71 to 79 seconds at the large size, because nearly all of it is looking for what changed. The whole patient's rebuild is about a tenth of a second. ([E2](../reports/steps/extraction-e2.md))_
 3. **Restartable.** Stopped at any moment and started again, it ends in the same tables, with
    nothing done twice that matters and nothing lost. _Today:_ mostly, by accident of `replace`;
    but a patient is without summary rows from the delete to the rewrite, and a stopped "build"
@@ -395,7 +631,7 @@ be made one visit at a time. Four ways of making them, each judged against the t
 **W. Sorted passes with carried variables (today's way).** Part 1. Reports: yes. Lists: yes, it
 fills the wide table. Alerts: only as fresh as the table. Its costs are the nine sorts and
 thirteen tables for each batch, an order relied on and not asked for, and 2,660 lines no one can
-test a piece of.
+test a piece of. _**Corrected 27 Dec 2026:** the sorts and tables are about a tenth of its time; its cost is the searching of text. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
 
 **X. The database's own previous-row and next-row functions, over one ordering.** One statement
 orders each patient's visits once; "the value on the row before", "the value on the row after"
@@ -473,6 +709,7 @@ Keep the packed text, the queue and the summary program; mend what part 1 found.
   inside of the summary program is the largest and riskiest piece of work on this page, for a
   table whose shape is still the old one. The decisions page now allows changing AMPATH's
   programs, so this is permitted; it is not thereby wise as the first thing.
+  _**Corrected 27 Dec 2026:** measured, the parts of this alternative that buy time are the two indexes (a round from about 75 seconds to about 3) and the one function (a quarter of the summary). Writing the nine passes as window functions would save about a tenth. See "Revision after the measurements", part 3. ([E2](../reports/steps/extraction-e2.md))_
 
 ### B. Change capture from the database's log, into typed, narrow tables
 
@@ -650,6 +887,8 @@ a narrow table of answers and a kept list of what changed. Keep AMPATH's own sum
 unchanged, in the replica as the referee.** All of it on the copy, in the same kind of database,
 with no new service at first.
 
+_**Revised 27 Dec 2026:** the first sentence stands. What feeds the walk is changed: of the parts listed below, part 3 (the narrow table kept as a table), part 5 (AMPATH's flat tables made from it) and part 9 (the full build) are no longer recommended as written. See "Revision after the measurements", part 2._
+
 **The fold, in a paragraph.** For one patient, the visits oldest first. A state (regimen in
 force, return date in force, visit number, and so on) starts empty. At each visit the row is
 made from the state before and this visit's answers; that covers the carried-forward, the
@@ -814,6 +1053,7 @@ question that recorded it and a form change can be judged against a term.
   as its safety net.
 - **SQL as the only language.** The fold is program code.
 - **Proof at size.** Every claim of speed here is a guess until part 5 is done.
+  _**Corrected 27 Dec 2026:** part 5 is done ([E1](../reports/steps/extraction-e1.md) to [E4](../reports/steps/extraction-e4.md)). The claims of speed for the first hop were false in MySQL; the claim for the walk is shown for five columns of 153 and is an estimate for the rest._
 
 ### Alternatives to the recommendation, argued
 
@@ -909,6 +1149,8 @@ struck-out search is wrong and "where the time must go" item 4 is struck. If the
 AMPATH's chain takes under an hour in all, the full build is not the problem and the plan should
 turn to the single change.
 
+_**Corrected 27 Dec 2026:** the left column, measured at the large size ([E2](../reports/steps/extraction-e2.md)): flat tables 35 minutes, not 1 to 2 hours; summary 1 hour 27, not 3 to 6; monthly 53 minutes, or about 22 hours in a slow state nobody predicted; a round with nothing changed 76 to 77 seconds, as guessed, and **15 to 17 with the index, not under 2** (2.6 to 3.2 with a second index); one patient to the summary row 0.12 seconds, not 1 to 3. So neither test above was met: the reading of the struck-out search stands, and the full build is about three hours. The right column, measured at the small size only ([E3](../reports/steps/extraction-e3.md), [E4](../reports/steps/extraction-e4.md)): the narrow table 139 to 159 seconds, inside the guess and slower than AMPATH's packing; the packed text from it 17.5 seconds, ten to twenty times quicker than guessed; the wide table 6 seconds for five columns of 153, so "5 to 15 minutes" is not shown; on demand 2.5 to 7.7 thousandths of a second, as guessed; through the backend's interface not timed; the lone struck-out answer right, 3 of 3. The nightly comparison was not built._
+
 ### Budget and stop
 
 Four sittings, each 90 minutes and $25 of reported cost, each stopping at its budget and
@@ -951,6 +1193,8 @@ ten thousandths of a second a row: more than a hundred times as much, for nine r
 batch. That is the fixed cost of a batch (thirteen temporary tables) and agrees in kind with
 "where the time must go".
 
+_**Corrected 27 Dec 2026:** the inference was wrong. At size the fixed cost of a batch is about a tenth of the summary, and the summary costs 2.5 to 5 times the flat tables, not a hundred. What nine rows showed was the cost of starting. ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md))_
+
 **What it does not say.** Almost anything about real size. At 1,405 visit records every table
 fits in memory, every search is instant with or without an index, and one batch is the whole
 job. The figures are near the limit of what a clock round a client can tell. Multiplying them
@@ -974,7 +1218,7 @@ happen a few times a year, or most months?
   the single-file column store (part 5, E4) moves from a side trial to the front.
 
 **Recommended until answered: assume days and often,** and measure the full build first (E1 and
-E2 do). A rough figure for how many patients and visits AMPATH held at the time would also turn
+E2 do). _**Revised 27 Dec 2026:** measured, the full build is about three hours at 100,000 made-up patients: a night. The assumption is reversed in "Revision after the measurements", question 3._ A rough figure for how many patients and visits AMPATH held at the time would also turn
 the "large size" from a guess into a target.
 
 **2. What went wrong most often, and how did anyone find out?**
@@ -1081,6 +1325,15 @@ program (Q), and since September 2026 a third program also fills that queue (D 3
 - **The made-up rates** of late entry and striking out. Invented.
 - **AMPATH's size.** Not known to me.
 - **The small timing.** Near the limit of the clock used.
+
+_**Settled by the sittings, 27 Dec 2026:**_
+
+- _The search for struck-out answers reads the whole table on our copy ([E1](../reports/steps/extraction-e1.md), [E2](../reports/steps/extraction-e2.md)). For AMPATH's copy it is still not known._
+- _Striking out one answer does **not** move its visit record's date of change (tried on the test backend, [E1](../reports/steps/extraction-e1.md)). The finding stands: the summary kept the struck-out answer 3 times of 3 and 6 of 6._
+- _The narrow table does make `flat_obs` letter for letter, at the small size, with no laboratory rows or orders ([E3](../reports/steps/extraction-e3.md), [E4](../reports/steps/extraction-e4.md))._
+- _Why nine sorts where two would do no longer matters much: they are a tenth of the time._
+- _More columns depend on the patient built before than were known: `visit_num`, `prev_clinical_datetime_hiv` and `prev_arv_end_date` ([E1](../reports/steps/extraction-e1.md))._
+- _The fold's speed on demand held. Filling the whole table is measured for five columns only. The road through the backend's interface is still not timed._
 
 **Time taken.** I have no clock of my own and an earlier figure here (95 minutes) was a guess and
 wrong. What can be measured, by this machine's clock in UTC on 25 Dec 2026: AMPATH's repository
