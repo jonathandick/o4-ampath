@@ -714,6 +714,8 @@ export function checkForm(
     }
   >();
   const lacked = new Set<string>();
+  /** The texts kind 8 reports as no id, in small letters. */
+  const malformed = new Set<string>();
   let notJudgedForDictionary = 0;
 
   // Kind 7: one fault for each concept, with a place for each time the form names it.
@@ -834,6 +836,7 @@ export function checkForm(
     // Kind 8: a concept that is not written as an id.
     const written = finding.cause === 'P4' ? MALFORMED.exec(finding.what)?.[1] : undefined;
     if (written !== undefined && !MAPPING.test(written)) {
+      malformed.add(written.toLowerCase());
       own({
         kind: 'concept-id-malformed',
         certainty: sure,
@@ -1006,8 +1009,10 @@ export function checkForm(
       if (question.save !== 'obs' || question.questions.length > 0) continue;
       if (question.valueType === 'empty' || question.settings.notKeptHere === true) continue;
       const concept = question.concept?.toLowerCase();
-      if (concept === undefined || concept === '' || lacked.has(concept)) continue;
-      if (findConcept(dictionary, concept)?.source === 'stand-in') continue;
+      if (concept === undefined || concept === '') continue;
+      // Malformed and missing are kinds 8 and 7's alone. Where the dictionary had a concept from
+      // plays no part: a stand-in is judged like any other (rulings, D1).
+      if (malformed.has(concept) || lacked.has(concept)) continue;
       const key = JSON.stringify([group, concept]);
       const alike = sharing.get(key);
       if (alike) alike.push(placed);
