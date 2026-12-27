@@ -89,6 +89,30 @@
         background: #d0e2ff;
         color: #1855d3;
       }
+      .success {
+        background: #a7f0ba;
+        color: #23743b;
+      }
+      .toast.danger {
+        background: rgb(189, 54, 47);
+        color: #fff;
+      }
+      .ours {
+        font-size: 12px;
+        color: #525252;
+        background: #e8e8e8;
+        border-left: 3px solid #8d8d8d;
+        padding: 0.3rem 0.75rem;
+        margin-bottom: 8px;
+      }
+      .withheld {
+        opacity: 0.45;
+        outline: 2px dashed #525252;
+      }
+      .topbar .mark {
+        float: right;
+        font-size: 0.75rem;
+      }
       .page-title {
         font-size: 1.1rem;
         margin: 0.75rem 0 0.5rem;
@@ -184,55 +208,63 @@
     </p>
     <p>
       These belong to <a href="../chart-from-the-replica.md">the design</a> and
-      are for the project owner's approval before anything is built. Every
-      patient is one of the made-up patients of the definition page for MOH 731
-      line 3.2, named by letter (the names the records carry are not shown
-      here). Every date is what those patients would have if the demonstration
-      were loaded on 25 December 2026: the page's dates all shifted by the same
-      number of days, so that its last day of the month is the day of loading.
-      The reminders are counted as of the day the copy of the record was taken,
-      which is that same day unless a state says otherwise. The colours and the
-      layout of states 1 to 5 are those of AMPATH's own reminders module, which
-      is compiled in unchanged: the design decides only the words and which
-      reminders are sent. State 6 is a page of our own.
+      are for the project owner's approval before anything is built. Drawn again
+      on 27 December 2026 to the owner's condition:
+      <b
+        >every reminder shown is one of AMPATH's own predefined reminders, with
+        its title, its message and its colour exactly as AMPATH's program gives
+        them</b
+      >
+      (copied from
+      <a href="../../reports/ampath-predefined-reminders.md"
+        >the reminders page</a
+      >). Nothing of ours stands among them. Every patient is one of the made-up
+      patients of the definition page for MOH 731 line 3.2, named by letter, and
+      one more, T, who is to be made. The colours and the layout of the
+      reminders are those of AMPATH's own module, compiled in unedited. State 6
+      is a page of our own.
     </p>
     <p class="note">
       A banner line can be closed with its "x". A pop-up goes by itself after
       ten seconds. Both show the same reminders: that is how AMPATH's module is
-      written. The sentences are ours and unconfirmed. They are not AMPATH's and
-      they are not clinical advice.
+      written. The narrow grey line above the reminders in states 1 to 5c is
+      <b>ours and not yet decided</b>: it is way A of the open question (see "Q"
+      below), drawn so that the pictures are whole.
     </p>
 
-    <h2>State 1. A chart with one alert (patient B)</h2>
+    <h2>State 1. The first slice: patient A's chart</h2>
     <p class="note">
-      B's return date was 24 November 2026: 31 days before the day of the copy.
-      The last line is not an alert. It is always there, and says what the lines
-      above it rest on.
+      A is a woman of 39, not pregnant, with no contraceptive method recorded
+      and no TPT start. Two of AMPATH's reminders, in the order of AMPATH's
+      program. The pop-up of a red reminder is dark red with white words, unlike
+      its banner line: that too is AMPATH's module.
     </p>
-    <div class="screen" style="min-height: 33rem">
+    <div class="screen" style="min-height: 30rem">
       <div class="topbar">
         AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
       </div>
       <div class="header">
-        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
       </div>
       <div class="body">
-        <div class="banner warning">
-          <div class="t">Return date passed (demonstration rule):</div>
+        <div class="ours">
+          Demonstration, made-up data. Reminders from a copy of the record taken
+          today at 09:10; anything saved since is not counted. 2 of AMPATH's 25
+          reminders are worked out here.
+        </div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
           <div class="m">
-            On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
-            31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
-            Not clinical advice.
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
           </div>
           <div class="x">x</div>
         </div>
         <div class="banner info">
-          <div class="t">What these reminders rest on:</div>
+          <div class="t">Contraception start reminder:</div>
           <div class="m">
-            A stand-in for AMPATH's server, on made-up data. Worked out from a
-            copy of the record taken today at 09:10, and counted as of that day.
-            Newest visit in it for this patient: 6 Nov 2026. A visit saved after
-            09:10 today is not counted.
+            Female client within the reproductive age but not started on any
+            contraception
           </div>
           <div class="x">x</div>
         </div>
@@ -242,74 +274,32 @@
         </div>
       </div>
       <div class="toasts">
-        <div class="toast warning">
-          <b>Return date passed (demonstration rule)</b>
-          On 25 Dec 2026 the return date on record, 24 Nov 2026, had passed by
-          31 days. Read from the visit of 6 Nov 2026. Our rule, not AMPATH's.
-          Not clinical advice.
+        <div class="toast danger">
+          <b>TPT Initiation Reminder</b>
+          Patients aged one year and above, who have never used TPT and are not
+          on TB treatment, should be initiated on TPT
         </div>
         <div class="toast info">
-          <b>What these reminders rest on</b>
-          A stand-in for AMPATH's server, on made-up data. Worked out from a
-          copy of the record taken today at 09:10. …
+          <b>Contraception start reminder</b>
+          Female client within the reproductive age but not started on any
+          contraception
         </div>
       </div>
     </div>
 
-    <h2>State 2. A chart with several alerts (patient D)</h2>
+    <h2>
+      State 2. What AMPATH's own server would show for the same patient: three
+      lines
+    </h2>
     <p class="note">
-      D was seen on 24 October 2026 at 10:00 and no return date was recorded.
-      Two of the five proposed reminders turn on. They are listed in a fixed
-      order: red before yellow before blue, then by name. The pop-ups are the
-      same lines and are left out of this picture.
-    </p>
-    <div class="screen">
-      <div class="topbar">
-        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
-      </div>
-      <div class="header">
-        <b>Patient D</b> &nbsp; Male · 45 yrs · made-up patient
-      </div>
-      <div class="body">
-        <div class="banner warning">
-          <div class="t">Return date passed (demonstration rule):</div>
-          <div class="m">
-            No return date is on record. Counting 30 days from the last visit,
-            24 Oct 2026 at 10:00, the patient was due on 23 Nov 2026; on 25 Dec
-            2026 that was 31 days past. Our rule, not AMPATH's. Not clinical
-            advice.
-          </div>
-          <div class="x">x</div>
-        </div>
-        <div class="banner info">
-          <div class="t">No return date recorded (demonstration rule):</div>
-          <div class="m">
-            The last visit, 24 Oct 2026, has no return date, and no earlier
-            visit gave one. Our rule, not AMPATH's. Not clinical advice.
-          </div>
-          <div class="x">x</div>
-        </div>
-        <div class="banner info">
-          <div class="t">What these reminders rest on:</div>
-          <div class="m">
-            A stand-in for AMPATH's server, on made-up data. Worked out from a
-            copy of the record taken today at 09:10, and counted as of that day.
-            Newest visit in it for this patient: 24 Oct 2026. A visit saved
-            after 09:10 today is not counted.
-          </div>
-          <div class="x">x</div>
-        </div>
-        <div class="page-title">Patient Summary</div>
-        <div class="card">The chart's own panels, unchanged.</div>
-      </div>
-    </div>
-
-    <h2>State 3. A chart with no alert (patient A)</h2>
-    <p class="note">
-      A's return date was 25 November 2026: 30 days before the day of the copy,
-      which is not yet "passed" by the rule. No reminder turns on. The one line
-      says so in words, so that "none" can be told from "not asked" and from
-      "not answering".
+      AMPATH's own query, asked of our replica for patient A, turns on three
+      reminders. They stand in the order of AMPATH's program and not by colour:
+      red, green, light blue. <b>The demonstration withholds the middle one</b>
+      (drawn faint, with a dashed edge, which the real screen would not show):
+      it rests on laboratory results the replica does not hold and on a start
+      date that depends on which patient was built before. Its message begins
+      with a space, as AMPATH's does. A later slice looks like this once results
+      arrive and that column is mended.
     </p>
     <div class="screen">
       <div class="topbar">
@@ -319,13 +309,24 @@
         <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
       </div>
       <div class="body">
-        <div class="banner info">
-          <div class="t">What these reminders rest on:</div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
           <div class="m">
-            No reminder for this patient. A stand-in for AMPATH's server, on
-            made-up data. Worked out from a copy of the record taken today at
-            09:10, and counted as of that day. Newest visit in it for this
-            patient: 6 Nov 2026. A visit saved after 09:10 today is not counted.
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner success withheld">
+          <div class="t">CD4 Reminder:</div>
+          <div class="m">&nbsp;Patient requires a baseline CD4</div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">Contraception start reminder:</div>
+          <div class="m">
+            Female client within the reproductive age but not started on any
+            contraception
           </div>
           <div class="x">x</div>
         </div>
@@ -334,19 +335,96 @@
       </div>
     </div>
 
-    <h2>State 4. The stand-in is not answering (any patient; B shown)</h2>
+    <h2>State 3. The neighbours: patients C, H and T</h2>
+    <p class="note">
+      C is a man. H is a woman of 31 who is pregnant. Neither gets the light
+      blue line; both get the red one, as every made-up patient who has not
+      begun TPT does. T, a man who has begun TPT, gets no line at all [not yet
+      tried]. Nothing says "No reminder for this patient": AMPATH's module draws
+      nothing when there is nothing.
+    </p>
+    <div class="screen" style="min-height: 11rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient C</b> &nbsp; Male · 45 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="ours">
+          Demonstration, made-up data. Reminders from a copy of the record taken
+          today at 09:10; anything saved since is not counted. 2 of AMPATH's 25
+          reminders are worked out here.
+        </div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
+          <div class="m">
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+    <div class="screen" style="min-height: 11rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient H</b> &nbsp; Female · 31 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="ours">
+          Demonstration, made-up data. Reminders from a copy of the record taken
+          today at 09:10; anything saved since is not counted. 2 of AMPATH's 25
+          reminders are worked out here.
+        </div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
+          <div class="m">
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+    <div class="screen" style="min-height: 9rem">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient T</b> &nbsp; Male · 30 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="ours">
+          Demonstration, made-up data. Reminders from a copy of the record taken
+          today at 09:10; anything saved since is not counted. 2 of AMPATH's 25
+          reminders are worked out here.
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <h2>State 4. The stand-in is not answering (any patient; A shown)</h2>
     <p class="note">
       These words are AMPATH's module's own and cannot be changed without
       changing the module. The banner and the pop-up each ask and each call for
       the notice; when this was tried, one notice stood on the screen. No alert
-      is shown, and the rest of the chart works.
+      is shown, and the rest of the chart works. Unchanged from the approved
+      picture but for the patient.
     </p>
     <div class="screen">
       <div class="topbar">
         AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
       </div>
       <div class="header">
-        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
       </div>
       <div class="body">
         <div class="page-title">Patient Summary</div>
@@ -360,38 +438,39 @@
       </div>
     </div>
 
-    <h2>State 5. The basis is older than a day (patient B)</h2>
+    <h2>State 5. The copy is older than a day (patient A)</h2>
     <p class="note">
-      The copy was taken more than 24 hours before the chart was opened (here,
-      on 22 December; the chart is opened on the 25th). The line about the basis
-      turns yellow, comes first, and says the age in words. The alert is still
-      shown: it may be right, and hiding it would be worse than saying how old
-      it is.
+      The copy was taken on 22 December; the chart is opened on the 25th. The
+      two reminders are AMPATH's and are unchanged: no yellow line of ours is
+      put among them. The age is said in the grey line, first and in bold.
     </p>
     <div class="screen">
       <div class="topbar">
         AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
       </div>
       <div class="header">
-        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
       </div>
       <div class="body">
-        <div class="banner warning">
-          <div class="t">These reminders may be out of date:</div>
+        <div class="ours">
+          <b>The copy of the record these reminders rest on is 3 days old</b>
+          (taken 22 Dec 2026 at 16:40). Anything saved since is not counted.
+          Demonstration, made-up data. 2 of AMPATH's 25 reminders are worked out
+          here.
+        </div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
           <div class="m">
-            The copy of the record these rest on was taken 3 days ago (22 Dec
-            2026 at 16:40), and they are counted as of that day. Anything saved
-            since then is not counted. A stand-in for AMPATH's server, on
-            made-up data. Newest visit in the copy for this patient: 3 Nov 2026.
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
           </div>
           <div class="x">x</div>
         </div>
-        <div class="banner warning">
-          <div class="t">Return date passed (demonstration rule):</div>
+        <div class="banner info">
+          <div class="t">Contraception start reminder:</div>
           <div class="m">
-            On 22 Dec 2026 the return date on record, 21 Nov 2026, had passed by
-            31 days. Read from the visit of 3 Nov 2026. Our rule, not AMPATH's.
-            Not clinical advice.
+            Female client within the reproductive age but not started on any
+            contraception
           </div>
           <div class="x">x</div>
         </div>
@@ -401,23 +480,29 @@
     </div>
 
     <h2>State 5b. No table has been built on this computer (any patient)</h2>
-    <div class="screen" style="min-height: 9rem">
+    <p class="note">
+      The stand-in answers as AMPATH's server answers a failed query, and the
+      module shows its own notice, as in state 4. Nothing reads as "none".
+    </p>
+    <div class="screen">
       <div class="topbar">
         AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
       </div>
       <div class="header">
-        <b>Patient B</b> &nbsp; Female · 39 yrs · made-up patient
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
       </div>
       <div class="body">
-        <div class="banner warning">
-          <div class="t">No reminders can be worked out:</div>
-          <div class="m">
-            No copy of the record has been taken and no summary table built on
-            this computer, so nothing is known about this patient here. This is
-            not the same as "no reminder". A stand-in for AMPATH's server, on
-            made-up data.
-          </div>
-          <div class="x">x</div>
+        <div class="ours">
+          <b>No copy of the record has been taken on this computer,</b> so no
+          reminder can be worked out. Demonstration, made-up data.
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+      <div class="snack">
+        <div>
+          <b>Error Getting Reminders</b><br />An error occurred while fetching
+          patient reminders
         </div>
       </div>
     </div>
@@ -426,6 +511,10 @@
       State 5c. The patient has no row in the table (a patient with no HIV
       visit)
     </h2>
+    <p class="note">
+      An empty answer, as at AMPATH: no reminder line. Only the grey line, if
+      the owner chooses it, can say why.
+    </p>
     <div class="screen" style="min-height: 9rem">
       <div class="topbar">
         AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
@@ -434,15 +523,134 @@
         <b>Njeri Sample</b> &nbsp; Female · 19 yrs · made-up patient
       </div>
       <div class="body">
-        <div class="banner info">
-          <div class="t">What these reminders rest on:</div>
+        <div class="ours">
+          Demonstration, made-up data. The copy of the record taken today at
+          09:10 has no HIV visit for this patient, so there is nothing to work a
+          reminder out from.
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <h2>
+      Q. The open question: where does the chart say that the data is made up,
+      and how old the copy is?
+    </h2>
+    <p class="note">
+      For the owner to choose; not decided. AMPATH's two reminders are the same
+      in all three. Recommended: A.
+    </p>
+    <p>
+      <b>Way A. One plain grey line of ours on the chart, above AMPATH's.</b>
+    </p>
+    <p class="note">
+      No colour, no bold title, no "x", no pop-up: it cannot be taken for a
+      reminder. It is on every chart and can speak of this patient.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="ours">
+          Demonstration, made-up data. Reminders from a copy of the record taken
+          today at 09:10; anything saved since is not counted. 2 of AMPATH's 25
+          reminders are worked out here.
+        </div>
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
           <div class="m">
-            The copy of the record taken today at 09:10 has no HIV visit for
-            this patient, so no reminder can be worked out. A stand-in for
-            AMPATH's server, on made-up data.
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
           </div>
           <div class="x">x</div>
         </div>
+        <div class="banner info">
+          <div class="t">Contraception start reminder:</div>
+          <div class="m">
+            Female client within the reproductive age but not started on any
+            contraception
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <p><b>Way B. In the site's bar at the top of every page.</b></p>
+    <p class="note">
+      Nothing is added to the chart's own area. The words are small, far from
+      the reminders, and cannot speak of this patient. Not tried: whether the
+      bar can carry changing words without a module of ours.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+        <span class="mark"
+          >Made-up data · reminders from a copy taken 25 Dec, 09:10</span
+        >
+      </div>
+      <div class="header">
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
+          <div class="m">
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">Contraception start reminder:</div>
+          <div class="m">
+            Female client within the reproductive age but not started on any
+            contraception
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
+      </div>
+    </div>
+
+    <p><b>Way C. On the "What this is" page only.</b></p>
+    <p class="note">
+      The chart is exactly AMPATH's. Nothing on it says that the data is made
+      up, how old the copy is, or that a third reminder is withheld.
+    </p>
+    <div class="screen">
+      <div class="topbar">
+        AMPATH demonstration on O4 &nbsp;·&nbsp; Mto Clinic (made up)
+      </div>
+      <div class="header">
+        <b>Patient A</b> &nbsp; Female · 39 yrs · made-up patient
+      </div>
+      <div class="body">
+        <div class="banner danger">
+          <div class="t">TPT Initiation Reminder:</div>
+          <div class="m">
+            Patients aged one year and above, who have never used TPT and are
+            not on TB treatment, should be initiated on TPT
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="banner info">
+          <div class="t">Contraception start reminder:</div>
+          <div class="m">
+            Female client within the reproductive age but not started on any
+            contraception
+          </div>
+          <div class="x">x</div>
+        </div>
+        <div class="page-title">Patient Summary</div>
+        <div class="card">The chart's own panels, unchanged.</div>
       </div>
     </div>
 
