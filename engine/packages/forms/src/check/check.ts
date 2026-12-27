@@ -403,14 +403,20 @@ function madeUnderEveryProbe(
   return made ?? new Set();
 }
 
+/** A finding's sentence without what the form's author wrote: the rule, and what is quoted. */
+function readersOwnWords({ what, ruleText }: Finding): string {
+  const unruled = ruleText !== undefined && ruleText !== '' ? what.split(ruleText).join(' ') : what;
+  return unruled.replace(/`[^`]*`|"[^"]*"/g, ' ');
+}
+
 /**
- * A finding of the reader rests on the dictionary when its words name the dictionary, when it is
- * the one kind of question the reader tells by the dictionary, or when the reader does not make it
- * under every probe dictionary.
+ * A finding of the reader rests on the dictionary when the reader's own words name the dictionary,
+ * when it is the one kind of question the reader tells by the dictionary, or when the reader does
+ * not make it under every probe dictionary. A grade is never told from the form's words (D2a).
  */
 function restsOnDictionary(finding: Finding, underEveryProbe: ReadonlySet<string>): boolean {
   return (
-    /dictionary|its concept holds/i.test(finding.what) ||
+    /dictionary|its concept holds/i.test(readersOwnWords(finding)) ||
     (finding.cause === 'H2' && finding.what.includes('"encounterLocation"')) ||
     !underEveryProbe.has(sameFinding(finding))
   );
