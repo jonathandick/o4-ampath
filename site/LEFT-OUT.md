@@ -20,7 +20,6 @@ adds OpenMRS's standard login. The other 24 are left out:
 | `@ampath/esm-morgue-app` | next | Does not build: written against an older framework |
 | `@ampath/esm-patient-care-workflows-app` | next | Does not build: published without its source |
 | `@ampath/esm-procedures-app` | latest | Builds, but has nothing behind it on the test backend (it needs a server or a backend module that is not here). Left out of the first cut |
-| `@ampath/esm-clinical-reminders-app` | next | Builds, but has nothing behind it on the test backend (it needs a server or a backend module that is not here). Left out of the first cut |
 | `@ampath/esm-radiology-app` | next | Builds, but has nothing behind it on the test backend (it needs a server or a backend module that is not here). Left out of the first cut |
 | `@ampath/esm-reports-app` | next | Builds, but has nothing behind it on the test backend (it needs a server or a backend module that is not here). Left out of the first cut |
 | `@ampath/esm-poc-features-app` | next | Does not build: written against an older framework |

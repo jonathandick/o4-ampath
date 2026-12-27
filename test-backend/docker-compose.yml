@@ -38,6 +38,39 @@ services:
     restart: unless-stopped
     depends_on: [backend]
     ports: ['127.0.0.1:${O4_AMPATH_PORT:-8050}:80']
+  # The site's own replica of AMPATH's HIV summary table, for the chart's reminders
+  # (docs/design/chart-from-the-replica.md). Empty until reports/chart.sh fills it. MySQL 8.0.46,
+  # with the settings of reports/replica/docker-compose.mysql80.yml; no port is open to the
+  # computer. Never used to check a report: its patients' dates are shifted.
+  replica:
+    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: openmrs
+    command: >-
+      mysqld --character-set-server=latin1 --collation-server=latin1_swedish_ci
+      --explicit-defaults-for-timestamp=OFF
+      --sql-mode=STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+      --default-time-zone=+00:00 --max-allowed-packet=64M
+    volumes: [replica-data:/var/lib/mysql]
+  # The stand-in for AMPATH's report server (etl-stand-in/README.md): answers the chart's
+  # reminders from the replica, through the site's own address at /openmrs/etl/. It reads the
+  # replica with a login that can only read, and holds no login to the backend's database.
+  # The password is a well-known test password; the replica answers inside Docker only.
+  # A production site would not do this.
+  etl-stand-in:
+    image: o4-ampath-build
+    restart: unless-stopped
+    depends_on: [backend, replica]
+    working_dir: /src/etl-stand-in
+    environment:
+      TZ: UTC
+      O4_STAND_IN_PORT: '8081'
+      O4_BACKEND_URL: http://backend:8080/openmrs
+      O4_REPLICA_HOST: replica
+      O4_REPLICA_USER: chart_reader
+      O4_REPLICA_PASSWORD: ChartReader123
+    command: ['node', 'src/server.ts']
   # Loads the made-up data. Run by ./start once the backend answers; not a running part.
   load:
     image: o4-ampath-build
@@ -50,3 +83,4 @@ services:
 volumes:
   openmrs-data:
   db-data:
+  replica-data:

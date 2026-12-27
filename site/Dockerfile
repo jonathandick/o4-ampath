@@ -23,7 +23,15 @@ RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd foundation && npm ci --no-audit --no-fund
 
+# 2b. The stand-in's own packages (etl-stand-in/README.md), from its lock file. It runs on this
+#     image as its own service; nothing of it goes into the built site.
+COPY etl-stand-in/package.json etl-stand-in/package-lock.json etl-stand-in/
+RUN --mount=type=secret,id=extra_ca \
+    if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+    cd etl-stand-in && npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+
 # 3. The distribution's own files, and the build.
+COPY etl-stand-in/ etl-stand-in/
 COPY site/ site/
 COPY forms/ forms/
 COPY modules/ modules/
