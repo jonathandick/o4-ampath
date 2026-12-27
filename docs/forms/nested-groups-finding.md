@@ -825,8 +825,8 @@ inside, outermost first.**
   numbers outermost first, is present only when there is a row above that one. The same two are on a
   planned observation. Nothing that reads `row` today reads differently for a form one level deep.
 - **Which rows there are.** The screen tells it as today, in `rows`, by the group's id. For a group
-  inside a row the key is the group's id and the outer row: `rows: { outer: [0, 1], 'inner#0': [0],
-'inner#1': [0, 1] }`. A bare `inner` for a group that is inside a repeating group says nothing and
+  inside a row the key is the group's id and the outer row, `inner#0` and `inner#1` beside `outer`.
+  A bare `inner` for a group that is inside a repeating group says nothing and
   is not read: there is one way to say it. Without `rows`, a row is there when any address under it
   holds an answer: an outer row for `deep#1#0` as for `direct#1`, and inner row `i` of outer row `o`
   for any `x#o#i`.
@@ -966,7 +966,7 @@ Stops, each reported and not worked round:
 - What a rule sees cannot be done as written without changing how a rule outside a group reads a
   one-level group.
 - Do not build three deep. Do not edit a check. Do not touch `forms/forms.json`. Do not mend ANC
-  return's date rules. Do not start the ruling of section 14.
+  return's date rules. Do not build the stop of section 14.
 
 ### The checks
 
@@ -997,3 +997,189 @@ one place to change. Green and staying so: the three never-silent and hold check
 11. The screen's suite: an inner row added in the second outer row is drawn there alone; an outer
     row removed takes its inner rows; a saved encounter draws its rows.
 12. The backend suite: rows in rows saved, read back, and the edit's table, on the Docker backend.
+
+## 14. A ruling: the date changed, a group emptied and filled, in one edit
+
+Slice A's builder met it on the Docker backend (`slice-a-progress.md`). An edit that in one request
+changes the encounter's date, voids every member a group holds, and adds another member to that
+group is answered 500, "possible non-threadsafe access to session". Nothing is changed on the
+server. A group one level deep does the same, so it is not from nesting, and forms on the site's
+list today can meet it. It was found by hand-written requests and one made-up form. This sitting
+tried nothing.
+
+### What the engine does
+
+**It refuses the combination by name, before anything is sent.** `planEdit` raises a stop when the
+edit holds all three: a changed date; a held group that is kept and of which every held member is
+voided; and an observation added in that group. The stop names the group's question. Its words say
+that the date and these answers cannot be changed in one save on this server, that nothing was
+saved, and what to do: save the date, open the encounter again, and then change the answers; or the
+other way round. Each of those two saves is whole, is read back, and is confirmed by itself.
+
+**The engine does not send two requests.** The grounds:
+
+- The standing rule is that nothing is saved in part. Two requests can end between them. Answers
+  first: the answers are changed and stand under the old date. Date first: the date is changed and
+  the answers are as they were.
+- A change of the encounter's date may make the server write its observations again. The second
+  request would then go by identities read before the first. That was not tried, and it is not a
+  thing to rest a save on.
+- The engine would be the one cutting a save in two, without the user knowing. With the stop, the
+  user makes two saves and sees each.
+
+A refusal by name is the rule's own form: nothing saved, the specific error shown. It is not a
+workaround.
+
+### What must be found out first
+
+One short sitting on the Docker backend, made-up data, before the stop is built. The stop's
+condition is drawn from one case, and must not be wider or narrower than what the server refuses.
+
+1. The date changed and every member voided, none added. The date changed, some members voided,
+   one added. The date unchanged, every member voided, one added (taken, by slice A's note: say so
+   again).
+2. The date changed and a member's value changed in a group of one member. The edit sends that as a
+   replacement, not as a void and an addition. If the server refuses this too, the case is common,
+   and this ruling comes back to an architect before anything is built.
+3. Whether the date change alone gives the observations new identities.
+4. That the refusal is whole on a form on the site's list: read back, nothing changed, the screen
+   says that the save failed, and the answers typed are still on the screen.
+
+Then one builder's sitting of 60 minutes: the stop, its words, a check for each row of item 1, and
+one that the same edit without the date change is planned. Stop if item 2 is refused.
+
+### Paediatric return v2.1 and the site's list
+
+**This need not be settled before paediatric return v2.1 is offered again, on one condition.** The
+condition is item 4 above, tried on that form: the refusal changes nothing, and the screen says the
+save failed and keeps the answers.
+
+- No answer is lost and none is saved in part. This is not the silent loss that the hold was for.
+- It is not new with that form. Every form on the list that has a group can meet it today. Holding
+  paediatric return back for it would hold nothing else back, and would not be even-handed.
+- What is wrong today is that the message is the server's and not specific. That is put right by
+  the stop, in its own sitting, for every form at once.
+
+If item 4 fails in any part, this becomes a hold on the listing, and on more than this form: it
+goes to the project owner as a finding of its own. Whether the form goes back on the list is his
+decision in any case.
+
+## 15. The checks that speak of the hold: the narrowed hold, and one kept list
+
+Slice A opened a plain or repeating group inside a plain group. Paediatric return v2.1 opens, and
+telecare v1.4 has no H12 finding. Nine checks say otherwise and are red for that alone. Each was
+read. No check was changed by this sitting. **The project owner is being asked whether a check that
+holds a list or a count may follow his decision without a card for each. This section does not
+assume his answer:** it gives the smallest change to each check as it stands, then a shape in which
+a later reopening changes one kept file.
+
+### The smallest change to each, as the checks stand
+
+| Check                 | Where                                                  | The smallest change                                                                                                                                                                                             |
+| --------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `corrected-telecare`  | `forms/checks/corrected-forms.check.ts`                | The two `GROUP_HOLD` leave each of the two lists of causes: `H2, H2, H2, H8, H9` as written and `H2, H2, H2, H8` corrected. The title loses "and its two groups inside a group". Nothing else.                  |
+| `s10-Ra-not-required` | `forms/checks/s10-hidden-group.check.ts`               | One line, shared by the three: `modelOf` opens both made-up forms (`opened(form).model`), where it takes the second from a held read. Its comment says so. No assertion changes.                                |
+| `s10-Ra-again`        | the same                                               | The same line and no other. Its assertion that the answered form gives a plan holds again as first written. The one-line change of section 12 (a) is not needed, and its question to the owner falls away.      |
+| `s10-Ra-answer`       | the same                                               | The same line and no other.                                                                                                                                                                                     |
+| `s8-Na-settings`      | `forms/checks/s8-settings.check.ts`                    | `poc pediatric return encounter form v2.1.json` leaves the list `GROUPED`. The title says six open and two are held, where it says five and three.                                                              |
+| `fd-ampath-census`    | `form-dialects/checks/ampath-unmoved.check.ts`         | `PREDICTED.ampath` in `form-dialects/support/measure.ts` is `[8, 78, 39]`, and the title's two figures with it.                                                                                                 |
+| `fd-ampath-findings`  | the same, reading `form-dialects/ampath-findings.json` | The kept file alone: paediatric return v2.1 goes back to "would open whole, with things reported" and loses its two H12 lines; telecare v1.4 loses its two. Four lines gone, none new. The check is not edited. |
+| `fd-no-leak`          | `form-dialects/checks/mark.check.ts`                   | Nothing of its own: it reads the same kept file.                                                                                                                                                                |
+| `fc18-none-lost`      | `form-checker/checks/every-form.check.ts`              | Nothing for the narrowing. It names no form and no figure. It is red for the note's place, as before slice A, and its change is section 12 (b)'s, which waits on the owner. It then reads 18 places, not 22.    |
+
+Also to change with them, in `forms/support/holds.ts`: paediatric return v2.1 leaves `CLOSED_LIST`,
+and the comment's "eight" is seven. `fc25-forms-open` and the other checks that read that list then
+follow without an edit.
+
+### One kept list
+
+Today the same fact is written in six places: `CLOSED_LIST`, the list in `s8-Na-settings`, the
+causes in `corrected-telecare`, the census's figures, the kept findings, and the harness's
+expectation of `s5-4f-date-rules-of-open-forms`. Slice B would change each again.
+
+**A kept file, `engine/e2e/forms/holds.json`,** read by `forms/support/holds.ts` and by nothing
+else. As it would stand after slice A:
+
+```json
+{
+  "shapes": {
+    "H12": {
+      "words": "a group inside a group is not built: its answers would not be saved",
+      "held": ["a group in a repeating group", "a group three deep"],
+      "built": [
+        "a plain group in a plain group",
+        "a repeating group in a plain group"
+      ]
+    }
+  },
+  "forms": [
+    {
+      "file": "poc anc return visit form v1.0.json",
+      "cause": "H12",
+      "at": ["hyperdetailed", "diabetesdetailed", "mentaldetailed"],
+      "alone": true,
+      "hides": ["s5-4f-date-rules-of-open-forms"]
+    },
+    {
+      "file": "poc mnch clinical encounter form v1.1.json",
+      "cause": "H12",
+      "at": ["hyperdetailed", "diabetesdetailed", "mentaldetailed"],
+      "alone": false
+    }
+  ],
+  "censusWithNoHold": [8, 83, 34]
+}
+```
+
+- `forms` has every form that carries a finding of a hold: six for H12 after slice A (ANC
+  encounter v1.1, ANC initial v1.0, ANC return v1.0, PNC initial v1.0, PNC return v1.1, each alone;
+  MNCH clinical encounter v1.1, not alone), eighteen places. The two forms of H13 join it when that
+  hold is built.
+- `at` is the question each finding is at. `alone` says that the form opens but for this.
+- `hides` names a check that is green only because the form is shut.
+- `censusWithNoHold` is the census with neither hold, by section 8's figures: to be confirmed by
+  the checks sitting against a run.
+
+**What the checks ask of it,** through `holds.ts`, so that no check names a held form or a figure
+of the hold:
+
+1. `CLOSED_LIST` is the forms with `alone`. `heldFile` is as now.
+2. A new `underHolds(file)`: a form on the list with `alone` is read as `heldFile` reads it; any
+   other must open. `s8-Na-settings`, `s10-Ra-pnc`, `s7-Rm-open`, `s8-Na-eight` and the others that
+   name a held form ask it, and their titles say "opens, or is held for a hold on the kept list
+   alone" with no count.
+3. A new `holdCausesOf(file)`: the causes the list gives a form, one for each place.
+   `corrected-telecare` asks that telecare's causes are these and `H2, H2, H2, H8, H9`.
+4. A made-up form's check asks `opened` or `heldFor` by its shape's place in `shapes`.
+5. `fd-ampath-census`: the census is `censusWithNoHold`, with one form moved from "things reported"
+   to "held" for each form with `alone`. Five give 8 / 78 / 39.
+6. `fd-ampath-findings` and `fd-no-leak`: the kept findings file holds each form as it is with no
+   hold. The check adds, for each form on the list, one finding of the cause at each place in `at`,
+   with the words, and the state "held" where `alone`. A finding of a hold at a form or a place not
+   on the list is red, and so is a listed one that is missing.
+7. `fc18-none-lost`, once section 12 (b) is answered: the causes whose note is read with its places
+   are the keys of `shapes`.
+8. The harness expects each check in `hides` green while its form is listed, and red when it is
+   not. `engine/README.md` says so once.
+
+**What stays strict.** The list is closed as `CLOSED_LIST` is: a form shut by a hold and not on it
+turns `fc25-forms-open` red, and a form on it that opens turns the hold's own checks red. One new
+check holds the file itself: each listed file exists, each `at` is a question of that file with the
+held shape, and the count of forms and places is what the file's own `counts` says (`{ "forms": 6, "places": 18 }`
+after slice A), so that an edit of the list is seen in a diff as a changed figure.
+
+**What a reopening then changes.** Slice B takes five forms off `forms`, moves "a group in a
+repeating group" from `held` to `built`, and changes `counts`: one file. The census
+reads 8 / 83 / 34, the kept findings are not regenerated, `corrected-telecare` and the `s10-Ra`
+checks are not opened, and the harness expects `s5-4f-date-rules-of-open-forms` red because ANC
+return v1.0 is no longer listed.
+
+**What this costs, said plainly.** Moving to the list is itself an edit of about a dozen checks and
+of the kept findings file, in one checks sitting. Each keeps what it guards; none loses an
+assertion; the figures that were written in checks become figures worked out from the file. That
+edit goes to the project owner as one card. Whether a later change of the list alone needs a card
+is his question, asked apart. Under either answer the later change is one file and one diff.
+
+**The order.** If slice B is built before the list is made, the nine are first changed as the table
+says, and slice B's reopenings change them again by hand. If the list is made first, the table's
+changes are made inside that one sitting and are not made twice. The second is recommended.
