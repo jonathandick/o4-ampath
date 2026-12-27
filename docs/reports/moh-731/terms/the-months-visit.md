@@ -80,6 +80,6 @@ Numbers in brackets after a fact are AMPATH’s for the question; [`facts.json`]
 
 ## What the calculator does and no sentence says
 
-- Of two clinician’s visits at the same moment, the calculator takes the later in the list it is given; the programs state no order. In the calculator: `shared-rules.ts` 271 (orders by day and time only). In AMPATH’s programs: nowhere. No pair.
+- Of two clinician’s visits on one day, the calculator takes the later by the clock and, at the same clock time, the one with the higher record number; a record of another kind on that day comes before them, whatever its hour (the project owner’s rules of 27 December 2026). Between two clinician’s visits of one day the programs state no order. In the calculator: `shared-rules.ts` 271 (orders by day, then other kinds before clinician’s visits, then the clock, then the record number). In AMPATH’s programs: nowhere. No pair.
 - THE CALCULATOR ALONE: a visit record that saved no answer at all still counts as a visit. AMPATH’s programs never see it, for their flat table is made from the answers. In the calculator: `shared-rules.ts` 275 (the record is taken by its kind and day alone). In AMPATH’s programs: nowhere. No pair.
 - A person whose record has been voided is left out. In the calculator: `currently-on-art.ts` 267 (asked first). In AMPATH’s programs: nowhere. No pair.

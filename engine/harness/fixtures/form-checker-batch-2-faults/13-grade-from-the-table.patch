@@ -1,0 +1,14 @@
+# The grade is taken from the table, without the test of what rests on the dictionary.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..d9d4a0e 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -726,7 +726,7 @@ export function checkForm(
+       : 'the file itself';
+     // The grade of a kind the table calls certain: what rests on the dictionary never is, without
+     // the statement.
+-    const sure: Certainty = !dictionaryRead ? 'certain' : held ? onDictionary : 'warning';
++    const sure: Certainty = 'certain';
+     const own = (fault: Omit<Fault, 'against' | 'where' | 'readerCause'>): void => {
+       found.push({
+         order,

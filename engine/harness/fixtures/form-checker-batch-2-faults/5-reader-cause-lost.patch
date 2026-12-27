@@ -1,0 +1,13 @@
+# Kinds 6, 8, 11 and 15 lose readerCause.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..b9cacc8 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -735,7 +735,6 @@ export function checkForm(
+           against: fileOrDictionary,
+           where,
+           what: `${fault.what}${named}${among}`,
+-          readerCause: finding.cause,
+         },
+       });
+     };

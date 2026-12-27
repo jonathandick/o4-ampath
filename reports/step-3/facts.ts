@@ -25,7 +25,7 @@ export interface Answer {
 
 /** One visit record (an encounter) with the answers saved in it. */
 export interface VisitRecord {
-  /** The visit record's identifier. */
+  /** The visit record's identifier: its number, larger for one saved later, where the reader has it. */
   readonly record: string;
   /** The visit it was saved under, if any. */
   readonly visit: string | null;

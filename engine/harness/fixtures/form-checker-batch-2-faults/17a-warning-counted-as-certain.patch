@@ -1,0 +1,16 @@
+# A warning (kind 9) is counted in the result line as certain.
+diff --git a/packages/forms/src/check/print-check.ts b/packages/forms/src/check/print-check.ts
+index 829c60a..e649066 100644
+--- a/packages/forms/src/check/print-check.ts
++++ b/packages/forms/src/check/print-check.ts
+@@ -18,7 +18,9 @@ export interface CheckCounts {
+ 
+ export function countsOf(check: FormCheck): CheckCounts {
+   const count = (certainty: Certainty): number =>
+-    check.faults.filter((fault) => fault.certainty === certainty).length;
++    check.faults.filter(
++      (fault) => (fault.kind === 'label-is-identifier' ? 'certain' : fault.certainty) === certainty,
++    ).length;
+   return {
+     certain: count('certain'),
+     againstTheDictionary: count('against the dictionary'),

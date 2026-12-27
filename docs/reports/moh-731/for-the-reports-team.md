@@ -73,6 +73,13 @@ Read in the newer HIV summary program; the first has since been run on a made-up
 - The code, as read, takes a patient off ART when the regimen answered is not one of 46 numbers; please check that every regimen on the forms is among them. ([3.2](currently-on-art.md))
 - The code, as read, counts a change of regimen at a patient's first visit as a new ART start; please check. ([3.1](starting-art.md))
 
+## Added when the order of records within a day was decided for our own programs
+
+27 Dec 2026. Shown on one made-up patient, in one run on MySQL 5.7.44 (patient `minute-2`, `docs/reports/steps/extraction-step-3.md`).
+
+- **Where a patient has two clinical visits at the same date and time, the newer summary program states no order between them, and the visit saved first (the lower record number) decided the patient's state.** So a patient whose first-saved visit says "Stop all" and whose second continues a regimen came out not on ART. Nothing in the program asks for this order, so another server or another day may give the other answer; please check. ([3.2](currently-on-art.md#the-order-of-records-within-a-day))
+- **Our own programs differ here on purpose.** By the project owner's rule of 27 Dec 2026 they take the visit saved later (the higher record number), and count that patient on ART. A comparison with AMPATH's summary will show such patients as differences, and they are not faults in either copy of the data. How many real patients have two clinical visits at the same time and opposite answers is not known.
+
 ## A question about the database server
 
 - **Which database product, version and character sets run the summary programs?** On MariaDB 10.11

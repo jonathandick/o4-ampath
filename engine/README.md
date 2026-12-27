@@ -9,24 +9,25 @@ The folder keeps the layout the engine was written in, so that its checks run un
 
 ## What is here
 
-| Folder                                 | What it holds                                                                |
-| -------------------------------------- | ---------------------------------------------------------------------------- |
-| `packages/forms`                       | The form core: reads a form file, its rules, its state, what a save sends    |
-| `packages/forms-ui`                    | The screen: one component for each kind of question, the panel, the words    |
-| `packages/clinical`                    | Pure clinical calculations the forms use                                     |
-| `packages/core/src/data`               | The data layer's calls the forms need                                        |
-| `packages/assemble`                    | The tool that builds a site; here it builds the site the browser suite uses  |
-| `packages/shell`, `seam`, `backend`    | What that tool needs to build a site: the page's start, the join to O3       |
-| `packages/site-demo`                   | An empty package; one browser check holds that it stays unchanged            |
-| `e2e/forms`, `-backend`, `-screen`     | The core, backend and screen suites, with their pending lists                |
-| `e2e/forms-browser`, `e2e/forms-count` | The browser suite and the count of forms filled, saved and read back         |
-| `e2e/form-checker`                     | The form checker's checks (`specs/form-checker.md`), with their pending list |
-| `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults  |
-| `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once          |
-| `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest    |
-| `sites/forms-checks`                   | The made-up forms and settings of the site the browser suite runs on         |
-| `specs/`, `docs/proposals/`            | The four documents that a check reads, and the amendment for issues 8 and 9  |
-| `scripts/scrub-for-publication.mjs`    | The search every copied file went through before it was published            |
+| Folder                                 | What it holds                                                                 |
+| -------------------------------------- | ----------------------------------------------------------------------------- |
+| `packages/forms`                       | The form core: reads a form file, its rules, its state, what a save sends     |
+| `packages/forms-ui`                    | The screen: one component for each kind of question, the panel, the words     |
+| `packages/clinical`                    | Pure clinical calculations the forms use                                      |
+| `packages/core/src/data`               | The data layer's calls the forms need                                         |
+| `packages/assemble`                    | The tool that builds a site; here it builds the site the browser suite uses   |
+| `packages/shell`, `seam`, `backend`    | What that tool needs to build a site: the page's start, the join to O3        |
+| `packages/site-demo`                   | An empty package; one browser check holds that it stays unchanged             |
+| `e2e/forms`, `-backend`, `-screen`     | The core, backend and screen suites, with their pending lists                 |
+| `e2e/forms-browser`, `e2e/forms-count` | The browser suite and the count of forms filled, saved and read back          |
+| `e2e/form-checker`                     | The form checker's checks (`specs/form-checker.md`), with their pending list  |
+| `e2e/form-dialects`                    | The checks of one experiment: the O3 dialect (`docs/one-engine/`, at the top) |
+| `harness/`                             | The suites' commands, the reset, the loaders, the test data, planted faults   |
+| `harness/forms/ampath`                 | Links to AMPATH's form files in `forms/files/`, which are kept once           |
+| `openmrs/docker-compose.yml`           | The test backend the suites run against: two images, each named by digest     |
+| `sites/forms-checks`                   | The made-up forms and settings of the site the browser suite runs on          |
+| `specs/`, `docs/proposals/`            | The four documents that a check reads, and the amendment for issues 8 and 9   |
+| `scripts/scrub-for-publication.mjs`    | The search every copied file went through before it was published             |
 
 ## Running the checks
 
@@ -51,6 +52,7 @@ npm run check:forms-screen     # a browser, no backend
 npm run check:forms-browser    # after a reset; installs and builds the checks' site first
 npm run check:forms-count      # last: its loader leaves data on the backend
 npm run check:form-checker     # the form checker's checks: no browser, no backend; not in ./check engine
+npm run check:form-dialects    # the O3 dialect experiment's checks: the same; not in ./check engine
 ```
 
 The backend's logins are well-known test passwords and its data is made up. The suites
@@ -58,22 +60,25 @@ contact no server but that one.
 
 ## The figures to expect
 
-| Suite   | What it prints                                                     | Exit code |
-| ------- | ------------------------------------------------------------------ | --------- |
-| Core    | 692 passed, 1 failed, 5 skipped                                    | 1         |
-| Backend | 146 passed, 1 pending                                              | 2         |
-| Screen  | 371 passed, 7 pending                                              | 2         |
-| Browser | 129 passed, 8 pending                                              | 2         |
-| Count   | 41 of 61 forms in use filled, saved and read back                  | 2         |
+| Suite   | What it prints                                    | Exit code |
+| ------- | ------------------------------------------------- | --------- |
+| Core    | 692 passed, 1 failed, 5 skipped                   | 1         |
+| Backend | 146 passed, 1 pending                             | 2         |
+| Screen  | 371 passed, 7 pending                             | 2         |
+| Browser | 129 passed, 8 pending                             | 2         |
+| Count   | 41 of 61 forms in use filled, saved and read back | 2         |
 
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 66 passed, 0
-failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `e2e/form-checker`;
-the 26th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 65 passed, 0
+failed, 26 skipped and 27 pending, exit code 2. The 26 are the pending ones of `e2e/form-checker`;
+the 27th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
+
+The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 17
+passed and 14 pending, exit code 2 (`docs/one-engine/experiment-checks.md`).
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).

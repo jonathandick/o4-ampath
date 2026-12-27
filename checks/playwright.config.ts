@@ -30,5 +30,7 @@ export default defineConfig({
     { name: 'start-over', testMatch: 'start-over/*.spec.ts' },
     { name: 'scenarios', testMatch: 'scenarios/*.spec.ts' },
     { name: 'no-server', testMatch: 'no-server/*.spec.ts' },
+    // Some of these stop a service or set a table aside, so never two at a time.
+    { name: 'chart-alerts', testMatch: 'chart-alerts/*.spec.ts', workers: 1 },
   ],
 });

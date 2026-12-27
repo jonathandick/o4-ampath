@@ -1,0 +1,29 @@
+# Kind 11: the finding is listed under `reader` as well.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..c24d375 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -738,6 +738,23 @@ export function checkForm(
+           readerCause: finding.cause,
+         },
+       });
++      if (fault.kind === 'list-without-source')
++        found.push({
++          order,
++          fault: {
++            kind: 'reader',
++            certainty: !held ? 'warning' : dictionaryRead ? onDictionary : 'certain',
++            against: fileOrDictionary,
++            meets: held
++              ? 'does not open'
++              : (REPORTED_MEETS[finding.cause] ?? 'nothing a user sees'),
++            where,
++            what: `${finding.what}${rule}${named}${among}`,
++            why: 'The engine reports this.',
++            mend: 'Nothing, if it is meant.',
++            readerCause: finding.cause,
++          },
++        });
+     };
+ 
+     // Kind 11: a list with no entries and no source.

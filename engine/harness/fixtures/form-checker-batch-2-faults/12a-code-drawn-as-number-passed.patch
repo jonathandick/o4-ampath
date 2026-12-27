@@ -1,0 +1,18 @@
+# Kind 15 is passed over where the code is drawn as a number.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..27c2552 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -801,7 +801,11 @@ export function checkForm(
+       return;
+     }
+     // Kind 15: a code kept as a number.
+-    if (finding.cause === 'P4' && NUMBER_LENGTH.test(finding.what)) {
++    if (
++      finding.cause === 'P4' &&
++      NUMBER_LENGTH.test(finding.what) &&
++      !alikeQuestions(finding.where, places).some(({ question }) => question.kind === 'number')
++    ) {
+       own({
+         kind: 'code-as-number',
+         certainty: 'warning',

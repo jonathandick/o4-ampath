@@ -1,0 +1,30 @@
+# Kind 9 makes one warning for each place a label is shown, not one for each label.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..37fbf64 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -979,12 +979,13 @@ export function checkForm(
+     for (const { label, place, order } of labels) {
+       const word = label.trim();
+       if (!IDENTIFIER.test(word)) continue;
+-      const each = shown.get(word) ?? { places: [], order };
+-      shown.set(word, each);
++      const each = { places: [] as FaultPlace[], order };
++      shown.set(`${word} ${place.pointer}`, each);
+       each.places.push(place);
+       each.order = Math.min(each.order, order);
+     }
+-    for (const [word, each] of shown)
++    for (const [key, each] of shown) {
++      const [word = ''] = key.split(' ');
+       found.push({
+         order: each.order,
+         fault: {
+@@ -999,6 +1000,7 @@ export function checkForm(
+           facts: { names: [word] },
+         },
+       });
++    }
+ 
+     // Kind 14: a form that asks for one or two of the three. A place or provider hidden as soon
+     // as the date is filled is not asked for.

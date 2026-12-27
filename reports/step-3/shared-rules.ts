@@ -268,7 +268,7 @@ export function monthsVisit(
     .filter(
       (r) => r.kind !== null && (kinds.read === null || kinds.read.has(r.kind)),
     )
-    .sort((a, b) => ms(a.at) - ms(b.at));
+    .sort(inOrder(kinds));
   const at = read.findLastIndex(
     (r) => r.kind !== null && kinds.clinical.has(r.kind),
   );
@@ -515,4 +515,29 @@ export function statusAt(
     why: `${status === "active" ? "Active" : "Not active"}: ${gap}; ${rule}.${deathNote}`,
     evidence,
   };
+}
+
+// ---- The order of a patient's records.
+
+const byNumber = new Intl.Collator("en", { numeric: true });
+
+/**
+ * Which of two records comes first: the earlier day; within a day a record that is not clinical
+ * before a clinical one, whatever the hour; then the earlier by the clock, to the minute; at the
+ * same clock time the one saved earlier, which is the one with the lower record number. So a record
+ * of another kind counts towards a clinical visit of its day, and of two clinical visits of one day
+ * the last here stands. The project owner's two rules of 27 Dec 2026 (currently-on-art.md, "The
+ * order of records within a day"). Records known only by a long identifier have no number: at the
+ * same clock time their order is a fixed one and says nothing of which was saved later.
+ */
+export function inOrder(
+  kinds: Pick<Kinds, "clinical">,
+): (a: VisitRecord, b: VisitRecord) => number {
+  const last = (r: VisitRecord): number =>
+    r.kind !== null && kinds.clinical.has(r.kind) ? 1 : 0;
+  return (a, b) =>
+    compareDates(a.at.date, b.at.date) ||
+    last(a) - last(b) ||
+    a.at.minutes - b.at.minutes ||
+    byNumber.compare(a.record, b.record);
 }

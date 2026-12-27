@@ -1,0 +1,14 @@
+# Kind 10 keeps its places in the reader's order, not the file's.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..e8487f8 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -837,7 +837,7 @@ export function checkForm(
+   for (const finding of report.reported) carry(finding, false);
+   for (const [key, each] of missing) {
+     const [name] = JSON.parse(key) as [string];
+-    const spots = [...each.spots.values()].sort((a, b) => a.order - b.order);
++    const spots = [...each.spots.values()];
+     const rules = [...each.rules];
+     const said =
+       rules.length > 0 ? ` The rule${rules.length === 1 ? '' : 's'}: ${rules.join('; ')}` : '';
