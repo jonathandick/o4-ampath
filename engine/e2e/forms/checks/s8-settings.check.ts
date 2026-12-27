@@ -6,7 +6,7 @@
 import { describe, expect, test } from 'vitest';
 import { SETTINGS_KEYS } from '../support/amendment.js';
 import { codedQuestion, dictionary, forms, marks, read, type FormModel } from '../support/forms.js';
-import { GROUP_HOLD, heldFile } from '../support/holds.js';
+import { readListed } from '../support/holds.js';
 import { saysOf } from '../support/s5.js';
 import { ENC, NAME_TYPE } from '../support/s6.js';
 import {
@@ -269,7 +269,7 @@ describe('the settings in the key table and in the forms', () => {
     },
   );
   test(
-    's8-Na-settings: the eight forms in use that these settings held shut are held for them no more: five open and three are held for their groups inside a group alone, each with one line in its report for each setting it has',
+    's8-Na-settings: the eight forms in use that these settings held shut are held for them no more, nor for any cause that is not on the closed list; each has one line in its report for each setting it has',
     marks('s8-Na-settings'),
     () => {
       const settings: [string, number][] = [
@@ -282,16 +282,10 @@ describe('the settings in the key table and in the forms', () => {
         [AGE_FRIENDLY, 1],
         [HAEMODIALYSIS, 8],
       ];
-      // docs/forms/nested-groups-finding.md, section 8: shut for that alone, and reported as before.
-      const GROUPED = [
-        'poc anc initial visit form v1.0.json',
-        'poc pnc initial visit form v1.0.json',
-        'poc pediatric return encounter form v2.1.json',
-      ];
       for (const [file, count] of settings) {
         const found = settingsOf(file);
         expect(found, file).toHaveLength(count);
-        const { report } = GROUPED.includes(file) ? heldFile(file, GROUP_HOLD) : openedFile(file);
+        const { report } = readListed(file);
         expect(
           found.map((s) => wrongWith(report, s)).filter((wrong) => wrong !== null),
           file,

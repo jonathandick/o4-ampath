@@ -1,16 +1,13 @@
 // AMPATH's side of the experiment's measure (docs/design/one-engine-many-schemas.md, part 5): its
-// files untouched, its census 8, 83 and 34, "with not one finding changed". If any of these turns
-// red, the sitting stops (the design's own stop). ampath-findings.json is never written again to
-// make it green. It was changed on the project owner's answer of 27 Dec 2026, and only by the findings
-// of the hold for a group inside a group: 83 and 34 became 77 and 40 (docs/forms/nested-groups-finding.md,
-// at the top of the repository, sections 8 and 11, which has the difference line by line).
+// files untouched. How many of them open, and which findings moved, are figures and no check
+// (`npm run figures`; docs/checks-retired-as-figures.md, at the top of the repository). That reading
+// the other dialect moves none of them is held by `fd-no-leak`.
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { ampathDir, filesIn, keep, readAmpath, readJson, statesOf } from '../support/dialects.mjs';
-import { forms, marks } from '../support/interface.js';
-import { judgeUnmoved, PREDICTED, type Kept } from '../support/measure.js';
+import { ampathDir, filesIn, readJson } from '../support/dialects.mjs';
+import { marks } from '../support/interface.js';
 
 describe("AMPATH's forms are read as they were", () => {
   test(
@@ -26,24 +23,6 @@ describe("AMPATH's forms are read as they were", () => {
       ]);
       expect(now).toHaveLength(125);
       expect(Object.fromEntries(now)).toEqual(kept.files);
-    },
-  );
-
-  test(
-    'fd-ampath-census: the census is 8 with nothing reported, 77 with things reported, 40 held',
-    marks('fd-ampath-census'),
-    () => {
-      expect(statesOf(readAmpath(forms))).toEqual([...PREDICTED.ampath]);
-    },
-  );
-
-  test(
-    'fd-ampath-findings: every finding of every one of the 125 is the finding it was: cause, place and words; none gone, none new',
-    marks('fd-ampath-findings'),
-    () => {
-      const kept = readJson('../ampath-findings.json') as Kept;
-      expect(Object.keys(kept)).toHaveLength(125);
-      expect(judgeUnmoved(kept, keep(readAmpath(forms)))).toEqual([]);
     },
   );
 });

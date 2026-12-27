@@ -44,12 +44,6 @@ export const V21 = 'poc adult return encounter form v2.1.json';
 /** "General consultation v1.2", by its file's name. */
 export const CONSULTATION = 'poc clinical encounter form v1.2.json';
 /** The picker's four forms (the amendment, part 6). */
-export const PICKER_FORMS = [
-  CONSULTATION,
-  'poc clinical review notes v1.0.json',
-  'poc physiotherapy clinic form v1.0.json',
-  'poc physical wellness check form v1.0.json',
-];
 
 // ---- Ids the amendment or the form file names.
 

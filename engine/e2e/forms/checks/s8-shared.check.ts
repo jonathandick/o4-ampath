@@ -14,7 +14,7 @@ import {
   read,
   repoRoot,
 } from '../support/forms.js';
-import { GROUP_HOLD, heldFile } from '../support/holds.js';
+import { readListed } from '../support/holds.js';
 import { date } from '../support/state.js';
 import { ANAEMIA, ENC, HYPERTENSION, MALARIA, edited, fourJson, rawIn } from '../support/s6.js';
 import {
@@ -251,10 +251,10 @@ describe('a shared name that no rule uses', () => {
     },
   );
   test(
-    's8-Ae: postnatal return v1.1: `muac` on a group and on the question in it: the form is held for its groups inside a group alone, and the number is saved inside its group',
+    's8-Ae: postnatal return v1.1: `muac` on a group and on the question in it: the question is shown at an address of its own, and the number is saved inside its group',
     marks('s8-Ae'),
     () => {
-      const { model } = heldFile(PNC_RETURN, GROUP_HOLD);
+      const { model } = readListed(PNC_RETURN);
       expect(find8(fill7(model, [{}]), 'muac@muac')?.shown).toBe(true);
       const [group] = allLifted(PNC_RETURN, 'muac');
       const small = opened(eightOf({ ...group, questions: [allLifted(PNC_RETURN, 'muac')[1]] }));

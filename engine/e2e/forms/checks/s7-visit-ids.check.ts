@@ -5,7 +5,7 @@
 // e2e/forms-backend/checks/s7-visit-ids.check.ts.
 import { describe, expect, test } from 'vitest';
 import { marks, numberQuestion, read } from '../support/forms.js';
-import { GROUP_HOLD, heldFile } from '../support/holds.js';
+import { readListed } from '../support/holds.js';
 import type { HeldObservation, PlannedObservation } from '../support/save.js';
 import type { FormState } from '../support/state.js';
 import {
@@ -349,7 +349,7 @@ describe('an id on several questions that was refused until sprint 8', () => {
     },
   );
   test(
-    's7-Id-own-group: a group and the one question inside it (`muac`): the form opens, reported, made up; postnatal return v1.1, held for its groups inside a group alone, reports it the same',
+    's7-Id-own-group: a group and the one question inside it (`muac`): the form opens, reported, made up; postnatal return v1.1 reports it the same',
     marks('s7-Id-own-group'),
     () => {
       const form = seven([{ ...drugGroup('mentaldetailed', [mg()]), id: MG }]);
@@ -357,7 +357,7 @@ describe('an id on several questions that was refused until sprint 8', () => {
       expect(said).toContain(NO_RULE);
       // The group's own label twice: as the first of the two, and as the place of the second.
       expect(said.match(/"Mental health drugs started, detailed"/g)).toHaveLength(2);
-      const { report } = heldFile('poc pnc return visit form v1.1.json', GROUP_HOLD);
+      const { report } = readListed('poc pnc return visit form v1.1.json');
       const found = findingsWith(report.reported, 'P9', 'The id \\"muac\\"');
       expect(found).toHaveLength(1);
       for (const words of ['"test group"', '"MUAC:MM"', 'Vital Signs', 'Vitals', NO_RULE])

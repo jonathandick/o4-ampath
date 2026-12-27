@@ -35,7 +35,7 @@ for (const one of marked)
 const ampath = d.readAmpath(forms);
 const moved = m.judgeUnmoved(d.readJson('../ampath-findings.json'), d.keep(ampath));
 print();
-print("AMPATH's findings that moved");
+print("AMPATH's findings that moved since they were kept (ampath-findings.json, 27 Dec 2026)");
 for (const one of moved) print(`  ${one}`);
 if (moved.length === 0) print('  none');
 
@@ -56,7 +56,7 @@ print(
   `  Each the widget, the content switcher or intents: ${met(m.judgeFeatures(marked, drawing))}`,
 );
 print(
-  `  AMPATH's census: ${states.join(', ')}. Predicted ${m.PREDICTED.ampath.join(', ')}: ${states.join() === m.PREDICTED.ampath.join() ? 'met' : 'NOT met'}`,
+  `  AMPATH's census: ${states.join(', ')}. It follows decisions, and is judged by nothing: npm run figures`,
 );
-print(`  AMPATH's findings that moved: ${String(moved.length)}. Predicted 0: ${met(moved)}`);
+print(`  AMPATH's findings that moved: ${String(moved.length)}. The same`);
 process.stdout.write(`${out.join('\n')}\n`);

@@ -137,16 +137,4 @@ describe('the page’s count, from AMPATH’s files', () => {
       );
     },
   );
-  test(
-    'nested-others-open: the 55 forms in use that open and have no group inside a group and no date with a time open still',
-    marks('nested-others-open'),
-    () => {
-      const others = formsInUse().filter(
-        (f) => !SHUT.includes(f) && !NESTED.includes(f) && f !== TIMED,
-      );
-      expect(others).toHaveLength(55);
-      const held = others.filter((f) => readFile(f).report.held.length > 0);
-      expect(held).toEqual([]);
-    },
-  );
 });

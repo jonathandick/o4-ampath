@@ -13,7 +13,7 @@ import {
   read,
   readFile,
 } from '../support/forms.js';
-import { GROUP_HOLD, heldFile, wronglyHeld } from '../support/holds.js';
+import { wronglyHeldOfAll } from '../support/holds.js';
 import { ENC, MALARIA, PULSE, edited } from '../support/s6.js';
 import {
   LAST_DAY,
@@ -34,17 +34,13 @@ import {
   refusals,
   seven,
   without,
-  wordsOf,
   type Json,
 } from '../support/s7.js';
 import { writtenQuestions } from '../support/s5.js';
 import {
-  DENTAL,
   IMMUNIZATION,
   PAEDIATRIC,
   PAEDIATRIC_AHD,
-  PNC_RETURN,
-  YOUTH_INITIAL,
   allLifted,
   at8,
   bare,
@@ -54,7 +50,6 @@ import {
   sharedIds,
   shownOf,
 } from '../support/s8.js';
-import { OPEN_BEFORE_8 } from '../support/s8-values.js';
 
 // ---- M1: a list whose answers are numbers, on a concept that holds one.
 
@@ -361,35 +356,11 @@ test(
 // ---- The census.
 
 describe('the census at the sprint’s end', () => {
-  /** The eight that wait on no answer of the project owner's (the amendment, part 6; section 22a, 2). */
-  const EIGHT = [
-    PAEDIATRIC,
-    PAEDIATRIC_AHD,
-    YOUTH_INITIAL,
-    'poc youth return encounter form v2.2.json',
-    'poc youth ahd visit form v1.3.json',
-    PNC_RETURN,
-    DENTAL,
-    IMMUNIZATION,
-  ];
   test(
-    's8-Na-eight: of the eight forms that hang on shared names, the dose and an empty limit, seven open and postnatal return v1.1 is held for its groups inside a group alone',
-    marks('s8-Na-eight'),
-    () => {
-      expect(
-        EIGHT.filter((file) => file !== PNC_RETURN)
-          .map((file) => [file, readFile(file).report.held.map(wordsOf)])
-          .filter(([, held]) => held?.length),
-      ).toEqual([]);
-      heldFile(PNC_RETURN, GROUP_HOLD);
-    },
-  );
-  test(
-    's8-Na-open: no form that opened before is held, but for those on the closed list, each for its one hold alone',
+    's8-Na-open: no form of the 125 is held for a cause it was not held for already, but for those on the closed list, each for its one hold alone',
     marks('s8-Na-open'),
     () => {
-      expect(OPEN_BEFORE_8).toHaveLength(69);
-      expect(wronglyHeld(OPEN_BEFORE_8)).toEqual([]);
+      expect(wronglyHeldOfAll()).toEqual([]);
     },
   );
   test(

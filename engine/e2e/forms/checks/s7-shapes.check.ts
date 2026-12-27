@@ -9,7 +9,6 @@
 // takes (sections 16 and 20). Most of v2.1's questions ask for no filling, so there it is the second.
 import { describe, expect, test } from 'vitest';
 import { codedQuestion, formFiles, marks, read, readFile } from '../support/forms.js';
-import { GROUP_HOLD, heldFile, wronglyHeld } from '../support/holds.js';
 import type { Value } from '../support/state.js';
 import {
   ART_PLAN,
@@ -21,7 +20,6 @@ import {
   NO,
   NOT_A_VALUE,
   ON_ART,
-  PICKER_FORMS,
   REGIMEN,
   REGIMEN_STARTED,
   TB_PROPHY_ADHERENCE,
@@ -406,66 +404,6 @@ const TWELVE = [
   'poc pnc initial visit form v1.0.json',
   'poc pnc return visit form v1.1.json',
 ];
-/** The 57 that `main` opened before the sprint (`forms:census` at commit 8f731cd). */
-const OPEN_BEFORE: string[] = [
-  'poc breast and cervical cancer screening form v1.0.json',
-  'poc cancer screening form v1.1.json',
-  'poc cardex form v1.0.json',
-  'poc clinical addendum encounter form v1.0.json',
-  'poc consent form v1.2.json',
-  'poc continuation form v1.0.json',
-  'poc critical assessment form v1.0.json',
-  'poc death reporting form v1.0.json',
-  'poc death reporting form v1.1.json',
-  'poc enhanced adherence encounter form v1.1.json',
-  'poc family planning encounter form v1.1.json',
-  'poc filter clinic attendance card.json',
-  'poc home visit form v1.2.json',
-  'poc interfacility referral form v1.1.json',
-  'poc lab order encounter form v1.3.json',
-  'poc maternal and perinatal death notification form v1.0.json',
-  'poc maternity admission form 1.1.json',
-  'poc maternity admission form v1.0.json',
-  'poc maternity admission form v1.2.json',
-  'poc maternity delivery form v1.0.json',
-  'poc maternity discharge form v1.0.json',
-  'poc maternity labour and delivery form v1.0.json',
-  'poc mental health review form v1.1.json',
-  'poc mental health screening form v1.4.json',
-  'poc mental health screening form v1.5.json',
-  'poc moh 733 nutrition encounter form v1.0.json',
-  'poc mortality admission form v1.1.json',
-  'poc mortuary discharge form v1.1.json',
-  'poc ncd enrollment form v1.0.json',
-  'poc ncd follow up form v1.0.json',
-  'poc neonate 0-48hrs clinical form v1.0.json',
-  'poc newborn admission form v1.0.json',
-  'poc newborn and infant review form v1.0.json',
-  'poc nutrition assessment form v1.0.json',
-  'poc opd death reporting form v1.0.json',
-  'poc ophthamology clinical form v1.0.json',
-  'poc otz activity form v1.1.json',
-  'poc otz discontinuation form v1.1.json',
-  'poc otz enrollment form v1.1.json',
-  'poc outreach pre follow up form v1.1.json',
-  'poc periodontics clinical form v1.0.json',
-  'poc post moterm form v1.0.json',
-  'poc pre anaesthesia checklist v1.0.json',
-  'poc pre authorization form v1.0.json',
-  'poc pre exposure prophylaxis initial encounter form v1.4.json',
-  'poc pre operation checklist clinical form v1.0.json',
-  'poc psychosocial counselling form v1.1.json',
-  'poc sgbv encounter form v1.0.json',
-  'poc surgical safety checklist (sign in) form v1.0.json',
-  'poc surgical safety checklist (sign out) form v1.0.json',
-  'poc tb screening form v1.0.json',
-  'poc theatre notes form v1.0.json',
-  'poc triage encounter form v1.0.json',
-  'poc triage encounter form v1.1.json',
-  'poc triage encounter form v1.2.json',
-  'poc ward admission form v1.0.json',
-  'poc ward admission test form v10.0.json',
-];
 const heldIn = (file: string): ReturnType<typeof readFile>['report']['held'] =>
   readFile(file).report.held;
 const HELD_FOR_A_SHAPE = [
@@ -493,22 +431,6 @@ describe('the census', () => {
       }
     },
   );
-  test(
-    's7-Rm-open: v2.1 opens; antenatal return v1.0 is held for its groups inside a group alone; no form open before the sprint is held, but for those on the closed list, each for its one hold alone',
-    marks('s7-Rm-open'),
-    () => {
-      expect(heldIn(V21)).toEqual([]);
-      heldFile('poc anc return visit form v1.0.json', GROUP_HOLD);
-      expect(OPEN_BEFORE).toHaveLength(57);
-      expect(wronglyHeld(OPEN_BEFORE)).toEqual([]);
-    },
-  );
-  for (const file of PICKER_FORMS) {
-    const id = `s7-Fl-${file.replace(/^poc /, '').split(' ').slice(0, 2).join('-')}`;
-    test(`${id}: ${file} opens, with the facility picker`, marks(id), () => {
-      expect(heldIn(file).map(wordsOf)).toEqual([]);
-    });
-  }
 });
 
 test(

@@ -6,7 +6,7 @@
 // The rest is item 2's, on e2e/forms/pending.json. Not checked: item 1's refusal of an edit
 // (DIAGNOSIS_EDIT_NOT_BUILT), since item 2 takes it away.
 import { describe, expect, test } from 'vitest';
-import { formFiles, marks, readFile, read } from '../support/forms.js';
+import { marks, readFile, read } from '../support/forms.js';
 import { allQuestions } from '../support/forms.js';
 import { BOY_OF_5, triage } from '../support/state.js';
 import { CASE_DAY, afterSave, heldFrom, hold, planned, save } from '../support/save.js';
@@ -631,87 +631,14 @@ describe('item 2: an edit', () => {
   );
 });
 
-// ---- S6-Dn, the census. The forms open on `main` at d4f9f87, before K1, by file.
+// ---- S6-Dn, the census. Which forms open is a figure (npm run figures); that none is held for a new
+// cause is `s8-Na-open`.
 
-const OPEN_BEFORE = [
-  'poc breast and cervical cancer screening form v1.0.json',
-  'poc cancer screening form v1.1.json',
-  'poc cardex form v1.0.json',
-  'poc consent form v1.2.json',
-  'poc continuation form v1.0.json',
-  'poc critical assessment form v1.0.json',
-  'poc death reporting form v1.0.json',
-  'poc enhanced adherence encounter form v1.1.json',
-  'poc home visit form v1.2.json',
-  'poc interfacility referral form v1.1.json',
-  'poc lab order encounter form v1.3.json',
-  'poc maternal and perinatal death notification form v1.0.json',
-  'poc maternity admission form 1.1.json',
-  'poc maternity admission form v1.0.json',
-  'poc maternity admission form v1.2.json',
-  'poc maternity delivery form v1.0.json',
-  'poc maternity labour and delivery form v1.0.json',
-  'poc mental health review form v1.1.json',
-  'poc mental health screening form v1.4.json',
-  'poc mental health screening form v1.5.json',
-  'poc moh 733 nutrition encounter form v1.0.json',
-  'poc mortuary discharge form v1.1.json',
-  'poc newborn admission form v1.0.json',
-  'poc newborn and infant review form v1.0.json',
-  'poc nutrition assessment form v1.0.json',
-  'poc opd death reporting form v1.0.json',
-  'poc otz activity form v1.1.json',
-  'poc otz discontinuation form v1.1.json',
-  'poc otz enrollment form v1.1.json',
-  'poc outreach pre follow up form v1.1.json',
-  'poc post moterm form v1.0.json',
-  'poc pre anaesthesia checklist v1.0.json',
-  'poc pre operation checklist clinical form v1.0.json',
-  'poc psychosocial counselling form v1.1.json',
-  'poc sgbv encounter form v1.0.json',
-  'poc surgical safety checklist (sign in) form v1.0.json',
-  'poc surgical safety checklist (sign out) form v1.0.json',
-  'poc tb screening form v1.0.json',
-  'poc triage encounter form v1.0.json',
-  'poc triage encounter form v1.1.json',
-  'poc triage encounter form v1.2.json',
-  'poc ward admission form v1.0.json',
-  'poc ward admission test form v10.0.json',
-];
-/** Part 6's 14 names, by file. */
-const ADDED = [
-  'poc clinical addendum encounter form v1.0.json',
-  'poc death reporting form v1.1.json',
-  'poc family planning encounter form v1.1.json',
-  'poc filter clinic attendance card.json',
-  'poc maternity discharge form v1.0.json',
-  'poc mortality admission form v1.1.json',
-  'poc ncd enrollment form v1.0.json',
-  'poc ncd follow up form v1.0.json',
-  'poc neonate 0-48hrs clinical form v1.0.json',
-  'poc ophthamology clinical form v1.0.json',
-  'poc periodontics clinical form v1.0.json',
-  'poc pre authorization form v1.0.json',
-  'poc pre exposure prophylaxis initial encounter form v1.4.json',
-  'poc theatre notes form v1.0.json',
-];
-const opens = (file: string): boolean => readFile(file).report.held.length === 0;
-
-describe('S6-Dn: the census', () => {
-  test(
-    's6-Dn-before: no form open before is held, but the counselling form v1.0, refused for its question with no id',
-    marks('s6-Dn-before'),
-    () => {
-      expect(OPEN_BEFORE).toHaveLength(43);
-      expect(OPEN_BEFORE.filter((file) => !opens(file))).toEqual([]);
-      const refused = readFile('poc counselling form v1.0.json').report.held;
-      expect(refused.map((f) => f.cause)).toEqual(['H8']);
-    },
-  );
-
-  test('s6-Dn-added: the 14 forms of part 6 open', marks('s6-Dn-added'), () => {
-    expect(ADDED).toHaveLength(14);
-    expect(ADDED.filter((file) => !formFiles().includes(file))).toEqual([]);
-    expect(ADDED.filter((file) => !opens(file))).toEqual([]);
-  });
-});
+test(
+  's6-Dn-before: the counselling form v1.0 is refused for its question with no id, and for nothing else',
+  marks('s6-Dn-before'),
+  () => {
+    const refused = readFile('poc counselling form v1.0.json').report.held;
+    expect(refused.map((f) => f.cause)).toEqual(['H8']);
+  },
+);

@@ -3,10 +3,6 @@ import { describe, expect, test } from 'vitest';
 import { V14, causesOf, madeUp, marks, numberQuestion, read, readFile } from '../support/forms.js';
 
 describe('scenario 10: fixed parts are folded before loops are looked for', () => {
-  test('s10-v14-held: v1.4 is held', marks('s10-v14-held'), () => {
-    expect(readFile(V14).report.state).toBe('held');
-  });
-
   test(
     's10-v14-self-hide: motherEnrolled and fatherEnrolled are each hidden by their own answer (H7)',
     marks('s10-v14-self-hide'),

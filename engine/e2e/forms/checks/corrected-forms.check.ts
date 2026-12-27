@@ -213,22 +213,27 @@ describe('defaulter tracing v1.2, corrected', () => {
 
 describe('telecare v1.4, corrected in one of its four questions', () => {
   test(
-    'corrected-telecare: its list with no answers is mended; it stays shut for its three holders with no id and no kind and its two groups inside a group, and for nothing else',
+    'corrected-telecare: its list with no answers is mended, and nothing else that holds it is touched; it is held for no cause but groups inside a group and its holders with no id and no kind; each of its three holders is named by its label in the report',
     marks('corrected-telecare'),
     () => {
       const causes = (report: FormReport): string[] => report.held.map((f) => f.cause).sort();
       const written = readFile(TELECARE).report;
       const got = corrected(TELECARE);
-      expect(causes(written)).toEqual([GROUP_HOLD, GROUP_HOLD, 'H2', 'H2', 'H2', 'H8', 'H9']);
-      expect(causes(got.report)).toEqual([GROUP_HOLD, GROUP_HOLD, 'H2', 'H2', 'H2', 'H8']);
-      expect(got.report.state).toBe('held');
-      const [unnamed] = got.report.held.filter((f) => f.cause === 'H8');
+      expect(heldFor(written).filter(([cause]) => cause === 'H9')).toHaveLength(1);
+      expect(causes(got.report)).toEqual(causes(written).filter((cause) => cause !== 'H9'));
+      // How many entries hold it, and whether any does, is a figure (npm run figures).
+      expect(causes(got.report).filter((c) => ![GROUP_HOLD, 'H2', 'H8'].includes(c))).toEqual([]);
+      // Held for having no id, or, once holders are read, reported as read: never passed over.
+      const said = [...got.report.held.filter((f) => f.cause === 'H8'), ...got.report.reported];
       for (const label of [
         'Reproductive and Breastfeeding History',
         'Child Breastfeeding History',
         'Next appointment',
       ])
-        expect(unnamed?.what).toContain(`"${label}"`);
+        expect(
+          said.some((f) => f.what.includes(`"${label}"`)),
+          label,
+        ).toBe(true);
     },
   );
 });

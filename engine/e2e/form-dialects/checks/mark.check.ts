@@ -1,6 +1,6 @@
 // Which table a form is read through (docs/design/one-engine-many-schemas.md, part 5: "The reader
 // chooses a table by a mark the caller gives, never by guessing from the file").
-import { describe, expect, test } from 'vitest';
+import { beforeAll, describe, expect, test } from 'vitest';
 import { keep, madeUpDictionary, readAmpath, readDemo, readJson } from '../support/dialects.mjs';
 import { forms, marks, type Dialect } from '../support/interface.js';
 import { heldByCause, type Kept } from '../support/measure.js';
@@ -33,6 +33,12 @@ const TOGGLE = withWeeks({
 const NO_HIDE = withWeeks({ hide: undefined });
 
 describe('a form is read through the table of the mark, and of no other', () => {
+  // AMPATH's files read with no mark, before any form of the other dialect is read in this file.
+  let before: Kept;
+  beforeAll(() => {
+    before = keep(readAmpath(forms));
+  });
+
   test(
     'fd-mark-said: a report says which dialect the file was read as: "o3" with that mark, "ampath" with that mark or none',
     marks('fd-mark-said'),
@@ -116,13 +122,13 @@ describe('a form is read through the table of the mark, and of no other', () => 
   );
 
   test(
-    'fd-no-leak: AMPATH\'s 125 files give the kept findings with the mark "ampath" too, and after forms of the other dialect were read',
+    'fd-no-leak: AMPATH\'s 125 files, read after forms of the other dialect, give the findings they gave before them: cause, place and words; and the same with the mark "ampath" as with none',
     marks('fd-no-leak'),
     () => {
       readDemo(forms, 'o3');
-      expect(keep(readAmpath(forms, 'ampath'))).toEqual(
-        readJson('../ampath-findings.json') as Kept,
-      );
+      expect(Object.keys(before)).toHaveLength(125);
+      expect(keep(readAmpath(forms))).toEqual(before);
+      expect(keep(readAmpath(forms, 'ampath'))).toEqual(before);
     },
   );
 });

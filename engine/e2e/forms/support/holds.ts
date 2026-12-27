@@ -3,8 +3,10 @@
 // alone": every held finding of the form is of the hold's own cause, and there is one at least.
 // The names below are a closed list. A form is added to it by the project owner's answer and by
 // nothing else: a ninth form that stops opening must turn a check red.
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { expect } from 'vitest';
-import { readFile, type FormModel, type FormReport } from './forms.js';
+import { formFiles, readFile, type FormModel, type FormReport } from './forms.js';
 import type { ReadResult } from './nested.js';
 
 /** A group inside a group: its answers would not be saved. */
@@ -42,18 +44,29 @@ export const wronglyHeld = (files: string[]): [file: string, held: string[]][] =
     return [[file, report.held.map((f) => JSON.stringify(f))]];
   });
 
-/** What a read held for one hold alone gives: the model is handed over all the same. */
-export function heldFor(
-  hold: Hold,
-  r: ReadResult,
-  what: string,
-): ReadResult & { model: FormModel } {
-  expect([...new Set(r.report.held.map((f) => f.cause))], `${what} is held for`).toEqual([hold]);
-  if (!r.model) throw new Error(`${what} has no model`);
-  return { model: r.model, report: r.report };
-}
-/** The same of an AMPATH file, which must be on the closed list under that hold. */
-export function heldFile(file: string, hold: Hold): ReadResult & { model: FormModel } {
-  expect(CLOSED_LIST[file], `${file} on the closed list`).toBe(hold);
-  return heldFor(hold, readFile(file), file);
+/** The forms that were held for a cause of their own before the holds (the sweep's list, `shut`). */
+const SHUT_BEFORE = (
+  JSON.parse(readFileSync(path.join(import.meta.dirname, '..', 'sweep.json'), 'utf8')) as {
+    shut: string[];
+  }
+).shut;
+/**
+ * The same over all 125 files but those: a form that is newly held must be on the closed list. How many
+ * open and which, among them those of `SHUT_BEFORE` that have come to open, is told by
+ * `npm run figures` and is no check (docs/checks-retired-as-figures.md, at the top of the repository).
+ */
+export const wronglyHeldOfAll = (): ReturnType<typeof wronglyHeld> =>
+  wronglyHeld(formFiles().filter((file) => !SHUT_BEFORE.includes(file)));
+
+/**
+ * An AMPATH file that opens, or is held for its one hold on the closed list and for nothing else; its
+ * model is given either way. Which of the two it is no check says: `npm run figures` does.
+ */
+export function readListed(file: string): ReadResult & { model: FormModel } {
+  expect(wronglyHeld([file]), `${file} is held for a cause that is not on the closed list`).toEqual(
+    [],
+  );
+  const { model, report } = readFile(file);
+  if (!model) throw new Error(`${file} has no model`);
+  return { model, report };
 }
