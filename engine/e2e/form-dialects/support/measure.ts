@@ -29,8 +29,9 @@ export interface TableRow {
 }
 
 /** The design's prediction. Not to be edited to fit what was built. */
-export const PREDICTED = { open: 4, heldAtMost: 12, ampath: [8, 83, 34] } as const;
+export const PREDICTED = { open: 3, heldAtMost: 12, ampath: [8, 83, 34] } as const;
 export const COOKBOOK = 'form-engine-cookbook-core_demo.json';
+export const MENTAL_HEALTH = 'mental_health_assessment_form-core_demo.json';
 /** H10 is a concept the dictionary lacks: a matter of dictionaries, not of schema. */
 export const isSchemaCause = (finding: Finding): boolean => finding.cause !== 'H10';
 export const isOpen = (reading: Reading): boolean => reading.state.startsWith('would open whole');
@@ -49,24 +50,41 @@ export function heldByCause(readings: Reading[]): Record<string, number> {
   return Object.fromEntries(Object.entries(out).sort());
 }
 
-/** Four of the five open whole, and the one that does not is the cookbook. */
+/** Three of the five open whole; the two that do not are the cookbook and the mental health form. */
 export function judgeOpen(readings: Reading[]): string[] {
   const wrong: string[] = [];
   if (readings.length !== 5) wrong.push(`${String(readings.length)} forms read, not 5`);
   for (const reading of readings) {
-    const shouldOpen = reading.file !== COOKBOOK;
+    const shouldOpen = reading.file !== COOKBOOK && reading.file !== MENTAL_HEALTH;
     if (isOpen(reading) !== shouldOpen) wrong.push(`${reading.file}: ${reading.state}`);
   }
   return wrong;
 }
 
-/** Twelve or fewer entries held, and every one in the cookbook. */
+/** The two scores of the mental health form whose rules call a helper that is on no list here. */
+const SCORES = ['phq2Score', 'phq9TotalScore'];
+/**
+ * Twelve or fewer entries held in the cookbook; in the mental health form exactly two, the rules of
+ * its two scores; in any other form none.
+ */
 export function judgeHeld(readings: Reading[]): string[] {
   const wrong: string[] = [];
-  const held = readings.flatMap((r) => r.held.map((f) => ({ file: r.file, f })));
-  if (held.length > PREDICTED.heldAtMost)
-    wrong.push(`${String(held.length)} entries held, not ${String(PREDICTED.heldAtMost)} or fewer`);
-  for (const { file, f } of held) if (file !== COOKBOOK) wrong.push(say(file, f));
+  for (const { file, held } of readings) {
+    if (file === COOKBOOK) {
+      if (held.length > PREDICTED.heldAtMost)
+        wrong.push(
+          `${file}: ${String(held.length)} entries held, not ${String(PREDICTED.heldAtMost)} or fewer`,
+        );
+    } else if (file === MENTAL_HEALTH) {
+      const isScore = (f: Finding, id: string): boolean =>
+        f.cause === 'H4' && f.where.question === id;
+      for (const id of SCORES) {
+        const n = held.filter((f) => isScore(f, id)).length;
+        if (n !== 1) wrong.push(`${file}: ${String(n)} entries held for the rule of ${id}, not 1`);
+      }
+      for (const f of held) if (!SCORES.some((id) => isScore(f, id))) wrong.push(say(file, f));
+    } else for (const f of held) wrong.push(say(file, f));
+  }
   return wrong;
 }
 
@@ -87,27 +105,60 @@ export function judgeNamed(readings: Reading[]): string[] {
   return wrong;
 }
 
-export type Feature = 'the widget' | 'the content switcher' | 'intents';
-export const FEATURES: readonly Feature[] = ['the widget', 'the content switcher', 'intents'];
-/** Which of the design's three features an entry belongs to, if any. */
+/** The six features that may hold the cookbook (docs/one-engine/experiment-rulings.md, ruling 4). */
+export const FEATURES = [
+  'the widget',
+  'the content switcher',
+  'the patient identifier',
+  "the programme's meta",
+  'the post-submission action',
+  'the comment on an answer',
+] as const;
+export type Feature = (typeof FEATURES)[number] | 'intents' | 'the helper not on the list';
+/** Which feature an entry belongs to, if any, by the key or the value it names. */
 export function featureOf(f: Finding, drawing: Record<string, string>): Feature | null {
-  if (['behaviours', 'availableIntents'].includes(lastOf(f.where.key ?? ''))) return 'intents';
-  const drawn = drawing[f.where.question ?? ''];
-  if (drawn === 'extension-widget') return 'the widget';
-  if (drawn === 'content-switcher') return 'the content switcher';
+  const key = f.where.key ?? '';
+  const last = lastOf(key);
+  const names = (value: string): boolean =>
+    f.what.includes(`"${value}"`) || f.what.includes(`\`${value}\``);
+  const drawn = (kind: string): boolean => drawing[f.where.question ?? ''] === kind;
+  const isKind = (kind: string): boolean => last === 'rendering' && names(kind) && drawn(kind);
+  if (key.split('.').some((one) => ['behaviours', 'availableIntents'].includes(one)))
+    return 'intents';
+  if (isKind('extension-widget')) return 'the widget';
+  if (['extensionId', 'extensionSlotName'].includes(last) && drawn('extension-widget'))
+    return 'the widget';
+  if (isKind('content-switcher')) return 'the content switcher';
+  if (last === 'identifierType' || (last === 'type' && names('patientIdentifier')))
+    return 'the patient identifier';
+  if (key === 'meta') return "the programme's meta";
+  if (key === 'postSubmissionActions') return 'the post-submission action';
+  if (last === 'showComment') return 'the comment on an answer';
+  if (f.cause === 'H4' && /["`]calcPHQ9Score\b/.test(f.what)) return 'the helper not on the list';
   return null;
 }
-/** Every held entry is one of the three features, and each of the three is told in the cookbook. */
+/**
+ * Every held entry is one of the six features, in the cookbook, or the helper not on the list, in
+ * the mental health form; so an entry held for intents is wrong anywhere. In the cookbook each of
+ * the six is told by a held entry, and intents by a reported one.
+ */
 export function judgeFeatures(readings: Reading[], drawing: Record<string, string>): string[] {
   const wrong: string[] = [];
-  for (const reading of readings)
-    for (const f of reading.held)
-      if (featureOf(f, drawing) === null) wrong.push(say(reading.file, f));
+  const mayHold: Record<string, readonly (Feature | null)[]> = {
+    [COOKBOOK]: FEATURES,
+    [MENTAL_HEALTH]: ['the helper not on the list'],
+  };
+  for (const { file, held } of readings)
+    for (const f of held)
+      if (!(mayHold[file] ?? []).includes(featureOf(f, drawing))) wrong.push(say(file, f));
   const cookbook = readings.find((one) => one.file === COOKBOOK);
-  const told = [...(cookbook?.held ?? []), ...(cookbook?.reported ?? [])].filter(saysNotCarried);
+  const isTold = (list: Finding[] | undefined, feature: Feature): boolean =>
+    (list ?? []).some((f) => saysNotCarried(f) && featureOf(f, drawing) === feature);
   for (const feature of FEATURES)
-    if (!told.some((f) => featureOf(f, drawing) === feature))
-      wrong.push(`${COOKBOOK}: ${feature} is nowhere said to be "not carried"`);
+    if (!isTold(cookbook?.held, feature))
+      wrong.push(`${COOKBOOK}: no held entry says that ${feature} is "not carried"`);
+  if (!isTold(cookbook?.reported, 'intents'))
+    wrong.push(`${COOKBOOK}: no reported entry says that intents are "not carried"`);
   return wrong;
 }
 

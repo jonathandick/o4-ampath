@@ -143,6 +143,40 @@ carried", the place in `where.key`, the key or refused value in quotes or backti
   spec it is generated from are not touched. A shared key whose O3 row differs says why in
   `differs` (the lower-case `readonly` will be one).
 
+### 6. `isDateBefore` joins, for the O3 dialect only (added later on 27 Dec 2026)
+
+Found by the checks' author after ruling 2: the mental health form's date question holds, inside
+its `"*"` entry, a validator `isDateBefore(myValue, '1980-01-01')`. The helper is not in the
+vocabulary. Once `"*"` is acted on, the form would be held by three entries, not two, and
+figures 3 and 8 below could not be met.
+
+It cannot join the vocabulary both dialects use. Two of AMPATH's forms call it and are held for
+it today, in four entries; those would move, and that is stop B. Whether AMPATH's forms get it
+is a decision about AMPATH's forms, for another day.
+
+It joins for the O3 dialect, the way a kind of question does: a second closed list beside the
+helpers, `MORE_HELPERS`, which a rule may call only when the table in use says so. The O3 table
+says so; AMPATH's does not, and an AMPATH form that calls it is held exactly as today. Unlike
+`calcPHQ9Score`, its meaning is not in doubt and can be written and checked here:
+
+- **Yes when the first date is a calendar day strictly before the second.** The same day is no.
+  The time of day is not looked at.
+- **The second may be a date, or a text written year-month-day** (`'1980-01-01'`). A text written
+  in the rule that is not such a date holds the rule when the form is read.
+- **If either is empty, no.** So as a validator it never refuses an empty answer; whether an
+  answer is needed is `required`'s matter.
+
+The builder writes one unit test of each of the three. **It counts as one of the 8 of stop A,**
+since it is an edit under `rules/`, and the report names it. If two tries do not make it work,
+it is left out: the form is then held by three entries, figures 3 and 8 are not met, and that
+is reported, not worked round.
+
+**No check line follows this ruling.** Figures 3 and 8 stand as written and now need it.
+`fd-ampath-findings` already turns red if the helper reaches AMPATH's forms. One label of the
+command changes, words only, made by the checks' author: line 56 of
+`engine/harness/form-dialects-measure.mjs`, "Each the widget, the content switcher or intents",
+becomes "Held only by the features ruled, intents only reported".
+
 ## The prediction, restated in figures a command prints
 
 With the caller's mark `o3`, the five demo forms, the made-up dictionary:
@@ -175,7 +209,8 @@ The sitting stops and reports, and builds no further, if any of these is so:
   `type: "patientIdentifier"`). Of the other 20, **if more than 8 cannot be given an honest
   class without a change to the model, stop.** A change to the model is: any edit to
   `packages/forms/src/model/model.ts` other than a name added to `MORE_QUESTION_KINDS` or to
-  `SAVE_WAYS`; or any edit under `rules/`, `state/` or `save/` other than `calcEDD`. A new
+  `SAVE_WAYS`; or any edit under `rules/`, `state/` or `save/` other than `calcEDD`. (`isDateBefore`, ruling 6, is such an
+  edit and counts as one.) A new
   optional setting on a question counts as one. The builder counts as the work goes and lists
   each key counted, with the change it needed. Eight or fewer is not a stop, and is reported
   the same way.
@@ -259,13 +294,15 @@ still prints "Predicted 4"), do not start: say so.
    `checkbox-searchable`) in `MORE_QUESTION_KINDS`, accepted by the O3 table only. No screen
    for them.
 7. **`calcEDD`** in the vocabulary, with its meaning from ruling 1 and one unit test.
+   **`isDateBefore`** in `MORE_HELPERS`, for the O3 table only, by ruling 6, with its three unit
+   tests; it is counted in the stop.
    `calcPHQ9Score` is not added: its two rules are held, "not carried".
 8. **`pending.json`:** as each check goes green, delete its entry and nothing else.
 
 **Do not:** edit any check, judge, `ampath-findings.json`, `forms-sha256.json`, the five forms,
 the made-up dictionary, the generated key table or the spec it comes from; add an entry to
 `pending.json`; run Prettier over `e2e/form-dialects/forms/`; touch the screen
-(`forms-ui`), the save plan or the state beyond `calcEDD`; add a cause to the closed lists; build
+(`forms-ui`), the save plan or the state beyond `calcEDD` and `isDateBefore`; add a cause to the closed lists; build
 anything of the design's steps 1 to 5.
 
 **Stop and report at once** on any of A, B, C or D above. A stop is a result of the experiment

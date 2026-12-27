@@ -17,7 +17,6 @@ import {
 import { forms, marks } from '../support/interface.js';
 import * as m from '../support/measure.js';
 
-const MENTAL_HEALTH = 'mental_health_assessment_form-core_demo.json';
 const textOf = (file: string): string => readFileSync(path.join(demoDir, file), 'utf8');
 /** Every object of a file, with the key it is under. */
 function walk(value: unknown, visit: (key: string, inner: unknown) => void): void {
@@ -68,7 +67,7 @@ describe('what the measure stands on', () => {
 
 describe('the measure', () => {
   test(
-    "fd-open-four: with the caller's mark, 4 of the 5 would open whole, and the one held is the cookbook",
+    "fd-open-four: with the caller's mark, 3 of the 5 would open whole, and the two held are the cookbook and the mental health form",
     marks('fd-open-four'),
     () => {
       expect(m.judgeOpen(readDemo(forms, 'o3'))).toEqual([]);
@@ -76,7 +75,7 @@ describe('the measure', () => {
   );
 
   test(
-    'fd-held-twelve: 12 or fewer entries are held, and every one is in the cookbook',
+    'fd-held-twelve: 12 or fewer entries are held in the cookbook, exactly 2 in the mental health form (the rules of its two scores), and none in the other three',
     marks('fd-held-twelve'),
     () => {
       expect(m.judgeHeld(readDemo(forms, 'o3'))).toEqual([]);
@@ -92,7 +91,7 @@ describe('the measure', () => {
   );
 
   test(
-    'fd-three-features: every held entry is the widget, the content switcher or intents, and the cookbook is told that each of the three is "not carried"',
+    'fd-three-features: the cookbook is held by the six features the rulings name and no other, each told as "not carried"; the mental health form by its helper alone; intents are reported, and held nowhere',
     marks('fd-three-features'),
     () => {
       expect(m.judgeFeatures(readDemo(forms, 'o3'), drawings())).toEqual([]);
@@ -102,11 +101,12 @@ describe('the measure', () => {
 
 describe('nothing is passed over in silence', () => {
   test(
-    'fd-intents-told: the mental health form opens, and each of its 13 places with `behaviours`, and its `availableIntents`, is reported as "not carried"',
+    'fd-intents-told: intents are reported and never held; the mental health form is held by the rules of its two scores alone, its 13 places with `behaviours` are acted on, and without those two rules it opens whole',
     marks('fd-intents-told'),
     () => {
-      const reading = readDemo(forms, 'o3').find((one) => one.file === MENTAL_HEALTH);
-      const text = JSON.parse(textOf(MENTAL_HEALTH)) as unknown;
+      const readings = readDemo(forms, 'o3');
+      const reading = readings.find((one) => one.file === m.MENTAL_HEALTH);
+      const text = JSON.parse(textOf(m.MENTAL_HEALTH)) as unknown;
       let places = 0;
       walk(text, (key) => (places += key === 'behaviours' ? 1 : 0));
       expect(places).toBe(13);
@@ -116,9 +116,67 @@ describe('nothing is passed over in silence', () => {
             .filter((f) => m.saysNotCarried(f) && f.where.key?.split('.').at(-1) === last)
             .map((f) => f.where.question ?? f.where.page ?? 'the form'),
         );
-      expect(told('behaviours').size).toBe(places);
+
+      // Figure 3 of the restated prediction (docs/one-engine/experiment-rulings.md).
+      expect(reading?.held.map((f) => [f.cause, f.where.question])).toEqual([
+        ['H4', 'phq2Score'],
+        ['H4', 'phq9TotalScore'],
+      ]);
+
+      // Figure 7: reported, never held; an entry for "*" is not reported, for it is acted on.
+      const ofIntents = (list: m.Finding[] | undefined): m.Finding[] =>
+        (list ?? []).filter((f) => m.featureOf(f, {}) === 'intents');
+      expect(readings.flatMap((one) => ofIntents(one.held))).toEqual([]);
+      expect(told('behaviours').size).toBe(0);
       expect(told('availableIntents').size).toBe(1);
-      expect(reading?.state).toBe('would open whole, with things reported');
+      const cookbook = readings.find((one) => one.file === m.COOKBOOK);
+      for (const one of [reading, cookbook])
+        expect(
+          ofIntents(one?.reported).filter(
+            (f) => f.where.key === 'availableIntents' && m.saysNotCarried(f),
+          ),
+        ).toHaveLength(1);
+      const named = ofIntents(cookbook?.reported)
+        .filter((f) => f.where.question === 'eligibilityScreen' && m.saysNotCarried(f))
+        .map((f) => f.what)
+        .join('\n');
+      for (const intent of ['COOKBOOK_BASELINE', 'COOKBOOK_FOLLOWUP'])
+        expect(named).toMatch(new RegExp(`["\`]${intent}["\`]`));
+
+      // Figure 8: three copies without the two rules: as written, spelled plainly, and stripped.
+      interface Holder {
+        id?: string;
+        behaviours?: ({ intent: string } & Record<string, unknown>)[];
+        questionOptions?: { calculate?: unknown };
+      }
+      const copy = (change: (holder: Holder) => void): string => {
+        const form = structuredClone(text);
+        const visit = (value: unknown): void => {
+          if (value === null || typeof value !== 'object') return;
+          const holder = value as Holder;
+          if (['phq2Score', 'phq9TotalScore'].includes(holder.id ?? ''))
+            delete holder.questionOptions?.calculate;
+          if (holder.behaviours !== undefined) change(holder);
+          for (const inner of Object.values(value)) visit(inner);
+        };
+        visit(form);
+        return JSON.stringify(form);
+      };
+      const readCopy = (change: (holder: Holder) => void): ReturnType<typeof forms.readForm> =>
+        forms.readForm(copy(change), madeUpDictionary, { dialect: 'o3' });
+      const asWritten = readCopy(() => undefined);
+      const plainly = readCopy((holder) => {
+        for (const { intent, ...keys } of holder.behaviours ?? []) {
+          expect(intent).toBe('*');
+          Object.assign(holder, keys);
+        }
+        delete holder.behaviours;
+      });
+      const stripped = readCopy((holder) => delete holder.behaviours);
+      expect(asWritten.report.held).toEqual([]);
+      expect(asWritten.report.state).toMatch(/^would open whole/);
+      expect(asWritten.model).toEqual(plainly.model);
+      expect(asWritten.model).not.toEqual(stripped.model);
     },
   );
 
