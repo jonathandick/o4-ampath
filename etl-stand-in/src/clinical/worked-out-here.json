@@ -1,13 +1,47 @@
 {
   "about": "Which of AMPATH's 25 predefined reminders the stand-in lets through: those whose every input the site's replica truly holds (docs/design/chart-from-the-replica.md, part 3). A title is written exactly as AMPATH's program writes it. Both were chosen by the project owner on 27 December 2026. Adding a title here shows that reminder to a clinician: it is the owner's to decide, line by line.",
-  "workedOutHere": ["TPT Initiation Reminder", "Contraception start reminder"],
+  "workedOutHere": [
+    "TPT Initiation Reminder",
+    "Contraception start reminder"
+  ],
   "whyNot": {
     "CD4 Reminder": "It is turned on by the date the regimen began, a column of AMPATH's summary that depends on which patient was built before, and it rests on CD4 results, which do not reach the replica.",
     "Viral Load Reminder": "It rests on viral load results, which do not reach the replica, and on the date the regimen began, a column that depends on which patient was built before.",
     "TPT Treatment Reminder": "It prints the date TPT began, a column of AMPATH's summary that can be lost because of the patient built before.",
     "TPT Completion Reminder": "It prints the date TPT began, a column of AMPATH's summary that can be lost because of the patient built before.",
     "Modern Contraception screening reminder": "No made-up patient has been seen with it and without it, so it has not been checked here.",
-    "Contraception discontinuation reminder": "No made-up patient has been seen with it and without it, so it has not been checked here."
+    "Contraception discontinuation reminder": "No made-up patient has been seen with it and without it, so it has not been checked here.",
+    "Pending Lab Order Result": "AMPATH's own program can never show it, and the laboratory systems it asks are never asked here.",
+    "Contact Elicitation Reminder": "AMPATH's own program can never show its first message, and the family testing tables its second reads are not held here.",
+    "Cervical Cancer Screening Reminder": "AMPATH's query for it is not held to the patient, so another patient's test could answer; that query is never run here, and its table is not held.",
+    "HIV Rapid Test Reminder": "It is for patients on PrEP; its program and table are not kept here, and no made-up patient is on PrEP."
   },
-  "whyNotOtherwise": "Its rule reads a table that the replica does not hold, so here it would speak from an empty table."
+  "whyNotOtherwise": "Its rule reads a table that the replica does not hold, so here it would speak from an empty table.",
+  "allOfAmpaths": [
+    "New Viral Load present",
+    "Lab Error Reminder",
+    "Overdue Viral Load Order",
+    "Pending Lab Order Result",
+    "TPT Treatment Reminder",
+    "TPT Initiation Reminder",
+    "Differentiated Care Reminder",
+    "Viral Load Reminder",
+    "CD4 Reminder",
+    "Viremia Program",
+    "DNA/PCR Reminder",
+    "DRT/DST Reminders",
+    "GeneXpert Reminders",
+    "TPT Completion Reminder",
+    "Contact Elicitation Reminder",
+    "OVC Transition Reminder",
+    "Cervical Cancer Screening Reminder",
+    "Modern Contraception screening reminder",
+    "Contraception start reminder",
+    "Contraception discontinuation reminder",
+    "HPV Test Reminder",
+    "VIA/VILI Test Reminder",
+    "Appointment no show risk reminder",
+    "Appointment reschedule request",
+    "HIV Rapid Test Reminder"
+  ]
 }
