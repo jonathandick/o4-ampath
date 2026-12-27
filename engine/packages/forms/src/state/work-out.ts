@@ -188,7 +188,10 @@ export type CalculationCause =
 export interface QuestionState {
   address: string;
   id: string;
+  /** The innermost row, from 0; absent outside a repeating group. */
   row?: number;
+  /** The rows above that one, outermost first; absent where there is none. */
+  outerRows?: number[];
   shown: boolean;
   hiddenBy?: string;
   /** Present when it is the question's section or page that is hidden, not the question itself. */
@@ -270,12 +273,15 @@ export interface FormState {
   visit: { kind: 'known'; uuid: string } | { kind: 'none' };
 }
 
-/** One question at one address. `group` is the repeating group it is a row of, if any. */
+/**
+ * One question at one address. `groups` are the repeating groups it is inside, outermost first, and
+ * `rows` its row in each.
+ */
 interface Entry {
   question: Question;
   address: string;
-  row?: number;
-  group?: string;
+  groups: readonly string[];
+  rows: readonly number[];
   /** The address of the group, repeating or not, that the question is written inside. */
   parent?: string;
   page: Page;
@@ -349,19 +355,53 @@ function shiftBandThresholds(tree: RuleNode): RuleNode {
   return visit(tree) as RuleNode;
 }
 
+/** A question's key with a `#row` for each row, outermost first. */
+const addressAt = (key: string, rows: readonly number[]): string =>
+  [key, ...rows.map(String)].join(SEPARATOR);
+
+/** The row fields of a state: the innermost row, and the ones above it where there are any. */
+const rowFields = (rows: readonly number[]): { row?: number; outerRows?: number[] } => {
+  const row = rows.at(-1);
+  if (row === undefined) return {};
+  return { row, ...(rows.length > 1 ? { outerRows: rows.slice(0, -1) } : {}) };
+};
+
+/** How many of the repeating groups, from the outermost, two places share. */
+function sharedDepth(one: readonly string[], other: readonly string[]): number {
+  let depth = 0;
+  while (depth < one.length && one[depth] === other[depth]) depth += 1;
+  return depth;
+}
+
+const startsWithRows = (rows: readonly number[], first: readonly number[]): boolean =>
+  first.every((row, at) => rows[at] === row);
+
+/**
+ * The rows of a group, `above` being the rows it sits in: up to the last one under which any address
+ * holds an answer, at any depth.
+ */
 function rowsOf(
   group: Question,
+  above: readonly number[],
   answers: Record<string, Value>,
   keys: Map<Question, string>,
 ): number {
   let rows = 0;
-  for (const child of group.questions)
-    for (const [address, given] of Object.entries(answers)) {
-      const at = address.lastIndexOf(SEPARATOR);
-      if (at < 0 || address.slice(0, at) !== keys.get(child) || tidy(given) === null) continue;
-      const row = Number(address.slice(at + 1));
-      if (Number.isInteger(row) && row >= 0) rows = Math.max(rows, row + 1);
+  // `depth` is how many rows an address has, after this group's own.
+  const visit = (children: Question[], depth: number): void => {
+    for (const child of children) {
+      const under = `${addressAt(keys.get(child) ?? child.id, above)}${SEPARATOR}`;
+      for (const [address, given] of Object.entries(answers)) {
+        if (!address.startsWith(under) || tidy(given) === null) continue;
+        const rest = address.slice(under.length).split(SEPARATOR);
+        if (rest.length !== depth + 1) continue;
+        const row = Number(rest[0]);
+        if (Number.isInteger(row) && row >= 0) rows = Math.max(rows, row + 1);
+      }
+      visit(child.questions, child.kind === 'repeating' ? depth + 1 : depth);
     }
+  };
+  visit(group.questions, 0);
   return rows;
 }
 
@@ -372,49 +412,53 @@ function lay(
 ) {
   const entries: Entry[] = [];
   const keys = questionKeys(model);
-  /** Every id the form has, with the repeating group it sits in ('' for none). */
-  const ids = new Map<string, string>();
+  /** Every id the form has, with the repeating groups it sits in, outermost first. */
+  const ids = new Map<string, readonly string[]>();
   /** The same by key: a shared id is several keys. */
-  const keyGroups = new Map<string, string>();
+  const keyGroups = new Map<string, readonly string[]>();
+  // Whatever rows there are: a rule may name a question of a group that has none.
+  const register = (question: Question, groups: readonly string[]): void => {
+    ids.set(question.id, groups);
+    keyGroups.set(keys.get(question) ?? question.id, groups);
+    const within = question.kind === 'repeating' ? [...groups, question.id] : groups;
+    for (const child of question.questions) register(child, within);
+  };
   const add = (
     question: Question,
     page: Page,
     section: Section,
-    group?: string,
-    row?: number,
+    groups: readonly string[],
+    rows: readonly number[],
     parent?: string,
   ): void => {
-    ids.set(question.id, group ?? '');
-    const key = keys.get(question) ?? question.id;
-    keyGroups.set(key, group ?? '');
-    const address =
-      group === undefined || row === undefined ? key : `${key}${SEPARATOR}${String(row)}`;
+    const address = addressAt(keys.get(question) ?? question.id, rows);
     entries.push({
       question,
       address,
-      ...(group === undefined || row === undefined ? {} : { row, group }),
+      groups,
+      rows,
       ...(parent === undefined ? {} : { parent }),
       page,
       section,
     });
     if (question.kind === 'repeating') {
-      for (const child of question.questions) {
-        ids.set(child.id, question.id);
-        keyGroups.set(keys.get(child) ?? child.id, question.id);
-      }
       // The screen says which rows there are (it may hold empty ones, and numbers need not run on);
-      // without that, the rows are those that hold an answer, numbered from 0.
-      const listed = given?.[question.id];
-      const rows =
-        listed ?? Array.from({ length: rowsOf(question, answers, keys) }, (_, each) => each);
-      for (const each of rows)
+      // without that, the rows are those that hold an answer, numbered from 0. A group inside a row
+      // is told by its id and that row (`inner#0`), and by nothing else.
+      const listed = given?.[addressAt(question.id, rows)];
+      const own =
+        listed ?? Array.from({ length: rowsOf(question, rows, answers, keys) }, (_, each) => each);
+      for (const each of own)
         for (const child of question.questions)
-          add(child, page, section, question.id, each, address);
-    } else for (const child of question.questions) add(child, page, section, group, row, address);
+          add(child, page, section, [...groups, question.id], [...rows, each], address);
+    } else for (const child of question.questions) add(child, page, section, groups, rows, address);
   };
   for (const page of model.pages)
     for (const section of page.sections)
-      for (const question of section.questions) add(question, page, section);
+      for (const question of section.questions) {
+        register(question, []);
+        add(question, page, section, [], []);
+      }
   return { entries, ids, keys, keyGroups };
 }
 
@@ -578,26 +622,32 @@ export function workOut(model: FormModel, input: FormInput): FormState {
       }
     : null;
 
+  /** The question of a key, at every row that lies under `above`, outer rows first. */
+  const entriesOf = (key: string, above: readonly number[] = []): Entry[] =>
+    entries.filter(
+      (entry) =>
+        (keys.get(entry.question) ?? entry.question.id) === key &&
+        startsWithRows(entry.rows, above),
+    );
   /**
-   * What a rule at `from` sees for the name: the same row's sibling, or the list over the rows.
-   * `key` is the question the name means where several share it; `row` is one row of its group.
+   * What a rule at `from` sees for the name. It is read from the rows the two share: the one
+   * question where those are all the rows it is in, else the list over its rows under them.
+   * `key` is the question the name means where several share it; `rows` is one place of it.
    */
   const seen = (
     name: string,
     from: Entry,
     key = name,
-    row?: number,
+    rows?: readonly number[],
   ): Value | Value[] | undefined => {
-    const group = keyGroups.get(key) ?? ids.get(name);
-    if (group === undefined) return undefined;
-    if (group === '') return valueAt(key);
-    if (from.group === group && from.row !== undefined)
-      return valueAt(`${key}${SEPARATOR}${String(from.row)}`);
-    if (row !== undefined) return valueAt(`${key}${SEPARATOR}${String(row)}`);
-    return entries
-      .filter(
-        (entry) => (keys.get(entry.question) ?? entry.question.id) === key && entry.group === group,
-      )
+    const groups = keyGroups.get(key) ?? ids.get(name);
+    if (groups === undefined) return undefined;
+    if (groups.length === 0) return valueAt(key);
+    const shared = sharedDepth(groups, from.groups);
+    if (shared === groups.length) return valueAt(addressAt(key, from.rows.slice(0, shared)));
+    if (rows !== undefined) return valueAt(addressAt(key, rows));
+    return entriesOf(key, from.rows.slice(0, shared))
+      .filter((entry) => entry.groups.length === groups.length)
       .map((entry) => valueAt(entry.address));
   };
   /**
@@ -612,11 +662,10 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     const [only] = meant ?? [];
     if (meant === undefined || meant.length === 1) return [seen(name, from, only)];
     const all = meant.flatMap((key) => {
-      const group = keyGroups.get(key) ?? '';
-      if (group === '' || from.group === group) return [seen(name, from, key)];
-      return entries
-        .filter((each) => (keys.get(each.question) ?? each.question.id) === key)
-        .map((each) => valueAt(each.address));
+      const groups = keyGroups.get(key) ?? [];
+      const shared = sharedDepth(groups, from.groups);
+      if (shared === groups.length) return [seen(name, from, key)];
+      return entriesOf(key, from.rows.slice(0, shared)).map((each) => valueAt(each.address));
     });
     return all.length > 0 ? all : [null];
   };
@@ -644,7 +693,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     return read(entry.question, work(entry).value);
   };
   /** One way of reading a rule: for each shared name, the key it means and, from outside its group, the row. */
-  type Way = Record<string, { key: string; row?: number }>;
+  type Way = Record<string, { key: string; rows?: readonly number[] }>;
   const scopeFor = (
     rule: Rule,
     entry: Entry,
@@ -657,7 +706,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
       const meant = way[name];
       const held = name.startsWith('date_')
         ? dateAnswer(name.slice(5), entry)
-        : seen(name, entry, meant?.key, meant?.row);
+        : seen(name, entry, meant?.key, meant?.rows);
       if (held !== undefined) values[name] = held;
     }
     return {
@@ -687,16 +736,17 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     for (const reading of readings) {
       let grown: Way[] = [{}];
       for (const [name, key] of Object.entries(reading.means)) {
-        const group = keyGroups.get(key) ?? '';
-        const rowByRow = untold.has(name) && group !== '' && from.group !== group;
-        const rows = rowByRow
-          ? entries
-              .filter((each) => (keys.get(each.question) ?? each.question.id) === key)
-              .map((each) => each.row)
-              .filter((row): row is number => row !== undefined)
+        const groups = keyGroups.get(key) ?? [];
+        const shared = sharedDepth(groups, from.groups);
+        const rowByRow = untold.has(name) && shared < groups.length;
+        const places = rowByRow
+          ? entriesOf(key, from.rows.slice(0, shared)).map((each) => each.rows)
           : [undefined];
         grown = grown.flatMap((way) =>
-          rows.map((row) => ({ ...way, [name]: { key, ...(row === undefined ? {} : { row }) } })),
+          places.map((rows) => ({
+            ...way,
+            [name]: { key, ...(rows === undefined ? {} : { rows }) },
+          })),
         );
       }
       for (const way of grown) ways.push({ way, tree: reading.tree });
@@ -706,7 +756,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     if (ways.length === 0 && firstReading)
       ways.push({
         way: Object.fromEntries(
-          Object.entries(firstReading.means).map(([name, key]) => [name, { key, row: -1 }]),
+          Object.entries(firstReading.means).map(([name, key]) => [name, { key, rows: [-1] }]),
         ),
         tree: firstReading.tree,
       });
@@ -719,11 +769,9 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     const dated = why.name.startsWith('date_');
     const name = dated ? why.name.slice(5) : why.name;
     const key = rule.shared?.find((one) => one.name === name)?.keys[0] ?? name;
-    const group = keyGroups.get(key) ?? ids.get(name);
-    const address =
-      group && from.group === group && from.row !== undefined
-        ? `${key}${SEPARATOR}${String(from.row)}`
-        : key;
+    const groups = keyGroups.get(key) ?? ids.get(name) ?? [];
+    const shared = sharedDepth(groups, from.groups);
+    const address = shared === groups.length ? addressAt(key, from.rows.slice(0, shared)) : key;
     return { kind: 'empty', question: dated ? `date_${address}` : address };
   };
   const counts = new Map<Rule, Map<string, RuleCount>>();
@@ -770,9 +818,13 @@ export function workOut(model: FormModel, input: FormInput): FormState {
   };
   /** An answer's own date, as typed; undefined where no question of that id is in the form. */
   const dateAnswer = (id: string, from: Entry): Value | undefined => {
-    if (!ids.has(id)) return undefined;
-    const row = from.group !== undefined && from.group === ids.get(id) ? from.row : undefined;
-    const address = `date_${id}${row === undefined ? '' : `${SEPARATOR}${String(row)}`}`;
+    const groups = ids.get(id);
+    if (groups === undefined) return undefined;
+    const shared = sharedDepth(groups, from.groups);
+    const address = addressAt(
+      `date_${id}`,
+      shared === groups.length ? from.rows.slice(0, shared) : [],
+    );
     return tidy(input.answers[address]);
     // A rule names a question by its id; an id that several share is never named by one (S7-Ic).
   };
@@ -796,9 +848,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     let by: string | null = null;
     for (const rule of part.rules) {
       if (!rule.acts || !rule.tree || by !== null) continue;
-      const from: Entry = { ...entry };
-      delete from.row;
-      delete from.group;
+      const from: Entry = { ...entry, groups: [], rows: [] };
       const ran = run(rule, from, {
         at: `${'sections' in part ? 'page' : 'section'}:${part.label}`,
       });
@@ -956,7 +1006,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
 
   /** An answer's own date (R7, R8), at `date_<id>`: hidden with no answer; never in the future or before birth. */
   const dateState = (entry: Entry, questionShown: boolean): void => {
-    const { question, row } = entry;
+    const { question, rows: at } = entry;
     const address = `date_${entry.address}`;
     let shown = questionShown && valueAt(entry.address) !== null;
     let hiddenBy: string | undefined;
@@ -987,7 +1037,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     questions.push({
       address,
       id: `date_${question.id}`,
-      ...(row === undefined ? {} : { row }),
+      ...rowFields(at),
       shown,
       ...(hiddenBy === undefined ? {} : { hiddenBy }),
       enterable: true,
@@ -997,7 +1047,8 @@ export function workOut(model: FormModel, input: FormInput): FormState {
   };
 
   for (const entry of entries) {
-    const { question, address, row } = entry;
+    const { question, address } = entry;
+    const { row } = rowFields(entry.rows);
     const result = work(entry);
     const calculated = question.rules.some((rule) => rule.acts && rule.site === 'R6');
     const given = result.calculation?.outcome === 'value';
@@ -1042,11 +1093,17 @@ export function workOut(model: FormModel, input: FormInput): FormState {
         );
         checks.set(waited, { outcome: { kind: 'value', value: waits }, met: [] });
       }
-      // A required group that repeats is met by one row with an answer (21a, A1).
+      // A required group that repeats is met by one row with an answer (21a, A1), in each row the
+      // group itself is in.
       const rowGiven =
         question.kind === 'repeating' &&
         question.valueType !== 'codedList' &&
-        entries.some((other) => other.group === question.id && work(other).value !== null);
+        entries.some(
+          (other) =>
+            other.groups[entry.groups.length] === question.id &&
+            startsWithRows(other.rows, entry.rows) &&
+            work(other).value !== null,
+        );
       // A question that takes no answer because its list is elsewhere is never required (A8).
       if (
         (required || waits) &&
@@ -1243,7 +1300,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     // An answer already held is judged by the range held with it (Q1).
     const held = saved?.observations.find(
       (each) =>
-        each.path === pathOf(keys.get(question) ?? question.id, row) &&
+        each.path === pathOf(keys.get(question) ?? question.id, entry.rows) &&
         each.concept.toLowerCase() === question.concept?.toLowerCase(),
     );
 
@@ -1263,7 +1320,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
     questions.push({
       address,
       id: question.id,
-      ...(row === undefined ? {} : { row }),
+      ...rowFields(entry.rows),
       shown: result.shown,
       ...(result.hiddenBy === undefined ? {} : { hiddenBy: result.hiddenBy }),
       ...(result.hiddenIn === undefined ? {} : { hiddenIn: result.hiddenIn }),
@@ -1310,7 +1367,7 @@ export function workOut(model: FormModel, input: FormInput): FormState {
         result.outcomes.get(rule) ??
         checks.get(rule) ??
         dateRuns.get(
-          `date_${question.id}${row === undefined ? '' : `${SEPARATOR}${String(row)}`} ${rule.where.key ?? ''} ${rule.text}`,
+          `${addressAt(`date_${question.id}`, entry.rows)} ${rule.where.key ?? ''} ${rule.text}`,
         );
       if (!ran) {
         const because = rule.tree

@@ -502,6 +502,13 @@ function readNaming(
   }
 
   /** The questions that are a group, or sit inside one. */
+  /** For a repeating group inside a repeating group, by its id: the outer one's. */
+  const repeatAbove = new Map<string, string>();
+  /** Whether a rule asked in `asker` shares the rows of a name in `named`, so it means one answer. */
+  const sharesRows = (named: string | undefined, asker: string | undefined): boolean => {
+    for (let at = asker; at !== undefined; at = repeatAbove.get(at)) if (at === named) return true;
+    return named === undefined;
+  };
   const inGroups = new Set<Question>();
   /** The plain groups that are in no group: a group may be written inside one of these (slice A). */
   const outerPlain = new Set<Question>();
@@ -1334,6 +1341,7 @@ function readNaming(
       outerPlain.add(question);
     questions.push({ question, repeat, where: at, groups, ...(inside ? { inside } : {}) });
     const innerRepeat = question.kind === 'repeating' ? id : repeat;
+    if (question.kind === 'repeating' && repeat !== undefined) repeatAbove.set(id, repeat);
     for (const item of inner) {
       const read = readQuestion(item, where, innerRepeat, [...groups, question.label], question);
       if (read) question.questions.push(read);
@@ -1730,7 +1738,7 @@ function readNaming(
       (name) =>
         byId.get(name) !== undefined &&
         byId.get(name)?.repeat !== undefined &&
-        byId.get(name)?.repeat !== repeat,
+        !sharesRows(byId.get(name)?.repeat, repeat),
     );
     const typesHere = new Map(questionTypes);
     for (const name of across) typesHere.set(name, 'rows');
@@ -1784,7 +1792,7 @@ function readNaming(
         // A name that cannot be told is worked out row by row, so it is one answer, not the list.
         const overRows =
           meant.repeat !== undefined &&
-          meant.repeat !== repeat &&
+          !sharesRows(meant.repeat, repeat) &&
           !untold.some((one) => one.name === name);
         typesNow.set(name, overRows ? 'rows' : meant.question.valueType);
       }
