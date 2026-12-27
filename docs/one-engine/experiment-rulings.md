@@ -357,3 +357,174 @@ and is worth what a pass is worth. Do not look for a way round one.
   feature check fails, and that is the experiment speaking.
 - **The stop's line between a setting and a model change is strict on purpose.** It may count a
   harmless new setting against the model. Eight is the room left for that.
+
+## The experiment's result
+
+27 Dec 2026, a later sitting by the architect, after the builder finished. Read: the builder's
+branch `o3-dialect-experiment-build` at `4bc51e7`, whole where it touches the model and the
+rules, the O3 table whole, and every changed line of the reader. The measure's command was run
+on that branch and printed what the builder reported. The three suites were run by the
+coordinating sitting on that branch merged with main, not by this one: the experiment's checks
+31 passed; the core suite 699 passed and its one known red; the form checker's 86 passed and 23
+pending. Nothing was built or edited in this sitting but this section.
+
+### What was measured
+
+| Figure                                  | Predicted                          | Printed                                  |
+| --------------------------------------- | ---------------------------------- | ---------------------------------------- |
+| Would open whole, of 5                  | 3                                  | 3: ward admission, surgery, the library  |
+| Held in the cookbook                    | 12 or fewer, the six features only | 9: all six features, nothing else        |
+| Held in the mental health form          | exactly 2, the score's helper      | 2                                        |
+| Held elsewhere                          | 0                                  | 0                                        |
+| Each held entry says "not carried"      | all                                | all 11                                   |
+| AMPATH's census                         | 8, 83, 34                          | 8, 83, 34                                |
+| AMPATH's findings that moved            | 0                                  | 0                                        |
+| Stop A: keys that needed a model change | stop above 8 (of 20)               | 6: five new settings, and `isDateBefore` |
+
+No stop was met. The model has three edits: the second list of kinds, the kind of a question
+widened to either list, and five optional settings (`words`, `toggleLabels`, `locationTag`,
+`diagnosisFrom`, `fileTypes`). Nothing under `state/` or `save/` changed. Under `rules/`: two
+helpers, and a way for a reading to allow a helper the shared vocabulary does not have. How a
+rule is typed and run did not change.
+
+### The builder's five questions
+
+**(a) Four kinds and five settings are in the model and classed "acted on", and no screen draws
+them and no save applies them. Is "3 of 5 open" then a true figure?** It is true, for a reason
+worth stating: **none of the three forms that open uses any of the nine.** Ward admission and
+surgery opened before the experiment through AMPATH's table. The library was held for `step`
+alone, which is now reported. All nine live in the two forms that are held. So the figure
+claims nothing about them.
+
+The class is another matter. "Acted on" for these nine is true of the reader and the model and
+of nothing after them. AMPATH's own table has carried rows like that before (classed acted on,
+with a note saying from which sprint they act), and the brief asked for the kinds without a
+screen, so the builder did what was asked. But a table that says "acted on" where nothing acts
+can be believed by the next reader. Two things follow, the first now and the second not now:
+
+- _Before the branch goes on main, words only:_ the note of each of the nine rows says plainly
+  that the key is held in the model and that nothing draws or applies it yet. Several already
+  do.
+- _Before any O3 form is offered to a screen:_ a form that holds any of the nine is entered in
+  the report's list of what is not built, so that its state is "not judged" and never "would
+  open whole". The engine has that list already, for exactly this. It was not asked of the
+  builder, it would change one check, and it is not to be built now.
+
+Nothing can reach a screen today: the screen and the checker read with no mark, and only the
+experiment's checks and its command give one.
+
+**(b) A fixed-value question is not read-only.** It should be: its answer is the one written,
+and nobody types it. The model does not say so today. It harms nothing while no screen draws the
+kind. It joins the list below; it is not mended now.
+
+**(c) A `"*"` entry replaces a plain key of the same name, the list of validators included.**
+That is what ruling 3 says ("laid over"), and it stands. One thing is missing: where an entry
+replaces a key the question also writes plainly, the plain one is dropped without a word. None
+of the five forms does this, so nothing was dropped in the measure. The rule for later: the
+replaced key is reported. It joins the list.
+
+**(d) The O3 table has rows only for what the five forms use.** As the design asked, and it is
+safe in the direction that matters: a key with no row holds the form, so a sixth form is held,
+never misread. But the 121 rows are the five forms' keys, not the O3 schema. Nobody should say
+from this that the engine reads the O3 dialect. It reads five forms of it.
+
+**(e) The README's figures.** They change with the branch: the experiment's checks print 31
+passed and none pending, exit code 0. The checks' page gets one dated line at its head saying
+the same and that all 14 pending checks went green. Words only.
+
+### Was the prediction met honestly?
+
+**Yes.** Every figure is printed by a command and was printed again in this sitting; no check,
+judge or kept file was edited by the builder; AMPATH's findings are the same, cause, place and
+words. Four things a reader should know beside the figures, none of which unmakes them:
+
+- **The prediction was restated before it was met.** It was 4 of 5 and became 3, and the held
+  features became six, in rulings written before the builder started and for reasons given
+  there. Met against the first wording, it would have failed on the mental health form.
+- **The margin on the stop was two.** Six keys of twenty needed a change to the model; the stop
+  was above eight. Five of the six are settings that only hold a value for a screen to use
+  later, which is the mildest kind of change. Still, it is 6, not 1.
+- **One reading is fitted to the one form that uses it.** `required` written as a rule is read
+  only where it says that one coded question's answer is one concept, which is the cookbook's
+  single use. Any other such rule holds the form, so nothing is misread; but the next form will
+  likely be held there.
+- **The experiment measured the reader and the model, as designed.** It says nothing of the
+  screen, of saving or of reading back, where four new kinds of question cost what a kind costs.
+
+### What it says about the design's recommendation
+
+The recommendation was one model, and a key table for each dialect. **The experiment supports
+the first half firmly and the second half in part.**
+
+- _One model: held._ Five forms written for another engine were read into the model AMPATH's
+  forms use, with three edits to it, none to how rules are typed or run, and none to state or
+  save. The failure the design named in advance (the model is not as schema-free as it reads)
+  did not happen.
+- _A table for each dialect: not a table alone._ The design said that what ties the engine to
+  AMPATH's dialect is one generated table of keys. That was optimistic. The table chooses what
+  is read, reported and refused, and the shared rows are written once, as predicted. But each
+  key the O3 dialect has of its own also needed code in the reader, and the reader now asks
+  which dialect it is reading in about fifteen places. The honest name for what was built is one
+  model, and a reader that branches by dialect, with a table for each. That is still alternative
+  (a) and still cheaper than any other; it means a new dialect's key costs a row and some reader
+  code, not a row.
+- _Nothing passed over in silence: held, with the two gaps named above_ ((a) and (c)), both
+  outside the five forms.
+- _AMPATH pays nothing: held._ Not a finding of its 125 forms moved, and a new kind or helper
+  cannot reach its table.
+
+The recommendation stands. Its cost for the steps after is as predicted or a little more, since
+each step will meet reader code as well as rows.
+
+### What becomes of the branch
+
+**It goes on main after two changes of words, and with one rule.**
+
+1. The notes of the nine rows, as under (a).
+2. The README's figures and the dated line on the checks' page, as under (e).
+
+Both are words; whoever merges may make them, and the experiment's checks must print 31 passed
+afterwards.
+
+The rule: **AMPATH's work comes first.** The reader on main will go on changing for AMPATH's
+forms in use. If such a change turns red a check of this experiment that reads O3 forms, that
+work does not stop for it and does not mend it: it reports it, and a checks sitting returns that
+check to the pending list. The checks that guard AMPATH (`fd-ampath-…`, `fd-no-leak`,
+`fd-never-guessed`) are different: they are red only if AMPATH moved, and are mended like any
+other.
+
+Why main and not a branch kept aside: the reader is the file AMPATH's sprints change most, so a
+branch of 300 changed lines in it would not merge in a month; left aside, main would also keep
+14 checks pending for work that is done. On main, the 31 checks keep the proof that the second
+dialect costs AMPATH nothing, each time anything changes.
+
+### Left undone, by decision
+
+Nothing follows the experiment until AMPATH's forms in use are done. So this is a list and not
+a plan. It is what the first sitting of any later step inherits, before an O3 form is offered to
+a screen or filled in:
+
+- the nine kinds and settings entered as not built, so that a form using them is "not judged";
+- a fixed-value question read-only;
+- a plain key replaced by a `"*"` entry reported;
+- `required` written as a rule, read beyond the one shape;
+- what the O3 engine itself does with `"*"` when no intent is given, read from its source;
+- `calcEDD` and `isDateBefore` checked by a person against that engine;
+- a definition of `calcPHQ9Score` from somebody clinical;
+- rows for the keys of whatever form is actually wanted, since the table has only five forms'.
+
+### For the owner, in plain words
+
+The experiment asked whether the engine built for AMPATH's forms could also read forms written
+for the O3 engine without being rebuilt and without disturbing AMPATH. The answer is yes, as far
+as reading goes. Of five public demo forms, three are now read whole, and the other two are
+turned away with their reasons named. For example, the depression screening form is read
+question for question, its required answers and its hidden page understood, and it is then held
+with two lines saying its score is worked out by a helper nobody has defined for us; the
+cookbook is held for six named things, such as a part of another program drawn inside the form
+and an enrolment made after saving. Not one of AMPATH's 125 forms reads differently than it did
+this morning. What the experiment did not show is anyone filling in such a form: four kinds of
+question it now understands (a block of text, a switch, a fixed answer, a searchable tick list)
+are not yet drawn by any screen, and it was a little more work in the reader than the design
+foresaw. The design's choice holds. Nothing more is proposed; the work goes back to AMPATH's
+forms in use.
