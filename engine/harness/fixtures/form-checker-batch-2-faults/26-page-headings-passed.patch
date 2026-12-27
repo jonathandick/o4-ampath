@@ -1,0 +1,14 @@
+# Kind 9 looks at the headings of sections and not of pages.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..12e534a 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -969,7 +969,7 @@ export function checkForm(
+     // Kind 9: one fault for each such heading or label, with every place it is shown.
+     const shown = new Map<string, { places: FaultPlace[]; order: number }>();
+     const labels = [
+-      ...places.headings,
++      ...places.headings.filter(({ place }) => place.section !== undefined),
+       ...places.questions.map(({ question, place, order }) => ({
+         label: question.label,
+         place,

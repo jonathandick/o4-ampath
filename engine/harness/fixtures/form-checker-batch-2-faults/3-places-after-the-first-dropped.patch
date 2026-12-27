@@ -1,0 +1,14 @@
+# Kind 10 drops every place after the first.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..203689d 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -848,7 +848,7 @@ export function checkForm(
+         certainty: each.certainty,
+         against: each.against,
+         meets: 'wrong or lost record',
+-        where: spots.map((spot) => spot.place),
++        where: spots.slice(0, 1).map((spot) => spot.place),
+         what: `A rule names \`${name}\`, and no question in the form has that id.${said}${each.named}${each.among > 0 ? oneOf(each.among) : ''}`,
+         why: 'The rule cannot act as its author meant: what it asks about is never there.',
+         mend: 'Correct the name in the rule, or give the question it means that id.',

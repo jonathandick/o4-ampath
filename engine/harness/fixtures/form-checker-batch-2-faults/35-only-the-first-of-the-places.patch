@@ -1,0 +1,14 @@
+# B1a: a finding that cannot be told is put at the first question alone.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..21bab29 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -327,7 +327,7 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
+       const shown = shows ? alike.filter(({ question }) => shows(question)) : [];
+       const own = shown.length === 1 || shown.length === run.length;
+       const found = own ? shown[Math.min(turn, shown.length - 1)] : undefined;
+-      const spots = found ? [found] : shown.length > 0 ? shown : alike;
++      const spots = found ? [found] : (shown.length > 0 ? shown : alike).slice(0, 1);
+       out.set(finding, { spots, unsure: spots.length > 1 });
+     });
+   return out;

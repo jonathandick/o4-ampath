@@ -1,0 +1,13 @@
+# Kind 10: the finding is listed under `reader` as well.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..b8e2cd7 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -783,7 +783,6 @@ export function checkForm(
+       for (const spot of spots) each.spots.set(spot.place.pointer, spot);
+       if (finding.ruleText !== undefined) each.rules.add(finding.ruleText);
+       if (unsure) each.among = Math.max(each.among, spots.length);
+-      return;
+     }
+     // Kind 6: a setting written where it is not read, or one no engine reads.
+     const moved = finding.cause === 'P3' ? MISPLACED.exec(finding.what) : null;

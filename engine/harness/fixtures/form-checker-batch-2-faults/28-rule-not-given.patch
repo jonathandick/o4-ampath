@@ -1,0 +1,14 @@
+# Kind 15 does not give the rule.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..07713a6 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -806,7 +806,7 @@ export function checkForm(
+         kind: 'code-as-number',
+         certainty: 'warning',
+         meets: 'wrong or lost record',
+-        what: `${finding.what}${rule}`,
++        what: finding.what,
+         why: 'A code kept as a number loses its leading zeros: 00123 is kept as 123.',
+         mend: 'If it is a code, ask for it as text, on a concept that holds text.',
+       });

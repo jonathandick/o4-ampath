@@ -1,0 +1,17 @@
+# Kind 11 makes one fault of all the empty lists of a form.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..ee943c7 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -742,6 +742,11 @@ export function checkForm(
+ 
+     // Kind 11: a list with no entries and no source.
+     if (finding.cause === 'H9' && NO_SOURCE.test(finding.what)) {
++      const before = found.find(({ fault }) => fault.kind === 'list-without-source');
++      if (before) {
++        before.fault.where.push(...where);
++        return;
++      }
+       own({
+         kind: 'list-without-source',
+         certainty: sure,
