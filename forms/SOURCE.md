@@ -28,8 +28,43 @@ Written for this distribution. The map names, for each form record on the test b
 file O4's forms engine draws for it, and is the list of forms the chart offers: the 27 HIV forms.
 An HIV form here is a published form that AMPATH's public files show in use, whose encounter type
 AMPATH's public programme settings allow at a visit of one of its HIV programmes. Where two files
-carry one name and version (mental health screening), the later file is taken. The corrections list
-is empty: no form file is corrected.
+carry one name and version (mental health screening), the later file is taken.
+
+The corrections list holds two corrections, each to one question. A correction is put into the form
+as it is read, never into the file: it gives the question as AMPATH's file writes it and what stands
+in its place, and is not applied if the file's text is no longer that.
+
+### The corrections, listed for AMPATH
+
+The project owner decided on 27 Dec 2026 that defaulter tracing v1.2 and telecare v1.4 are mended
+this way. Each line is for AMPATH to confirm, or to mend in its own file; the correction then goes.
+
+| Form and version       | Question                                                           | What AMPATH wrote                                              | What the correction supplies                     | Why this reading is the cautious one                                                                                                                                                                                                  |
+| ---------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Defaulter tracing v1.2 | `facilityDrugs`, "Which facility did the patient pick drugs from:" | A list (`"rendering": "select"`) with no answers and no source | A text box (`"rendering": "text"`); nothing else | The concept holds text in the 2020 export ("REFERRING FACILITY NAME"), and most of AMPATH's other forms that use it ask for a facility's name as typed text. The answer is kept on the concept AMPATH chose, and no answer is made up |
+| Telecare v1.4          | `callReason`, "Reason for calling patient:"                        | A list (`"rendering": "select"`) with no answers and no source | A text box (`"rendering": "text"`); nothing else | The concept holds text in the 2020 export ("REASON FOR VISIT FREE TEXT"), and AMPATH's other forms ask for it as typed text (home visit v1.2, physical wellness check v1.0). No answer is made up                                     |
+
+**To ask AMPATH about defaulter tracing.** Medication refill v1.6 asks the same question, with the
+same id, as a list of two answers, AMRS and NON AMRS, on another concept
+(`2de21f17-b9ec-4934-8b79-a6e7baa3a5a0`). In both forms a rule asks for the facility's MFL code when
+the answer is NON AMRS. If that list was meant here too, the concept has to change with it, which
+is AMPATH's to say. Until then the MFL code is asked for beside the facility's name, and is not
+insisted on.
+
+### Three corrections that were not made
+
+**Telecare v1.4 still does not open.** Three of its questions only hold other questions, and have
+neither an id nor a `type`: "Reproductive and Breastfeeding History", "Child Breastfeeding History"
+and "Next appointment". Given an id, `"type": "control"` and the drawing of a group, the form opens,
+but the screen draws an empty text box in place of each holder, and what the holder holds is neither
+asked nor saved: whether the patient is pregnant or breastfeeding, family planning, the next phone
+call's date. Nothing says so. A form that stays shut is safer. The other way of writing a group
+needs a concept, which AMPATH's file does not give. Either the engine learns a holder that is not
+saved, or AMPATH's file gives up the three holders and keeps the questions inside them.
+
+The engine has a second gap to close before this form may open. "Chronic illness, detailed" and
+"Problem taking medication detailed:" are groups inside a group: their questions are asked, and
+their answers are left out of what is saved.
 
 ## The names of the kinds of visit and the encounter types (`test-backend/names.json`)
 

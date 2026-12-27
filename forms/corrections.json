@@ -1,1 +1,68 @@
-[]
+[
+  {
+    "id": "defaulter-tracing-1.2-facilityDrugs",
+    "form": "POC Defaulter Tracing Form v1.2",
+    "kind": "question",
+    "old": {
+      "label": "Which facility did the patient pick drugs from:",
+      "type": "obs",
+      "id": "facilityDrugs",
+      "required": "true",
+      "questionOptions": {
+        "concept": "99f8ac81-cea1-43eb-88fb-29a9ea2d77cf",
+        "rendering": "select"
+      },
+      "validators": [],
+      "hide": {
+        "hideWhenExpression": "!arrayContainsAny (['116977f1-aeaa-4a4e-91db-d63a1be9d3f5'], patientIssues)"
+      }
+    },
+    "new": {
+      "label": "Which facility did the patient pick drugs from:",
+      "type": "obs",
+      "id": "facilityDrugs",
+      "required": "true",
+      "questionOptions": {
+        "concept": "99f8ac81-cea1-43eb-88fb-29a9ea2d77cf",
+        "rendering": "text"
+      },
+      "validators": [],
+      "hide": {
+        "hideWhenExpression": "!arrayContainsAny (['116977f1-aeaa-4a4e-91db-d63a1be9d3f5'], patientIssues)"
+      }
+    },
+    "why": "The form draws this question as a list and gives the list no answers, so the form cannot be opened. The concept the form names holds text (a facility's name), so the name is typed instead. No answer was made up. AMPATH may have meant a list, and its answers are AMPATH's to give."
+  },
+  {
+    "id": "telecare-1.4-callReason",
+    "form": "POC Telecare Form v1.4",
+    "kind": "question",
+    "old": {
+      "label": "Reason for calling patient:",
+      "id": "callReason",
+      "questionOptions": {
+        "concept": "9e903280-385f-473d-9dfb-01bdb6b661a5",
+        "rendering": "select"
+      },
+      "type": "obs",
+      "validators": [],
+      "hide": {
+        "hideWhenExpression": "patientConsent === 'a899b42e-1350-11df-a1f1-0026b9348838' || (hasCallConsent === false && isEmpty(patientConsent))"
+      }
+    },
+    "new": {
+      "label": "Reason for calling patient:",
+      "id": "callReason",
+      "questionOptions": {
+        "concept": "9e903280-385f-473d-9dfb-01bdb6b661a5",
+        "rendering": "text"
+      },
+      "type": "obs",
+      "validators": [],
+      "hide": {
+        "hideWhenExpression": "patientConsent === 'a899b42e-1350-11df-a1f1-0026b9348838' || (hasCallConsent === false && isEmpty(patientConsent))"
+      }
+    },
+    "why": "The form draws this question as a list and gives the list no answers, which is one of the faults that keep the form shut. The concept the form names holds free text (the reason for a visit), so the reason is typed instead. No answer was made up. AMPATH may have meant a list, and its answers are AMPATH's to give."
+  }
+]
