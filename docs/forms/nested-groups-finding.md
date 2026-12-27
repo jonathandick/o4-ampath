@@ -391,3 +391,123 @@ thing becomes a pending check or a hold. F008 said so in plain words.
 
 The screen in a browser; a server; the foundation's copy; CWC follow up v1.1; the checks
 session's new check, which is not on main and was not read; AMPATH's engine was read, not run.
+
+## 8. The hold and the checks that were green
+
+A third sitting of 27 Dec 2026. The checks sitting (branch `nested-groups-checks`, commit
+`5486ebf`) stood a throwaway hold in over the exported names, and fourteen checks that were green
+went red. This section reads each of the fourteen on main `8d03990` and rules on it. No product
+code and no check was changed. The stand-in itself was not run by this sitting.
+
+### What the project owner decided on 27 Dec 2026
+
+- Paediatric return v2.1 comes off the site's list now. It returns when a group inside a group is
+  saved (slice A).
+- Telecare's holders show their headings above their questions.
+
+### Corrections to sections 1 and 4, from the checks sitting
+
+- The mental health questions can never be shown in the two ANC forms in use only. In both PNC
+  forms they are shown, and lost with the rest.
+- So the questions that can be answered and are lost are 9 in paediatric return v2.1 ("Drug"
+  among them), 9 in each PNC form and 6 in each ANC form: 39 of the 45.
+- A saved form opened to edit, with an inner answer added and nothing else changed, is told that
+  nothing changed. The edit loses the answer as the save does, and says less.
+
+### How the hold is shaped
+
+- **It holds at the reader, for every one of the three shapes.** Holding at the plan alone would
+  open a form that cannot save all it asks, which is the weaker reading the rule forbids. No shape
+  can be let through.
+- **It has causes of its own**, never `H2`: one for a group inside a group and one for a date with
+  a time. This page calls them H10 and H11; the builder takes the next two that are free. One
+  finding for each inner group, and one for each question of date and time, at its place.
+- **The reader still hands the model of a held form**, as it does today. Most of the fourteen need
+  nothing else.
+- **The form checker carries the two new causes**, as it carries every other. That is the
+  builder's work, not a check's.
+
+With that shape, one of the fourteen stays green as it is, and thirteen must change. None is
+deleted, and no assertion is taken out of any of them.
+
+### The fourteen, one by one
+
+"Held for this alone" means: the form's held findings are of cause H10 or H11 and no other.
+
+| Check                 | What it asserts today                                                                                                    | Does the hold contradict it                                                                    | The exact change that keeps what it guards                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `corrected-telecare`  | Telecare is held for `H2` three times, `H8` and `H9` as written, and without `H9` once corrected, "and for nothing else" | Yes. Telecare has two inner groups, and a hold that kept quiet about them here would be untrue | Each list gains H10 twice. The title says: for its holders and its two groups inside a group, and nothing else                                                                                              |
+| `s10-Ra-not-required` | In a hidden group, and in a group inside one, a question is not shown, not required and does not hold Save               | Only in that it asks the made-up group in a group to open                                      | For that one made-up form the model is taken from a read that is held for this alone. Every assertion stays, for both forms                                                                                 |
+| `s10-Ra-again`        | Shown again, the question is required and holds Save until answered                                                      | The same                                                                                       | The same change                                                                                                                                                                                             |
+| `s10-Ra-answer`       | An answer it held is dropped when hidden and stays gone                                                                  | The same                                                                                       | The same change                                                                                                                                                                                             |
+| `s10-Ra-pnc`          | PNC initial v1.0: "TB Treatment plan:" follows its group, hidden and shown                                               | Only in that it asks PNC initial to open                                                       | The model is taken from the file, held for this alone. Every assertion stays                                                                                                                                |
+| `s7-Rm-open`          | Paediatric return v2.1 and ANC return v1.0 open; none of the 57 forms open before sprint 7 is held                       | Yes: it is the hold's purpose                                                                  | The two are held for this alone. Of the 57, none is held, but for the forms this page names, each held for this alone. The names are a closed list in the check                                             |
+| `s7-Id-own-group`     | An id on a group and on the question in it: the form opens and reports it, made up and in PNC return v1.1                | Only for PNC return v1.1                                                                       | PNC return v1.1 is held for this alone and still reports the id once, with the same words. The made-up half is untouched                                                                                    |
+| `s8-Na-settings`      | Eight forms that settings held shut open, each with a line for each setting                                              | For three of the eight: ANC initial, PNC initial, paediatric return                            | Those three are held for this alone, and each still has its line. The other five open as before                                                                                                             |
+| `s8-Ae`               | PNC return v1.1 opens; `muac` in its group is shown, saved inside its group, read back, refused when out of range        | Only in the first line, which asks PNC return to open                                          | The model is taken from the file, held for this alone. The made-up small form and every assertion on it stay                                                                                                |
+| `s8-Na-eight`         | Eight forms that hung on shared names open                                                                               | For two of the eight: paediatric return and PNC return                                         | Those two are held for this alone; the other six open                                                                                                                                                       |
+| `s8-Na-open`          | None of the 69 forms open before sprint 8 is held                                                                        | Yes                                                                                            | As `s7-Rm-open`: none is held, but for the named forms, each held for this alone                                                                                                                            |
+| `fc18-none-lost`      | Every finding of the reader is carried by the form checker, with its cause and place                                     | No. It is red only until the form checker carries the new causes                               | **No change.** The builder teaches the form checker H10 and H11; the check then guards them too                                                                                                             |
+| `fd-ampath-findings`  | Every finding of the 125 files is the one kept in `ampath-findings.json`: none gone, none new                            | Yes: the hold adds findings                                                                    | The kept file gains the hold's findings and nothing else. The checks sitting shows the difference between the old and new kept file, line by line, and it holds only H10 and H11, in the eleven files below |
+| `fd-no-leak`          | The same kept findings, read with the dialect's mark                                                                     | Yes, by the same file                                                                          | It follows the same kept file; the check's own lines do not change                                                                                                                                          |
+
+**The forms the closed list names.** A group inside a group: ANC encounter v1.1, ANC initial v1.0,
+ANC return v1.0, paediatric return v2.1, PNC initial v1.0, PNC return v1.1, newly held; MNCH
+clinical encounter v1.1 and telecare v1.4, held already and now for this too. A date with a time:
+pre operation checklist v1.0 and maternity admission v1.2, newly held; CWC follow up v1.1, held
+already. Eight forms are newly held and eleven gain a finding.
+
+**The stand-in's list may be short.** By this sitting's count a fifteenth check must move:
+`fd-ampath-census`, with `PREDICTED.ampath` in `e2e/form-dialects/support/measure.ts`. The checks
+sitting runs the whole of every suite with the stand-in shaped as above before it changes
+anything, and reports any check this table does not name. A check not named here is not changed.
+
+### The figures that move
+
+All eight newly held forms open today with things reported, so they leave that figure.
+
+| Figure                           | Today       | After the hold for a group in a group | After the hold for a date with a time as well |
+| -------------------------------- | ----------- | ------------------------------------- | --------------------------------------------- |
+| The census of AMPATH's 125 files | 8 / 83 / 34 | 8 / 77 / 40                           | 8 / 75 / 42                                   |
+| Forms in use that open           | 61          | 56                                    | 55                                            |
+| The count                        | 41 of 61    | 41 of 56                              | 41 of 55                                      |
+
+The six forms in use that leave are all on the count's failing list today, so the 41 stays, and
+six leave `failing.json` as forms that do not open. These are predictions; the builder prints
+them and stops if one differs.
+
+The pages that state them: `engine/README.md` (the count's row), the top `README.md` ("41 of the
+61"), `docs/design/one-engine-many-schemas.md` (91 open whole, 8 and 83, 34 held, 61 and 41), and
+this page, sections 1 and 2. `docs/engine-move.md` and `docs/one-engine/experiment-rulings.md`
+state them as what was printed on a day, and are records: they are not rewritten.
+
+### The order of work
+
+1. The project owner's yes to the question below.
+2. The checks sitting changes the thirteen, each exactly as the table says, and the kept file. It
+   runs every suite with the stand-in first. Its commit goes on one branch with the builder's, so
+   that main never holds these checks red or unguarded.
+3. The hold's builder (section 5, with section 7's 20 minutes): the two causes in the reader, the
+   named stop in the plan and the same refusal in the edit, the form checker's two causes,
+   paediatric return v2.1 off `forms/forms.json` with its line in `forms/SOURCE.md`, the figures
+   on the pages above. Stops as in section 5, and: stop if any check outside the table goes red.
+4. Slice A, which brings paediatric return v2.1 back. The checks changed here are then changed
+   back for that shape, by the same road.
+
+### For the project owner
+
+**Question 3.** To stop the forms that lose answers from opening, thirteen checks that pass today
+have to be changed, because each of them says, somewhere, that one of those forms opens. They are:
+`corrected-telecare`, `s10-Ra-not-required`, `s10-Ra-again`, `s10-Ra-answer`, `s10-Ra-pnc`,
+`s7-Rm-open`, `s7-Id-own-group`, `s8-Na-settings`, `s8-Ae`, `s8-Na-eight`, `s8-Na-open`,
+`fd-ampath-findings` and `fd-no-leak`, and by my count also `fd-ampath-census`, whose figures
+8 / 83 / 34 become 8 / 75 / 42. An example: `s8-Na-open` says today that none of the 69 forms that
+opened before still fails to open. After the change it says that none fails to open except the
+eight forms named on this page, and that each of those is shut for this one reason and no other.
+Nothing a check looks at is taken away: where a check used such a form to look at something else,
+it still looks at it. May these checks be changed in this way, and only in this way?
+
+_Recommendation:_ yes. The alternative is to leave the forms opening and losing answers, which
+your standing rule forbids. Each change is the smallest one that lets the form be shut, each keeps
+what the check was guarding, and the list of shut forms is closed and written in the checks, so a
+ninth form that stopped opening would still turn them red.
