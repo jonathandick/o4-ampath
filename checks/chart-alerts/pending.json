@@ -1,17 +1,4 @@
 {
   "about": "The checks of the chart's alerts, written before anything of it is built (docs/design/chart-from-the-replica.md, part 7; docs/chart-alerts/checks.md). While a check's id is here its test carries @chart-alerts-pending, so `./check chart-alerts` leaves it out and names it at the end, and `./check chart-alerts pending` runs exactly these. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a check to make it pass; never add an entry to take a failing check out of the run.",
-  "pending": [
-    {
-      "id": "ca3-above",
-      "needs": "to be run on a started site: it was written after the slice's branch was made and has met only a throwaway page. Red: nothing on the chart speaks of the copy, or the line is not once and above AMPATH's lines."
-    },
-    {
-      "id": "ca5-the-rest",
-      "needs": "to be run on a started site, as corrected on 27 December 2026: it now starts a visit for patient A, as the forms list asks, and takes it away again. Red: before the correction the chart asked for a visit and showed no list of forms."
-    },
-    {
-      "id": "ca10-may-only-read",
-      "needs": "to be run on a started site, as corrected on 27 December 2026: the login may also read the one table of `predictions` that AMPATH's query names. Red: before the correction that right was refused by the check."
-    }
-  ]
+  "pending": []
 }
