@@ -108,7 +108,7 @@ export interface Fault {
     names?: string[];
     setting?: string;
   };
-  /** The reader's own cause (H1 to H11, P1 to P11), where the fault came from the reader. */
+  /** The reader's own cause (H1 to H12, P1 to P11), where the fault came from the reader. */
   readerCause?: string;
 }
 
@@ -1005,11 +1005,17 @@ export function checkForm(
       },
     });
   };
+  /** The groups inside a group (H12): the engine's lack, not the form's fault, so one note. */
+  const innerGroups: { name: string; where: FaultPlace[] }[] = [];
   const carry = (finding: Finding, held: boolean): void => {
     if (finding === readerNoId) return;
     const { spots, doubt } = located.get(finding) as Located;
     const { place, order } = spots[0] as Located['spots'][number];
     const where = spots.map((spot) => spot.place);
+    if (finding.cause === 'H12') {
+      innerGroups.push({ name: /^"(.*)": /s.exec(finding.what)?.[1] ?? place.label ?? '', where });
+      return;
+    }
     if (finding.cause === 'P11') {
       notes.push({
         kind: 'stand-in concepts',
@@ -1234,6 +1240,15 @@ export function checkForm(
 
   for (const finding of report.held) carry(finding, true);
   for (const finding of report.reported) carry(finding, false);
+  if (innerGroups.length > 0) {
+    const names = innerGroups.map((group) => `"${group.name}"`).join(', ');
+    notes.push({
+      kind: 'not judged',
+      what: `The engine has not built a group inside a group, so the answers in ${innerGroups.length === 1 ? 'this group' : `these ${String(innerGroups.length)} groups`} would not be saved: ${names}. The form does not open in this engine until that is built. Nothing is wrong in the form.`,
+      where: innerGroups.flatMap((group) => group.where),
+      readerCause: 'H12',
+    });
+  }
   found.push(...fold(warned));
   for (const [key, each] of missing) {
     const [name] = JSON.parse(key) as [string];

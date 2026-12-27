@@ -11,6 +11,9 @@ harness's expected figures; 17 pending entries deleted. Core: 878 passed, 1 fail
 
 **Done since.** The figures on the pages; five forms off `failing.json` as forms that do not open.
 
-**In hand.** The form checker's note (section 12 (b)).
+**Done last.** The form checker's note: one for the form and cause, with every inner group's place. Its one red,
+`fc18-none-lost`, is for the 22 places of H12.
 
-**Next.** The other suites; the report.
+**In hand.** The last run of every command.
+
+**Next.** The report.
