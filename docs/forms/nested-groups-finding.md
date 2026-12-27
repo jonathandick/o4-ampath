@@ -697,3 +697,70 @@ forms. The loss is stated in the form's report and on the experiment's page, and
 offering such a form is written down. If you say no, the surgery form is shut, the experiment
 reads 2 of 5, and the five checks `fd-held-named`, `fd-held-twelve`, `fd-never-guessed`,
 `fd-open-four` and `fd-three-features` come back to you by name.
+
+## 11. The checks as changed for the holds
+
+A checks sitting of 27 Dec 2026, on the project owner's answers to questions 3 to 6. Checks only: no
+product code. Each hold was stood in for by a throwaway in a copy outside the repository, shaped as
+section 8 says. **Until a hold is built, the checks changed for it are red. Main takes each step only
+together with its builder's work.**
+
+### Step 1, the hold for a group inside a group
+
+The fourteen and `fc25-forms-open` are changed as sections 8 to 10 say. The closed list of eight, each
+form with the one hold that shuts it, is in `engine/e2e/forms/support/holds.ts`. Two rows of section 8
+name a form that its check does not ask about, and the check was kept the stricter way:
+
+- `s7-Rm-open`: the "v2.1" in it is **adult** return v2.1, which has no group inside a group. It must
+  still open. Only ANC return v1.0 is held.
+- `s8-Na-eight`: the paediatric form in it is paediatric **initial** v2.0, which must still open. One
+  of the eight is held, PNC return v1.1, and seven open.
+
+`fc25-forms-open` counts as section 10 says. The count alone would not notice a ninth form shut by a
+hold that reached too far, as section 10 means it to: such a form leaves one side of the sum and joins
+the other. So the check also asks that each form it counts as held is on the closed list.
+
+**The finding, word for word.** The kept file holds a digest of each finding, so the builder's words
+must be these, or `fd-ampath-findings` and `fd-no-leak` stay red:
+
+- `cause`: `H12`
+- `where`: the page, the section and the question as for any other finding at the inner group, and the
+  key `pages.sections.questions.questionOptions.rendering`
+- `what`, with the inner group's label, or its id where it has none, and `toDo`:
+
+```text
+"Diabetes drugs started, detailed": a group inside a group is not built: its answers would not be saved.
+For the form's author: nothing is wrong in the form; it opens when the engine can save this.
+```
+
+**The kept file, old to new.** 22 findings are new, all of H12; none is gone; no other form changes.
+
+| Form                         | State before           | State after | New findings                                          |
+| ---------------------------- | ---------------------- | ----------- | ----------------------------------------------------- |
+| ANC encounter v1.1           | opens, things reported | held        | `hyperdetailed`, `diabetesdetailed`, `mentaldetailed` |
+| ANC initial v1.0             | opens, things reported | held        | the same three                                        |
+| ANC return v1.0              | opens, things reported | held        | the same three                                        |
+| MNCH clinical encounter v1.1 | held                   | held        | the same three                                        |
+| Paediatric return v2.1       | opens, things reported | held        | `mentaldetailed`, `__uKyEKyzLv`                       |
+| PNC initial v1.0             | opens, things reported | held        | `hyperdetailed`, `diabetesdetailed`, `mentaldetailed` |
+| PNC return v1.1              | opens, things reported | held        | the same three                                        |
+| Telecare v1.4                | held                   | held        | `__towzspFKE`, `__9CEqoEGoH`                          |
+
+### What stops the group hold from landing, to be ruled
+
+1. **`s10-Ra-again` cannot be green as section 8 has it.** Its row keeps every assertion for both
+   forms. One of them says that the made-up group in a group, answered, gives a plan. The hold's named
+   stop refuses that plan, and `nested-plan-never-silent` asks that it does. The model is taken from
+   the held form, as the row says, and the assertion is left alone: the check stays red under the hold
+   at that one line. What it guards (that no answer is still asked for) would be kept by asking, for
+   that form, that the only stop left is the hold's own, on the inner group.
+2. **The form checker cannot carry the new cause with every green check unchanged.** Carried as a
+   fault, as every other held finding is, it adds 22 certain faults, and `fc24-same-faults` (1,043
+   places), `fc31-totals` (737) and `fc32-counts-every-form` (737) are red. Carried as a note, "the
+   engine has not built this", those three are green, and `fc18-none-lost` is red: its title takes a
+   note, but it does not read a note's place. The note says the truer thing, since AMPATH's files are
+   well formed here (section 2). None of the four is covered by the project owner's answers, and none
+   was changed.
+3. **The list of causes is read from a page.** `s6-closed-lists` holds the engine's list of held causes
+   equal to the table in `engine/specs/o4-forms-s1-amendment.md`. The builder adds a row there for each
+   new cause, in the same commit, and the check does not change.

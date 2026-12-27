@@ -56,7 +56,7 @@ print(
   `  Each the widget, the content switcher or intents: ${met(m.judgeFeatures(marked, drawing))}`,
 );
 print(
-  `  AMPATH's census: ${states.join(', ')}. Predicted 8, 83, 34: ${states.join() === m.PREDICTED.ampath.join() ? 'met' : 'NOT met'}`,
+  `  AMPATH's census: ${states.join(', ')}. Predicted ${m.PREDICTED.ampath.join(', ')}: ${states.join() === m.PREDICTED.ampath.join() ? 'met' : 'NOT met'}`,
 );
 print(`  AMPATH's findings that moved: ${String(moved.length)}. Predicted 0: ${met(moved)}`);
 process.stdout.write(`${out.join('\n')}\n`);

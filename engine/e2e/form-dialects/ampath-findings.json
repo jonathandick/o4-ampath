@@ -321,8 +321,8 @@
     ]
   },
   "poc anc encounter form v1.1.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 31c75e97f0", "H12 6a91324880", "H12 e2aec738f6"],
     "reported": [
       "P1 1215921320",
       "P1 1a20db3067",
@@ -372,8 +372,8 @@
     ]
   },
   "poc anc initial visit form v1.0.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 31c75e97f0", "H12 6a91324880", "H12 e2aec738f6"],
     "reported": [
       "P1 0e907859b7",
       "P1 5cbb44c5d2",
@@ -414,8 +414,8 @@
     ]
   },
   "poc anc return visit form v1.0.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 9893a14f4d", "H12 d01e889766", "H12 e2b4455ca1"],
     "reported": [
       "P1 19e8780c6c",
       "P1 4849ca919a",
@@ -1366,7 +1366,15 @@
   },
   "poc mnch clinical encounter form v1.1.json": {
     "state": "held",
-    "held": ["H1 8f577bb30a", "H1 cdcb138b14", "H1 fa280aab5a", "H7 e81c779a6e"],
+    "held": [
+      "H1 8f577bb30a",
+      "H1 cdcb138b14",
+      "H1 fa280aab5a",
+      "H12 ae74bfbd24",
+      "H12 bc5d56f936",
+      "H12 f85e45d7f6",
+      "H7 e81c779a6e"
+    ],
     "reported": [
       "P1 051634ac00",
       "P1 0be0478f99",
@@ -2112,8 +2120,8 @@
     ]
   },
   "poc pediatric return encounter form v2.1.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 e14c805841", "H12 f8f1be93ad"],
     "reported": [
       "P1 4882050648",
       "P1 624cf3f1df",
@@ -2302,8 +2310,8 @@
     ]
   },
   "poc pnc initial visit form v1.0.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 31c75e97f0", "H12 6a91324880", "H12 e2aec738f6"],
     "reported": [
       "P1 0e907859b7",
       "P1 168421e978",
@@ -2347,8 +2355,8 @@
     ]
   },
   "poc pnc return visit form v1.1.json": {
-    "state": "would open whole, with things reported",
-    "held": [],
+    "state": "held",
+    "held": ["H12 9893a14f4d", "H12 d01e889766", "H12 e2b4455ca1"],
     "reported": [
       "P1 168421e978",
       "P1 543a58a48a",
@@ -2575,7 +2583,15 @@
   },
   "poc telecare form v1.4.json": {
     "state": "held",
-    "held": ["H2 793e32b943", "H2 f18acb1985", "H2 f18acb1985", "H8 2f681e62f9", "H9 ec8999a10b"],
+    "held": [
+      "H12 529625a70c",
+      "H12 84197fcbf9",
+      "H2 793e32b943",
+      "H2 f18acb1985",
+      "H2 f18acb1985",
+      "H8 2f681e62f9",
+      "H9 ec8999a10b"
+    ],
     "reported": [
       "P1 0e602a5264",
       "P1 19f73e086c",

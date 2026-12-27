@@ -9,6 +9,7 @@
 // takes (sections 16 and 20). Most of v2.1's questions ask for no filling, so there it is the second.
 import { describe, expect, test } from 'vitest';
 import { codedQuestion, formFiles, marks, read, readFile } from '../support/forms.js';
+import { GROUP_HOLD, heldFile, wronglyHeld } from '../support/holds.js';
 import type { Value } from '../support/state.js';
 import {
   ART_PLAN,
@@ -493,13 +494,13 @@ describe('the census', () => {
     },
   );
   test(
-    's7-Rm-open: v2.1 and antenatal return v1.0 open; no form open before the sprint is held',
+    's7-Rm-open: v2.1 opens; antenatal return v1.0 is held for its groups inside a group alone; no form open before the sprint is held, but for those on the closed list, each for its one hold alone',
     marks('s7-Rm-open'),
     () => {
       expect(heldIn(V21)).toEqual([]);
-      expect(heldIn('poc anc return visit form v1.0.json')).toEqual([]);
+      heldFile('poc anc return visit form v1.0.json', GROUP_HOLD);
       expect(OPEN_BEFORE).toHaveLength(57);
-      expect(OPEN_BEFORE.filter((file) => heldIn(file).length > 0)).toEqual([]);
+      expect(wronglyHeld(OPEN_BEFORE)).toEqual([]);
     },
   );
   for (const file of PICKER_FORMS) {

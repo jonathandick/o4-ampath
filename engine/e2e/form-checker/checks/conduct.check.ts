@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { formFiles, formText, readFile, repoRoot } from '../../forms/support/forms.js';
+import { CLOSED_LIST, GROUP_HOLD, TIME_HOLD, isHeldForAlone } from '../../forms/support/holds.js';
 import type { Json } from '../support/files.js';
 import {
   HOLDS,
@@ -245,13 +246,20 @@ describe('25: the entry engine does not know the checker', () => {
 
   // Catches a reader that shuts a form for a kind added here. 91 is what the reader of the commit
   // before the checker opens; not a file of the reader changed in the checker's first slice.
+  // Since the holds of docs/forms/nested-groups-finding.md (section 10), the forms that open are
+  // counted with those held for one of the two alone: a form shut for anything else is missed.
   test(
-    'fc25-forms-open: newborn admission v1.0 still opens, and 91 of the 125 forms do, as before the checker',
+    'fc25-forms-open: newborn admission v1.0 still opens, and 91 of the 125 forms open or are held for a group inside a group or a date with a time alone, as before the checker',
     marks('fc25-forms-open'),
     () => {
       const opens = formFiles().filter((file) => readFile(file).report.state !== 'held');
       expect(opens).toContain('poc newborn admission form v1.0.json');
-      expect([opens.length, formFiles().length]).toEqual([91, 125]);
+      const heldForThis = formFiles().filter((file) =>
+        isHeldForAlone(readFile(file).report, GROUP_HOLD, TIME_HOLD),
+      );
+      expect([opens.length + heldForThis.length, formFiles().length]).toEqual([91, 125]);
+      // And a hold that reached a form it should not is no excuse for shutting it.
+      expect(heldForThis.filter((file) => CLOSED_LIST[file] === undefined)).toEqual([]);
     },
   );
 });

@@ -32,6 +32,7 @@ import {
   question,
 } from '../support/s7.js';
 import { DEFAULTER } from '../support/s9.js';
+import { GROUP_HOLD } from '../support/holds.js';
 
 const TELECARE = 'poc telecare form v1.4.json';
 const FACILITY = 'defaulter-tracing-1.2-facilityDrugs';
@@ -212,14 +213,14 @@ describe('defaulter tracing v1.2, corrected', () => {
 
 describe('telecare v1.4, corrected in one of its four questions', () => {
   test(
-    'corrected-telecare: its list with no answers is mended; it stays shut for its three holders with no id and no kind, and for nothing else',
+    'corrected-telecare: its list with no answers is mended; it stays shut for its three holders with no id and no kind and its two groups inside a group, and for nothing else',
     marks('corrected-telecare'),
     () => {
       const causes = (report: FormReport): string[] => report.held.map((f) => f.cause).sort();
       const written = readFile(TELECARE).report;
       const got = corrected(TELECARE);
-      expect(causes(written)).toEqual(['H2', 'H2', 'H2', 'H8', 'H9']);
-      expect(causes(got.report)).toEqual(['H2', 'H2', 'H2', 'H8']);
+      expect(causes(written)).toEqual([GROUP_HOLD, GROUP_HOLD, 'H2', 'H2', 'H2', 'H8', 'H9']);
+      expect(causes(got.report)).toEqual([GROUP_HOLD, GROUP_HOLD, 'H2', 'H2', 'H2', 'H8']);
       expect(got.report.state).toBe('held');
       const [unnamed] = got.report.held.filter((f) => f.cause === 'H8');
       for (const label of [

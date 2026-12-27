@@ -28,8 +28,12 @@ export interface TableRow {
   differs?: string;
 }
 
-/** The design's prediction. Not to be edited to fit what was built. */
-export const PREDICTED = { open: 3, heldAtMost: 12, ampath: [8, 83, 34] } as const;
+/**
+ * The design's prediction. Not to be edited to fit what was built. AMPATH's census was 8, 83, 34 until
+ * the hold for a group inside a group, which shuts six forms: the project owner's answer of 27 Dec
+ * 2026 (docs/forms/nested-groups-finding.md, section 8).
+ */
+export const PREDICTED = { open: 3, heldAtMost: 12, ampath: [8, 77, 40] } as const;
 export const COOKBOOK = 'form-engine-cookbook-core_demo.json';
 export const MENTAL_HEALTH = 'mental_health_assessment_form-core_demo.json';
 /** H10 is a concept the dictionary lacks: a matter of dictionaries, not of schema. */
