@@ -222,14 +222,33 @@ export interface Walked {
   lost: { address: string; label: string; nested: boolean; why: string }[];
   /** Never shown by answers alone, or shown and taking none: not gone through, and not passed. */
   notShown: { address: string; label: string; nested: boolean; why: string }[];
+  /** The sweep's: what each question was given, and whether it was the fullest and was taken. */
+  given: { address: string; kind: string; value: Value; full: boolean; taken: boolean; dated: boolean }[]; // prettier-ignore
 }
 
+/** What the sweep asks beyond presence (e2e/forms/support/sweep.ts). */
+export interface Fullest {
+  /** The ways of saving gone through beside observations. */
+  saves: string[];
+  /** The fullest answers a question's kind allows, the fullest first; the plain ones come after. */
+  tries: (q: Question, asked: AskedState) => Value[];
+  /** Null where what is planned is what was given, whole, or a stop names the question; else why not. */
+  differs: (at: {
+    model: FormModel;
+    q: Question;
+    state: FormState;
+    answers: Answers;
+    result: ReturnType<Engine['planSave']>;
+    address: string;
+    value: Value;
+  }) => string | null;
+}
 /**
  * Every question of a form that is saved as an observation, one at a time. `known` are those not
  * looked for again: known not to be shown by answers alone. Met by the way, they are gone through as
  * the others are. `most` is how many workings-out are spent on one question before it is given up.
  */
-export function walk(model: FormModel, known: string[] = [], most = 2000): Walked {
+export function walk(model: FormModel, known: string[] = [], most = 2000, full?: Fullest): Walked {
   const keys = byKey(model, engine);
   const keyOf = new Map([...keys].map(([key, q]) => [q, key]));
   const inside = insideOf(model);
@@ -262,7 +281,12 @@ export function walk(model: FormModel, known: string[] = [], most = 2000): Walke
   const workedIn = new Map<string, Seen & Worked>();
   const work = ({ person, visit, answers: given }: Seen): Worked => {
     const answers = Object.fromEntries(Object.entries(given).filter(([, v]) => !isEmpty(v)));
-    const facts = { conceptAnswers, lastVisit: null, visitTypeUuid: visit };
+    const facts = {
+      conceptAnswers,
+      lastVisit: null,
+      visitTypeUuid: visit,
+      ...(full ? { conceptDatatypes: LISTED.datatypes } : {}),
+    };
     const state = engine.workOut(model, {
       ...facts,
       fetched: facts,
@@ -391,12 +415,12 @@ export function walk(model: FormModel, known: string[] = [], most = 2000): Walke
   };
 
   // ---- The questions, one by one.
-  const out: Walked = { through: [], stopped: [], lost: [], notShown: [] };
+  const out: Walked = { through: [], stopped: [], lost: [], notShown: [], given: [] };
   const everyVisit = kindsOfVisit(model.pages.map((p) => JSON.stringify(p)).join('\n'));
   for (const person of PEOPLE)
     for (const visit of everyVisit) work({ person, visit, answers: start });
   for (const [key, q] of keys) {
-    if (q.save !== 'obs' || !takesAnAnswer(q)) continue;
+    if (!(q.save === 'obs' || full?.saves.includes(q.save)) || !takesAnAnswer(q)) continue;
     const address = addressOf(q);
     const about = { address, label: q.label.trim() || key, nested: nestedAt(q) };
     if (!shownIn.has(address) && !known.includes(address)) reveal(q);
@@ -408,12 +432,19 @@ export function walk(model: FormModel, known: string[] = [], most = 2000): Walke
     // The first answer that the question itself takes; else the first of all, to be named by a stop.
     const asked = at.state.questions.find((s) => s.address === address) as AskedState;
     let given: Worked | null = null;
-    for (const value of asked.enterable ? triesFor(q, asked, listed, DAYS) : []) {
-      const got = work({ ...at, answers: { ...at.answers, [address]: value } });
+    const plain = asked.enterable ? triesFor(q, asked, listed, DAYS) : [];
+    const fullest = asked.enterable && full ? full.tries(q, asked) : [];
+    let typed: Value | undefined;
+    for (const value of [...fullest, ...plain]) {
+      let got = work({ ...at, answers: { ...at.answers, [address]: value } });
+      // The sweep: the answer's own date with it, where it has one.
+      const own = `date_${address}`;
+      if (full && got.state.questions.some((s) => s.address === own && s.shown))
+        got = work({ ...at, answers: { ...got.answers, [own]: DAYS.yesterday } });
       if (!got.inSight.has(address) || isEmpty(got.answers[address])) continue;
-      given ??= got;
+      if (!given) [given, typed] = [got, value];
       if (got.state.questions.find((s) => s.address === address)?.refused.length !== 0) continue;
-      given = got;
+      [given, typed] = [got, value];
       break;
     }
     if (!given && isEmpty(asked.value)) {
@@ -422,15 +453,24 @@ export function walk(model: FormModel, known: string[] = [], most = 2000): Walke
       continue;
     }
     const { state, answers } = given ?? at;
-    const value = state.questions.find((s) => s.address === address)?.value ?? null;
+    const held = state.questions.find((s) => s.address === address);
+    const value = held?.value ?? null;
+    if (typed !== undefined && full) {
+      const taken = held?.refused.length === 0;
+      const dated = !isEmpty(answers[`date_${address}`]);
+      out.given.push({ address, kind: q.kind, value: typed, full: fullest.includes(typed), taken, dated }); // prettier-ignore
+    }
     // What the other questions still ask for would stand in the way of a plan: it is not asked here.
     const alone = {
       ...state,
       canSave: true,
       questions: state.questions.map((s) => (s.address === address ? s : { ...s, refused: [] })),
     };
-    const result = engine.planSave(model, alone, answers, FIELDS, NOW);
-    const why = lostOf(model, result, address, value);
+    const fields = full ? { ...FIELDS, encounterType: MADE_UP(7) } : FIELDS;
+    const result = engine.planSave(model, alone, answers, fields, NOW);
+    const why = full
+      ? full.differs({ model, q, state: alone, answers, result, address, value: typed ?? value })
+      : lostOf(model, result, address, value);
     if (why !== null) out.lost.push({ ...about, why });
     else {
       out.through.push(address);

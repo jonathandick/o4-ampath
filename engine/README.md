@@ -63,9 +63,9 @@ contact no server but that one.
 
 | Suite   | What it prints                                    | Exit code |
 | ------- | ------------------------------------------------- | --------- |
-| Core    | 766 passed, 1 failed, 28 skipped                  | 1         |
+| Core    | 861 passed, 1 failed, 42 skipped                  | 1         |
 | Backend | 146 passed, 1 pending                             | 2         |
-| Screen  | 372 passed, 7 pending                             | 2         |
+| Screen  | 372 passed, 8 pending                             | 2         |
 | Browser | 129 passed, 8 pending                             | 2         |
 | Count   | 41 of 61 forms in use filled, saved and read back | 2         |
 
@@ -73,10 +73,12 @@ The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-Of the core suite's 28 skipped, which are the pending ones, 23 were written on 27 Dec 2026 before
-what they wait for is built (`docs/forms/nested-groups-finding.md`, section 5): the hold, slices A
-and B, the reading of holders, and one ruling. The core suite also prints the questions of the forms
-in use that `in-plan-…` could not go through; `e2e/forms/not-shown.json` keeps that list.
+Of the core suite's 42 skipped, which are the pending ones, 37 were written on 27 Dec 2026 before
+what they wait for is built (`docs/forms/nested-groups-finding.md`, sections 5 to 7): the two holds,
+paediatric return v2.1 off the site's list, slices A and B, the reading of holders, and the build of
+a date with a time. So was the eighth of the screen's. The core suite also prints what it did not go
+through: the questions that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`,
+`e2e/forms/sweep.json` for `sweep-…`), and the two limits of the sweep.
 
 The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 87 passed, 0
 failed, 22 skipped and 23 pending, exit code 2. The 22 are the pending ones of `e2e/form-checker`;

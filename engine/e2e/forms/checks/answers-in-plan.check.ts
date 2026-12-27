@@ -11,6 +11,7 @@
 //
 // A form that is held for a group inside a group keeps the page's rule too: it loses nothing. So the
 // checks of the forms that have one go green with the hold, and go on holding once they open again.
+// The same is so of the one form with dates with a time (section 7).
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -18,6 +19,7 @@ import { describe, expect, test } from 'vitest';
 import { formFiles, marks, readFile } from '../support/forms.js';
 import { formsInUse } from '../support/s9.js';
 import { nestedIn, notHeldFor, walk, type Walked } from '../support/nested.js';
+import { notHeldForTime } from '../support/sweep.js';
 
 const notShown = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '..', 'not-shown.json'), 'utf8'),
@@ -48,9 +50,13 @@ const NESTED = [
   'poc pnc initial visit form v1.0.json',
   'poc pnc return visit form v1.1.json',
 ];
-/** Found by this check, outside the page's count: a date with a time is planned without its time. */
+/** The page's section 7: a date with a time is planned without its time. It is held for that. */
 const TIMED = 'poc pre operation checklist clinical form v1.0.json';
 const TIMES = ['timeGiven', 'regularMedicationTimeGiven', 'timeArrivedReception'];
+
+/** Null where a form is held for one of the page's two holds: the time's for the one form with times. */
+const whyShut = (file: string): string | null =>
+  (file === TIMED ? notHeldForTime : notHeldFor)(readFile(file));
 
 /** Goes through a form, and prints what could not be gone through. */
 function through(file: string): Walked | null {
@@ -83,7 +89,7 @@ describe('every answer shown and given is in the plan, or a stop names it', () =
     test(`${id}: ${file}, question by question`, marks(id), () => {
       const w = through(file);
       if (w) holds(file, w);
-      else expect(notHeldFor(readFile(file)), 'it does not open').toBeNull();
+      else expect(whyShut(file), 'it does not open').toBeNull();
     });
   }
   // The forms whose own check waits: what the page's count does not name is held already.
@@ -97,7 +103,7 @@ describe('every answer shown and given is in the plan, or a stop names it', () =
         const counted = (x: { address: string; nested: boolean }): boolean =>
           x.nested || (file === TIMED && TIMES.includes(x.address));
         if (w) holds(file, { ...w, lost: w.lost.filter((x) => !counted(x)) });
-        else expect(notHeldFor(readFile(file)), 'it does not open').toBeNull();
+        else expect(whyShut(file), 'it does not open').toBeNull();
       },
     );
   }
@@ -132,11 +138,13 @@ describe('the page’s count, from AMPATH’s files', () => {
     },
   );
   test(
-    'nested-others-open: the 56 forms in use that open and have no group inside a group open still',
+    'nested-others-open: the 55 forms in use that open and have no group inside a group and no date with a time open still',
     marks('nested-others-open'),
     () => {
-      const others = formsInUse().filter((f) => !SHUT.includes(f) && !NESTED.includes(f));
-      expect(others).toHaveLength(56);
+      const others = formsInUse().filter(
+        (f) => !SHUT.includes(f) && !NESTED.includes(f) && f !== TIMED,
+      );
+      expect(others).toHaveLength(55);
       const held = others.filter((f) => readFile(f).report.held.length > 0);
       expect(held).toEqual([]);
     },

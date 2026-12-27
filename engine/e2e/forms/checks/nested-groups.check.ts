@@ -5,12 +5,19 @@
 //
 // The made-up forms' checks wait for slices A and B. The hold's checks wait for the hold, and hold
 // after the slices too: a form with the shape does not open and the reason names the inner group, or
-// it opens and every answer is saved where the form writes it. They go by a form's shape and never
-// read the site's list (forms/forms.json): they hold whether paediatric return v2.1 is on it or off it.
+// it opens and every answer is saved where the form writes it. They go by a form's shape and not by the
+// site's list (forms/forms.json). One check reads that list: `nested-site-list`.
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
-import { marks, numberQuestion, read, type FormModel } from '../support/forms.js';
+import {
+  marks,
+  numberQuestion,
+  read,
+  readFile,
+  repoRoot,
+  type FormModel,
+} from '../support/forms.js';
 import type { HeldEncounter, HeldObservation, PlannedObservation } from '../support/save.js';
 import { ENC, held6, type Answers, type Held6, type Plan6, type Work } from '../support/s6.js';
 import {
@@ -28,7 +35,11 @@ import {
   type Json,
 } from '../support/s7.js';
 import { hiddenWhen } from '../support/s8.js';
-import { isNamed, lostOf, notHeldFor, pathAt } from '../support/nested.js';
+import { PAEDIATRIC_RETURN, isNamed, lostOf, notHeldFor, pathAt, walk } from '../support/nested.js';
+
+const { forms: notShown } = JSON.parse(
+  readFileSync(path.join(import.meta.dirname, '..', 'not-shown.json'), 'utf8'),
+) as { forms: Record<string, Record<string, string>> };
 
 const num = numberQuestion;
 const inner = (rendering: string, extra: Json = {}): Json => ({
@@ -262,6 +273,23 @@ describe('the hold: a form whose answers would not all be saved does not open', 
     heldOrSaved('a repeating group in a repeating group'),
   );
   test(
+    'nested-site-list: paediatric return v2.1 is off the site’s list until it opens and loses nothing',
+    marks('nested-site-list'),
+    () => {
+      // forms/forms.json at the top of the repository: the project owner's answer of 27 Dec 2026.
+      const list = JSON.parse(readFileSync(path.join(repoRoot, '../forms/forms.json'), 'utf8')) as {
+        forms: Record<string, { file: string }>;
+      };
+      const files = Object.values(list.forms).map((f) => f.file);
+      expect(files.length).toBeGreaterThan(0);
+      if (!files.includes(PAEDIATRIC_RETURN)) return;
+      const { model, report } = readFile(PAEDIATRIC_RETURN);
+      expect(report.held, 'on the site’s list, and it does not open').toEqual([]);
+      if (!model) throw new Error('the reader gives no model');
+      expect(walk(model, Object.keys(notShown[PAEDIATRIC_RETURN] ?? {})).lost).toEqual([]);
+    },
+  );
+  test(
     'nested-hold-no-other: groups side by side, plain and repeating, are no group inside a group, and the form opens',
     marks('nested-hold-no-other'),
     () => {
@@ -316,7 +344,7 @@ describe('the hold: a form whose answers would not all be saved does not open', 
 
 describe('the features file', () => {
   test(
-    'nested-features-rows: a group inside a group and a holder each have a row, beside the counted 98, and every check a row names is written in this folder',
+    'nested-features-rows: a group inside a group, a holder and a date with a time each have a row, beside the counted 98, and every check a row names is written in this folder or the screen’s',
     marks('nested-features-rows'),
     () => {
       const { shapes, denominator } = JSON.parse(
@@ -326,15 +354,16 @@ describe('the features file', () => {
         shapes: { rows: { id: string; capability: string; checks: string[] }[] };
       };
       expect(denominator).toBe(98);
-      expect(shapes.rows.map((r) => r.id)).toEqual(['N001', 'N002']);
-      const written = readdirSync(import.meta.dirname)
-        .map((name) => readFileSync(path.join(import.meta.dirname, name), 'utf8'))
+      expect(shapes.rows.map((r) => r.id)).toEqual(['N001', 'N002', 'N003']);
+      const written = [import.meta.dirname, path.join(repoRoot, 'e2e/forms-screen/checks')]
+        .flatMap((dir) => readdirSync(dir).map((name) => path.join(dir, name)))
+        .map((file) => readFileSync(file, 'utf8'))
         .join('\n');
       for (const row of shapes.rows) {
         expect(row.capability).not.toBe('');
         expect(row.checks.length, row.id).toBeGreaterThan(0);
         for (const id of row.checks)
-          expect(written.includes(`marks('${id}')`), `${row.id} names ${id}`).toBe(true);
+          expect(written.includes(`'${id}'`), `${row.id} names ${id}`).toBe(true);
       }
     },
   );

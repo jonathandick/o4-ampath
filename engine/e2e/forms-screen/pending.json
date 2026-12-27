@@ -28,6 +28,10 @@
     {
       "id": "s10-screen-Kc-press",
       "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: it is not closed."
+    },
+    {
+      "id": "holder-screen-heading",
+      "needs": "the holder's reading and its heading (docs/forms/nested-groups-finding.md, sections 3 and 6, question 2, answered by the project owner on 27 Dec 2026: the heading is shown). Red: the form is held for H2, an entry with no kind."
     }
   ],
   "dropped": [
