@@ -48,6 +48,20 @@ import {
   type PrintedFault,
   type Run,
 } from '../support/tool.js';
+import {
+  blocksOf,
+  foldedOf,
+  holdsNumber,
+  moreIn,
+  ofReader,
+  placesOf,
+  pointersIn,
+  pointersOf,
+  shelved,
+  shown,
+  warnings,
+  type SortedFault,
+} from '../support/shelves.js';
 
 interface Runs {
   folder: string;
@@ -436,6 +450,8 @@ describe('24: the data and the words', () => {
       Mend: [fault.mend],
     },
   });
+  const graded = (check: FormCheck, grade: string): boolean =>
+    check.faults.some((fault) => fault.certainty === grade);
   const flat = (fault: PrintedFault): string => {
     const fields = ['Kind', 'Where', 'Key', 'What', 'Why', 'Mend'].map((name) =>
       (fault.fields[name] ?? []).map(plain),
@@ -443,11 +459,13 @@ describe('24: the data and the words', () => {
     return JSON.stringify([fault.heading, fault.number, plain(fault.first), fields]);
   };
 
+  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
+  // the new `fc24-same-faults` green, and by nobody else.
   // Catches a fault printed and left out of the data, or in the data and not printed; a fault under
   // another grade's heading; a place, a cause or a sentence that differs between the two.
   test(
-    'fc24-same-faults: for every form, each fault of the data is in the words once, under the heading of its grade, with the same places and sentences, and nothing else is; each note too',
-    marks('fc24-same-faults'),
+    'fc24-same-faults-before-sorting: for every form, each fault of the data is in the words once, under the heading of its grade, with the same places and sentences, and nothing else is; each note too',
+    marks('fc24-same-faults-before-sorting'),
     () => {
       const { forms: printed } = readWords(runs.words.out);
       expect(printed).toHaveLength(checks.length);
@@ -471,11 +489,13 @@ describe('24: the data and the words', () => {
     },
   );
 
+  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
+  // the new `fc24-counts` green, and by nobody else.
   // Catches counts that are not those of the list, and a report that does not say whose dictionary
   // it read or that no form was changed.
   test(
-    'fc24-counts: each form’s result line, and the table that ends the report, count the faults of the data by grade',
-    marks('fc24-counts'),
+    'fc24-counts-before-sorting: each form’s result line, and the table that ends the report, count the faults of the data by grade',
+    marks('fc24-counts-before-sorting'),
     () => {
       const { forms: printed, table } = readWords(runs.words.out);
       for (const [i, check] of checks.entries()) {
@@ -499,6 +519,210 @@ describe('24: the data and the words', () => {
         ),
         `Total: ${String(checks.length)} forms: ${counts(all)}.`,
       ]);
+    },
+  );
+
+  // ---- The two checks above as ruling B2 changes them (specs/form-checker-rulings.md, second
+  // sitting). docs/form-checker/fc24-changed-for-sorting.md has the before and the after of each.
+
+  const SHELF_NAMES = ['A', 'B', 'C', 'D', 'PROBABLY'] as const;
+  /** The words without what stands under WARNINGS: what the ruling leaves as it was. */
+  const withoutWarnings = (words: string): string =>
+    words.replaceAll(/^WARNINGS$[\s\S]*?(?=^NOTES$|^Form check: |^ALL FORMS$|(?![\s\S]))/gm, '');
+  /** Where each text stands, one after the other; it throws at the first that is not there. */
+  const inTurn = (words: string, texts: string[], what: string): [number, number][] => {
+    let from = 0;
+    return texts.map((text) => {
+      const start = words.indexOf(text, from);
+      if (start < 0) throw new Error(`${what}: not printed, or not in its turn: ${text}`);
+      from = start + text.length;
+      return [start, from];
+    });
+  };
+
+  // Catches what the check above catches, but for the places the ruling cuts: a grave fault that is
+  // shortened, left out or under another heading, by default or with --all; a warning under another
+  // shelf's heading, printed twice or left out; a place dropped from the data; and with --all a
+  // place, a cause or a sentence that differs between the words and the data.
+  test(
+    'fc24-same-faults: for every form, every place of every fault is in the data; certain faults, faults against the dictionary and notes are printed whole, as the data has them; each warning is under its shelf’s heading once, with the places the ruling prints; with --all every place and every sentence of it is in the words; and nothing else is',
+    marks('fc24-same-faults'),
+    async () => {
+      // The data: a place for each finding of the reader's, and as many of the others as ever.
+      for (const check of checks) {
+        const spot = (...parts: (string | undefined)[]): string =>
+          JSON.stringify(parts.map((part) => part ?? ''));
+        expect(
+          ofReader(check)
+            .flatMap((fault) => fault.where.map((p) => spot(p.page, p.section, p.id)))
+            .sort(),
+          check.form.file,
+        ).toEqual(
+          foldedOf(formText(check.form.file!))
+            .flatMap(({ findings }) =>
+              findings.map(({ where: w }) => spot(w.page, w.section, w.question)),
+            )
+            .sort(),
+        );
+      }
+      const all = checks.flatMap((check) => check.faults);
+      expect(
+        GRADES.slice(0, 2).map((grade) => placesOf(all.filter((f) => f.certainty === grade))),
+      ).toEqual([960, 50]);
+
+      const everything = await run([runs.folder, ...DICTIONARY, '--all']);
+      for (const [name, words] of [
+        ['by default', runs.words.out],
+        ['with --all', everything.out],
+      ] as const) {
+        const { forms: printed } = readWords(withoutWarnings(words));
+        const blocks = blocksOf(words);
+        expect([printed.length, blocks.length], name).toEqual([checks.length, checks.length]);
+        for (const [i, check] of checks.entries()) {
+          const file = `${check.form.file ?? ''}, ${name}`;
+          // The certain faults, those against the dictionary, and the notes: as before, whole.
+          const block = printed[i]!;
+          const numbers = new Map<string, number>();
+          const wanted = check.faults
+            .filter((fault) => fault.certainty !== 'warning')
+            .map((fault) => {
+              const { heading } = expected(fault, 0);
+              numbers.set(heading, (numbers.get(heading) ?? 0) + 1);
+              return flat(expected(fault, numbers.get(heading)!));
+            });
+          expect(block.faults.map(flat), file).toEqual(wanted);
+          expect(block.notes.map(plain), file).toEqual(check.notes.map((note) => plain(note.what)));
+          expect(block.headings, file).toEqual([
+            ...numbers.keys(),
+            ...(check.notes.length > 0 ? ['NOTES'] : []),
+          ]);
+
+          // The warnings: each under its shelf's heading, in the data's order, and nothing else.
+          const { headings, under } = blocks[i]!;
+          const on = shelved(check);
+          expect(Object.values(on).flat(), file).toHaveLength(warnings(check).length);
+          expect(headings, file).toEqual([
+            ...(graded(check, 'certain') ? ['CERTAIN'] : []),
+            ...(graded(check, 'against the dictionary') ? ['AGAINST'] : []),
+            ...(graded(check, 'warning') ? ['WARNINGS'] : []),
+            ...(['A', 'B', 'C', 'PROBABLY', 'D'] as const).filter((shelf) => on[shelf].length > 0),
+            ...(check.notes.length > 0 ? ['NOTES'] : []),
+          ]);
+          expect(pointersIn(under.WARNINGS), file).toEqual([]);
+          for (const shelf of SHELF_NAMES) {
+            const faults = on[shelf];
+            const inFull = name === 'with --all';
+            const oneLine = !inFull && (shelf === 'C' || shelf === 'D');
+            const places = (fault: SortedFault): FaultPlace[] =>
+              inFull ? fault.where : oneLine ? [] : shown(fault);
+            const lines = under[shelf];
+            const text = plain(lines.join('\n'));
+            expect(pointersIn(lines), `${file}, ${shelf}`).toEqual(
+              pointersOf(faults.map((fault) => ({ where: places(fault) }))),
+            );
+            const stands = inTurn(
+              text,
+              faults.flatMap((fault) => places(fault).map((place) => plain(placeSaid(place)))),
+              `${file}, ${shelf}`,
+            );
+            // How many places are not printed is always said: after three, or as the line's count.
+            expect(moreIn(lines), `${file}, ${shelf}`).toEqual(
+              oneLine
+                ? []
+                : faults.map((f) => f.where.length - places(f).length).filter((n) => n > 0),
+            );
+            if (oneLine) {
+              expect(lines, `${file}, ${shelf}`).toHaveLength(faults.length);
+              for (const [n, { where }] of faults.entries())
+                if (where.length > 1)
+                  expect(holdsNumber(lines[n]!, where.length), `${file}: ${lines[n]!}`).toBe(true);
+            }
+            if (!inFull) continue;
+            // The rest of a warning stands between the last place of the one before it and the first
+            // place of the one after. How it is laid out there the ruling does not say.
+            let first = 0;
+            for (const fault of faults) {
+              const next = first + fault.where.length;
+              const around = text.slice(
+                first === 0 ? 0 : stands[first - 1]![1],
+                stands[next]?.[0] ?? text.length,
+              );
+              first = next;
+              const { first: opening, fields } = expected(fault, 0);
+              for (const said of [
+                opening,
+                ...['Kind', 'Key', 'What', 'Why', 'Mend'].flatMap((field) => fields[field] ?? []),
+              ])
+                expect(around, `${file}, ${shelf}`).toContain(plain(said));
+            }
+          }
+        }
+      }
+      expect([everything.code, everything.err]).toEqual([0, '']);
+    },
+  );
+
+  // Catches what the check above catches, in the ruling's words: counts that are not those of the
+  // list, places counted as warnings, and shelf A counted wrongly or by its places.
+  test(
+    'fc24-counts: each form’s result line counts the faults of the data by grade, then says the warnings’ places and how many may mislead; the table that ends the report has the five columns it had, and one more for the warnings of shelf A',
+    marks('fc24-counts'),
+    () => {
+      const { forms: printed, table } = readWords(runs.words.out);
+      const mislead = (check: FormCheck): number => shelved(check).A.length;
+      /** The counts as before, then the places, then shelf A: every way the ruling's words allow. */
+      const ruled = (list: Fault[], onA: number): string[] => {
+        const places = placesOf(list.filter((fault) => fault.certainty === 'warning'));
+        const words = places === 1 ? ['1 place', '1 places'] : [`${String(places)} places`];
+        return words.flatMap((said) => [
+          `${counts(list)} (${said}), ${String(onA)} of them may mislead a user or lose what was entered`,
+          // Where none may mislead, that part may be left out.
+          ...(onA === 0 ? [`${counts(list)} (${said})`] : []),
+        ]);
+      };
+      expect(printed).toHaveLength(checks.length);
+      for (const [i, check] of checks.entries()) {
+        const { lines, title } = printed[i]!;
+        expect(title).toContain(check.form.name);
+        expect(lines['File']).toBe(check.form.file);
+        expect(lines['Checked against']).toBe(
+          `${EXPORT_NAME}. Not the form owner's own dictionary.`,
+        );
+        expect(
+          // With no warning there is no place to say, and the line is as it was (fc26-clean).
+          (graded(check, 'warning')
+            ? ruled(check.faults, mislead(check))
+            : [counts(check.faults)]
+          ).map((said) => `${check.result}: ${said}. Not changed: this tool never edits a form.`),
+          check.form.file,
+        ).toContain(lines['Result']);
+      }
+
+      const all = checks.flatMap((check) => check.faults);
+      const n = (list: Fault[], grade: string): string =>
+        String(list.filter((f) => f.certainty === grade).length);
+      const known = 'Certain | Against the 2020 export | Warnings | Result | Form';
+      const heads = (table[0] ?? '').split(' | ');
+      const added = heads.findIndex((name) => !known.split(' | ').includes(name));
+      expect(added, `a column more than: ${table[0] ?? ''}`).toBeGreaterThanOrEqual(0);
+      const rows = table.slice(0, -1).map((line) => line.split(' | '));
+      expect(rows.slice(1).map((row) => row[added])).toEqual(
+        checks.map((check) => String(mislead(check))),
+      );
+      // Without the new column it is the table it was, line for line.
+      expect(rows.map((row) => row.filter((_, column) => column !== added).join(' | '))).toEqual([
+        known,
+        ...checks.map(({ faults, result, form }) =>
+          [...GRADES.map((grade) => n(faults, grade)), result, form.file].join(' | '),
+        ),
+      ]);
+      // The ruling does not name the last line: it may stay as it was, or say the places too.
+      const onA = checks.reduce((sum, check) => sum + mislead(check), 0);
+      expect(
+        [counts(all), ...ruled(all, onA)].map(
+          (said) => `Total: ${String(checks.length)} forms: ${said}.`,
+        ),
+      ).toContain(table.at(-1));
     },
   );
 
