@@ -91,6 +91,12 @@ The five of them in use left `e2e/forms-count/failing.json` as forms that do not
 count's 41 of 56 is worked out from the files and was not run on a backend after the hold, nor
 were the backend and browser suites. Paediatric return v2.1 left the site's list.
 
+**Since slice A** (a plain or repeating group inside a plain group is saved), H12 holds only a group
+inside a repeating group, or three deep. Paediatric return v2.1 opens again, so 57 forms in use
+open; it is not back on the site's list. The figures above are the hold's. Checks written for the
+hold are red until they are changed (`docs/forms/slice-a-progress.md`, at the top of the
+repository).
+
 The core suite's 25 skipped include the pending ones, which wait for slices A and B, the reading
 of holders, the hold and the build of a date with a time, and some sprint 11 rows
 (`e2e/forms/pending.json`). The core suite also prints what it did not go through: the questions
