@@ -459,69 +459,6 @@ describe('24: the data and the words', () => {
     return JSON.stringify([fault.heading, fault.number, plain(fault.first), fields]);
   };
 
-  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
-  // the new `fc24-same-faults` green, and by nobody else.
-  // Catches a fault printed and left out of the data, or in the data and not printed; a fault under
-  // another grade's heading; a place, a cause or a sentence that differs between the two.
-  test(
-    'fc24-same-faults-before-sorting: for every form, each fault of the data is in the words once, under the heading of its grade, with the same places and sentences, and nothing else is; each note too',
-    marks('fc24-same-faults-before-sorting'),
-    () => {
-      const { forms: printed } = readWords(runs.words.out);
-      expect(printed).toHaveLength(checks.length);
-      for (const [i, check] of checks.entries()) {
-        const block = printed[i]!;
-        const numbers = new Map<string, number>();
-        const wanted = check.faults.map((fault) => {
-          const { heading } = expected(fault, 0);
-          numbers.set(heading, (numbers.get(heading) ?? 0) + 1);
-          return flat(expected(fault, numbers.get(heading)!));
-        });
-        expect(block.faults.map(flat), check.form.file).toEqual(wanted);
-        expect(block.notes.map(plain), check.form.file).toEqual(
-          check.notes.map((note) => plain(note.what)),
-        );
-        expect(block.headings, check.form.file).toEqual([
-          ...numbers.keys(),
-          ...(check.notes.length > 0 ? ['NOTES'] : []),
-        ]);
-      }
-    },
-  );
-
-  // Holds until the sorting is built; removed by the sorting's builder in the same change that turns
-  // the new `fc24-counts` green, and by nobody else.
-  // Catches counts that are not those of the list, and a report that does not say whose dictionary
-  // it read or that no form was changed.
-  test(
-    'fc24-counts-before-sorting: each form’s result line, and the table that ends the report, count the faults of the data by grade',
-    marks('fc24-counts-before-sorting'),
-    () => {
-      const { forms: printed, table } = readWords(runs.words.out);
-      for (const [i, check] of checks.entries()) {
-        const { lines, title } = printed[i]!;
-        expect(title).toContain(check.form.name);
-        expect(lines['File']).toBe(check.form.file);
-        expect(lines['Checked against']).toBe(
-          `${EXPORT_NAME}. Not the form owner's own dictionary.`,
-        );
-        expect(lines['Result']).toBe(
-          `${check.result}: ${counts(check.faults)}. Not changed: this tool never edits a form.`,
-        );
-      }
-      const all = checks.flatMap((check) => check.faults);
-      const n = (list: Fault[], grade: string): string =>
-        String(list.filter((f) => f.certainty === grade).length);
-      expect(table).toEqual([
-        'Certain | Against the 2020 export | Warnings | Result | Form',
-        ...checks.map(({ faults, result, form }) =>
-          [...GRADES.map((grade) => n(faults, grade)), result, form.file].join(' | '),
-        ),
-        `Total: ${String(checks.length)} forms: ${counts(all)}.`,
-      ]);
-    },
-  );
-
   // ---- The two checks above as ruling B2 changes them (specs/form-checker-rulings.md, second
   // sitting). docs/form-checker/fc24-changed-for-sorting.md has the before and the after of each.
 

@@ -22,4 +22,5 @@ export {
   printChecks,
   printSummary,
   type CheckCounts,
+  type PrintOptions,
 } from './print-check.js';

@@ -23,7 +23,7 @@ The checker imports three things of the form core: `readForm` (the one reader), 
 ## 2. The command
 
 ```
-node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictionary <file>] [--dictionary-name <words>] [--owners-own] [--json] [--out <file>]
+node engine/packages/forms/bin/check-form.mjs <form file or folder>... [--dictionary <file>] [--dictionary-name <words>] [--owners-own] [--json] [--all] [--out <file>]
 ```
 
 - **A form file or a folder,** one or more. A folder gives every file directly in it whose name ends `.json`, in the order of their names (capitals before small letters, as the computer orders them); folders inside it are not read. Files are checked in the order named.
@@ -204,13 +204,17 @@ NOTES
 
 ```
 ALL FORMS
-Certain | Against the 2020 export | Warnings | Result | Form
+Certain | Against the 2020 export | Warnings | Warnings that may mislead | Result | Form
 5 | 2 | 8 | certain faults | poc newborn admission form v1.0.json
 …
 Total: 125 forms: 309 certain faults, 50 faults against the 2020 export, 2208 warnings.
 ```
 
 The words and the data hold the same faults and notes: each fault is printed once, under the heading of its grade, and nothing is printed that is not in the data.
+
+### The warnings, sorted
+
+Added with ruling B2. Where this differs from the words above, this stands, for warnings only. Under `WARNINGS` come the shelves' headings, in this order, each only where it has a warning: `May mislead a user or lose what was entered`, `Shown badly`, `Nothing a user sees`, the `Probably meant …` heading, and `How O4 reads this form (nothing to mend; for the record)`. By default a warning on the first two is its line, its first three places and `and <n> more places`; on the third and the last it is one line with its count; a shared concept is printed whole. `--all` prints every warning whole. The data is the same with and without it.
 
 ## 4. What the slice judges, kind by kind
 
@@ -235,7 +239,7 @@ So, for every file, every held and reported finding is in a fault or a note with
 - **Which findings rest on the dictionary.** A finding does when any of these holds: its words name the dictionary (they contain "dictionary" or "its concept holds"); it is the held kind of question `encounterLocation`, which the reader tells by the concept's kind; or the reader does not make the same finding, word for word, on reading the same file under **any one** of five probe dictionaries. The probes are: nothing; and every concept of the dictionary given and of the form's questions and answers as `Numeric`, as `Text`, as `Coded` (no answers) and as `Date`. The test is put to every finding, whichever kind carries it. Such a fault has `against` "the dictionary given"; the `what` of a fault made from it ends ` (Found by reading the form against the 2020 export.)`.
 - **Where the finding is put** (rulings, B1a). The reader's finding has no position in the file. Where one question has its page, section and id, it goes there. Where several do, the findings of one run (same cause, place and rule or sentence) go one each, in the file's order, to the questions the reader's model shows to have the fault (the rule's text; the name a short hide or check gives; a kind that was left unread), if the two counts are the same, or all to the one such question. Otherwise each takes every question it could be about as its places, and `what` ends ` (One of the <n> questions with this id in this section; the reader does not say which.)`.
 - **Over AMPATH's files** that makes two held findings rest on the dictionary, both of cause `H5`: a time of day asked of a concept that holds a number (intra-dialytic monitoring v1.0) and a rule whose type comes from a last-visit lookup (TB treatment v1.1). And 46 reported ones, of causes `P7` and `P8`. No repeated id rests on it. `H10` rests on it by its words; the dictionary kept here has every concept, so there is none.
-- **What a user meets.** A held finding: "does not open". A reported one, by cause: `P1`, `P4`, `P5`, `P9`, `P10` "wrong or lost record"; `P7` "shown badly"; `P2`, `P3`, `P6`, `P8` "nothing a user sees".
+- **What a user meets.** A held finding: "does not open". A reported one, by the table by cause and sentence of `specs/form-checker-rulings.md`, ruling B2, rule 3; a sentence in no line of it is "wrong or lost record". Reported ones alike in cause and sentence are one fault with every place (`docs/form-checker/sorting-built.md`).
 - **`why` and `mend`** are one sentence for held and one for reported; `mend` is the reader's own "to do" where it gives one.
 
 **Kind 3, `no-id`.** One fault for each question with no id, when the reader holds the form for it: two or more questions of the form have no id (groups and questions that are not saved among them), or one has none and it is saved and is not a group. Certain, "does not open", `against` "the file itself", one place each, with the label and the pointer and no `id`. A form whose only question without an id is a group or is not saved gets no such fault: the reader opens it.
