@@ -12,6 +12,7 @@
     "forms:report": "node packages/forms/bin/report.mjs",
     "forms:check": "node packages/forms/bin/check-form.mjs",
     "forms:census": "node packages/forms/bin/census.mjs",
+    "figures": "node harness/figures.mjs",
     "forms:dialects": "node harness/form-dialects-measure.mjs",
     "forms:shared-names": "node packages/forms/bin/shared-names.mjs",
     "forms:logic-sheet": "node packages/forms/bin/logic-sheet.mjs",

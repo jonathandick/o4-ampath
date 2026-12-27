@@ -1,0 +1,1786 @@
+{
+  "about": "The figures that no check judges, as last kept by `npm run figures` (harness/figures.mjs). Not to be edited by hand. The same for reading: docs/figures.md, at the top of the repository.",
+  "figures": {
+    "AMPATH's forms": {
+      "forms": 125,
+      "forms that open": 86,
+      "forms that open with nothing reported": 8,
+      "forms that open with things reported": 78,
+      "forms held": 39,
+      "forms in use": 72,
+      "forms in use that open": 57,
+      "forms in use that the screen would open, with every concept on the server": 57,
+      "distinct rules": 3049,
+      "distinct rules held for type": 12
+    },
+    "Held, by cause": {
+      "forms held for H1": 8,
+      "entries held for H1": 22,
+      "forms held for H1 alone": 2,
+      "forms held for H2": 10,
+      "entries held for H2": 13,
+      "forms held for H2 alone": 3,
+      "forms held for H3": 1,
+      "entries held for H3": 1,
+      "forms held for H3 alone": 0,
+      "forms held for H4": 12,
+      "entries held for H4": 61,
+      "forms held for H4 alone": 5,
+      "forms held for H5": 12,
+      "entries held for H5": 21,
+      "forms held for H5 alone": 3,
+      "forms held for H7": 9,
+      "entries held for H7": 15,
+      "forms held for H7 alone": 0,
+      "forms held for H8": 7,
+      "entries held for H8": 7,
+      "forms held for H8 alone": 4,
+      "forms held for H9": 3,
+      "entries held for H9": 3,
+      "forms held for H9 alone": 1,
+      "forms held for H11": 1,
+      "entries held for H11": 1,
+      "forms held for H11 alone": 0,
+      "forms held for H12": 6,
+      "entries held for H12": 18,
+      "forms held for H12 alone": 5
+    },
+    "Reported, by cause": {
+      "forms with P1 reported": 57,
+      "entries of P1 reported": 370,
+      "forms with P2 reported": 10,
+      "entries of P2 reported": 20,
+      "forms with P3 reported": 76,
+      "entries of P3 reported": 321,
+      "forms with P4 reported": 35,
+      "entries of P4 reported": 57,
+      "forms with P5 reported": 12,
+      "entries of P5 reported": 168,
+      "forms with P7 reported": 30,
+      "entries of P7 reported": 153,
+      "forms with P8 reported": 28,
+      "entries of P8 reported": 38,
+      "forms with P9 reported": 54,
+      "entries of P9 reported": 106,
+      "forms with P10 reported": 50,
+      "entries of P10 reported": 1032,
+      "forms with P11 reported": 107,
+      "entries of P11 reported": 107
+    },
+    "The form checker": {
+      "certain faults": 737,
+      "places of the certain faults": 1043,
+      "faults against the 2020 export": 50,
+      "places of the faults against the 2020 export": 50,
+      "warnings": 732,
+      "places of the warnings": 2702,
+      "warnings that are the reader's, folded": 314,
+      "places of the reader's warnings": 1626,
+      "notes": 163,
+      "forms with the result \"certain faults\"": 100,
+      "forms with the result \"faults against the dictionary\"": 2,
+      "forms with the result \"no faults found\"": 12,
+      "forms with the result \"warnings only\"": 11
+    },
+    "The form checker, by kind of fault": {
+      "certain faults of the kind answer-twice": 63,
+      "certain faults of the kind concept-id-malformed": 12,
+      "certain faults of the kind list-without-source": 3,
+      "certain faults of the kind no-id": 28,
+      "certain faults of the kind reader": 132,
+      "certain faults of the kind repeated-id": 69,
+      "certain faults of the kind rule-names-missing": 230,
+      "certain faults of the kind second-visit-field": 5,
+      "certain faults of the kind setting-misplaced": 186,
+      "certain faults of the kind visit-field-kind": 9,
+      "faults against the 2020 export of the kind answer-kind": 48,
+      "faults against the 2020 export of the kind reader": 2,
+      "warnings of the kind answer-kind": 6,
+      "warnings of the kind code-as-number": 2,
+      "warnings of the kind label-is-identifier": 16,
+      "warnings of the kind reader": 314,
+      "warnings of the kind shared-concept": 388,
+      "warnings of the kind visit-field-not-asked": 6
+    },
+    "The form checker, the reader's warnings": {
+      "places on shelf A": 366,
+      "places on shelf B": 75,
+      "places on shelf C": 42,
+      "places on shelf D": 1143,
+      "P2: The rule's text is empty: no rule.": 20,
+      "P3: \"…\": `…` does nothing; a detail of the person is sent as typed.": 4,
+      "P3: \"…\": its list is not kept on this server, so it takes no answer and the place is not recorded.": 8,
+      "P3: \"…\": its list is not kept on this server, so it takes no answer and the place is not recorded. Also: \"…\": its …": 4,
+      "P3: \"…\": the button is read and not acted on; it is done from the patient's chart.": 16,
+      "P3: \"…\": the button is read and not acted on; it is done from the patient's chart. Also: \"…\": the button is read a…": 2,
+      "P3: \"…\": the form's unit \"…\" is shown after the label and is not sent. Also: \"…\": the form's unit \"…\" is shown aft…": 8,
+      "P3: `…` is not read: a section is known by its label. It does nothing today.": 5,
+      "P3: `…` is not read: read as meant it would accept a date in the future. It does nothing today.": 7,
+      "P3: `…` is not read: the question has its own `…`, and a second one is not used. It does nothing today.": 32,
+      "P3: `…` is not read: this is a section, which it says already. It does nothing today.": 9,
+      "P3: `…` on the section \"…\" makes no question required, as today.": 2,
+      "P3: `…`: the most recent earlier value is shown beside the question with its date, and a button takes it; nothing …": 6,
+      "P3: The limit is written as an empty text: it is no limit.": 27,
+      "P3: The section \"…\" is written as a group. Its questions are saved outside any group, as today.": 5,
+      "P4: `…` inside `…` can never match; it does nothing, as today.": 10,
+      "P4: The answers that make the question required are joined by commas as one text, so none can match; it never fire…": 21,
+      "P4: The form writes the concept `…`, which is not an id of # characters: it is asked of the server as written. Als…": 8,
+      "P4: The rule compares a number with the text \"…\": read as that number.": 3,
+      "P4: The test \"…\" is listed twice; it is offered once.": 1,
+      "P5: The rule compares `…` with one answer's id on a drop-down: it is not acted on, as today.": 168,
+      "P7: The hide works out the same whatever is entered: it is always yes, so the thing is never shown.": 26,
+      "P7: The question is shown only for an answer that the question it asks about does not offer, so it is never shown.": 69,
+      "P7: The rule asks for the last visit's value of concept … with a second value, so the lookup can never find a valu…": 22,
+      "P7: The rule asks the server for a note of this same visit (encounter type `…`, concept `…`). It is read as a look…": 1,
+      "P7: The rule gives number from the last visit for an answer's own date, which can hold a date only; nothing is off…": 13,
+      "P7: The rule works out the same whatever is entered: it is never yes.": 22,
+      "P8: The rule may give a concept that is not one of the question's answers: ….": 5,
+      "P8: The rule may give a yes or no from the last visit, which a question whose answers are concepts cannot hold; a …": 33,
+      "P9: The id \"…\" has a space at its end or start; it is kept exactly.": 35,
+      "P9: The id \"…\" has a space at its end or start; it is kept exactly. Also: The id \"…\" has a space at its end or sta…": 2,
+      "P10: \"…\": a return date is required even for a patient transferred out: as AMPATH wrote it; looks wrong; waiting on…": 1,
+      "P10: \"…\": the fluconazole warning is given on a negative result and not on a positive one: as AMPATH wrote it; look…": 1,
+      "P10: \"…\": the message on the expected date of delivery: as AMPATH wrote it; looks wrong; waiting on the project own…": 1,
+      "P10: The return-date numbers are taken as weeks, by the project owner's recollection.": 12,
+      "P10: The rule compares a tick-box list with one answer by `…`: read as \"…\". Differs from today, where it is never t…": 1017
+    },
+    "The O3 dialect's five demo forms": {
+      "demo forms that open, with the mark": 3,
+      "entries held in the demo forms, with the mark": 11,
+      "demo forms that open, with no mark": 2,
+      "entries held in the demo forms, with no mark": 87,
+      "entries held in the demo forms for H1, with no mark": 64,
+      "entries held in the demo forms for H2, with no mark": 21,
+      "entries held in the demo forms for H4, with no mark": 2
+    }
+  },
+  "forms": {
+    "POC pre exposure prophylaxis follow up form v1.4.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P8": 1,
+        "P10": 3,
+        "P11": 1
+      },
+      "findings": "c6234d8771"
+    },
+    "poc adult initial encounter form v1.8.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 9,
+        "P3": 8,
+        "P4": 1,
+        "P5": 14,
+        "P7": 4,
+        "P8": 1,
+        "P9": 2,
+        "P10": 29,
+        "P11": 1
+      },
+      "findings": "741c492fce"
+    },
+    "poc adult return TB screening review form.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 4
+      },
+      "reported": {
+        "P1": 2,
+        "P3": 5,
+        "P4": 1,
+        "P5": 14,
+        "P7": 4,
+        "P8": 1,
+        "P10": 25,
+        "P11": 1
+      },
+      "findings": "56c3c82c9e"
+    },
+    "poc adult return encounter form v2.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 4,
+        "P4": 1,
+        "P5": 14,
+        "P7": 4,
+        "P8": 1,
+        "P9": 2,
+        "P10": 32,
+        "P11": 1
+      },
+      "findings": "7b1638f0ff"
+    },
+    "poc age friendly encounter form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P2": 8,
+        "P3": 2,
+        "P4": 3,
+        "P11": 1
+      },
+      "findings": "06486eb47a"
+    },
+    "poc anc clinical encounter form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 2,
+        "H5": 1,
+        "H7": 1
+      },
+      "reported": {
+        "P1": 23,
+        "P2": 1,
+        "P3": 6,
+        "P4": 2,
+        "P7": 5,
+        "P8": 1,
+        "P9": 2,
+        "P10": 41,
+        "P11": 1
+      },
+      "findings": "f59c691aac"
+    },
+    "poc anc encounter form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H12": 3
+      },
+      "reported": {
+        "P1": 10,
+        "P3": 6,
+        "P4": 1,
+        "P7": 2,
+        "P8": 1,
+        "P9": 5,
+        "P10": 19,
+        "P11": 1
+      },
+      "findings": "5f1d9a4f3f"
+    },
+    "poc anc initial visit form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H12": 3
+      },
+      "reported": {
+        "P1": 4,
+        "P3": 5,
+        "P4": 1,
+        "P7": 4,
+        "P8": 1,
+        "P9": 3,
+        "P10": 17,
+        "P11": 1
+      },
+      "findings": "9ad57be600"
+    },
+    "poc anc return visit form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H12": 3
+      },
+      "reported": {
+        "P1": 7,
+        "P3": 4,
+        "P4": 1,
+        "P7": 4,
+        "P8": 1,
+        "P10": 17,
+        "P11": 1
+      },
+      "findings": "df93230029"
+    },
+    "poc breast and cervical cancer screening form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P11": 1
+      },
+      "findings": "e5a84a4ffc"
+    },
+    "poc cancer screening and early diagnosis form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H8": 1
+      },
+      "reported": {
+        "P3": 7,
+        "P7": 34,
+        "P9": 2,
+        "P10": 37,
+        "P11": 1
+      },
+      "findings": "98e58df7bf"
+    },
+    "poc cancer screening form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P11": 1
+      },
+      "findings": "d73faacf2f"
+    },
+    "poc cardex form v1.0.json": {
+      "inUse": true,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc children nutrition form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H4": 1
+      },
+      "reported": {
+        "P1": 2,
+        "P3": 3,
+        "P11": 1
+      },
+      "findings": "4379d4b8bd"
+    },
+    "poc clinical addendum encounter form v1.0.json": {
+      "inUse": true,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc clinical encounter form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 1
+      },
+      "reported": {
+        "P1": 2,
+        "P3": 2,
+        "P4": 2,
+        "P9": 1,
+        "P10": 27,
+        "P11": 1
+      },
+      "findings": "1e19ff0ccc"
+    },
+    "poc clinical encounter form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 1
+      },
+      "reported": {
+        "P1": 5,
+        "P3": 2,
+        "P4": 1,
+        "P9": 1,
+        "P10": 18,
+        "P11": 1
+      },
+      "findings": "b05e2c9a85"
+    },
+    "poc clinical encounter form v1.2.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 5,
+        "P3": 3,
+        "P4": 1,
+        "P9": 1,
+        "P10": 18,
+        "P11": 1
+      },
+      "findings": "0c051803b6"
+    },
+    "poc clinical encounter form v1.3.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 4,
+        "H4": 2,
+        "H5": 1,
+        "H7": 3
+      },
+      "reported": {
+        "P1": 17,
+        "P3": 6,
+        "P4": 2,
+        "P7": 5,
+        "P8": 2,
+        "P9": 1,
+        "P10": 62,
+        "P11": 1
+      },
+      "findings": "0d12ea55a3"
+    },
+    "poc clinical encounter form v1.4.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 4,
+        "H4": 21,
+        "H5": 9,
+        "H7": 2
+      },
+      "reported": {
+        "P1": 18,
+        "P3": 12,
+        "P4": 2,
+        "P7": 13,
+        "P9": 2,
+        "P10": 34,
+        "P11": 1
+      },
+      "findings": "bfddf407ea"
+    },
+    "poc clinical encounter test form v10.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 2,
+        "H5": 1,
+        "H7": 3
+      },
+      "reported": {
+        "P1": 16,
+        "P3": 6,
+        "P4": 2,
+        "P7": 3,
+        "P8": 2,
+        "P9": 1,
+        "P10": 63,
+        "P11": 1
+      },
+      "findings": "18e2189085"
+    },
+    "poc clinical review notes v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "bbcf5bc72a"
+    },
+    "poc clinical summary form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H8": 1
+      },
+      "reported": {
+        "P9": 2,
+        "P11": 1
+      },
+      "findings": "285377ce07"
+    },
+    "poc consent form v1.2.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "514aab1258"
+    },
+    "poc continuation form v1.0.json": {
+      "inUse": false,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc counselling form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H8": 1
+      },
+      "reported": {
+        "P11": 1
+      },
+      "findings": "78538eddd4"
+    },
+    "poc critical assessment form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3,
+        "P4": 1,
+        "P11": 1
+      },
+      "findings": "21b2485f67"
+    },
+    "poc cwc follow up form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 2
+      },
+      "reported": {
+        "P3": 13,
+        "P4": 1,
+        "P7": 3,
+        "P11": 1
+      },
+      "findings": "6e7f2cdbe6"
+    },
+    "poc death reporting form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "7095847438"
+    },
+    "poc death reporting form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P11": 1
+      },
+      "findings": "9268a138ee"
+    },
+    "poc defaulter tracing form v1.2.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H9": 1
+      },
+      "reported": {
+        "P4": 1,
+        "P7": 1,
+        "P10": 2,
+        "P11": 1
+      },
+      "findings": "c2a4fe818d"
+    },
+    "poc dental clinical form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P2": 1,
+        "P3": 2,
+        "P9": 2,
+        "P10": 12,
+        "P11": 1
+      },
+      "findings": "7ee8785553"
+    },
+    "poc ebola screening form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H2": 2,
+        "H8": 1
+      },
+      "reported": {
+        "P9": 1,
+        "P10": 10,
+        "P11": 1
+      },
+      "findings": "ed4f5562d7"
+    },
+    "poc enhanced adherence encounter form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "81c69c887e"
+    },
+    "poc facility internal movement form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 1
+      },
+      "reported": {
+        "P11": 1
+      },
+      "findings": "e9344bf67f"
+    },
+    "poc family planning encounter form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 1,
+        "P7": 1,
+        "P9": 1,
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "ecb146e8e6"
+    },
+    "poc filter clinic attendance card.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 3,
+        "P9": 1
+      },
+      "findings": "b0faab1e21"
+    },
+    "poc haemodialysis encounter form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 8
+      },
+      "findings": "20fefeeb58"
+    },
+    "poc hiv exposed infant follow up card v1.4.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "ab762384f1"
+    },
+    "poc home visit form v1.2.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "0c130138c8"
+    },
+    "poc immunization encounter form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P3": 12,
+        "P9": 3,
+        "P11": 1
+      },
+      "findings": "d7387a49b8"
+    },
+    "poc inpatient discharge form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 2,
+        "P7": 1,
+        "P11": 1
+      },
+      "findings": "b9d0ced7f3"
+    },
+    "poc interfacility referral form v1.1.json": {
+      "inUse": true,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc intra-dialytic monitoring tool v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H2": 1,
+        "H5": 1
+      },
+      "reported": {},
+      "findings": "09058a877d"
+    },
+    "poc lab order encounter form v1.3.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P4": 1,
+        "P11": 1
+      },
+      "findings": "9db68016f3"
+    },
+    "poc maternal and perinatal death notification form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P4": 1,
+        "P11": 1
+      },
+      "findings": "7ffcc09757"
+    },
+    "poc maternity admission form 1.1.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3,
+        "P11": 1
+      },
+      "findings": "381d77f998"
+    },
+    "poc maternity admission form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3,
+        "P11": 1
+      },
+      "findings": "e1f4e24e64"
+    },
+    "poc maternity admission form v1.2.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 7,
+        "P3": 3,
+        "P11": 1
+      },
+      "findings": "626234ec41"
+    },
+    "poc maternity delivery form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "16bfd18779"
+    },
+    "poc maternity discharge form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P11": 1
+      },
+      "findings": "8d566ba57a"
+    },
+    "poc maternity labour and delivery form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "b805013817"
+    },
+    "poc maternity labour and delivery form v1.1.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 6,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "54b7463d76"
+    },
+    "poc mdt form v1.3.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H1": 1,
+        "H2": 1,
+        "H11": 1
+      },
+      "reported": {
+        "P1": 1,
+        "P7": 1
+      },
+      "findings": "b39497c9f0"
+    },
+    "poc medication refill encounter form v1.6.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P4": 1,
+        "P8": 1,
+        "P11": 1
+      },
+      "findings": "8e1c781e80"
+    },
+    "poc mental health review form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "c5088f4544"
+    },
+    "poc mental health screening form v1.4.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 4,
+        "P11": 1
+      },
+      "findings": "b3286f1e92"
+    },
+    "poc mental health screening form v1.5.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 4,
+        "P11": 1
+      },
+      "findings": "5f940c1f0a"
+    },
+    "poc mental health treatment form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3,
+        "P4": 2,
+        "P9": 1,
+        "P10": 2,
+        "P11": 1
+      },
+      "findings": "2dbace341e"
+    },
+    "poc mnch clinical encounter form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 3,
+        "H7": 1,
+        "H12": 3
+      },
+      "reported": {
+        "P1": 36,
+        "P2": 1,
+        "P3": 9,
+        "P4": 2,
+        "P7": 5,
+        "P8": 1,
+        "P9": 5,
+        "P10": 53,
+        "P11": 1
+      },
+      "findings": "200efe784d"
+    },
+    "poc mnch clinical encounter form v1.2.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H4": 2,
+        "H7": 1
+      },
+      "reported": {
+        "P1": 26,
+        "P2": 1,
+        "P3": 8,
+        "P4": 2,
+        "P7": 5,
+        "P8": 1,
+        "P9": 2,
+        "P10": 41,
+        "P11": 1
+      },
+      "findings": "ac6abcc0db"
+    },
+    "poc mnch immnunization form v1.1.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H5": 1
+      },
+      "reported": {
+        "P1": 1,
+        "P3": 9,
+        "P9": 2,
+        "P11": 1
+      },
+      "findings": "660df82324"
+    },
+    "poc moh 733 nutrition encounter form v1.0.json": {
+      "inUse": false,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc mortality admission form v1.1.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P3": 3,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "432f918494"
+    },
+    "poc mortuary discharge form v1.1.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "8db4a09d60"
+    },
+    "poc ncd encounter form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 2,
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "46a0a14374"
+    },
+    "poc ncd enrollment form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 1,
+        "P5": 14,
+        "P9": 1,
+        "P10": 22,
+        "P11": 1
+      },
+      "findings": "d3ff94976f"
+    },
+    "poc ncd follow up form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 1,
+        "P5": 14,
+        "P9": 1,
+        "P10": 22,
+        "P11": 1
+      },
+      "findings": "5f3019217c"
+    },
+    "poc neonate 0-48hrs clinical form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 8,
+        "P4": 4,
+        "P10": 6,
+        "P11": 1
+      },
+      "findings": "de84d11ec6"
+    },
+    "poc newborn admission form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P4": 1,
+        "P9": 1,
+        "P10": 5,
+        "P11": 1
+      },
+      "findings": "f85b0bf98c"
+    },
+    "poc newborn and infant review form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 6,
+        "P4": 3,
+        "P11": 1
+      },
+      "findings": "476376a0fd"
+    },
+    "poc nutrition assessment form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P2": 1,
+        "P3": 1,
+        "P9": 1,
+        "P10": 32,
+        "P11": 1
+      },
+      "findings": "0c1a6db92a"
+    },
+    "poc nutrition assessment form v1.1.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H4": 3
+      },
+      "reported": {
+        "P1": 4,
+        "P2": 1,
+        "P3": 1,
+        "P8": 1,
+        "P9": 1,
+        "P10": 32,
+        "P11": 1
+      },
+      "findings": "e2e21f87b6"
+    },
+    "poc occupational therapy form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 2,
+        "P4": 4,
+        "P9": 1,
+        "P10": 6,
+        "P11": 1
+      },
+      "findings": "4f3de32b15"
+    },
+    "poc oncology cervical cancer ccreening form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H2": 1,
+        "H3": 1,
+        "H8": 1
+      },
+      "reported": {
+        "P1": 1,
+        "P11": 1
+      },
+      "findings": "7d4d729a35"
+    },
+    "poc opd death reporting form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "7095847438"
+    },
+    "poc ophthamology clinical form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 4,
+        "P3": 3,
+        "P11": 1
+      },
+      "findings": "e101e12cf0"
+    },
+    "poc orthopedic clnic form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 3,
+        "P2": 2,
+        "P3": 3,
+        "P4": 4,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "16a2ab85b1"
+    },
+    "poc otz activity form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "45bf5b35fd"
+    },
+    "poc otz discontinuation form v1.1.json": {
+      "inUse": false,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc otz enrollment form v1.1.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "5b733c9277"
+    },
+    "poc outreach pre follow up form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 5,
+        "P11": 1
+      },
+      "findings": "eb99345b87"
+    },
+    "poc pediatric ahd visit form v1.3.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P3": 3,
+        "P5": 14,
+        "P7": 5,
+        "P8": 2,
+        "P9": 6,
+        "P10": 32,
+        "P11": 1
+      },
+      "findings": "4480eb6bde"
+    },
+    "poc pediatric initial encounter form v2.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 13,
+        "P3": 9,
+        "P5": 14,
+        "P7": 1,
+        "P8": 4,
+        "P9": 6,
+        "P10": 29,
+        "P11": 1
+      },
+      "findings": "0827a17ff7"
+    },
+    "poc pediatric return encounter form v2.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 5,
+        "P5": 14,
+        "P7": 4,
+        "P8": 2,
+        "P9": 3,
+        "P10": 33,
+        "P11": 1
+      },
+      "findings": "e8c837d261"
+    },
+    "poc periodontics clinical form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 3,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "f1284de65a"
+    },
+    "poc physical wellness check form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 2,
+        "P11": 1
+      },
+      "findings": "ed8f9c675f"
+    },
+    "poc physiotherapy clinic form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 10,
+        "P3": 2,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "4835b09729"
+    },
+    "poc pnc clinical encounter form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H5": 1,
+        "H7": 1
+      },
+      "reported": {
+        "P1": 23,
+        "P2": 1,
+        "P3": 13,
+        "P4": 1,
+        "P7": 5,
+        "P8": 1,
+        "P9": 2,
+        "P10": 31,
+        "P11": 1
+      },
+      "findings": "74b7d48d6f"
+    },
+    "poc pnc initial visit form v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H12": 3
+      },
+      "reported": {
+        "P1": 6,
+        "P3": 6,
+        "P4": 1,
+        "P7": 4,
+        "P8": 1,
+        "P9": 3,
+        "P10": 17,
+        "P11": 1
+      },
+      "findings": "c37258a6b0"
+    },
+    "poc pnc return visit form v1.1.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H12": 3
+      },
+      "reported": {
+        "P1": 3,
+        "P3": 6,
+        "P4": 1,
+        "P7": 4,
+        "P8": 1,
+        "P9": 3,
+        "P10": 16,
+        "P11": 1
+      },
+      "findings": "5e1a4a29c8"
+    },
+    "poc post anaesthesia care unit notes v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H8": 1
+      },
+      "reported": {
+        "P1": 1,
+        "P11": 1
+      },
+      "findings": "99fd5b6c10"
+    },
+    "poc post exposure prophylaxis encounter form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "05466d3e5c"
+    },
+    "poc post exposure prophylaxis follow up form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H2": 1
+      },
+      "reported": {
+        "P3": 1,
+        "P9": 1,
+        "P10": 2,
+        "P11": 1
+      },
+      "findings": "cb3d1c78ba"
+    },
+    "poc post exposure prophylaxis initial encounter form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P3": 1,
+        "P9": 1,
+        "P10": 2,
+        "P11": 1
+      },
+      "findings": "64951cca57"
+    },
+    "poc post moterm form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "857282946b"
+    },
+    "poc postnatal mother review 0-48hrs form v1.2.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H5": 1,
+        "H9": 1
+      },
+      "reported": {
+        "P1": 17,
+        "P3": 4,
+        "P7": 2,
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "ee8e630282"
+    },
+    "poc pre anaesthesia checklist v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P10": 3,
+        "P11": 1
+      },
+      "findings": "fcadf5d8ad"
+    },
+    "poc pre authorization form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P11": 1
+      },
+      "findings": "c9c7c7d05e"
+    },
+    "poc pre exposure encounter form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H2": 1,
+        "H4": 3,
+        "H5": 1,
+        "H7": 1
+      },
+      "reported": {
+        "P1": 3,
+        "P3": 2,
+        "P11": 1
+      },
+      "findings": "3de23155fb"
+    },
+    "poc pre exposure prophylaxis initial encounter form v1.4.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P3": 1,
+        "P4": 1,
+        "P11": 1
+      },
+      "findings": "ee51fbff20"
+    },
+    "poc pre operation checklist clinical form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P10": 17,
+        "P11": 1
+      },
+      "findings": "4dcdd9fd8a"
+    },
+    "poc psychosocial counselling form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "4b024945b6"
+    },
+    "poc sgbv encounter form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P4": 1,
+        "P11": 1
+      },
+      "findings": "25548665c3"
+    },
+    "poc social work form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H2": 1
+      },
+      "reported": {
+        "P11": 1
+      },
+      "findings": "3118e8a38f"
+    },
+    "poc surgical safety checklist (sign in) form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P11": 1
+      },
+      "findings": "805f89e056"
+    },
+    "poc surgical safety checklist (sign out) form v1.0.json": {
+      "inUse": true,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc tb screening form v1.0.json": {
+      "inUse": true,
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    },
+    "poc tb treatment form v1.0.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H5": 1
+      },
+      "reported": {
+        "P3": 2,
+        "P8": 1,
+        "P9": 2,
+        "P11": 1
+      },
+      "findings": "def5fb2b19"
+    },
+    "poc tb treatment form v1.1.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H5": 1
+      },
+      "reported": {
+        "P3": 9,
+        "P8": 1,
+        "P11": 1
+      },
+      "findings": "d167e7422b"
+    },
+    "poc telecare form v1.4.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H2": 3,
+        "H8": 1,
+        "H9": 1
+      },
+      "reported": {
+        "P1": 14,
+        "P10": 1
+      },
+      "findings": "418991d446"
+    },
+    "poc theatre notes form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 1,
+        "P2": 3,
+        "P9": 2
+      },
+      "findings": "7f7498b159"
+    },
+    "poc theatre nursing notes v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H1": 1,
+        "H2": 1
+      },
+      "reported": {},
+      "findings": "7032f39192"
+    },
+    "poc treatment sheet v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "64fa9de4ce"
+    },
+    "poc triage encounter form v1.0.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P9": 1,
+        "P11": 1
+      },
+      "findings": "42ea2e11dc"
+    },
+    "poc triage encounter form v1.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P8": 2,
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "7fe25a4a7a"
+    },
+    "poc triage encounter form v1.2.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1,
+        "P8": 2,
+        "P10": 1,
+        "P11": 1
+      },
+      "findings": "7fe25a4a7a"
+    },
+    "poc ward admission form v1.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 2
+      },
+      "findings": "22177d5ae7"
+    },
+    "poc ward admission test form v10.0.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 1
+      },
+      "findings": "a403b3cc26"
+    },
+    "poc who labour care guide v1.0.json": {
+      "inUse": true,
+      "state": "held",
+      "heldFor": {
+        "H2": 1
+      },
+      "reported": {
+        "P9": 3
+      },
+      "findings": "35987c4236"
+    },
+    "poc youth ahd visit form v1.3.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 5,
+        "P3": 5,
+        "P5": 14,
+        "P7": 5,
+        "P8": 1,
+        "P9": 4,
+        "P10": 34,
+        "P11": 1
+      },
+      "findings": "9b2d57d629"
+    },
+    "poc youth initial encounter form v2.1.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 7,
+        "P3": 9,
+        "P5": 14,
+        "P7": 3,
+        "P8": 2,
+        "P9": 4,
+        "P10": 26,
+        "P11": 1
+      },
+      "findings": "af486cdc27"
+    },
+    "poc youth return encounter form v2.2.json": {
+      "inUse": true,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 6,
+        "P3": 5,
+        "P5": 14,
+        "P7": 4,
+        "P8": 1,
+        "P9": 4,
+        "P10": 37,
+        "P11": 1
+      },
+      "findings": "8ad09b3c47"
+    },
+    "test tb.json": {
+      "inUse": false,
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P1": 2,
+        "P3": 5,
+        "P4": 1,
+        "P5": 14,
+        "P7": 4,
+        "P8": 1,
+        "P10": 25,
+        "P11": 1
+      },
+      "findings": "bfab81fbd8"
+    },
+    "test.json": {
+      "inUse": false,
+      "state": "held",
+      "heldFor": {
+        "H1": 4,
+        "H4": 21,
+        "H5": 2,
+        "H7": 2
+      },
+      "reported": {
+        "P1": 18,
+        "P3": 12,
+        "P4": 2,
+        "P7": 13,
+        "P9": 2,
+        "P10": 34,
+        "P11": 1
+      },
+      "findings": "3fe81167c2"
+    }
+  },
+  "corrected": {
+    "poc defaulter tracing form v1.2.json": {
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P4": 1,
+        "P7": 1,
+        "P10": 2,
+        "P11": 1
+      },
+      "findings": "13b6a6128d"
+    },
+    "poc telecare form v1.4.json": {
+      "state": "held",
+      "heldFor": {
+        "H2": 3,
+        "H8": 1
+      },
+      "reported": {
+        "P1": 14,
+        "P10": 1
+      },
+      "findings": "349434c43b"
+    }
+  },
+  "demo": {
+    "form-engine-cookbook-core_demo.json": {
+      "state": "held",
+      "heldFor": {
+        "H1": 7,
+        "H2": 2
+      },
+      "reported": {
+        "P3": 17
+      },
+      "findings": "0b54d07d6a"
+    },
+    "form-engine-cookbook-library-core_demo.json": {
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P3": 3
+      },
+      "findings": "902247ab24"
+    },
+    "ipd_admission_request-core_demo.json": {
+      "state": "opens, with things reported",
+      "heldFor": {},
+      "reported": {
+        "P4": 4
+      },
+      "findings": "739c7e3b81"
+    },
+    "mental_health_assessment_form-core_demo.json": {
+      "state": "held",
+      "heldFor": {
+        "H4": 2
+      },
+      "reported": {
+        "P3": 11
+      },
+      "findings": "9472c10192"
+    },
+    "surgery-core_demo.json": {
+      "state": "opens",
+      "heldFor": {},
+      "reported": {},
+      "findings": "643d543710"
+    }
+  }
+}
