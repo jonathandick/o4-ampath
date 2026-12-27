@@ -110,7 +110,8 @@ repository `o4-openmrs`)
   9 says; the hold applies to forms read in AMPATH's dialect only, a demonstration form of the
   other dialect is reported and not shut, and no form of that dialect is offered to a clinician
   while this stands. No other check is covered.
-- **Not yet answered:** whether the chart's first slice goes on main.
+- **20:45, in the chat. The chart's first slice goes on main,** after its fresh second run
+  (`checks/second-runs.txt`); the owner looks at it running afterwards.
 
 ### Decided in the owner's place, 27 December 2026
 
