@@ -1,6 +1,6 @@
 // Scenarios 3, 4 and 6 of docs/design/chart-from-the-replica.md, part 8: that the data is made up
 // and the server a stand-in, how old the copy is, and that none of it is said among AMPATH's
-// reminders. Where it is said is the owner's open choice (choices.ts).
+// reminders. Where it is said was the owner's choice (choices.ts).
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

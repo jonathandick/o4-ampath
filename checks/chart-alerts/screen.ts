@@ -118,7 +118,7 @@ export function seenAs(hex: string): string {
   return `rgb(${String(n >> 16)}, ${String((n >> 8) & 255)}, ${String(n & 255)})`;
 }
 
-// ---- The place the owner chooses (choices.ts, choice 1).
+// ---- The place the owner chose (choices.ts, choice 1).
 
 const ON_THE_CHART: Partial<Record<typeof WHERE_IT_IS_SAID, string>> = {
   'a grey line on the chart': 'main',

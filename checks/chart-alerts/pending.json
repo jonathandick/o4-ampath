@@ -79,11 +79,11 @@
     },
     {
       "id": "ca3-said",
-      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+      "needs": "the design's step 5, the grey line on the chart (the owner's choice 1, choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
     },
     {
       "id": "ca3-not-a-reminder",
-      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: nothing pops up; AMPATH's module is not in the site."
+      "needs": "the design's step 5, the grey line on the chart (the owner's choice 1, choices.ts). Red: nothing pops up; AMPATH's module is not in the site."
     },
     {
       "id": "ca4-nothing-of-ours",
@@ -123,7 +123,7 @@
     },
     {
       "id": "ca6-said",
-      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
+      "needs": "the design's step 5, the grey line on the chart (the owner's choice 1, choices.ts). Red: the site's address for the stand-in answers 404, from the backend, and gives no list of reminders."
     },
     {
       "id": "ca7-no-table",
@@ -147,7 +147,7 @@
     },
     {
       "id": "ca7-no-table-said",
-      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: the site has no service `replica` to ask."
+      "needs": "the design's step 5, the grey line on the chart (the owner's choice 1, choices.ts). Red: the site has no service `replica` to ask."
     },
     {
       "id": "ca7-no-visit",
@@ -159,7 +159,7 @@
     },
     {
       "id": "ca7-no-visit-said",
-      "needs": "the owner's choice 1, and what is built for it in step 5. Depends on the owner's choice 1 (choices.ts). Red: nothing on the chart speaks of the copy."
+      "needs": "the design's step 5, the grey line on the chart (the owner's choice 1, choices.ts). Red: nothing on the chart speaks of the copy."
     },
     {
       "id": "ca8-not-logged-in",

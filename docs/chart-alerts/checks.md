@@ -2,7 +2,7 @@
 
 27 Dec 2026. **47 checks, all pending, and 7 that run today and pass.** They were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
 
-**The project owner has not yet approved the corrected wording.** He approved the ten scenarios before they were corrected to AMPATH's predefined reminders. The checks follow the corrected scenarios as they stand. Two choices of his are open; each is one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
+**The corrected scenarios are approved** (27 December 2026, the decisions page). They were not when these checks were written, and two choices of the project owner were open. Both answers are the values the checks already had, so no check was changed: the notice is one plain grey line on the chart, and both reminders are shown. Each is still one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
 
 ## Running them
 
@@ -15,18 +15,18 @@
 - **Plain `./check` does not run these.** It says so in its last line. When the list is empty, somebody who is not the builder should add them to it.
 - **Some checks disturb the running demonstration for a moment, and put it back.** They stop, restart or hold still the stand-in or the replica. They also set the summary table or the copy's time aside under another name while a changed copy stands in its place. A run that is cut off is mended by the next check that touches the table; `reports/chart.sh` also mends it. Do not run two at once.
 
-## The two open choices
+## The two choices
 
-| Choice                                                             | Set now to                                                      | Checks that depend on it                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A, the design's recommendation) | Five: `ca3-said`, `ca3-not-a-reminder`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                   |
-| 2. Which reminders are worked out here: two, or the blue one alone | both                                                            | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
+| Choice                                                             | Set now to                         | Checks that depend on it                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A) | Five: `ca3-said`, `ca3-not-a-reminder`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                   |
+| 2. Which reminders are worked out here: two, or the blue one alone | both                               | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
 
 **What the other answers do, tried on a throwaway site** (below):
 
 - **One reminder:** one line of `choices.ts` taken out; the 22 checks tried, of scenarios 1 to 4, were green with a stand-in that shows one.
-- **The site's bar (way B):** the word on one line changed; `ca3-said`, `ca3-not-a-reminder`, `ca3-basis` and `ca6-said` were green with the words in the bar. `ca7-no-visit-said` was red, and has to be: see question 1.
-- **The "What this is" page only (way C):** `ca3-said` and `ca7-no-visit-said` red, with a page like today's: question 1 again.
+- **The site's bar (way B):** the word on one line changed; `ca3-said`, `ca3-not-a-reminder`, `ca3-basis` and `ca6-said` were green with the words in the bar. `ca7-no-visit-said` was red, and would have to be: the bar cannot speak of one patient, so that sentence of scenario 7 would go.
+- **The "What this is" page only (way C):** `ca3-said` and `ca7-no-visit-said` red. That page is made when the site is built and the copy is taken later, so as it is made today it cannot say "copy taken at 09:10".
 
 ## Each scenario and its checks
 
@@ -223,7 +223,7 @@ Not tried here and worth trying:
 - **The command `reports/chart.sh` itself:** the dates counted back, a second run on a later day, the comparison with "Patients I to N".
 - **Patient G, who has died:** the design says "not known", and the ordinary search does not find him. The site's own five are held only to AMPATH's words, not to which of the two each should have.
 - **Whether any of the site's own five has TPT on record in a form that AMPATH's programs cannot read** (the design's line 17). It must be settled by hand before the owner is shown the red reminder.
-- **What the grey line says while the stand-in is stopped,** because nothing states it (question 6).
+- **What the grey line says while the stand-in is stopped,** because nothing states it (question 4).
 - **The edge of ten years, and of one year:** no made-up patient stands on it.
 - The keyboard, a screen reader, a narrow screen, and how the colours read. They are AMPATH's and cannot change.
 - Whether the backend's log ever holds the cookie, and whether the stand-in's own does.
@@ -242,25 +242,21 @@ Not tried here and worth trying:
 | "Every answer" carries the mark                     | The header on refusals and failures too; the `o4` block on successes only                                                                                 |
 | "Lists which are withheld and why" ("What this is") | All 23 others are named, each with a reason in its line or its heading, and `CD4 Reminder` with one of its own                                            |
 | A fact's `visitDate`                                | A fact of the person, such as the birth date, has none. Each reminder has at least one fact of a visit                                                    |
-| `ca4-withheld` for whom                             | At least one made-up patient; not which (question 4)                                                                                                      |
+| `ca4-withheld` for whom                             | At least one made-up patient; not which (question 2)                                                                                                      |
 
 ## Questions
 
 ### For the owner
 
-1. **Where is it said?** The scenarios cannot all stand under ways B and C.
-   - Scenario 7 wants the place to say of one patient that the copy has no HIV visit for them. The site's bar and the "What this is" page cannot speak of one patient. If you choose B or C, that sentence has to go; `ca7-no-visit-said` stays red until it does.
-   - Way C has a second difficulty. The "What this is" page is made when the site is built. The copy is taken later, so the page as it is made today cannot say "copy taken at 09:10".
-2. **Two reminders or one?** For example, with one, patient C's chart shows no line at all, where with two it shows the red one. One line of `choices.ts` is changed.
-3. **Must the grey line say "stand-in"?** Scenarios 3 and 4 say that it says so. The mockups' line says only "Demonstration, made-up data. Reminders from a copy of the record taken today at 09:10 …". The checks follow the scenarios, so a line built word for word from the mockup is red. Either the mockup gains a word, such as "Demonstration on a stand-in server, made-up data", or the scenarios lose one.
+1. **Must the grey line say "stand-in"?** Scenarios 3 and 4 say that it says so. The mockups' line says only "Demonstration, made-up data. Reminders from a copy of the record taken today at 09:10 …". The checks follow the scenarios, so a line built word for word from the mockup is red. Either the mockup gains a word, such as "Demonstration on a stand-in server, made-up data", or the scenarios lose one.
 
 ### For the architect
 
-4. **For whom is `CD4 Reminder` withheld at the site?** The design and mockup state 2 say patient A. That was seen on the reports' replica. The reminder turns on by `arv_start_date`, and [the tried assumptions](../design/chart-from-the-replica/assumptions-tried.md) found that at the site it is B who has that date and A who has none. So at the site A may have no third reminder and B may. Is the sentence about A to be corrected?
-5. **How does the grey line learn what it says when there is no table?** The reminders' answer is then a 500. The design says that the line needs "one more question to the stand-in", and also that the stand-in answers one path in this slice and refuses every other. For example, on a computer with no copy the line should say "No copy of the record has been taken". From which address does it learn that? The checks look only at the screen.
-6. **What does the grey line say when the stand-in is stopped?** Mockup state 4 has no grey line at all. Is that meant, or was the picture simply not drawn again?
-7. **Which reminders carry an action?** The reminders page says "three messages carry one (6, 9 and 14)", and its own sections put them on 7, 10 and 15. Number 6 is the TPT reminder of this slice. The checks do not hold either way.
+2. **For whom is `CD4 Reminder` withheld at the site?** The design and mockup state 2 say patient A. That was seen on the reports' replica. The reminder turns on by `arv_start_date`, and [the tried assumptions](../design/chart-from-the-replica/assumptions-tried.md) found that at the site it is B who has that date and A who has none. So at the site A may have no third reminder and B may. Is the sentence about A to be corrected?
+3. **How does the grey line learn what it says when there is no table?** The reminders' answer is then a 500. The design says that the line needs "one more question to the stand-in", and also that the stand-in answers one path in this slice and refuses every other. For example, on a computer with no copy the line should say "No copy of the record has been taken". From which address does it learn that? The checks look only at the screen.
+4. **What does the grey line say when the stand-in is stopped?** Mockup state 4 has no grey line at all. Is that meant, or was the picture simply not drawn again?
+5. **Which reminders carry an action?** The reminders page says "three messages carry one (6, 9 and 14)", and its own sections put them on 7, 10 and 15. Number 6 is the TPT reminder of this slice. The checks do not hold either way.
 
 ## Time
 
-By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; this page finished at about 19:01. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. No figure of cost is shown to this sitting.
+By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; first pushed at 19:00:22; then main was merged and this page brought to the owner's answers. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. No figure of cost is shown to this sitting.
