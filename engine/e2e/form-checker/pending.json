@@ -6,10 +6,6 @@
       "needs": "batch 2: kind 5, shared-concept. Red: there is none."
     },
     {
-      "id": "fc8-groups",
-      "needs": "batch 2: kind 5. Red: a concept twice in one group, or twice outside any, is not found."
-    },
-    {
       "id": "fc22-get-only",
       "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
     },
@@ -24,10 +20,6 @@
     {
       "id": "fc22-cannot-reach",
       "needs": "batch 3: --server. Red: the command ends 1 for a server that answers too."
-    },
-    {
-      "id": "fc27-probably-meant",
-      "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
     },
     {
       "id": "fc31-fold",

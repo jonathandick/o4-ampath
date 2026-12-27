@@ -42,6 +42,7 @@ export const KINDS_BUILT: readonly FaultKind[] = [
   'visit-field-kind',
   'no-id',
   'repeated-id',
+  'shared-concept',
   'setting-misplaced',
   'concept-missing',
   'concept-id-malformed',
@@ -146,6 +147,8 @@ interface Placed {
   answerPointers: string[];
   /** The rules of the page and the section that hold the question. */
   holders: Rule[];
+  /** The turn of the nearest group saved in the record that holds it; -1 outside any group. */
+  group: number;
 }
 
 interface Places {
@@ -175,6 +178,7 @@ function placesOf(file: Json, model: FormModel): Places {
     base: FaultPlace,
     pointer: string,
     holders: Rule[],
+    group: number,
   ): void => {
     const found = objects(raws);
     const aligned = found.length === questions.length;
@@ -194,13 +198,15 @@ function placesOf(file: Json, model: FormModel): Places {
         const answer = answers.length === question.answers.length ? answers[a] : undefined;
         return answer ? `${own}/questionOptions/answers/${token(answer.index)}` : own;
       });
-      out.questions.push({ question, place, order: order++, answerPointers, holders });
+      const turn = order++;
+      out.questions.push({ question, place, order: turn, answerPointers, holders, group });
       walk(
         raw?.item['questions'],
         question.questions,
         { ...base, pointer: own },
         `${own}/questions`,
         holders,
+        question.save === 'obsGroup' ? turn : group,
       );
     });
   };
@@ -237,6 +243,7 @@ function placesOf(file: Json, model: FormModel): Places {
         sectionPlace,
         `${sectionPointer}/questions`,
         [...page.rules, ...section.rules],
+        -1,
       );
     });
   });
@@ -426,6 +433,69 @@ const MISPLACED =
 const NUMBER_LENGTH = /^The rule asks the length of a number: /;
 
 // ---------------------------------------------------------------------------------------------
+// Kind 5: which questions that share a concept are plainly never shown together (rulings, C5). Five
+// wordings of a pair of hide rules and no other: a wrong mark puts a real fault under a soft heading,
+// so what is not plain is not marked.
+
+const NAME_WORD = String.raw`([A-Za-z_$][\w$]*)`;
+const TEXT_WRITTEN = String.raw`('[^']*'|"[^"]*")`;
+const BY_FIGURE = new RegExp(String.raw`^${NAME_WORD}(<=|>=|<|>)(-?\d+(?:\.\d+)?)$`);
+const BY_TEXT = new RegExp(String.raw`^${NAME_WORD}(===|!==)${TEXT_WRITTEN}$`);
+const EMPTY = new RegExp(String.raw`^isEmpty\(${NAME_WORD}\)$`);
+const OPPOSITE: Readonly<Record<string, string>> = { '<': '>=', '>=': '<', '>': '<=', '<=': '>' };
+
+/** The rule with the spaces set aside, those inside a quoted text kept. */
+const tight = (rule: string): string =>
+  rule.replace(/('[^']*'|"[^"]*")|\s+/g, (_, quoted: string | undefined) => quoted ?? '');
+
+/** Whether the second of two tight rules is the first written `!(…)`. */
+const negation = (rule: string, other: string): boolean => other === `!(${rule})`;
+
+/** Whether one of the two hide rules is yes whenever the other is no, told by their wording. */
+function opposed(a: string, b: string, oneAnswer: (name: string) => boolean): boolean {
+  if (negation(a, b) || negation(b, a)) return true;
+  if (a === `!${b}` ? EMPTY.test(b) : b === `!${a}` && EMPTY.test(a)) return true;
+  const [p, q] = [BY_FIGURE.exec(a), BY_FIGURE.exec(b)];
+  if (p && q) return p[1] === q[1] && Number(p[3]) === Number(q[3]) && OPPOSITE[p[2]!] === q[2];
+  const [x, y] = [BY_TEXT.exec(a), BY_TEXT.exec(b)];
+  if (x && y && x[1] === y[1]) {
+    const same = x[3]!.slice(1, -1) === y[3]!.slice(1, -1);
+    if (x[2] !== y[2]) return same;
+    return x[2] === '!==' && !same && oneAnswer(x[1]!);
+  }
+  return false;
+}
+
+/** The question's own hide rules that the engine acts on. */
+const ownHides = (question: Question): Rule[] =>
+  question.rules.filter((rule) => rule.site === 'R1' && rule.acts && rule.tree !== null);
+
+/** A shared name in either rule that does not stand for the same one question in both. */
+function namesApart(a: Rule, b: Rule): boolean {
+  const meant = (rule: Rule): Map<string, string> =>
+    new Map((rule.shared ?? []).map((one) => [one.name, one.keys.join(' ')]));
+  const [first, second] = [meant(a), meant(b)];
+  return [...first, ...second].some(
+    ([name, keys]) => keys.includes(' ') || first.get(name) !== second.get(name),
+  );
+}
+
+/** True when every two of the questions are plainly never shown together. */
+function neverTogether(questions: Question[], oneAnswer: (name: string) => boolean): boolean {
+  return questions.every((question, at) =>
+    questions
+      .slice(at + 1)
+      .every((other) =>
+        ownHides(question).some((a) =>
+          ownHides(other).some(
+            (b) => !namesApart(a, b) && opposed(tight(a.text), tight(b.text), oneAnswer),
+          ),
+        ),
+      ),
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
 // Kind 9: a programmer's identifier shown as a heading or a label (rulings, C2): one word, with a
 // closing `:`, `?` or `.` set aside, that has an underscore between two letters, or begins with a
 // small letter and later begins a new word with a capital. `eGFR`, `CrAg` and `PrEP` are neither.
@@ -490,7 +560,7 @@ const FITS: Readonly<Record<Exclude<PlannedKind, 'group'>, readonly string[]>> =
   date: ['date', 'datetime'],
   time: ['time'],
   text: ['text'],
-  coded: ['coded', 'boolean'],
+  coded: ['coded'],
 };
 const COUNT_WORDS = [
   'no',
@@ -560,6 +630,9 @@ interface Ordered {
   /** The form's order of its first place; -1 for the form as a whole. */
   order: number;
 }
+
+const plural = (count: number, one: string, many: string): string =>
+  `${String(count)} ${count === 1 ? one : many}`;
 
 /** Checks one form file. The same text, dictionary and statements always give the same list. */
 export function checkForm(
@@ -925,6 +998,51 @@ export function checkForm(
       }
     }
 
+    // Kind 5: questions saved as observations with one concept at one place in the record: all
+    // outside any group, or all inside the same group.
+    const sharing = new Map<string, Placed[]>();
+    for (const placed of places.questions) {
+      const { question, group } = placed;
+      if (question.save !== 'obs' || question.questions.length > 0) continue;
+      if (question.valueType === 'empty' || question.settings.notKeptHere === true) continue;
+      const concept = question.concept?.toLowerCase();
+      if (concept === undefined || concept === '' || lacked.has(concept)) continue;
+      if (findConcept(dictionary, concept)?.source === 'stand-in') continue;
+      const key = JSON.stringify([group, concept]);
+      const alike = sharing.get(key);
+      if (alike) alike.push(placed);
+      else sharing.set(key, [placed]);
+    }
+    /** Whether a name's answer is one thing, never several ticks at once. */
+    const oneAnswer = (name: string): boolean => {
+      const named = places.questions.filter(({ question }) => question.id === name);
+      return named.length > 0 && named.every(({ question }) => question.valueType === 'coded');
+    };
+    for (const alike of sharing.values()) {
+      const [first] = alike;
+      if (first === undefined || alike.length < 2) continue;
+      const concept = first.question.concept as string;
+      const marked = neverTogether(
+        alike.map(({ question }) => question),
+        oneAnswer,
+      );
+      found.push({
+        order: first.order,
+        fault: {
+          kind: 'shared-concept',
+          certainty: 'warning',
+          against: 'the file itself',
+          meets: 'wrong or lost record',
+          where: alike.map(({ place }) => place),
+          what: `${String(alike.length)} questions${first.group === -1 ? '' : ' of one group'} are saved with one concept (${concept}).`,
+          why: 'The record keeps only the concept, so an answer may be shown again under another of these questions, and a report cannot tell which was asked.',
+          mend: 'Give each question a concept of its own. Nothing, if only one of them is ever asked.',
+          facts: { concept },
+          ...(marked ? { probablyMeant: true } : {}),
+        },
+      });
+    }
+
     // Kind 12: the same concept written twice in one question's own list, whatever the labels.
     for (const { question, place, order } of places.questions) {
       const written = new Map<string, string[]>();
@@ -1049,6 +1167,7 @@ export function checkForm(
     // it, so it proves nothing and is not judged.
     if (hasDictionary) {
       let unknownKinds = 0;
+      const onYesNo: FaultPlace[] = [];
       for (const { question, place, order } of places.questions) {
         if (question.save !== 'obs' || question.concept === undefined) continue;
         if (question.settings.notKeptHere === true) continue;
@@ -1086,6 +1205,11 @@ export function checkForm(
           observations: [probe],
         };
         const refused = cannotTake(plan, { [question.concept]: held })[0]?.why;
+        // A list on a yes-or-no concept is untried: neither a fit nor a fault.
+        if (refused === undefined && sent === 'coded' && held === 'boolean') {
+          onYesNo.push(place);
+          continue;
+        }
         if (refused === undefined && FITS[sent].includes(held)) continue;
         const draws = DRAWS[sent];
         const proven = refused !== undefined;
@@ -1111,6 +1235,12 @@ export function checkForm(
           },
         });
       }
+      if (onYesNo.length > 0)
+        notes.push({
+          kind: 'not judged',
+          what: `A list is drawn on a concept that holds yes or no, ${plural(onYesNo.length, 'time', 'times')}. This pair has not been tried against a server, so it is called neither a fit nor a fault.`,
+          where: onYesNo,
+        });
       if (unknownKinds > 0)
         notes.push({
           kind: 'not judged',
@@ -1130,6 +1260,7 @@ export function checkForm(
     .sort(
       (a, b) =>
         grade(a.fault) - grade(b.fault) ||
+        Number(a.fault.probablyMeant === true) - Number(b.fault.probablyMeant === true) ||
         MEETS.indexOf(a.fault.meets) - MEETS.indexOf(b.fault.meets) ||
         a.order - b.order ||
         FAULT_KINDS.indexOf(a.fault.kind) - FAULT_KINDS.indexOf(b.fault.kind) ||
