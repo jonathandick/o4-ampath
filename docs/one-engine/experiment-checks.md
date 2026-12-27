@@ -42,22 +42,22 @@ The design gives no names. These are the ones the checks use:
 
 **Pending: red today, for the reason given in `pending.json`.**
 
-| Check                  | Holds                                                                                                          |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `fd-open-four`         | 4 of the 5 would open whole; the one held is the cookbook                                                      |
-| `fd-held-twelve`       | 12 or fewer entries held, every one in the cookbook                                                            |
-| `fd-held-named`        | Every held entry says "not carried" and names its key and what was refused                                     |
-| `fd-three-features`    | Every held entry is the widget, the content switcher or intents, and the cookbook is told of each of the three |
-| `fd-intents-told`      | The mental health form opens, and its 13 places with `behaviours` and its `availableIntents` are each reported |
-| `fd-calcedd`           | `calcEDD(lmp)` is typed as a rule of its question and holds nothing                                            |
-| `fd-every-key-classed` | Every key of the five forms has a row with one of the three classes and a reason                               |
-| `fd-shared-rows`       | A key in both tables has one class and one reason, unless the O3 row says why it differs                       |
-| `fd-ampath-table-kept` | `KEY_TABLE` is still AMPATH's table                                                                            |
-| `fd-table-and-reader`  | A key classed not carried is told in every form that has it                                                    |
-| `fd-mark-said`         | The report says which dialect the file was read as                                                             |
-| `fd-mark-unknown`      | A mark that is neither is refused, never read through some table                                               |
-| `fd-ampath-spelling`   | AMPATH's short `hide` reaches the model with no mark; with the O3 mark it does not, and is told                |
-| `fd-o3-kind`           | A `toggle` is a kind of question with the O3 mark, and is held with none                                       |
+| Check                  | Holds                                                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `fd-open-four`         | 3 of the 5 would open whole; the two held are the cookbook and the mental health form                                      |
+| `fd-held-twelve`       | 12 or fewer entries held in the cookbook, exactly 2 in the mental health form (its two scores), none elsewhere             |
+| `fd-held-named`        | Every held entry says "not carried" and names its key and what was refused                                                 |
+| `fd-three-features`    | The cookbook is held by the six features of the rulings and no other, each told; intents are reported and held nowhere     |
+| `fd-intents-told`      | The mental health form is held by its two scores alone; its 13 places with `behaviours` are acted on; intents are reported |
+| `fd-calcedd`           | `calcEDD(lmp)` is typed as a rule of its question and holds nothing                                                        |
+| `fd-every-key-classed` | Every key of the five forms has a row with one of the three classes and a reason                                           |
+| `fd-shared-rows`       | A key in both tables has one class and one reason, unless the O3 row says why it differs                                   |
+| `fd-ampath-table-kept` | `KEY_TABLE` is still AMPATH's table                                                                                        |
+| `fd-table-and-reader`  | A key classed not carried is told in every form that has it                                                                |
+| `fd-mark-said`         | The report says which dialect the file was read as                                                                         |
+| `fd-mark-unknown`      | A mark that is neither is refused, never read through some table                                                           |
+| `fd-ampath-spelling`   | AMPATH's short `hide` reaches the model with no mark; with the O3 mark it does not, and is told                            |
+| `fd-o3-kind`           | A `toggle` is a kind of question with the O3 mark, and is held with none                                                   |
 
 **Green today, and to stay green through the experiment.**
 
