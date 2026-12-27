@@ -1,0 +1,562 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "term": "active",
+  "answers": "whether a patient is still in care on a given day",
+  "as_of": "a day, not a visit: asked afresh for each month’s end",
+  "numbers": {
+    "days_late": {
+      "stated_by_line_3_2": 30,
+      "constant": "ACTIVE_DAYS_LATE"
+    },
+    "days_assumed": {
+      "stated_by_line_3_2": 30,
+      "constant": "DAYS_IN_PLACE_OF_A_RETURN_DATE"
+    }
+  },
+  "term_version": "as at 27 Dec 2026/1",
+  "holds_from": null,
+  "ampath_column": "status = \"active\" in the monthly dataset v1_4",
+  "uses_terms": ["the month’s visit"],
+  "ministry_wording": [
+    {
+      "report": "MOH 731 (July 2011 form)",
+      "words": [
+        "Currently on ART",
+        "from the tally sheet- this month only and from last 2 months"
+      ],
+      "hand": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf)"
+    },
+    {
+      "report": "Key-populations tool, 2019",
+      "words": ["patients who made a visit to the facility"],
+      "hand": "the key-populations manual of 2019, second-hand: a search tool’s summary, not opened"
+    },
+    {
+      "report": "MOH 731 (Ver. July 2023)",
+      "words": null,
+      "hand": "not found; not filled in from memory"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "A1",
+      "says": "A patient is still in care until {days_late} days after the day they were told to return.",
+      "reads": ["return date"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 499,
+          "has": "late <= ACTIVE_DAYS_LATE",
+          "does": "active up to that many days late"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 346,
+          "has": "<= 30 then @status := \"active\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "otherwise",
+        "where": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf); and the key-populations manual of 2019, second-hand: a search tool’s summary, not opened",
+        "words": "from the tally sheet- this month only and from last 2 months"
+      },
+      "standing": "choice",
+      "for_the_owner": "The ministry’s words that could be found count visits made; this counts appointments not long missed. The 2023 wording is still to be read."
+    },
+    {
+      "id": "A2",
+      "says": "Where no return date was written, the patient is taken to have been told to return {days_assumed} days after the visit.",
+      "reads": ["return date", "day of the visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 489,
+          "has": ": daysAfter(mv.visit.at, DAYS_IN_PLACE_OF_A_RETURN_DATE);",
+          "does": "the visit’s day and time plus that many days"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 346,
+          "has": "if(rtc_date,rtc_date,date_add(encounter_datetime, interval 30 day))"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "note": "This 30 is another number than A1’s, and the calculator keeps them apart. The design’s example sheet writes one name for both."
+    },
+    {
+      "id": "A3",
+      "says": "Lateness is counted in whole days; from midnight for a return date, from the visit’s time of day where there is none.",
+      "reads": ["time of day of the visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 161,
+          "has": "Math.floor((ms(to) - ms(from)) / DAY);",
+          "does": "whole days, rounded down"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 488,
+          "has": "? midnight(returns.date)",
+          "does": "a return date counts from midnight"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 346,
+          "has": "timestampdiff(day,if(rtc_date"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "probable mistake",
+      "for_the_owner": "Oddity 21 of the reports team’s list. Is there any reason for the time of day to decide?"
+    },
+    {
+      "id": "A4",
+      "says": "A return date written at an earlier visit still stands at a later visit that wrote none, but only if it is still ahead of that later visit.",
+      "reads": ["return date", "day of the visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 346,
+          "has": "for (const record of [...mv.clinical].reverse())",
+          "does": "takes the last one a clinician’s visit wrote, and does not ask whether it had passed: NOT WHAT THE SENTENCE SAYS"
+        }
+      ],
+      "programs": [
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 549,
+          "has": "if(@cur_rtc_date > encounter_datetime,@cur_rtc_date,null)"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 472,
+          "has": "WHEN t1.rtc_date_lag IS NULL THEN t1.clinical_rtc_date_lag"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "The two programs differ. Which is meant: that a patient who came late and was given no new date is due 30 days from that visit, or that they are still late by the old date?",
+      "note": "The older program does what the sentence says (its line 549). The newer keeps the date even when it has passed (its line 472)."
+    },
+    {
+      "id": "A5",
+      "says": "A patient who has died stops being in care from the month after the death; in the month of death they are still counted if their return date allows.",
+      "reads": ["recorded death date", "date of death"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 476,
+          "has": "if (compareDates(death.date, firstDay(month)) < 0)",
+          "does": "dead only when the day is before the month’s first day"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 342,
+          "has": "> t2.death_date then @status := \"dead\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "Oddity 10 of the reports team’s list."
+    },
+    {
+      "id": "A6",
+      "says": "The date of death is the person’s recorded death date; failing that, a \"date of death\" answer; failing that, the date of a visit that records a death.",
+      "reads": [
+        "recorded death date",
+        "date of death",
+        "death reported by",
+        "cause of death",
+        "patient care status",
+        "outcome of TB treatment"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 399,
+          "has": "if (facts.person.died)",
+          "does": "the person’s record first"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 416,
+          "has": "const typed = answersTo(record, DATE_OF_DEATH.concept)",
+          "does": "then the answer"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 432,
+          "has": "const answer: Answer | null = held ? null : deathAnswer(record);",
+          "does": "then the day of a visit that records a death"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 415,
+          "has": "for (const record of mv.upTo) {",
+          "does": "and all of it only in records up to the last clinician’s visit: MORE THAN THE SENTENCE SAYS"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 740,
+          "has": "when p.dead or p.death_date then"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 741,
+          "has": "when obs regexp \"!!1570=\""
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 744,
+          "has": "when obs regexp \"!!(1734|1573)=\""
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 745,
+          "has": "when obs regexp \"!!(1733|9082|6206)=159!!\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 579,
+          "has": "when p.dead or p.death_date then"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 580,
+          "has": "when obs regexp \"!!1570=\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 583,
+          "has": "when obs regexp \"!!(1734|1573)=\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "A death is most naturally written down after the last visit, by an outreach worker or on a death form. Unless it is also put on the person’s own record, no program here sees it. Is it always put there?",
+      "note": "The order is AMPATH’s. That a death written down after the last clinician’s visit is not seen is what the programs do, and the sentence does not say it."
+    },
+    {
+      "id": "A7",
+      "says": "A patient has transferred out if a visit says so, or, with nothing said, if their next clinician’s visit is at another clinic.",
+      "reads": [
+        "transfer care to other centre",
+        "reason for exit",
+        "patient care status",
+        "place of the visit"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 111,
+          "has": "\"Transferred out: the index page gives the rules",
+          "does": "NOT JUDGED: no line carries it out"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 2354,
+          "has": "when obs regexp \"!!1285=(1287|9068|1286|2050)!!\" then @transfer_out"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 2357,
+          "has": "when next_clinical_location_id != location_id and next_encounter_type_hiv != 186 then @transfer_out := 1"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 1873,
+          "has": "when obs regexp \"!!1285=!!\" then @transfer_out"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 1876,
+          "has": "when next_clinical_location_id != location_id and next_encounter_type_hiv != 186 then @transfer_out := 1"
+        }
+      ],
+      "said_by": ["reading"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "When a clinician answers \"Transfer care to other centre\", is the patient meant to leave this clinic’s count? By the programs they do not.",
+      "note": "The lines are there, but the status is not taken from them: it asks for a transfer form (kind 116) beside the date (monthly program, lines 344 and 345). The second half can move no count of this line: once the patient is seen elsewhere, that visit is the month’s visit."
+    },
+    {
+      "id": "A8",
+      "says": "The transfer is dated to the return date where no visit follows; else to the next visit elsewhere; else to the transfer form.",
+      "reads": [
+        "return date",
+        "day of the visit",
+        "place of the visit",
+        "kind of visit"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 111,
+          "has": "\"Transferred out: the index page gives the rules",
+          "does": "NOT JUDGED"
+        }
+      ],
+      "programs": [
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 1889,
+          "has": "when @transfer_out and next_clinical_datetime_hiv is null then"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 1890,
+          "has": "when next_clinical_location_id != location_id then"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 1891,
+          "has": "when transfer_transfer_out_bncd then"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 2379,
+          "has": "then @transfer_out_date := date(@cur_rtc_date)"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 2381,
+          "has": "when next_clinical_location_id != location_id then @transfer_out_date"
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 2383,
+          "has": "date_add(cur_rtc_date, interval 28 day)"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "note": "The three arms are the older program’s. The newer has the same order, with 28 days added to a return date still to come, and takes a return date that may be another patient’s (its lines 2379, 2380 and 2382)."
+    },
+    {
+      "id": "A9",
+      "says": "A transferred patient stops being in care here from the month after the transfer where a transfer form of the same day exists, and from the month of the transfer where it does not.",
+      "reads": ["kind of visit", "day of the visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 111,
+          "has": "\"Transferred out: the index page gives the rules",
+          "does": "NOT JUDGED"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 344,
+          "has": "> transfer_out_date AND date_format(transfer_out_date"
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 345,
+          "has": "when date(transfer_out_date) < date(endDate)"
+        }
+      ],
+      "said_by": ["reading"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "in doubt",
+      "for_the_owner": "Is there a clinical reason for the two halves? The commented-out line 333 had one rule for all: from the month after the transfer.",
+      "note": "Two conditions turned into one sentence. The first half is the program’s. The second is not: line 345 compares the transfer’s day with the transfer form’s, and where there is no form the comparison is with nothing and never holds. It holds only for a form of another day."
+    },
+    {
+      "id": "A10",
+      "says": "Death is looked for first, then transfer, then lateness: a patient both transferred and late is \"transferred\".",
+      "reads": [
+        "recorded death date",
+        "date of death",
+        "kind of visit",
+        "return date"
+      ],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 478,
+          "has": "status: \"dead\",",
+          "does": "death is returned before the return date is looked at"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 342,
+          "has": "@status := \"dead\""
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 344,
+          "has": "@status := \"transfer_out\""
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 347,
+          "has": "@status := \"defaulter\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "note": "It can move no count of this line: all three are left out whichever is named. It decides only the reason shown."
+    }
+  ],
+  "unsaid": [
+    {
+      "id": "U2",
+      "does": "Only a return date written at a clinician’s visit is kept for a later visit; one written at an outreach record is not.",
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 346,
+          "has": "for (const record of [...mv.clinical].reverse())",
+          "does": "looks at clinician’s visits only"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 449,
+          "has": "WHEN t1.obs REGEXP '!!5096=' AND t1.is_clinical_encounter = 1"
+        }
+      ],
+      "pair": "U2"
+    },
+    {
+      "id": "U3",
+      "does": "A person marked dead with no day has no date of death, and nothing else is looked at: such a patient goes on being counted while their return date allows.",
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 413,
+          "has": "if (facts.person.dead) return null;",
+          "does": "stops there"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 740,
+          "has": "when p.dead or p.death_date then"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 579,
+          "has": "when p.dead or p.death_date then"
+        }
+      ],
+      "pair": "U3"
+    },
+    {
+      "id": null,
+      "does": "The day of a visit that records a death is used only where no earlier record has given a day.",
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 432,
+          "has": "const answer: Answer | null = held ? null : deathAnswer(record);",
+          "does": "asks only when nothing is held"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 742,
+          "has": "when @prev_id != @cur_id or @death_date is null then"
+        }
+      ],
+      "pair": null
+    }
+  ]
+}
