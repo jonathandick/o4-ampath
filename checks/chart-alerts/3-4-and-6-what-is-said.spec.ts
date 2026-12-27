@@ -20,6 +20,7 @@ import {
   expectPopUps,
   goToChart,
   LINES,
+  lookOf,
   POP_UPS,
   saidInThePlace,
   written,
@@ -106,6 +107,29 @@ test(
       const [r = 0, g = 0, b = 0] = (colour?.match(/\d+/g) ?? []).map(Number);
       expect(Math.max(r, g, b) - Math.min(r, g, b), `${String(colour)} is grey`).toBeLessThan(16);
     }
+  },
+);
+
+test(
+  ...named(
+    'ca3-above',
+    'the grey line stands once on the chart, above AMPATH’s lines, in plain words; only the age of an old copy is bold',
+  ),
+  async ({ page, context }) => {
+    await logIn(context);
+    const { uuid } = await made('A');
+    const { state } = await basisOf(uuid);
+    await goToChart(page, uuid);
+    await expectLines(page, expectedFor('A'));
+    const said = await saidInThePlace(page);
+    if (WHERE_IT_IS_SAID !== 'a grey line on the chart') return; // the owner's other answers
+    expect(said.times, 'how many times it is said').toBe(1);
+    for (const r of expectedFor('A'))
+      expect(said.bottom, `it ends above ${r.title}`).toBeLessThanOrEqual(
+        ((await lookOf(page, LINES, r))?.box.top ?? 0) + 1,
+      );
+    if (state === 'fresh') expect(said.bold, 'bold words over a fresh copy').toBe('');
+    else expect(said.bold, 'bold words over an old copy').toMatch(/\bdays? old\b/i);
   },
 );
 
