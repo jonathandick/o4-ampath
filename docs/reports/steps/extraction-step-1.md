@@ -81,4 +81,4 @@ The second line is a check beside the step: the design no longer keeps the narro
 - **Equality here is of one column on newest visits,** on fourteen patterns of patient. E3 compared that column on all 201,609 visits; this adds nothing about the other columns.
 - **The times are of one machine,** at the small size. The reported cost is not visible to this sitting.
 
-**Start and end by this machine's clock, UTC, 27 Dec 2026:** 18:16 to about 18:42. The clock cannot be trusted to show all the time that passed.
+**Start and end by this machine's clock, UTC, 27 Dec 2026:** 18:16 to about 18:40. The clock cannot be trusted to show all the time that passed.
