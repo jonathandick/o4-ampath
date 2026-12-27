@@ -30,7 +30,7 @@ print('Every entry held');
 for (const one of marked)
   for (const f of one.held) {
     const named = m.saysNotCarried(f) ? 'not carried' : 'NOT NAMED "not carried"';
-    print(`  [${named}; ${m.featureOf(f, drawing) ?? 'none of the three'}] ${m.say(one.file, f)}`);
+    print(`  [${named}; ${m.featureOf(f, drawing) ?? 'none of the six'}] ${m.say(one.file, f)}`);
   }
 const ampath = d.readAmpath(forms);
 const moved = m.judgeUnmoved(d.readJson('../ampath-findings.json'), d.keep(ampath));
@@ -47,9 +47,9 @@ print('The measure');
 print(
   `  With no mark, the same dictionary: ${String(unmarked.filter(m.isOpen).length)} of 5 would open whole; ${String(count(unmarked))} entries held (${causes(unmarked)})`,
 );
-print(`  Would open whole: ${String(open)} of 5. Predicted 4: ${met(m.judgeOpen(marked))}`);
+print(`  Would open whole: ${String(open)} of 5. Predicted 3: ${met(m.judgeOpen(marked))}`);
 print(
-  `  Entries held: ${String(count(marked))} (${causes(marked)}). Predicted 12 or fewer, all in the cookbook: ${met(m.judgeHeld(marked))}`,
+  `  Entries held: ${String(count(marked))} (${causes(marked)}). Predicted 12 or fewer in the cookbook, 2 in the mental health form, none elsewhere: ${met(m.judgeHeld(marked))}`,
 );
 print(`  Each named "not carried": ${met(m.judgeNamed(marked))}`);
 print(
