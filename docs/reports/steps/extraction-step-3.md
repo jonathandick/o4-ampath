@@ -8,10 +8,10 @@
 
 - **49 patients, 310 answers stated by the pages** (each asked of the calculators and of the walk), and six checks more.
 - **17 checks are red on the code as built,** from six causes (below). Each is marked as expected to fail, with its reason; none was loosened and no code was changed.
-- **AMPATH's newer summary and monthly dataset, run unchanged on MySQL 5.7.44: 146 of 146 answers are the pages'.** Three of its answers were taken before the late visits and are in a further 9 of 9.
+- **AMPATH's newer summary and monthly dataset, run unchanged on MySQL 5.7.44: 146 of 146 answers are the pages',** and 9 of 9 for the three late patients before their late visit was typed in.
 - **The walk read straight from that same database differs from the pages in 8,** the same 8 as in the checks.
 - **Green everywhere:** a visit record left out whole, the late-entered visits, start rules 2, 5 and 6 and "replaced", and every way of knowing a death from a visit but one.
-- **Two questions for the project owner,** where the pages do not say what must be true. In both, the walk and AMPATH's program give different answers today. By the plan's own stop for this step, **the walk's columns `regimen_on_record` and `art_start_date` are not to be taken on until they are answered.**
+- **Two questions for the project owner,** where the pages do not say what must be true. In both, the walk and AMPATH's program give different answers today. By the plan's own stop for this step, **the walk's columns `regimen_on_record` and `art_start_date` should not go into the product until they are answered.**
 
 ## Run it
 
@@ -92,7 +92,7 @@ The pages do not settle these, and no rule was made up. Neither is asked of AMPA
 
 **Question 1. When a clinic visit and another kind of record fall on the same day, does the other record count towards that visit?**
 
-Example: a woman is seen in the clinic on 5 March at 10:00. Nobody writes down her regimen. At 14:00 the same day another record, one that is not a clinic visit, does write it down. She has no earlier visit. At the end of March, is she on treatment? AMPATH's program says yes, whatever the hour: it puts the day's other records before the day's clinic visit. Our two programs say no at 14:00 and yes at 08:00. The definition page says only that the records of one day are ordered by their kind; it does not say which kind comes first.
+Example: a woman is seen in the clinic on 5 March at 10:00. Nobody writes down her regimen. At 14:00 the same day another record, one that is not a clinic visit, does write it down. She has no earlier visit. At the end of March, is she on treatment? AMPATH's program says yes, whatever the hour: it puts such a record before the day's clinic visit. Our two programs say no at 14:00 and yes at 08:00. The definition page says only that the records of one day are ordered by their kind; it does not say which kind comes first.
 
 - _Yes, whatever the hour,_ as AMPATH's program does. The page then says "records that are not clinical come first in their day".
 - _Only if it was written before the clinic visit._ Our programs stay as they are, the page changes, and our counts will differ from AMPATH's for such patients.
