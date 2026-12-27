@@ -764,3 +764,37 @@ For the form's author: nothing is wrong in the form; it opens when the engine ca
 3. **The list of causes is read from a page.** `s6-closed-lists` holds the engine's list of held causes
    equal to the table in `engine/specs/o4-forms-s1-amendment.md`. The builder adds a row there for each
    new cause, in the same commit, and the check does not change.
+
+### Step 2, the hold for a date with a time
+
+`s5-20d-disabled-encounter`, `s5-Le-open-stay-open` and `s6-Dn-before` are changed as section 9 says,
+and the census and the kept file move the second time, to 8 / 75 / 42. No check changed at step 1 is
+changed again, but for `fd-ampath-census` and the kept file. A new check, `fd-time-reported`, asks that
+a form read in the O3 dialect is not held for such a question and that its report says so once, at the
+question, in the words that hold the form in AMPATH's dialect. It waits on
+`engine/e2e/form-dialects/pending.json` until the hold is built.
+
+The finding is step 1's, with the cause `H13` and these words; in the O3 dialect it is among the things
+reported, with the same `what`:
+
+```text
+"Time given:": a date with a time is not built: the time would not be saved.
+For the form's author: nothing is wrong in the form; it opens when the engine can save this.
+```
+
+**The kept file, old to new.** Six findings are new, all of H13; none is gone; no other form changes.
+
+| Form                         | State before           | State after | New findings                                                      |
+| ---------------------------- | ---------------------- | ----------- | ----------------------------------------------------------------- |
+| CWC follow up v1.1           | held                   | held        | `hepb_birthdose_datetime`                                         |
+| Maternity admission v1.2     | opens, things reported | held        | `referralArrivalTime`, `romDateTime`                              |
+| Pre operation checklist v1.0 | opens, things reported | held        | `timeGiven`, `regularMedicationTimeGiven`, `timeArrivedReception` |
+
+### What stops the hold for a date with a time from landing, to be ruled
+
+- **`fd-never-guessed` goes red,** and section 10 says it does not move. It reads the five O3 forms with
+  no mark, and a file with no mark is read in AMPATH's dialect. So the surgery form is held for H13
+  there, and one of the five opens where the check asks for two. It is not covered by the project
+  owner's answers, and it was not changed.
+- The reported line in the O3 dialect moved no other green check.
+- The second and third points of step 1 hold here too: six certain faults more, or a note.

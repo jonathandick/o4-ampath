@@ -19,6 +19,7 @@ import {
   readFile,
   type FormReport,
 } from '../support/forms.js';
+import { wronglyHeld } from '../support/holds.js';
 import { GROUP, REQUIRED, settingsOf, wrongWith } from '../support/s8-settings.js';
 import { WOMAN_OF_27, q, refusalKinds } from '../support/state.js';
 import {
@@ -531,11 +532,11 @@ const stillHeld = (names: string[]): [string, unknown][] =>
 
 describe('S5-Le: the census (part 6)', () => {
   test(
-    's5-Le-open-stay-open: the 27 forms that open today still open; the counselling form v1.0 is refused, for its question with no id',
+    's5-Le-open-stay-open: the 27 forms that open today still open, but for those on the closed list, each for its one hold alone; the counselling form v1.0 is refused, for its question with no id',
     marks('s5-Le-open-stay-open'),
     () => {
       expect(OPEN_TODAY).toHaveLength(27);
-      expect(stillHeld(OPEN_TODAY)).toEqual([]);
+      expect(wronglyHeld(OPEN_TODAY.map((name) => `${name}.json`))).toEqual([]);
       const refused = readFile('poc counselling form v1.0.json').report.held;
       expect(refused.map((f) => f.cause)).toEqual(['H8']);
     },

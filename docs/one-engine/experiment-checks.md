@@ -60,6 +60,7 @@ The design gives no names. These are the ones the checks use:
 | `fd-mark-unknown`      | A mark that is neither is refused, never read through some table                                                           |
 | `fd-ampath-spelling`   | AMPATH's short `hide` reaches the model with no mark; with the O3 mark it does not, and is told                            |
 | `fd-o3-kind`           | A `toggle` is a kind of question with the O3 mark, and is held with none                                                   |
+| `fd-time-reported`     | Written 27 Dec 2026, pending: a date with a time holds no form with the O3 mark, and is reported in the hold's words       |
 
 **Green today, and to stay green through the experiment.**
 

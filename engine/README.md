@@ -85,7 +85,8 @@ failed and 1 pending, exit code 2. The one pending, `checks/form-checker/the-bui
 at the top of the repository, waits for the distribution's build.
 
 The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
-passed and none pending, exit code 0 (`docs/one-engine/experiment-checks.md`).
+passed and 1 pending, exit code 2 (`docs/one-engine/experiment-checks.md`). The one pending,
+`fd-time-reported`, waits for the hold for a date with a time.
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).

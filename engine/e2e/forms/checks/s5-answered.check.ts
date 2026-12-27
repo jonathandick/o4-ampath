@@ -16,6 +16,7 @@ import {
   read,
   readFile,
 } from '../support/forms.js';
+import { TIME_HOLD, heldFile } from '../support/holds.js';
 import { lifted, openModel, saysOf, work, writtenQuestions, type Json } from '../support/s5.js';
 import { date, q, type Patient } from '../support/state.js';
 
@@ -149,7 +150,7 @@ describe('disable: "true"', () => {
     },
   );
   test(
-    's5-20d-disabled-encounter: disable: "true" on the provider and the place: the form is not held, both keep the answer they are given and cannot be typed in; maternity admission v1.2 opens',
+    's5-20d-disabled-encounter: disable: "true" on the provider and the place: the form is not held, both keep the answer they are given and cannot be typed in; maternity admission v1.2 is held for its dates with a time alone',
     marks('s5-20d-disabled-encounter'),
     () => {
       const of = (id: string, type: string): Json => ({
@@ -171,7 +172,7 @@ describe('disable: "true"', () => {
         expect(q(state, id).enterable, id).toBe(false);
         expect(q(state, id).value, id).toBe(value);
       }
-      expect(readFile('poc maternity admission form v1.2.json').report.held).toEqual([]);
+      heldFile('poc maternity admission form v1.2.json', TIME_HOLD);
     },
   );
 });

@@ -8,6 +8,7 @@
 import { describe, expect, test } from 'vitest';
 import { formFiles, marks, readFile, read } from '../support/forms.js';
 import { allQuestions } from '../support/forms.js';
+import { wronglyHeld } from '../support/holds.js';
 import { BOY_OF_5, triage } from '../support/state.js';
 import { CASE_DAY, afterSave, heldFrom, hold, planned, save } from '../support/save.js';
 import {
@@ -699,11 +700,11 @@ const opens = (file: string): boolean => readFile(file).report.held.length === 0
 
 describe('S6-Dn: the census', () => {
   test(
-    's6-Dn-before: no form open before is held, but the counselling form v1.0, refused for its question with no id',
+    's6-Dn-before: no form open before is held, but for those on the closed list, each for its one hold alone, and the counselling form v1.0, refused for its question with no id',
     marks('s6-Dn-before'),
     () => {
       expect(OPEN_BEFORE).toHaveLength(43);
-      expect(OPEN_BEFORE.filter((file) => !opens(file))).toEqual([]);
+      expect(wronglyHeld(OPEN_BEFORE)).toEqual([]);
       const refused = readFile('poc counselling form v1.0.json').report.held;
       expect(refused.map((f) => f.cause)).toEqual(['H8']);
     },

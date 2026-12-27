@@ -3,7 +3,8 @@
 import { describe, expect, test } from 'vitest';
 import { keep, madeUpDictionary, readAmpath, readDemo, readJson } from '../support/dialects.mjs';
 import { forms, marks, type Dialect } from '../support/interface.js';
-import { heldByCause, type Kept } from '../support/measure.js';
+import { heldByCause, isOpen, type Finding, type Kept } from '../support/measure.js';
+import { TIME_WORDS } from '../../forms/support/sweep.js';
 
 type Json = Record<string, unknown>;
 const example = readJson('../worked-example.json') as {
@@ -31,6 +32,10 @@ const TOGGLE = withWeeks({
   },
 });
 const NO_HIDE = withWeeks({ hide: undefined });
+const TIMED = withWeeks({
+  hide: undefined,
+  questionOptions: { rendering: 'datetime', concept: '00000000-0000-4000-8000-00000000d004' },
+});
 
 describe('a form is read through the table of the mark, and of no other', () => {
   test(
@@ -100,6 +105,28 @@ describe('a form is read through the table of the mark, and of no other', () => 
     () => {
       expect(read(TOGGLE).report.held.map((f) => f.cause)).toContain('H2');
       expect(read(TOGGLE, 'o3').report.held).toEqual([]);
+    },
+  );
+
+  test(
+    "fd-time-reported: a question of a date with a time: with the O3 mark the form is not held for it and its report says, once and at the question, that the time would not be saved; in AMPATH's dialect the same words hold the form",
+    marks('fd-time-reported'),
+    () => {
+      // docs/forms/nested-groups-finding.md, at the top of the repository, section 10. No form read in
+      // the O3 dialect goes on a site's list while this stands.
+      const said = (list: Finding[]): Finding[] => list.filter((f) => f.what.includes(TIME_WORDS));
+      const surgery = readDemo(forms, 'o3').filter((one) => one.file.startsWith('surgery-'));
+      expect(surgery.map((one) => [isOpen(one), one.held])).toEqual([[true, []]]);
+      const told = said(surgery[0]?.reported ?? []);
+      expect(told.map((f) => f.where.question)).toEqual(['Time_of_Procedure']);
+      expect(told[0]?.what).toContain('Time of Procedure');
+      const [o3, ampath] = [read(TIMED, 'o3').report, read(TIMED, 'ampath').report];
+      expect([isOpen({ ...o3, file: '', dialect: 'o3' }), o3.held]).toEqual([true, []]);
+      expect([ampath.state, said(ampath.reported)]).toEqual(['held', []]);
+      const [reported, held] = [said(o3.reported), said(ampath.held)];
+      expect([reported.length, held.length]).toEqual([1, 1]);
+      expect(reported[0]?.where.question).toBe('coughWeeks');
+      expect(reported[0]?.what).toBe(held[0]?.what);
     },
   );
 

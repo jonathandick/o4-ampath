@@ -1,8 +1,9 @@
 // AMPATH's side of the experiment's measure (docs/design/one-engine-many-schemas.md, part 5): its
 // files untouched, its census 8, 83 and 34, "with not one finding changed". If any of these turns
 // red, the sitting stops (the design's own stop). ampath-findings.json is never written again to
-// make it green. It was changed on the project owner's answer of 27 Dec 2026, and only by the findings
-// of the hold for a group inside a group: 83 and 34 became 77 and 40 (docs/forms/nested-groups-finding.md,
+// make it green. It was changed on the project owner's answers of 27 Dec 2026, and only by the findings
+// of the two holds, for a group inside a group and for a date with a time: 83 and 34 became 77 and 40,
+// then 75 and 42 (docs/forms/nested-groups-finding.md,
 // at the top of the repository, sections 8 and 11, which has the difference line by line).
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -30,7 +31,7 @@ describe("AMPATH's forms are read as they were", () => {
   );
 
   test(
-    'fd-ampath-census: the census is 8 with nothing reported, 77 with things reported, 40 held',
+    'fd-ampath-census: the census is 8 with nothing reported, 75 with things reported, 42 held',
     marks('fd-ampath-census'),
     () => {
       expect(statesOf(readAmpath(forms))).toEqual([...PREDICTED.ampath]);
