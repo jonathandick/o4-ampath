@@ -1,0 +1,22 @@
+# Step 2 of the extraction design's revision: two servers, each as `held` in docker-compose.yml
+# (2 processors, 4 GB, 2 GB of it the server's own store). `plain` is AMPATH's public files as they
+# come; `added` is the same with two indexes on OUR COPY of the record's tables. Made-up data only.
+x-server: &server
+  image: mysql:5.7.44@sha256:4bc6bc963e6d8443453676cae56536f4b8156d78bae03c0145cbe47c2aad73bb
+  environment:
+    MYSQL_ROOT_PASSWORD: made-up
+  command: --innodb-buffer-pool-size=2G --sql-mode= --character-set-server=latin1 --collation-server=latin1_swedish_ci --innodb-log-file-size=512M --secure-file-priv= --skip-name-resolve --performance-schema-events-statements-history-long-size=80000 --performance-schema-max-sql-text-length=160
+  cpus: 2
+  mem_limit: 4g
+  memswap_limit: 4g
+name: o4-measure
+services:
+  plain:
+    <<: *server
+    volumes: ["plain:/var/lib/mysql", "./.made:/made:ro"]
+  added:
+    <<: *server
+    volumes: ["added:/var/lib/mysql", "./.made:/made:ro"]
+volumes:
+  plain:
+  added:
