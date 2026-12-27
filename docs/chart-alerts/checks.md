@@ -1,8 +1,8 @@
 # The checks for the chart's alerts, first slice
 
-27 Dec 2026. **47 checks, all pending, and 7 that run today and pass.** They were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
+27 Dec 2026. **48 checks, all pending, and 7 that run today and pass.** They were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
 
-**The corrected scenarios are approved** (27 December 2026, the decisions page). They were not when these checks were written, and two choices of the project owner were open. Both answers are the values the checks already had, so no check was changed: the notice is one plain grey line on the chart, and both reminders are shown. Each is still one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
+**The corrected scenarios are approved** (27 December 2026, the decisions page). They were not when these checks were written, and two choices of the project owner were open. Both answers are the values the checks already had, so no check was changed; one, `ca3-above`, was added for the grey line. **The project owner's answers of 27 December 2026:** the corrected wording is approved; both reminders are shown; the notice is one plain grey line on the chart, above AMPATH's reminders. Each is still one constant in `checks/chart-alerts/choices.ts`, and nothing else there says either answer.
 
 ## Running them
 
@@ -17,10 +17,10 @@
 
 ## The two choices
 
-| Choice                                                             | Set now to                         | Checks that depend on it                                                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A) | Five: `ca3-said`, `ca3-not-a-reminder`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                   |
-| 2. Which reminders are worked out here: two, or the blue one alone | both                               | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
+| Choice                                                             | Set now to                         | Checks that depend on it                                                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Where the screen says "made up" and how old the copy is         | `a grey line on the chart` (way A) | Six: `ca3-said`, `ca3-not-a-reminder`, `ca3-above`, `ca6-said`, `ca7-no-table-said`, `ca7-no-visit-said`                                                                                                                                                                                    |
+| 2. Which reminders are worked out here: two, or the blue one alone | both                               | Every check that names what a patient is given, through one function: all of `ca1-`, `ca2-` and `ca6-` but `ca2-T`, `ca2-lines-T`, `ca2-own-evidence` and `ca2-no-cervical`; and `ca3-not-a-reminder`, `ca3-above`, `ca4-nothing-of-ours`, `ca4-marked`, `ca4-withheld`, `ca4-what-this-is` |
 
 **What the other answers do, tried on a throwaway site** (below):
 
@@ -60,13 +60,14 @@
 | `ca2-own-evidence`  | **Another patient's row.** The newest visit named, and the visit of each fact, are that patient's in the record; a laboratory row is not taken for a visit  |
 | `ca2-no-cervical`   | **Another patient's row.** The cervical screening reminder, whose query AMPATH does not hold to the patient, is given to nobody and its program is not kept |
 
-### 3. Every chart says what its reminders rest on (3)
+### 3. Every chart says what its reminders rest on (4)
 
-| Check                | What it holds                                                                                            |
-| -------------------- | -------------------------------------------------------------------------------------------------------- |
-| `ca3-basis`          | The answer names its table, when the copy was taken and built, the day asked and the state               |
-| `ca3-said`           | Chart, choice 1: "made up", "stand-in" and the hour of the copy, for A, C, T and a patient with no visit |
-| `ca3-not-a-reminder` | Chart, choice 1: it is outside AMPATH's lines and pop-ups; the grey line is grey and has no button       |
+| Check                | What it holds                                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ca3-basis`          | The answer names its table, when the copy was taken and built, the day asked and the state                  |
+| `ca3-said`           | Chart, choice 1: "made up", "stand-in" and the hour of the copy, for A, C, T and a patient with no visit    |
+| `ca3-not-a-reminder` | Chart, choice 1: it is outside AMPATH's lines and pop-ups; the grey line is grey and has no button          |
+| `ca3-above`          | Chart, choice 1: it stands once, above AMPATH's lines, and nothing in it is bold but the age of an old copy |
 
 ### 4. Nobody could take it for AMPATH's server (5)
 
@@ -134,7 +135,7 @@ W1 to W3 hold the 25 titles, their types and order, three messages and the colou
 
 ## What was seen red, and what was not
 
-**All 47 were seen red three times, and green once.** The site could not be built here: its foundation is a private repository outside this sitting's reach. So they were run from a copy of this repository, outside it, against an imitation of the site, its login and its chart, with a real MySQL 8.0.46 as the replica. All of it is deleted. **No check has been run on the real site, on the real chart, or with AMPATH's real module.**
+**All 48 were seen red and green.** What follows is of the 47 written first; `ca3-above` came after the owner's answers and is spoken of below the table. The site could not be built here: its foundation is a private repository outside this sitting's reach. So they were run from a copy of this repository, outside it, against an imitation of the site, its login and its chart, with a real MySQL 8.0.46 as the replica. All of it is deleted. **No check has been run on the real site, on the real chart, or with AMPATH's real module.**
 
 | Tried against                                                                              | Result                                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -142,6 +143,8 @@ W1 to W3 hold the 25 titles, their types and order, three messages and the colou
 | The same with the patients there                                                           | 47 red, each for the reason beside it on the pending list: no list of reminders, no service to ask or stop, no line on the chart, a refusal that is not the stand-in's |
 | A crude but right stand-in and chart                                                       | 47 green                                                                                                                                                               |
 | The same with one fault at a time                                                          | Every check red for at least one fault that its words name (the table below)                                                                                           |
+
+`ca3-above` was tried on a second, smaller imitation of the chart. It was green with a right line, over a new copy and an old one. It was red with nothing answering, and for each of five faults: no line, the line below AMPATH's, the line twice, a bold word over a new copy, and the age of an old copy not bold.
 
 The seven that run today are green. W7 was seen red, for an entry with no check. W1 to W6 were each seen red for one word or colour changed in the page, the design, the mockups or `choices.ts`.
 
@@ -259,4 +262,4 @@ Not tried here and worth trying:
 
 ## Time
 
-By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; first pushed at 19:00:22; then main was merged and this page brought to the owner's answers. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. No figure of cost is shown to this sitting.
+By this computer's clock (UTC, 27 Dec 2026): begun 18:35:47; the last full run ended at about 18:58:30; first pushed at 19:00:22; then main was merged, this page brought to the owner's answers, and `ca3-above` added by about 19:06. The limit was 75 minutes. At 18:59:47 an outside server's clock agreed to the second. No figure of cost is shown to this sitting.

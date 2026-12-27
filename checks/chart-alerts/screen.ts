@@ -130,6 +130,11 @@ export interface Words {
   background?: string;
   colour?: string;
   controls?: number;
+  /** The words of it that are drawn bold. */
+  bold?: string;
+  /** How many times it is said there. */
+  times?: number;
+  bottom?: number;
 }
 /**
  * What the site itself says, in the place chosen, of what the reminders of the open chart rest on:
@@ -142,13 +147,15 @@ export async function saidInThePlace(page: Page): Promise<Words> {
   const read = (): Promise<Words | undefined> =>
     page.evaluate(
       ([place, lines, popUps]) => {
-        const found = [...document.querySelectorAll(place)]
+        const all = [...document.querySelectorAll(place)]
           .flatMap((p) => [...p.querySelectorAll('*')])
           .filter((e): e is HTMLElement => e instanceof HTMLElement)
           .filter((e) => !e.closest(lines) && !e.closest(popUps))
           .filter((e) => /made[- ]up/i.test(e.innerText) && /\bcopy\b/i.test(e.innerText))
           .filter((e) => !e.querySelector(lines) && !e.querySelector(popUps))
-          .sort((a, b) => a.innerText.length - b.innerText.length || (a.contains(b) ? 1 : -1))[0];
+          .filter((e) => e.getClientRects().length > 0)
+          .sort((a, b) => a.innerText.length - b.innerText.length || (a.contains(b) ? 1 : -1));
+        const found = all[0];
         if (!found) return undefined;
         let behind: Element | null = found;
         while (
@@ -161,6 +168,12 @@ export async function saidInThePlace(page: Page): Promise<Words> {
           background: behind ? getComputedStyle(behind).backgroundColor : 'rgb(255, 255, 255)',
           colour: getComputedStyle(found).color,
           controls: found.querySelectorAll('button, [role="button"]').length,
+          bold: [found, ...found.querySelectorAll<HTMLElement>('*')]
+            .filter((e) => Number(getComputedStyle(e).fontWeight) >= 600)
+            .map((e) => e.innerText)
+            .join(' '),
+          times: all.filter((e) => !all.some((other) => other !== e && e.contains(other))).length,
+          bottom: found.getBoundingClientRect().bottom,
         };
       },
       [within, LINES, POP_UPS] as const,
