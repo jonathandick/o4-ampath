@@ -1,0 +1,85 @@
+{
+  "name": "Made-up cough screen",
+  "version": "1",
+  "processor": "EncounterFormProcessor",
+  "encounterType": "00000000-0000-4000-8000-0000000e0e00",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Cough",
+      "sections": [
+        {
+          "label": "Cough screen",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Cough today?",
+              "id": "cough",
+              "type": "obs",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "00000000-0000-4000-8000-00000000d001",
+                "answers": [
+                  { "concept": "00000000-0000-4000-8000-00000000d002", "label": "Yes" },
+                  { "concept": "00000000-0000-4000-8000-00000000d003", "label": "No" }
+                ]
+              }
+            },
+            {
+              "label": "For how many weeks?",
+              "id": "coughWeeks",
+              "type": "obs",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "00000000-0000-4000-8000-00000000d004",
+                "min": "1",
+                "max": "52"
+              },
+              "hide": {
+                "hideWhenExpression": "cough !== '00000000-0000-4000-8000-00000000d002'"
+              }
+            },
+            {
+              "label": "Medicines given today",
+              "id": "medicines",
+              "type": "obsGroup",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "00000000-0000-4000-8000-00000000d005"
+              },
+              "questions": [
+                {
+                  "label": "Medicine",
+                  "id": "medicine",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "00000000-0000-4000-8000-00000000d006",
+                    "answers": [
+                      {
+                        "concept": "00000000-0000-4000-8000-00000000d007",
+                        "label": "Cough syrup"
+                      },
+                      { "concept": "00000000-0000-4000-8000-00000000d008", "label": "Antibiotic" }
+                    ]
+                  }
+                },
+                {
+                  "label": "For how many days?",
+                  "id": "medicineDays",
+                  "type": "obs",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "00000000-0000-4000-8000-00000000d009",
+                    "min": "1"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
