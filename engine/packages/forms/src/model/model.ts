@@ -396,6 +396,7 @@ export const HELD_CAUSES = [
   'H9',
   'H10',
   'H11',
+  'H12',
 ] as const;
 export const REPORTED_CAUSES = [
   'P1',

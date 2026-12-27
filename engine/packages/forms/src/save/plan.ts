@@ -370,8 +370,36 @@ function allWithin(questions: Question[]): Question[] {
   return questions.flatMap((each) => [each, ...allWithin(each.questions)]);
 }
 
+/**
+ * A group inside a group is not built: its answers have no place in the plan. Every one that holds a
+ * shown answer, at any depth and in any row, stops the save by name (H12 holds such a form).
+ */
+function stopInnerGroups(questions: Question[], walked: Walked): void {
+  for (const group of questions) {
+    if (group.save !== 'obsGroup') continue;
+    for (const inner of allWithin(group.questions)) {
+      if (inner.save !== 'obsGroup') continue;
+      const within = new Set(
+        allWithin(inner.questions).map((each) => walked.keys.get(each) ?? each.id),
+      );
+      const answered = [...walked.byAddress.keys()].some(
+        (address) => within.has(address.split('#')[0] ?? '') && valueAt(walked, address) !== null,
+      );
+      if (answered)
+        walked.stops.push({
+          question: inner.id,
+          address: walked.keys.get(inner) ?? inner.id,
+          kind: 'notBuilt',
+          message: `"${inner.label || inner.id}": a group inside a group is not built: its answers would not be saved.`,
+        });
+    }
+  }
+}
+
 function planQuestions(questions: Question[], walked: Walked): PlannedObservation[] {
   const out: PlannedObservation[] = [];
+  // Asked apart from the rows below, which are counted by a group's own questions alone.
+  stopInnerGroups(questions, walked);
   for (const question of questions) {
     if (question.save !== 'obsGroup') {
       out.push(...planOne(question, undefined, walked));

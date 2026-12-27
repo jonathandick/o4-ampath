@@ -501,6 +501,9 @@ function readNaming(
     return rule;
   }
 
+  /** The questions that are a group, or sit inside one. */
+  const inGroups = new Set<Question>();
+
   function readQuestion(
     written: Json,
     where: Place,
@@ -1314,6 +1317,16 @@ function readNaming(
         });
       }
     }
+    // A group inside a group is read, and held: the plan has no place for its answers.
+    const underGroup = inside !== undefined && inGroups.has(inside);
+    if (question.save === 'obsGroup' && underGroup)
+      held.push({
+        cause: 'H12',
+        where: { ...at, key: `${Q}.questionOptions.rendering` },
+        what: `"${question.label || id}": a group inside a group is not built: its answers would not be saved.`,
+        toDo: `${AUTHOR} nothing is wrong in the form; it opens when the engine can save this.`,
+      });
+    if (question.save === 'obsGroup' || underGroup) inGroups.add(question);
     questions.push({ question, repeat, where: at, groups, ...(inside ? { inside } : {}) });
     const innerRepeat = question.kind === 'repeating' ? id : repeat;
     for (const item of inner) {

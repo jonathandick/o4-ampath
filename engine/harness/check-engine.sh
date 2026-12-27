@@ -12,9 +12,17 @@
 #
 # This command changes nothing about what a suite runs or how it judges. It runs them, prints
 # each one's last lines, then each one's exit code beside the code README.md says to expect
-# today (one core check is red on purpose; the others carry pending lists). It exits 0 only
-# when every suite exited 0, so today it exits 1: the line "as README.md says" is there to be
-# read, and marks nothing as allowed to fail.
+# today (each carries a pending list, and a suite with one exits 2). It exits 0 only when every
+# suite exited 0, so today it exits 1: the line "as README.md says" is there to be read, and
+# marks nothing as allowed to fail.
+#
+# NO CHECK IS EXPECTED RED, and one is green for the wrong reason: s5-4f-date-rules-of-open-forms
+# looks only at forms that open, and ANC return v1.0 is shut (a group inside a group, H12). Its
+# two date rules are NOT mended:
+#   !isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2
+#   !isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24
+# When that form reopens the check is red again, this script and README.md go back to expecting
+# it, and that is not a regression (docs/forms/nested-groups-finding.md, section 10).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 out=test-results/engine-suites
@@ -33,7 +41,7 @@ run() { # <name> <expected exit code> <command...>
 }
 reset() { echo "== reset of the backend"; harness/reset.sh > "$out/reset.log" 2>&1 || { tail -n 20 "$out/reset.log"; echo "check engine: the backend could not be reset"; exit 1; }; }
 
-run core 1 npm run check:forms
+run core 2 npm run check:forms
 reset
 run backend 2 npm run check:forms-backend
 run screen 2 npm run check:forms-screen
@@ -50,7 +58,4 @@ for i in "${!names[@]}"; do
   [ "${codes[$i]}" = 0 ] || red=1
   echo "  ${names[$i]}: exit ${codes[$i]}: $note"
 done
-if ! grep -q 'Tests  1 failed' "$out/core.log" || ! grep -q 'FAIL .*s5-4f-date-rules-of-open-forms' "$out/core.log"; then
-  echo "  core: its red is not only the one check README.md names (s5-4f-date-rules-of-open-forms)"
-fi
 exit "$red"

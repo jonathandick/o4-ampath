@@ -25,10 +25,15 @@ cmp "amrs/configuration/backend_configuration/ampathforms/poc triage encounter f
 ## The map (`forms/forms.json`) and the corrections (`forms/corrections.json`)
 
 Written for this distribution. The map names, for each form record on the test backend, the
-file O4's forms engine draws for it, and is the list of forms the chart offers: the 27 HIV forms.
+file O4's forms engine draws for it, and is the list of forms the chart offers: 26 of the 27 HIV forms.
 An HIV form here is a published form that AMPATH's public files show in use, whose encounter type
 AMPATH's public programme settings allow at a visit of one of its HIV programmes. Where two files
 carry one name and version (mental health screening), the later file is taken.
+
+**Taken off the list: paediatric return v2.1.** The project owner decided it on 27 Dec 2026. The
+form has groups inside a group, and O4's engine does not save their answers: it asked them and left
+them out, and nothing said so (`docs/forms/nested-groups-finding.md`). It returns when a group
+inside a group is saved and checked. AMPATH's file is not at fault and is not changed.
 
 The corrections list holds two corrections, each to one question. A correction is put into the form
 as it is read, never into the file: it gives the question as AMPATH's file writes it and what stands

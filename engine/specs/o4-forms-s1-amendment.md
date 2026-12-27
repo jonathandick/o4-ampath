@@ -103,6 +103,7 @@ The closed list for `questionOptions.rendering`, from the 26 values the helper f
 | H9  | A list with no source, or a data source not on the closed list                                                                                            |                                                                           |
 | H10 | A concept the dictionary file does not have                                                                                                               |                                                                           |
 | H11 | A sub-form named in `referencedForms`; a file that is not a form (no pages, not JSON)                                                                     |                                                                           |
+| H12 | A group inside a group: its answers would not be saved (docs/forms/nested-groups-finding.md, at the top of the repository)                                |                                                                           |
 
 The share behind stop condition 1b is H5's: distinct rule texts held for type, over all distinct rule texts.
 

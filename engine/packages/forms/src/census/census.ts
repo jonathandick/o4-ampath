@@ -34,6 +34,7 @@ const HELD_NAMES: Record<string, string> = {
   H9: 'A list with no source, or a data source not on the closed list',
   H10: 'A concept the dictionary file does not have',
   H11: 'A sub-form named, or a file that is not a form',
+  H12: 'A group inside a group',
 };
 const REPORTED_NAMES: Record<string, string> = {
   P1: 'A rule names a question that is not in the form',

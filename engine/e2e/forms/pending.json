@@ -27,48 +27,8 @@
       "backend": true
     },
     {
-      "id": "in-plan-anc-initial-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 6 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so; its three mental health questions cannot be shown."
-    },
-    {
-      "id": "in-plan-anc-return-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 6 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so; its three mental health questions cannot be shown."
-    },
-    {
-      "id": "in-plan-pediatric-return-encounter-form-v2-1",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
-    },
-    {
-      "id": "in-plan-pnc-initial-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
-    },
-    {
-      "id": "in-plan-pnc-return-visit-form-v1-1",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
-    },
-    {
       "id": "in-plan-pre-operation-checklist-clinical-form-v1-0",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: three questions that ask a date with a time (timeGiven, regularMedicationTimeGiven, timeArrivedReception) given 2026-12-21T10:30 are planned as 2026-12-21, and nothing says so."
-    },
-    {
-      "id": "nested-hold-plain-in-plain",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the form opens, and the inner group is not in the plan."
-    },
-    {
-      "id": "nested-hold-rows-in-plain",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the same."
-    },
-    {
-      "id": "nested-hold-rows-in-rows",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the form opens, and the two outer rows share one inner row."
-    },
-    {
-      "id": "nested-plan-never-silent",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the plan is made without the inner answer, and no stop names it."
-    },
-    {
-      "id": "nested-edit-never-silent",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the edit says that nothing has changed."
     },
     {
       "id": "nested-plain-in-plain",
@@ -119,40 +79,12 @@
       "needs": "the holder's reading. Red: the report says nothing of telecare v1.4's three holders. It does not ask that telecare opens: that waits for slice A too."
     },
     {
-      "id": "sweep-anc-initial-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the 6 of in-plan's entry for this form."
-    },
-    {
-      "id": "sweep-anc-return-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the 6 of in-plan's entry for this form."
-    },
-    {
-      "id": "sweep-pediatric-return-encounter-form-v2-1",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the 9 of in-plan's entry for this form."
-    },
-    {
-      "id": "sweep-pnc-initial-visit-form-v1-0",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the 9 of in-plan's entry for this form."
-    },
-    {
-      "id": "sweep-pnc-return-visit-form-v1-1",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the 9 of in-plan's entry for this form."
-    },
-    {
-      "id": "sweep-anc-encounter-form-v1-1",
-      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Not in use. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
-    },
-    {
       "id": "sweep-pre-operation-checklist-clinical-form-v1-0",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the time is cut from its three dates with a time."
     },
     {
       "id": "sweep-maternity-admission-form-v1-2",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Not in use. Red: the time is cut from its two dates with a time (referralArrivalTime, romDateTime)."
-    },
-    {
-      "id": "nested-site-list",
-      "needs": "paediatric return v2.1 off the site's list, forms/forms.json, which the hold's builder does (docs/forms/nested-groups-finding.md, section 6, question 1, answered by the project owner on 27 Dec 2026). It holds when the form returns: it must then open and lose nothing. Red: the form is on the list and loses nine answers."
     },
     {
       "id": "time-hold",

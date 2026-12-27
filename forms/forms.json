@@ -77,10 +77,6 @@
       "file": "poc pediatric initial encounter form v2.0.json",
       "name": "POC Pediatric Initial Encounter Form v2.0"
     },
-    "5a3b1e00-0000-4000-8000-000000000220": {
-      "file": "poc pediatric return encounter form v2.1.json",
-      "name": "POC Pediatric Return Encounter Form v2.1"
-    },
     "5a3b1e00-0000-4000-8000-000000000221": {
       "file": "poc post exposure prophylaxis encounter form v1.0.json",
       "name": "POC Post Exposure Prophylaxis Encounter Form v1.0"
