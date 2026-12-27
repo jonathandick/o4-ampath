@@ -1,0 +1,14 @@
+Row,Section,"The question, as the person filling the form reads it",Kind of answer,"Choices, in order",Must be answered?,Shown when,Who uses this answer,Same as on another form?,Guidance shown with the question [added at F1],Anything else about this question [added at F1]
+"(example, made up) 1",Today's visit,Weight,"A number, in kilograms, 1 to 250",,Yes,Always,The clinician at the next visit; the clinic's monthly count of visits,I don't know,Weigh without shoes,"Warn, but allow, if it is more than 10 kg different from the last visit"
+"(example, made up) 2",Today's visit,Is the patient coughing?,One choice,Yes; No,Yes,Always,I don't know,The TB screen on the return visit form,,
+"(example, made up) 3",Today's visit,For how many weeks?,"A number, whole weeks, 1 to 52",,"Yes, when shown",When row 2 is Yes,The TB clinic,,,
+1,,,,,,,,,,
+2,,,,,,,,,,
+3,,,,,,,,,,
+4,,,,,,,,,,
+5,,,,,,,,,,
+6,,,,,,,,,,
+7,,,,,,,,,,
+8,,,,,,,,,,
+9,,,,,,,,,,
+10,,,,,,,,,,
