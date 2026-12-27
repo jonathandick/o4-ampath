@@ -25,6 +25,98 @@
       "id": "s10-Mb-clock",
       "needs": "row falls to sprint 11 (section 22j). Sprint 10's build of row S10-Mb: an answer's own date read by the browser's clock (build 2's, `encounters.ts`). Red in New York: the server's day is given.",
       "backend": true
+    },
+    {
+      "id": "in-plan-anc-initial-visit-form-v1-0",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 6 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so; its three mental health questions cannot be shown."
+    },
+    {
+      "id": "in-plan-anc-return-visit-form-v1-0",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 6 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so; its three mental health questions cannot be shown."
+    },
+    {
+      "id": "in-plan-pediatric-return-encounter-form-v2-1",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
+    },
+    {
+      "id": "in-plan-pnc-initial-visit-form-v1-0",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
+    },
+    {
+      "id": "in-plan-pnc-return-visit-form-v1-1",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: 9 questions in a group inside a group are shown and answered, are not in the plan, and nothing says so."
+    },
+    {
+      "id": "in-plan-pre-operation-checklist-clinical-form-v1-0",
+      "needs": "a ruling: found by this check on 27 Dec 2026, outside the count of docs/forms/nested-groups-finding.md, and no group is in it. Red: three questions that ask a date with a time (timeGiven, regularMedicationTimeGiven, timeArrivedReception) given 2026-12-21T10:30 are planned as 2026-12-21, and nothing says so. Tried at the core alone."
+    },
+    {
+      "id": "nested-hold-plain-in-plain",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the form opens, and the inner group is not in the plan."
+    },
+    {
+      "id": "nested-hold-rows-in-plain",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the same."
+    },
+    {
+      "id": "nested-hold-rows-in-rows",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the form opens, and the two outer rows share one inner row."
+    },
+    {
+      "id": "nested-plan-never-silent",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the plan is made without the inner answer, and no stop names it."
+    },
+    {
+      "id": "nested-edit-never-silent",
+      "needs": "the hold (docs/forms/nested-groups-finding.md, section 5, option (i)); it holds after slices A and B too. Red: the edit says that nothing has changed."
+    },
+    {
+      "id": "nested-plain-in-plain",
+      "needs": "slice A (docs/forms/nested-groups-finding.md, section 5, option (ii)): the plan. Red: the inner group is not in it."
+    },
+    {
+      "id": "nested-plain-in-plain-cleared",
+      "needs": "slice A: the plan, the reading back and the edit. Red: the inner group is not in the plan."
+    },
+    {
+      "id": "nested-rows-in-plain",
+      "needs": "slice A: the plan. Red: the inner rows are not in it."
+    },
+    {
+      "id": "nested-rows-in-plain-cleared",
+      "needs": "slice A: the plan, the reading back and the edit. Red: the inner rows are not in the plan."
+    },
+    {
+      "id": "nested-rows-in-rows",
+      "needs": "slice B (docs/forms/nested-groups-finding.md, section 5, option (ii)), after its architect's sitting. Red: the state has one place for the inner question, where two outer rows need two."
+    },
+    {
+      "id": "nested-rows-in-rows-rule",
+      "needs": "slice B. Red: the inner group is worked out once and not for each outer row, and is shown in neither."
+    },
+    {
+      "id": "nested-rows-in-rows-cleared",
+      "needs": "slice B. Red: the state has one place for the inner question."
+    },
+    {
+      "id": "holder-asked",
+      "needs": "the holder's reading (docs/forms/nested-groups-finding.md, section 5, \"The holder\"). Red: the form is held for H2, an entry with no kind."
+    },
+    {
+      "id": "holder-saved",
+      "needs": "the holder's reading. Red: the form is held for H2."
+    },
+    {
+      "id": "holder-required",
+      "needs": "the holder's reading. Red: the form is held for H2."
+    },
+    {
+      "id": "holder-report",
+      "needs": "the holder's reading. Red: the form is held for H2, and the report does not speak of a holder."
+    },
+    {
+      "id": "holder-telecare",
+      "needs": "the holder's reading. Red: the report says nothing of telecare v1.4's three holders. It does not ask that telecare opens: that waits for slice A too."
     }
   ],
   "dropped": [

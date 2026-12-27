@@ -63,7 +63,7 @@ contact no server but that one.
 
 | Suite   | What it prints                                    | Exit code |
 | ------- | ------------------------------------------------- | --------- |
-| Core    | 699 passed, 1 failed, 5 skipped                   | 1         |
+| Core    | 766 passed, 1 failed, 28 skipped                  | 1         |
 | Backend | 146 passed, 1 pending                             | 2         |
 | Screen  | 372 passed, 7 pending                             | 2         |
 | Browser | 129 passed, 8 pending                             | 2         |
@@ -72,6 +72,11 @@ contact no server but that one.
 The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
 exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
+
+Of the core suite's 28 skipped, which are the pending ones, 23 were written on 27 Dec 2026 before
+what they wait for is built (`docs/forms/nested-groups-finding.md`, section 5): the hold, slices A
+and B, the reading of holders, and one ruling. The core suite also prints the questions of the forms
+in use that `in-plan-…` could not go through; `e2e/forms/not-shown.json` keeps that list.
 
 The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 84 passed, 0
 failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `e2e/form-checker`;

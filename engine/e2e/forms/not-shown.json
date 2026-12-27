@@ -1,0 +1,288 @@
+{
+  "about": "The questions that the checks of e2e/forms/checks/answers-in-plan.check.ts do not go through, by form and by address, and why: no answers tried show the question, or the form works it out and no answers tried give it a value. Not passed: each run prints them. A question that is not here must be shown, answered and found in the plan, so an entry is added only by a checks session that has looked at the form's own rules. Many can never be shown: the rule asks for an answer that the question's list does not offer. Written on 27 Dec 2026 by the search itself; `NESTED_SEARCH=1` looks for each of them again.",
+  "forms": {
+    "poc adult initial encounter form v1.8.json": {
+      "healthInsurance": "no answers tried show it",
+      "prioPopText": "no answers tried show it",
+      "__vMrFK8xvs#0": "no answers tried show it",
+      "__IvLtKMsGo#0": "no answers tried show it",
+      "__osHJKqsMK#0": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__9sMvKt6tt#0": "no answers tried show it",
+      "__ywtLptsIx#0": "no answers tried show it",
+      "__J4CIztyHK#0": "no answers tried show it"
+    },
+    "poc adult return encounter form v2.1.json": {
+      "healthInsurance": "no answers tried show it",
+      "gestationWeeks": "no answers tried show it",
+      "moriskyScore4": "the form works it out, or locks it, and no answers tried give it a value",
+      "medicineYesterday": "no answers tried show it",
+      "symptomControl": "no answers tried show it",
+      "underPressure": "no answers tried show it",
+      "difficultyRemembering": "no answers tried show it",
+      "moriskyScore": "no answers tried show it",
+      "supportGroupName": "no answers tried show it",
+      "__LLKEGxuHH#0": "no answers tried show it",
+      "__LFozrIrHt#0": "no answers tried show it",
+      "__xxr3vpnnK#0": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__DGLJxqzpy#0": "no answers tried show it",
+      "__DKHJspsLu#0": "no answers tried show it",
+      "__yqHnx8oJx#0": "no answers tried show it"
+    },
+    "poc age friendly encounter form v1.1.json": {
+      "adlTotal": "the form works it out, or locks it, and no answers tried give it a value",
+      "iadlTotalFem": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc anc initial visit form v1.0.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "bmiScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "elligiblePrep": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__vMrFK8xvs#0": "no answers tried show it",
+      "__IvLtKMsGo#0": "no answers tried show it",
+      "__osHJKqsMK#0": "no answers tried show it",
+      "mhealth#0": "no answers tried show it",
+      "medFreq@mentaldetailed#0": "no answers tried show it",
+      "numberMg@mentaldetailed#0": "no answers tried show it",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__9sMvKt6tt#0": "no answers tried show it",
+      "__ywtLptsIx#0": "no answers tried show it",
+      "__J4CIztyHK#0": "no answers tried show it"
+    },
+    "poc anc return visit form v1.0.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "bmiScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "finalResult": "the form works it out, or locks it, and no answers tried give it a value",
+      "elligiblePrep": "no answers tried show it",
+      "moriskyScore4": "the form works it out, or locks it, and no answers tried give it a value",
+      "medicineYesterday": "no answers tried show it",
+      "symptomControl": "no answers tried show it",
+      "underPressure": "no answers tried show it",
+      "difficultyRemembering": "no answers tried show it",
+      "moriskyScore": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "milli#0": "no answers tried show it",
+      "miligram#0": "no answers tried show it",
+      "__xxr3vpnnK#0": "no answers tried show it",
+      "mhealth#0": "no answers tried show it",
+      "mentalHealthMedFreq#0": "no answers tried show it",
+      "mentalHealthNumberMg#0": "no answers tried show it",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__DGLJxqzpy#0": "no answers tried show it",
+      "__DKHJspsLu#0": "no answers tried show it",
+      "__yqHnx8oJx#0": "no answers tried show it"
+    },
+    "poc clinical encounter form v1.2.json": {
+      "oedemaGrading": "no answers tried show it",
+      "admitToLocation": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc family planning encounter form v1.1.json": {
+      "quantityDispensed": "no answers tried show it"
+    },
+    "poc inpatient discharge form v1.0.json": {
+      "doctor": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc maternity admission form v1.0.json": {
+      "finalResult": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc maternity discharge form v1.0.json": {
+      "doctor": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc medication refill encounter form v1.6.json": {
+      "__5tFyFxoLK#0": "no answers tried show it",
+      "__JyLM3Kqrt#0": "no answers tried show it",
+      "__MJvHFMpGq#0": "no answers tried show it"
+    },
+    "poc mental health screening form v1.4.json": {
+      "phqscore": "the form works it out, or locks it, and no answers tried give it a value",
+      "score": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc mental health screening form v1.5.json": {
+      "phqscore": "the form works it out, or locks it, and no answers tried give it a value",
+      "score": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc mental health treatment form v1.0.json": {
+      "phqscore": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc newborn admission form v1.0.json": {
+      "doctor": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc ophthamology clinical form v1.0.json": {
+      "visualAcuityEye": "no answers tried show it",
+      "visualAcuityLeftEye": "no answers tried show it"
+    },
+    "poc pediatric ahd visit form v1.3.json": {
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "totalArtScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "supportGroupName": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    },
+    "poc pediatric initial encounter form v2.0.json": {
+      "healthInsurance": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    },
+    "poc pediatric return encounter form v2.1.json": {
+      "healthInsurance": "no answers tried show it",
+      "totalArtScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "supportGroupName": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    },
+    "poc physical wellness check form v1.0.json": {
+      "admitToLocation": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc physiotherapy clinic form v1.0.json": {
+      "admitToLocation": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc pnc initial visit form v1.0.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "bmiScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "elligiblePrep": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__vMrFK8xvs#0": "no answers tried show it",
+      "__IvLtKMsGo#0": "no answers tried show it",
+      "__osHJKqsMK#0": "no answers tried show it",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__9sMvKt6tt#0": "no answers tried show it",
+      "__ywtLptsIx#0": "no answers tried show it",
+      "__J4CIztyHK#0": "no answers tried show it"
+    },
+    "poc pnc return visit form v1.1.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "bmiScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "elligiblePrep": "no answers tried show it",
+      "moriskyScore4": "the form works it out, or locks it, and no answers tried give it a value",
+      "medicineYesterday": "no answers tried show it",
+      "symptomControl": "no answers tried show it",
+      "underPressure": "no answers tried show it",
+      "difficultyRemembering": "no answers tried show it",
+      "moriskyScore": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__vMrFK8xvs#0": "no answers tried show it",
+      "__IvLtKMsGo#0": "no answers tried show it",
+      "__osHJKqsMK#0": "no answers tried show it",
+      "apri_score": "the form works it out, or locks it, and no answers tried give it a value",
+      "__DGLJxqzpy#0": "no answers tried show it",
+      "__DKHJspsLu#0": "no answers tried show it",
+      "__yqHnx8oJx#0": "no answers tried show it"
+    },
+    "poc post exposure prophylaxis encounter form v1.0.json": {
+      "nonOccupationalExposure": "no answers tried show it"
+    },
+    "poc pre authorization form v1.0.json": {
+      "doctor": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc pre exposure prophylaxis initial encounter form v1.4.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc theatre notes form v1.0.json": {
+      "OthersUsedinCision": "no answers tried show it"
+    },
+    "poc triage encounter form v1.0.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "WeightheightScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "weightHeightDiagnosis": "no answers tried show it"
+    },
+    "poc triage encounter form v1.1.json": {
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "WeightheightScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "weightHeightDiagnosis": "no answers tried show it",
+      "bmiScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "bmiZScoreDiagnosis": "no answers tried show it",
+      "tewsScore": "the form works it out, or locks it, and no answers tried give it a value",
+      "tewsCategory": "the form works it out, or locks it, and no answers tried give it a value"
+    },
+    "poc youth ahd visit form v1.3.json": {
+      "nhifStatus": "no answers tried show it",
+      "healthInsurance": "no answers tried show it",
+      "moriskyScore4": "the form works it out, or locks it, and no answers tried give it a value",
+      "medicineYesterday": "no answers tried show it",
+      "symptomControl": "no answers tried show it",
+      "underPressure": "no answers tried show it",
+      "difficultyRemembering": "no answers tried show it",
+      "moriskyScore": "no answers tried show it",
+      "supportGroupName": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    },
+    "poc youth initial encounter form v2.1.json": {
+      "healthInsurance": "no answers tried show it",
+      "ANCEnrolled": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    },
+    "poc youth return encounter form v2.2.json": {
+      "healthInsurance": "no answers tried show it",
+      "moriskyScore4": "the form works it out, or locks it, and no answers tried give it a value",
+      "medicineYesterday": "no answers tried show it",
+      "symptomControl": "no answers tried show it",
+      "underPressure": "no answers tried show it",
+      "difficultyRemembering": "no answers tried show it",
+      "moriskyScore": "no answers tried show it",
+      "supportGroupName": "no answers tried show it",
+      "cryptxphase": "no answers tried show it",
+      "cryptoDate": "no answers tried show it",
+      "__rJDvEzyx1#0": "no answers tried show it",
+      "__yL9Hw4KnM#0": "no answers tried show it",
+      "__vxGrtMErz#0": "no answers tried show it",
+      "bmi": "the form works it out, or locks it, and no answers tried give it a value",
+      "__s7qFuqnDE#0": "no answers tried show it",
+      "__y23qDxwzI#0": "no answers tried show it",
+      "__3wst2oIDo#0": "no answers tried show it"
+    }
+  }
+}

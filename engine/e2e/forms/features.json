@@ -1794,5 +1794,38 @@
       "faults": ["s9 19", "s9 19a", "s9 20", "s9 20a"],
       "held": "A pattern made of the parts on the closed list. One with any other part holds its form shut, and the report names the part."
     }
-  ]
+  ],
+  "shapes": {
+    "about": "Shapes of a form rather than kinds of question (docs/forms/nested-groups-finding.md, at the top of the repository, section 5, item 5). They are no row of the survey's tables, so they stand beside `features` and are not in its denominator of 98, which `features-file-shape` holds. `npm run forms:features` does not count them. Each `checks` names checks that wait on pending.json until the shape is built; a row is proven when every check it names passes.",
+    "rows": [
+      {
+        "id": "N001",
+        "section": "Groups, repeats, sub-forms",
+        "capability": "A group inside a group: plain in plain, repeating in plain, repeating in repeating",
+        "formsUsing": "8 (71); in use 6 (53)",
+        "checks": [
+          "nested-plain-in-plain",
+          "nested-plain-in-plain-cleared",
+          "nested-rows-in-plain",
+          "nested-rows-in-plain-cleared",
+          "nested-rows-in-rows",
+          "nested-rows-in-rows-rule",
+          "nested-rows-in-rows-cleared"
+        ]
+      },
+      {
+        "id": "N002",
+        "section": "Groups, repeats, sub-forms",
+        "capability": "A holder: an entry with a label and questions and nothing else",
+        "formsUsing": "3 (6 holders)",
+        "checks": [
+          "holder-asked",
+          "holder-saved",
+          "holder-required",
+          "holder-report",
+          "holder-telecare"
+        ]
+      }
+    ]
+  }
 }
