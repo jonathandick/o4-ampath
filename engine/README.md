@@ -71,8 +71,8 @@ exit code of 2 means that everything that ran passed and a list of pending check
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
 The form checker's checks (`npm run check:form-checker`, about 40 seconds) print 66 passed, 0
-failed, 23 skipped and 24 pending, exit code 2. The 23 are the pending ones of `e2e/form-checker`;
-the 24th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
+failed, 25 skipped and 26 pending, exit code 2. The 25 are the pending ones of `e2e/form-checker`;
+the 26th, `checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the
 distribution's build.
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
