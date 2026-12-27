@@ -7,8 +7,9 @@ example is invented. AMPATH's public form builder was read from a copy fetched b
 contacted, nobody at AMPATH was asked anything, and nobody is named. The 125 form files were read
 and not touched.
 
-This page is for the project owner to judge. Nothing in it is decided, and nothing is built from
-it before the owner has seen it. Mockups are beside it:
+This page is for the project owner to judge. The three questions of part 9 were decided on
+27 December 2026, and the answers are written there. Nothing else in it is decided, and nothing is
+built from it before the owner has seen it. Mockups are beside it:
 [form-building/mockups.html](form-building/mockups.html), made-up content only.
 
 It stands beside [semantic-layer.md](semantic-layer.md), [reports-and-etl.md](reports-and-etl.md)
@@ -88,7 +89,8 @@ read them.
   backwards into the document its owner might have sent. The second is the cheapest proof: a
   sitting that has never seen the form's file rebuilds it from that document, and the two are
   compared question by question. Predicted: the same concept for at least 19 of 24 questions.
-- **Three questions for the owner** are in part 9.
+- **Three questions for the owner** are in part 9, each with the answer given on
+  27 December 2026.
 
 ## The worked example, used throughout
 
@@ -274,12 +276,12 @@ The second reader signs this list, not the JSON. It is what the builder program 
 
 ### Creating a concept where none exists
 
-| Alternative                                                         | Judged                                                                                                                                                          |
-| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent creates it on the server                                  | No. A dictionary is shared by every form and report, and a concept once used cannot be taken back                                                               |
-| A placeholder goes into the form, to be filled later                | No. This is the `concept needed` of today's files: 84 questions on one form that can save nothing                                                               |
-| Ask CIEL for it and wait                                            | Right for the long run and too slow for a form wanted this quarter                                                                                              |
-| **The agent drafts; a named dictionary keeper at the site creates** | **Recommended.** The draft is offered to CIEL at the same time; if CIEL takes it, the site's concept gains the CIEL match later, and the records need no change |
+| Alternative                                                         | Judged                                                                                                                                                                        |
+| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The agent creates it on the server                                  | No. A dictionary is shared by every form and report, and a concept once used cannot be taken back                                                                             |
+| A placeholder goes into the form, to be filled later                | No. This is the `concept needed` of today's files: 84 questions on one form that can save nothing                                                                             |
+| Ask CIEL for it and wait                                            | Right for the long run and too slow for a form wanted this quarter                                                                                                            |
+| **The agent drafts; a named dictionary keeper at the site creates** | **Decided, 27 December 2026.** The draft is offered to CIEL at the same time; if CIEL takes it, the site's concept gains the CIEL match later, and the records need no change |
 
 - **Who:** the site's dictionary keeper, a named role. One person may hold it together with
   second reader.
@@ -396,7 +398,8 @@ opposite answers. If a new version of a form can no longer record the fact that 
 no longer be met through that form, and the tool can say so with the patient's name.
 
 **All six warn and none refuses,** as decided, while the terms' sheets are unconfirmed. Each
-warning says so.
+warning says so. _Decided, 27 December 2026: once a term is confirmed, it may hold a new version
+back until the report's keeper has written "seen" (part 9, question 1)._
 
 ### What the form's owner is shown
 
@@ -646,8 +649,9 @@ changes. Should the new version be:
   withheld for more than a stated number of days;
 - (c) refused until the term or the form is changed?
 
-Recommended: **(b)**. The form's owner keeps the last word on their form, and the one person
-who would otherwise find out from a wrong count finds out before.
+**Decided, 27 December 2026, by the project owner: (b).** "Seen" is not agreement, and it has a
+limit of days; the number of days is not yet fixed. The form's owner keeps the last word on their
+form, and the one person who would otherwise find out from a wrong count finds out before.
 
 **2. Who creates a new concept for AMPATH?**
 
@@ -660,8 +664,8 @@ not do. Then:
   offered to CIEL at the same time;
 - (c) it goes to CIEL, and the form waits until CIEL has it?
 
-Recommended: **(b)**. It needs one thing only the owner can say: whether AMPATH has, or would
-name, such a keeper, and whether the same person may be the second reader of forms.
+**Decided, 27 December 2026, by the project owner: (b).** Still to be said: whether AMPATH has, or
+would name, such a keeper, and whether the same person may be the second reader of forms.
 
 **3. Should a form's owner be asked what each question is for?**
 
@@ -675,8 +679,9 @@ answer". For the example, the owner writes "the new ministry line" beside the ne
   owner names a report that nothing in the register reads;
 - (c) there and required for every question?
 
-Recommended: **(b)**. It catches the one case no tool can find from the report's side: an owner
-who believes a question is being counted, when it is not.
+**Decided, 27 December 2026, by the project owner: (b).** It catches the one case no
+tool can find from the report's side: an owner who believes a question is being counted, when it is
+not.
 
 ## 10. What I am unsure of
 
