@@ -638,8 +638,9 @@ interface Ordered {
 }
 
 /**
- * The concepts the form's questions and answers name, as written, each once (ids compared without
- * regard to capitals): what a caller with a server asks it for. None for a file that is not a form.
+ * The concepts the form names, on its questions, its answers and in its rules' last-visit lookups,
+ * as written, each once (ids compared without regard to capitals): what a caller with a server asks
+ * it for. None for a file that is not a form.
  */
 export function conceptsNamed(fileText: string): string[] {
   const named = new Map<string, string>();
@@ -653,9 +654,27 @@ export function conceptsNamed(fileText: string): string[] {
       walk(question.questions);
     }
   };
-  for (const page of readForm(fileText, { concepts: {} }).model?.pages ?? [])
+  const { model, report } = readForm(fileText, { concepts: {} });
+  for (const page of model?.pages ?? [])
     for (const section of page.sections) walk(section.questions);
-  return [...named.values()];
+  // A rule's concept is taken from the reader, which names each one it looks up and does not find.
+  // Of a lookup inside a group it names the group first, so it is read again with what was found
+  // until it names nothing new.
+  // A Map, so that no text a rule writes (`__proto__`) can fail to count as found.
+  const found = new Map<string, { source: string }>();
+  let held = report.held;
+  for (;;) {
+    const lookedUp = held.flatMap((finding) => {
+      const concept = finding.cause === 'H10' ? LOOKED_UP.exec(finding.what)?.[1] : undefined;
+      return concept !== undefined && !found.has(concept) ? [concept] : [];
+    });
+    if (lookedUp.length === 0) return [...named.values()];
+    for (const concept of lookedUp) {
+      take(concept);
+      found.set(concept, { source: 'made-up' });
+    }
+    held = readForm(fileText, { concepts: Object.fromEntries(found) }).report.held;
+  }
 }
 
 /** The note on the concepts a dictionary file and a server say differently of; null if none. */
@@ -801,12 +820,13 @@ export function checkForm(
   const malformed = new Set<string>();
   let notJudgedForDictionary = 0;
 
+  // A server has just been asked, so under --server nothing speaks of a dictionary's age.
+  const mayBeOlder =
+    serverName === undefined
+      ? ' If the concept has changed since the dictionary was made, the form may be right.'
+      : '';
   const askedFor = new Set(
-    places.questions.flatMap(({ question }) =>
-      [question.concept ?? '', ...question.answers.map((answer) => answer.concept)].map((concept) =>
-        concept.toLowerCase(),
-      ),
-    ),
+    serverName === undefined ? [] : conceptsNamed(fileText).map((concept) => concept.toLowerCase()),
   );
   let notAsked = 0;
 
@@ -857,8 +877,7 @@ export function checkForm(
       });
       return;
     }
-    // A server is asked for the concepts of questions and answers only: of one that only a rule
-    // names it has said nothing, so it is not called missing there.
+    // Of a concept the server was not asked for it has said nothing, so it is not called missing.
     const lookedUp =
       serverName !== undefined && finding.cause === 'H10'
         ? LOOKED_UP.exec(finding.what)?.[1]
@@ -1335,8 +1354,8 @@ export function checkForm(
               : `Whether the server takes ${draws} for a concept that holds ${holds} has not been tried. It may refuse the answer, or keep it in a way a report cannot read.`,
             mend:
               held === 'n/a'
-                ? `Point the question at a concept that holds ${draws}. If the concept has changed since the dictionary was made, the form may be right.`
-                : `Draw the question as ${holds}; or point it at a concept that holds ${draws}. If the concept has changed since the dictionary was made, the form may be right.`,
+                ? `Point the question at a concept that holds ${draws}.${mayBeOlder}`
+                : `Draw the question as ${holds}; or point it at a concept that holds ${draws}.${mayBeOlder}`,
             facts: { concept: question.concept, formDraws: draws, conceptHolds: holds },
           },
         });
@@ -1387,7 +1406,7 @@ export function checkForm(
   if (notAsked > 0) {
     notes.push({
       kind: 'not judged',
-      what: `${String(notAsked)} finding${notAsked === 1 ? '' : 's'} of the reader on a concept that only a rule names, for which the server is not asked, so whether it has the concept was not judged.`,
+      what: `${String(notAsked)} finding${notAsked === 1 ? '' : 's'} of the reader on a concept in a rule that could not be read out to ask the server for, so whether it has the concept was not judged.`,
     });
   }
   if (serverName !== undefined && beside && Object.keys(beside.concepts).length > 0) {

@@ -88,9 +88,11 @@ export async function askServer(address, concepts, login) {
   });
   const authorization = `Basic ${Buffer.from(`${login.user}:${login.password}`).toString('base64')}`;
   const held = new Map();
+  let asked = 0;
   const ask = async (concept) => {
     // "." and ".." are no concept, and in an address they would ask for something else.
     if (concept === '.' || concept === '..') return;
+    asked += 1;
     const url = `${root}/ws/rest/v1/concept/${encodeURIComponent(concept.toWellFormed())}?v=${WANTED}`;
     const signal = AbortSignal.timeout(WAIT_MS);
     let answer;
@@ -126,6 +128,11 @@ export async function askServer(address, concepts, login) {
   };
   try {
     await Promise.all(Array.from({ length: AT_ONCE }, worker));
+    // A wrong path answers 404 to everything, which would read as a form with every concept missing.
+    if (asked >= 2 && held.size === 0)
+      throw new ServerProblem(
+        `the server at ${address} has none of the ${String(asked)} concepts asked for; the address may not be the backend's root.`,
+      );
   } finally {
     agent.destroy();
   }
