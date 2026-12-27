@@ -764,3 +764,113 @@ Beside these, telecare v1.4 writes the visit's date as a list with no entries (`
 - **C5's "about 390 in 76 files"** is the second sitting's figure, carried and not made again; it was counted before stand-in and missing concepts were set aside, so the true figure may be lower.
 - **C7's corrections** were worked out from the files and the dictionary and tried on nothing. That a text box is right for the two lists rests on the 2020 export, which is not the form owner's own dictionary.
 - **This sitting's clock** was read from the machine, which has seemed to run slow at earlier sittings; the time in the handing-over message is as read.
+
+# Fourth sitting, 27 Dec 2026: stand-in concepts and kind 5, three findings about the code as built, and the order of landing
+
+Status: **ruled by the forms engine's architect at a fourth short sitting, the same day as the third, with batch 3 built but for one check and the planted-faults sitting on batch 2 finished. Documents only: no code was committed, no check was edited, and nothing above this line was rewritten.** Each ruling gives the ruling, its reason and what it gives up, and is the project owner's to overturn. Where this section and anything above it differ, this section stands. Its rulings are numbered D1, D2a to D2c and D3.
+
+The state it was ruled on: `main` at 733884e gives 62 passed, 29 skipped, 30 pending, exit 2. The branch `form-checker-batch-3` (commits b7c8d3e and d23e19e) has `fc8-groups` and `fc27-probably-meant` green and `fc7-consent` pending. The branch `form-checker-faults-batch-2` adds 18 checks, three of them on the pending list as findings about the code as built; **the page those entries name, `docs/form-checker/planted-faults-batch-2.md`, is not on that branch,** so D2 was ruled from the three checks, their entries on the list and the code. The figures in D1 were made at this sitting by running batch 3's checker over the 125 files twice, once as built and once with the one line of D1 changed in a working copy that was then put back; nothing of that is committed.
+
+## In short
+
+| #   | Ruling                                                                                                                                                                                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| D1  | Stand-in concepts **are judged** for kind 5: C5's exclusion was the architect's mistake. A text that is no id (`concept needed`) is not judged for kind 5; it is kind 8's one certain fault, which now takes every place. 388 shared in 75 files |
+| D2a | `fc14-name-says-dictionary` is right and the code is wrong: a grade is never told from words the form's author wrote                                                                                                                             |
+| D2b | `fc12-wrong-character` is right and the code is wrong: the checker tells a malformed id by its characters as well as its length, from the reader's model, with no change to the reader                                                           |
+| D2c | `fc18-count-said` is right and the code is wrong: a run of findings is told by its sentence too, and the number in the doubt's sentence is the number of questions with the id                                                                   |
+| D3  | The order on `main`: the planted checks, batch 3's finish, the three fixes as one branch, batch 4 whenever it is ready, the checks sitting for the totals, then the sorting                                                                      |
+
+No ruling here asks for a check to be changed, and none loosens, removes or skips a check. The four checks ruled on (`fc7-consent` and D2's three) are all on the pending list and have never been green; each is right as written. **There is no question for the owner from this sitting,** and two matters for the owner's eye, at the end.
+
+## D1. Stand-in concepts and kind 5
+
+**The case.** C5's step 2 leaves unjudged for kind 5 "a concept the dictionary holds as a stand-in". Consent v1.2 writes one concept on `phonecallConsent` and on `smsConsent`; the kept dictionary holds that concept only as a stand-in; so the form gets no shared-concept fault, and `fc7-consent` and the spec's scenario 7 want exactly one. The exclusion was written to keep the SGBV form's placeholder, the words `concept needed` on 25 questions, from becoming a shared concept.
+
+**What was found at this sitting.**
+
+- 678 of the kept dictionary's 4,292 concepts are stand-ins. C5's exclusion therefore left a sixth of the dictionary unjudged for a kind that does not read the dictionary at all. As built, batch 3 finds 331 shared concepts in 71 files; with stand-ins judged and the placeholder set aside, **388 in 75 files.** Fifty-seven real faults were being passed over.
+- `concept needed` is not a concept that is missing, and not truly a stand-in: it is a text of 14 characters where an id of 36 belongs. The tool already says so: SGBV v1.0 has **one certain fault of kind 8** (`concept-id-malformed`, "cannot be saved") for it. That fault has one place, the first question, though 25 questions and some answers write the same words. The dictionary holds a stand-in under those words only because the stand-ins were made from every text a form writes as a concept.
+
+**Alternatives considered.** (1) C5 as written: stand-ins not judged; `fc7-consent` can never be green against the kept dictionary. (2) Judge stand-ins, and let the placeholder be one shared fault of 25 places beside its kind-8 fault. (3) Judge stand-ins; a text that kind 8 calls malformed is kind 8's alone. (4) A new kind for a placeholder.
+
+**The ruling: the third.**
+
+1. **A stand-in concept is judged for kind 5 like any other.** Whether the dictionary holds a concept, and from which source, plays no part in kind 5.
+2. **Not judged for kind 5, and these three only:** a concept that is the empty text; a concept that kind 8 reports as malformed (so a concept written as a mapping, which kind 8 passes, _is_ judged); a concept that kind 7 reports as missing.
+3. **The placeholder is the kind-8 finding only, and that finding takes every place.** A `concept-id-malformed` fault has as its places every question and every answer that writes that text, in the file's order, as kind 7's fault has; where there is more than one, its `what` ends ` The form writes it <n> times.` Still one fault for each text, still certain, still "cannot be saved".
+
+_Reason._ Kind 5 is graded against "the file itself": two questions that write one concept at one place in the record will overwrite or confuse each other whatever any dictionary says, so a fact of this repository's test data (that a concept had to be stood in for) cannot excuse it. C5 mixed the two because the placeholder happened to sit in the dictionary as a stand-in. The placeholder itself is not two questions sharing a concept: it is 25 questions with no concept, which is graver (nothing they collect can be saved), is certain, and is already told. A warning under it that 25 questions "share" the words `concept needed` would be true in letter and misleading in advice: its mending is "give one of them another concept", and the right mending is "give each of them a concept". One fault, with all 25 places, says that.
+
+**What it gives up.** Two questions that carry the same _malformed_ id, both meaning one real concept, get no shared-concept warning until the id is mended; they get it at the next run after. And kind 8's fault grows from one place to many, which changes no count of faults but lengthens SGBV's report by 24 or more places.
+
+**The totals, measured at this sitting** (ruling parts 1 and 2; part 3 changes places, not counts): certain **737**, against the 2020 export **50**, warnings **2,044**. Shared concepts **388 in 75 files, 7 of them marked "probably meant"** (C5 guessed 60 to 160: the five wordings are met far less often than guessed). Kind 9 is 16 in 16 files. Twelve forms read "no faults found". Consent v1.2 gives exactly one shared concept, `phonecallConsent` and `smsConsent`, not marked. The builder's own figures (389 in 76, 2,045) were with the placeholder counted as shared; less that one fault, and SGBV has no other, they are these.
+
+**Checks.** None changes. `fc7-consent` is right as written. The totals that the pending `fc24` and `fc31` checks hold are C3's checks sitting's to bring up to date, once, after D2's fixes (D3).
+
+### The builder's brief: batch 3's finish
+
+For the builder of batch 3, on the branch `form-checker-batch-3`, with `main` merged in first. Read D1 above; C5's brief holds word for word except where D1 differs. No pull request.
+
+1. **Kind 5's exclusions become D1's part 2.** Stand-ins judged; empty, malformed (as kind 8 reports it) and missing (as kind 7 reports it) not. Green, and off the list: `fc7-consent`, and no other entry.
+2. **Kind 8's places (D1's part 3).** If this turns any green check red, take the step out again, leave kind 8 at one place, say so in the report, and go on: the step is wanted and is not what `fc7-consent` waits for.
+3. **The pages that C5's step 5 names,** which the commit d23e19e says were not brought up to date, with the run over the 125 files made again and D1's figures.
+
+**What must be true at the end.** `npm run check:form-checker`, from today's `main`: **65 passed, 0 failed, 26 skipped, 27 pending,** exit 2 (with the planted checks on `main` first, as D3 has it: 80 passed, 29 skipped, 30 pending). The engine's core suite and every other figure in `engine/README.md` as before. Type-checked, the engine's Prettier, `./check guard` green, the 125 files unmodified. A short report, as C5 asked.
+
+**The budget and the stop.** 25 minutes and $3; two tries at one fix. **Stop at once** when: consent v1.2 gives any number of shared concepts but one; SGBV v1.0 gives any shared concept at all, or any number of `concept-id-malformed` faults for `concept needed` but one; certain is not 737 or against the 2020 export is not 50; shared concepts are not 388, or warnings not 2,044 (say the figure found and stop; do not tune); a green check turns red for any cause but step 2's.
+
+## D2. Three findings about the code as built
+
+The planted-faults sitting wrote three checks that are red with no fault planted. All three are on the pending list, were never green, and are **right as written**; in each the code is wrong. So none goes to the owner, and each has a brief. The three are one builder's work on one branch (D3), in the order a, b, c; each step ends with the whole of `npm run check:form-checker` and nothing else red.
+
+### D2a. `fc14-name-says-dictionary`: the grade is told from the form's own words
+
+**The case.** The checker asks whether a finding of the reader rests on the dictionary partly by looking for the word "dictionary" in the finding's sentence. The sentence holds the form's own names: a rule that names a question `dictionaryUsed`, or a concept written `made-up dictionary id`. Such a finding becomes a warning against the dictionary where it is a certain fault of the file, and with no dictionary given it is not listed at all.
+
+**The ruling: the check is right.** A grade is never told from any part of a sentence that the form's author wrote. _Reason:_ the first sitting's ruling 1 made the grade rest on what the reader does under other dictionaries, which no form's wording can fool; the test of the words was a shortcut beside it, and a shortcut that an author's choice of a name can turn is a wrong grade waiting for its form. A certain fault dropped from the list because a question is called `dictionaryUsed` is the worst kind of miss: silent. **What it gives up:** nothing a user sees; a little of the builder's time.
+
+**The brief.** In the test for "rests on the dictionary", the words are tested only after the form's own text is taken out of the sentence: everything between a pair of backticks, everything between a pair of double quotes, and the rule's text. If the reader's sentences cannot be parted from the form's text that surely, drop the test of the words altogether and rest on the other two tests (the visit's place told by the dictionary, and the probes of ruling 1), provided every green check stays green. Green, and off the list: `fc14-name-says-dictionary`. **Stop** when `fc28-numbers-in-a-list` or any other green check turns red; when certain or against-the-export over the 125 files moves by more than five either way (list each finding whose grade changed, with its form, and stop); or when the fix seems to need a change to the reader.
+
+### D2b. `fc12-wrong-character`: an id of 36 characters with a character no id has
+
+**The case.** The reader tells an id from other text by its length alone, so `…?1` or an id with a space in it, 36 characters long, is asked of the dictionary as an id. Where the dictionary holds it (as a stand-in would), nothing is said.
+
+**The ruling: the check is right.** The spec's scenario 12 names "ids with a wrong character" as what must be caught beside a short one, and batch 2's brief, step 3, said in words that a short id is caught as a wrong character is; only the short one was built. An id is 36 characters, each a letter, a figure or a hyphen. **The checker tells it, from the concept as the reader's model holds it, and the reader is not changed.** _Reason:_ the reader's sentence is about what the engine does (it asks the server for the text as written), and that stays true and stays the reader's. Kind 8 is about the shape of what the author wrote, is certain "by its shape; no dictionary is read", and so is the checker's own to see. A change to the reader would cost its own checks and is not needed. **What it gives up:** the reader itself still takes such a text for an id; a second tool built on the reader alone would not hear of it.
+
+**The brief.** A concept on a question or on an answer that is 36 characters long and holds any character but a letter, a figure or a hyphen is a `concept-id-malformed` fault: certain, "the file itself", "cannot be saved", `facts.concept` the text as written, one fault for each text with every place (D1's part 3), and a `what` that names the character instead of a length. Such a text is then no longer kind 7's (not "missing from the dictionary") and not kind 5's (D1's part 2). Green, and off the list: `fc12-wrong-character`. Over the 125 files no concept is of this shape (counted at this sitting), so **no figure changes: kind 8 stays 12; any other figure is a stop.** Stop too if `fc12-short-id` or `fc12-mapping` turns red, or if the model does not hold the concept as written.
+
+### D2c. `fc18-count-said`: the number in the doubt's sentence
+
+**The case.** Three questions of one section share an id. Two of them carry one rule, which names two questions that are not there. The tool gives two faults (one for each name), each with the two questions as its places, which is right, and ends each: "One of the 2 questions with this id in this section; the reader does not say which." Three questions have the id, and the fault is on both of the two, not on one of them.
+
+**The ruling: the check is right, and two things are wrong in the code.**
+
+1. **A run is told by its sentence too.** B1a counts a run's findings against the questions the model shows to have the fault. Findings of one rule that name different names are different findings; counted as one run they are four against two questions, the counts differ, and doubt is said where there is none. A run is: one cause, one place, one rule (or other evidence), **and one sentence.** Here that is two runs of two against two questions: one each, as B1a's step 2 has it, no doubt, and kind 10's fault for each name keeps both places and says nothing more.
+2. **Where doubt is real, the sentence's number is what the sentence says it is:** the number of questions with that id in that section. Where the narrowing left every one of them as places, the sentence is B1a's, unchanged. Where it left fewer, the sentence is ` (One of the <m> listed, of the <n> questions with this id in this section; the reader does not say which.)`.
+
+_Reason:_ B1a was ruled so that a pointer is never a guess and a doubt is said honestly. A doubt said where the model has in fact settled the matter is the same fault turned round: it sends the author to check what is known. And a number in a sentence must be the number the sentence names. **What it gives up:** nothing; both are corrections to what B1a already meant.
+
+**The brief.** Part 1, then part 2. Green, and off the list: `fc18-count-said`. `fc18-right-question`, `fc18-none-lost`, `fc18-cannot-tell` and `fc18-cannot-tell-own-kind` stay green: **if any turns red, stop,** take the part out and hand back; do not weigh one check against another. Over the 125 files no count of faults may change (certain 737, against the export 50, warnings 2,044 after D1); the words of some faults may, and the report says how many lost the sentence and how many gained the longer one.
+
+**The three together.** One builder of the ordinary kind, one branch from `main` after batch 3's finish is on it. 45 minutes and $6; two tries at one fix; stopping with one or two of the three done and reported is a good outcome. At the end, with the planted checks and batch 3 on `main`: **83 passed, 26 skipped, 27 pending,** exit 2; the how page corrected where it describes any of the three; Prettier, type-checked, `./check guard` green, the 125 files unmodified.
+
+## D3. The order in which the open work lands on `main`
+
+Everything open touches `engine/e2e/form-checker/pending.json`, and most of it `check.ts`, so the work lands **one branch at a time, each merging `main` into itself and running the whole of `npm run check:form-checker` again before it lands,** in this order. **First, the planted-faults branch** (`form-checker-faults-batch-2`), with its missing page added: it is checks and patches only, changes no code, and puts D2's three entries on the list that the fixes will take off. **Second, batch 3's finish (D1):** it has waited longest, the owner's own decision on shared concepts rides on it, and it rewrites the part of `check.ts` that D2b must then agree with. **Third, D2's three fixes, as one branch from that `main`:** they are small, they touch the same file as batch 3 and would collide with it if built beside it, and D2b's "not kind 5's" needs D1's exclusions to be there. **Batch 4 (`--server`) lands whenever it is ready, before or after any of these:** its code is beside the rest and its four entries are its own lines of the list; the one rule is that whichever branch lands second merges first. **Then C3's checks sitting,** once, to bring the totals in the pending `fc24` and `fc31` checks to the figures that stand after all of the above (737, 50 and 2,044 unless D2a moves a grade), **and only then the sorting,** the data's half first and the words' half when the owner has answered C8's question 1: the sorting re-shows every fault and its checks hold the totals, so it must be built on figures that have stopped moving. The planting for batches 3 and 4 (C6) follows each onto `main` and may run beside the sorting, since it adds checks and changes no code. _Reason for the whole:_ checks before the code that answers them; the longest-waiting ruling first; small fixes after the large change they sit inside, not beside it; and the work that depends on every total, last. _What it gives up:_ the fixes of D2, which are certain faults of grading, wait for batch 3 by an hour or so; nothing in use depends on them today.
+
+## For the owner's eye, at the fourth sitting
+
+Not questions.
+
+- **C5's exclusion of stand-in concepts was the architect's mistake,** and D1 reverses it. It was passing over 57 shared concepts in four more files, among them the very pair on the consent form that the owner's decision named. No check had been loosened to allow it; the check that would have caught it was the one left pending.
+- **The planted-faults sitting did what it was for:** three faults of grading and wording in code that every check had passed. All three are ruled as faults of the code; no green check is asked to change.
+
+## Unsure, at the fourth sitting
+
+- **The planted-faults page was not on the remote,** so D2 knows each finding only from its check and one line. If the page says more (a fourth finding, or a reason one of the three was doubted), D2 has not read it.
+- **D1's figures** were made with "malformed" read as "not 36 characters long and not a mapping", which is kind 8 as built. After D2b the reading is wider by a shape no file has today, so the figures should hold; they were not made a second time.
+- **D1's part 3** (kind 8 with every place) was not tried: whether a green check holds kind 8 at one place was read from two checks, not run. Hence the brief's leave to take the step out.
+- **D2a's stop at five** is a guess: how many findings over the 125 files owe their grade to a word of the form's own was not counted.
+- **D2c's part 1** was reasoned from the code's reading of a run, not run. It is possible that the reader makes one finding for a rule on two questions, not two; then the counts still differ, part 1 alone does not clear the doubt, and the builder stops as the brief says.
+- **The pass counts in the briefs** are sums made from `main`'s run at this sitting (62 passed) and the branches' lists, not runs of the merged branches.

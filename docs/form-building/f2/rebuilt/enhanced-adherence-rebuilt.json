@@ -1,0 +1,445 @@
+{
+  "name": "POC Enhanced Adherence Encounter Form v1.1 (rebuilt at F2 from the owner's document)",
+  "description": "An experiment: rebuilt from a document without sight of the published form. Not for use.",
+  "version": "1.1",
+  "published": false,
+  "uuid": "",
+  "retired": false,
+  "encounter": "",
+  "encounterType": "",
+  "processor": "EncounterFormProcessor",
+  "pages": [
+    {
+      "label": "Encounter Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit date",
+              "type": "encounterDatetime",
+              "required": "true",
+              "default": "",
+              "id": "encDate",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                }
+              ]
+            },
+            {
+              "type": "encounterProvider",
+              "label": "Provider",
+              "id": "provider",
+              "required": "true",
+              "default": "",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            },
+            {
+              "type": "encounterLocation",
+              "label": "Facility name (site/satellite clinic required):",
+              "id": "location",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "EAC Sessions",
+      "sections": [
+        {
+          "label": "Session 1 (Start immediately or within 2 weeks of receiving VL results)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Assess for cognitive barriers (HIV and ART knowledge/treatment literacy):",
+              "type": "obs",
+              "id": "s1CognitiveBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('28026dea-3b8d-4d70-9d16-cf40a7f0692c')) ? undefined : HD.getObject('prevEnc').getValue('28026dea-3b8d-4d70-9d16-cf40a7f0692c')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('28026dea-3b8d-4d70-9d16-cf40a7f0692c')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "What is HIV/AIDS, CD4, ARVs, VL. How ARVs work. Importance of adherence, clinic appointments and carrying all your medications. Discuss drug-drug interactions and drug food interactions that may affect action of ARVs.",
+              "questionOptions": {
+                "concept": "28026dea-3b8d-4d70-9d16-cf40a7f0692c",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "What is HIV/AIDS, CD4, ARVs, VL. How ARVs work. Importance of adherence, clinic appointments and carrying all your medications. Discuss drug-drug interactions and drug food interactions that may affect action of ARVs."
+              }
+            },
+            {
+              "label": "Assess for behavioral barriers:",
+              "type": "obs",
+              "id": "s1BehavioralBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('ed60ef1e-663e-4034-91ff-8d2e601e0fdc')) ? undefined : HD.getObject('prevEnc').getValue('ed60ef1e-663e-4034-91ff-8d2e601e0fdc')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('ed60ef1e-663e-4034-91ff-8d2e601e0fdc')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Review how patients take drugs(dosage,timing). How treatment fits their daily routine. What reminder tools are in place. What to do incase of travel or visit. What to do incase of missed doses and side effects. The most difficult situations for the patient to take drugs. Check for alcohol use(CAGE/CRAFT tool)",
+              "questionOptions": {
+                "concept": "ed60ef1e-663e-4034-91ff-8d2e601e0fdc",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Review how patients take drugs(dosage,timing). How treatment fits their daily routine. What reminder tools are in place. What to do incase of travel or visit. What to do incase of missed doses and side effects. The most difficult situations for the patient to take drugs. Check for alcohol use(CAGE/CRAFT tool)"
+              }
+            },
+            {
+              "label": "Assess for emotional barriers:",
+              "type": "obs",
+              "id": "s1EmotionalBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('276f872a-34b4-4bf0-b57c-3d912c4720a4')) ? undefined : HD.getObject('prevEnc').getValue('276f872a-34b4-4bf0-b57c-3d912c4720a4')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('276f872a-34b4-4bf0-b57c-3d912c4720a4')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Review patient's motivation: How they feel about taking drugs every day and their ambition in life. Their goal/dreams for the future and what they want to achieve in life. Do mental screening and assess for depression. Assess for stages of grief: denial, bargaining, depression and acceptance.",
+              "questionOptions": {
+                "concept": "276f872a-34b4-4bf0-b57c-3d912c4720a4",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Review patient's motivation: How they feel about taking drugs every day and their ambition in life. Their goal/dreams for the future and what they want to achieve in life. Do mental screening and assess for depression. Assess for stages of grief: denial, bargaining, depression and acceptance."
+              }
+            },
+            {
+              "label": "Assess for socio economic barriers:",
+              "type": "obs",
+              "id": "s1SocioEconomicBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('5c941db9-4a23-411d-8517-f60e8b7e459d')) ? undefined : HD.getObject('prevEnc').getValue('5c941db9-4a23-411d-8517-f60e8b7e459d')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('5c941db9-4a23-411d-8517-f60e8b7e459d')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Elicit for and assess recent relationship status change and or whether the patient has disclosed to his/her partner's. Support from tx buddy, explore family support, profession and income generating resources. Barriers to clinic on regular basis, assess for stigma and discrimination, religious beliefs and use of herbal medication.",
+              "questionOptions": {
+                "concept": "5c941db9-4a23-411d-8517-f60e8b7e459d",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Elicit for and assess recent relationship status change and or whether the patient has disclosed to his/her partner's. Support from tx buddy, explore family support, profession and income generating resources. Barriers to clinic on regular basis, assess for stigma and discrimination, religious beliefs and use of herbal medication."
+              }
+            },
+            {
+              "label": "Do referral and networking as guided by the session:",
+              "type": "obs",
+              "id": "s1Referrals",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a89c2344-1350-11df-a1f1-0026b9348838')) ? undefined : HD.getObject('prevEnc').getValue('a89c2344-1350-11df-a1f1-0026b9348838')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('a89c2344-1350-11df-a1f1-0026b9348838')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionOptions": {
+                "concept": "a89c2344-1350-11df-a1f1-0026b9348838",
+                "rendering": "multiCheckbox",
+                "answers": [
+                  {
+                    "concept": "a89e2d1a-1350-11df-a1f1-0026b9348838",
+                    "label": "Social work"
+                  },
+                  {
+                    "concept": "a8a8afd8-1350-11df-a1f1-0026b9348838",
+                    "label": "Nutrition"
+                  },
+                  {
+                    "concept": "a8a8b190-1350-11df-a1f1-0026b9348838",
+                    "label": "Support group"
+                  },
+                  {
+                    "concept": "a8a8b42e-1350-11df-a1f1-0026b9348838",
+                    "label": "Psychological counseling"
+                  },
+                  {
+                    "concept": "9e5ddce7-ba78-47ef-a72f-007f5aa819b2",
+                    "label": "Medical clinics"
+                  },
+                  {
+                    "concept": "355b199f-c9c7-4e91-831f-2be17d2c67bd",
+                    "label": "LACE"
+                  },
+                  {
+                    "concept": "a8aaf3e2-1350-11df-a1f1-0026b9348838",
+                    "label": "Other"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Develop an adherence plan:",
+              "type": "obs",
+              "id": "s1AdherencePlan",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('b951337b-21c0-4b6f-81a4-24f10e9c5819')) ? undefined : HD.getObject('prevEnc').getValue('b951337b-21c0-4b6f-81a4-24f10e9c5819')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('b951337b-21c0-4b6f-81a4-24f10e9c5819')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Go through each of the adherence challenges identified during the session and assist the patient to develop a plan that addresses each of the issues. Patients should come up with their own solutions so that they own them. Agree on follow up for the next sessions 2-4 weeks.",
+              "questionOptions": {
+                "concept": "b951337b-21c0-4b6f-81a4-24f10e9c5819",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Go through each of the adherence challenges identified during the session and assist the patient to develop a plan that addresses each of the issues. Patients should come up with their own solutions so that they own them. Agree on follow up for the next sessions 2-4 weeks."
+              }
+            },
+            {
+              "label": "Session one date:",
+              "type": "obs",
+              "id": "s1Date",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(myValue)).isAfter((new moment(encDate)), 'day')",
+                  "message": "Session date should not be greater than the encounter date."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Session 2 (Shoud be done 2-4 weeks after the first session.)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Review adherence plan:",
+              "type": "obs",
+              "id": "s2PlanReview",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('b6741855-f9e0-456c-ac50-e864638cccd1')) ? undefined : HD.getObject('prevEnc').getValue('b6741855-f9e0-456c-ac50-e864638cccd1')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('b6741855-f9e0-456c-ac50-e864638cccd1')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Ask the patient if he/she thinks adherence has improved in the last month. Conduct a pill count. Review the patients barriers to adherence documented during the first session and if strategies identified have been taken up, if not discuss why not.",
+              "questionOptions": {
+                "concept": "b6741855-f9e0-456c-ac50-e864638cccd1",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Ask the patient if he/she thinks adherence has improved in the last month. Conduct a pill count. Review the patients barriers to adherence documented during the first session and if strategies identified have been taken up, if not discuss why not."
+              }
+            },
+            {
+              "label": "Identify any new barriers:",
+              "type": "obs",
+              "id": "s2NewBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('e3162a57-0ad3-4d9d-9aca-dfbf74762075')) ? undefined : HD.getObject('prevEnc').getValue('e3162a57-0ad3-4d9d-9aca-dfbf74762075')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('e3162a57-0ad3-4d9d-9aca-dfbf74762075')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Discuss specific reasons why the patient may have missed their pills or a clinic appointment in the last counselling session and determine if it is a new issue that wasnt addressed during the first session. Discuss other issues that have come up because of implementating the adherence plan (e.g perharps the dosclosure process had unintended result)",
+              "questionOptions": {
+                "concept": "e3162a57-0ad3-4d9d-9aca-dfbf74762075",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Discuss specific reasons why the patient may have missed their pills or a clinic appointment in the last counselling session and determine if it is a new issue that wasnt addressed during the first session. Discuss other issues that have come up because of implementating the adherence plan (e.g perharps the dosclosure process had unintended result)"
+              }
+            },
+            {
+              "label": "Referral and networking:",
+              "type": "obs",
+              "id": "s2ReferralFollowUp",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('f0949b84-f742-4364-a5fc-ecdd9d3c0a07')) ? undefined : HD.getObject('prevEnc').getValue('f0949b84-f742-4364-a5fc-ecdd9d3c0a07')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('f0949b84-f742-4364-a5fc-ecdd9d3c0a07')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Follow up on any referrals made during the previous session. Determine if the patient could benefit from a home visit.",
+              "questionOptions": {
+                "concept": "f0949b84-f742-4364-a5fc-ecdd9d3c0a07",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Follow up on any referrals made during the previous session. Determine if the patient could benefit from a home visit."
+              }
+            },
+            {
+              "label": "Develop an adherence plan:",
+              "type": "obs",
+              "id": "s2AdherencePlan",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('984b1200-c5ec-41f9-8e76-1d894312eb41')) ? undefined : HD.getObject('prevEnc').getValue('984b1200-c5ec-41f9-8e76-1d894312eb41')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('984b1200-c5ec-41f9-8e76-1d894312eb41')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Go through each of the adherence challenges identified during the session and assist the patient to modify their original adherence plan to address each of the issues. It is important to let the patient come up with the solutions so that they own them.",
+              "questionOptions": {
+                "concept": "984b1200-c5ec-41f9-8e76-1d894312eb41",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Go through each of the adherence challenges identified during the session and assist the patient to modify their original adherence plan to address each of the issues. It is important to let the patient come up with the solutions so that they own them."
+              }
+            },
+            {
+              "label": "Session two date:",
+              "type": "obs",
+              "id": "s2Date",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(myValue)).isAfter((new moment(encDate)), 'day')",
+                  "message": "Session date should not be greater than the encounter date."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Session 3 (Should be done 2-4 weeks after the second session)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Review adherence plan:",
+              "type": "obs",
+              "id": "s3PlanReview",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('a486c342-fa15-4965-bbad-ff5c312deeae')) ? undefined : HD.getObject('prevEnc').getValue('a486c342-fa15-4965-bbad-ff5c312deeae')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('a486c342-fa15-4965-bbad-ff5c312deeae')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Ask the patient if he/she thinks adherence has improved in the last month. Conduct a pill count. Review the patient's barriers to adherence documented during the first session and if strategies identified have been taken up. If not, discuss why not.",
+              "questionOptions": {
+                "concept": "a486c342-fa15-4965-bbad-ff5c312deeae",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Ask the patient if he/she thinks adherence has improved in the last month. Conduct a pill count. Review the patient's barriers to adherence documented during the first session and if strategies identified have been taken up. If not, discuss why not."
+              }
+            },
+            {
+              "label": "Identify new barries:",
+              "type": "obs",
+              "id": "s3NewBarriers",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('2ea6f19b-ba12-4d98-8b96-0b3977093899')) ? undefined : HD.getObject('prevEnc').getValue('2ea6f19b-ba12-4d98-8b96-0b3977093899')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('2ea6f19b-ba12-4d98-8b96-0b3977093899')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Discuss specific reasons why the patient may have missed their pills or a clinic appointments in the last counselling session and determine if it is new issue that was not addressed during the first session. Discuss other issues that have come up.",
+              "questionOptions": {
+                "concept": "2ea6f19b-ba12-4d98-8b96-0b3977093899",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Discuss specific reasons why the patient may have missed their pills or a clinic appointments in the last counselling session and determine if it is new issue that was not addressed during the first session. Discuss other issues that have come up."
+              }
+            },
+            {
+              "label": "Referrals and networking:",
+              "type": "obs",
+              "id": "s3ReferralFollowUp",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('e7517430-55a4-4673-9d17-736fc1445aaa')) ? undefined : HD.getObject('prevEnc').getValue('e7517430-55a4-4673-9d17-736fc1445aaa')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('e7517430-55a4-4673-9d17-736fc1445aaa')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Follow up on any referrals made during the previous session. Determine if the patient could benefit from a home visit.",
+              "questionOptions": {
+                "concept": "e7517430-55a4-4673-9d17-736fc1445aaa",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Follow up on any referrals made during the previous session. Determine if the patient could benefit from a home visit."
+              }
+            },
+            {
+              "label": "Develop an adherence plan:",
+              "type": "obs",
+              "id": "s3AdherencePlan",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('cb7eaa9d-a3b1-4f68-8d29-fd2be936be33')) ? undefined : HD.getObject('prevEnc').getValue('cb7eaa9d-a3b1-4f68-8d29-fd2be936be33')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('cb7eaa9d-a3b1-4f68-8d29-fd2be936be33')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "Go through each of the adherence challenges identified during the session and asist the patient to modify their original adherence plan to address each of the issues. Agree on follow up date for the next session 3-4 weeks.",
+              "questionOptions": {
+                "concept": "cb7eaa9d-a3b1-4f68-8d29-fd2be936be33",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "Go through each of the adherence challenges identified during the session and asist the patient to modify their original adherence plan to address each of the issues. Agree on follow up date for the next session 3-4 weeks."
+              }
+            },
+            {
+              "label": "Repeat viral load?",
+              "type": "obs",
+              "id": "s3RepeatViralLoad",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('08d99781-41c2-42a1-b8bc-d50b3c84e5d5')) ? undefined : HD.getObject('prevEnc').getValue('08d99781-41c2-42a1-b8bc-d50b3c84e5d5')",
+              "historicalPrepopulate": "true",
+              "historicalPrepopulateCondition": "!_.isEmpty(HD.getObject('prevEnc').getValue('08d99781-41c2-42a1-b8bc-d50b3c84e5d5')) && _.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2'))",
+              "questionInfo": "If the adherence is excellent: plan for the next VL testing after 3 months and explain possible ways forward emphasizing the role of the patient, the support system and the health facility.Explain to the client the expected outcome of the repeat VL. If the client is not ready depending on the counselors assessment or if adherence is not adequate, plan for one more EAC session before repeating VL.",
+              "questionOptions": {
+                "concept": "08d99781-41c2-42a1-b8bc-d50b3c84e5d5",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "If the adherence is excellent: plan for the next VL testing after 3 months and explain possible ways forward emphasizing the role of the patient, the support system and the health facility.Explain to the client the expected outcome of the repeat VL. If the client is not ready depending on the counselors assessment or if adherence is not adequate, plan for one more EAC session before repeating VL."
+              }
+            },
+            {
+              "label": "Session three date:",
+              "type": "obs",
+              "id": "s3Date",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(myValue)).isAfter((new moment(encDate)), 'day')",
+                  "message": "Session date should not be greater than the encounter date."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Session 4",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Discuss viral load results:",
+              "type": "obs",
+              "id": "s4ViralLoadResults",
+              "historicalExpression": "_.isEmpty(HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2')) ? undefined : HD.getObject('prevEnc').getValue('abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2')",
+              "questionInfo": "If suppressed <1000, congratulate the client. Explain way forward, will continue the same ART regimen and repeat the VL again in 12 months. If not suppressed >1000: Explain the way forward: will probably need to switch to 2nd line ART as per the clinicians decision and case manager to present the case to the MDT or consult the Regional or National TWG.",
+              "questionOptions": {
+                "concept": "abb4c3f3-2a2f-4736-96e0-5b9cf63cd6b2",
+                "rendering": "textarea",
+                "rows": "10",
+                "placeholder": "If suppressed <1000, congratulate the client. Explain way forward, will continue the same ART regimen and repeat the VL again in 12 months. If not suppressed >1000: Explain the way forward: will probably need to switch to 2nd line ART as per the clinicians decision and case manager to present the case to the MDT or consult the Regional or National TWG."
+              }
+            },
+            {
+              "label": "Session four date:",
+              "type": "obs",
+              "id": "s4Date",
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "(new moment(myValue)).isAfter((new moment(encDate)), 'day')",
+                  "message": "Session date should not be greater than the encounter date."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Assessment",
+      "sections": [
+        {
+          "label": "Assessment Notes",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Please enter the assessment below:",
+              "type": "obs",
+              "id": "assessmentNotes",
+              "questionOptions": {
+                "concept": "23f710cc-7f9c-4255-9b6b-c3e240215dba",
+                "rendering": "textarea",
+                "rows": "10"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
