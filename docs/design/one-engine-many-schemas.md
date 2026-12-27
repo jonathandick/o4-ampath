@@ -314,9 +314,10 @@ it for each class.
 A question can be in two classes, so the middle three rows overlap by 74 questions.
 
 **What the engine here has reached with AMPATH's files,** by its own record: the census reads
-all 125 and says 91 would open whole (8 with nothing reported, 83 with things reported) and 34
-are held; of the 72 forms likely in use, 61 open; of those 61, 41 are filled, saved and read
-back on the test backend. Its features are counted in 98 rows (the survey's 162 was restated
+all 125 and says 85 would open whole (8 with nothing reported, 77 with things reported) and 40
+are held; of the 72 forms likely in use, 56 open; of those 56, 41 are filled, saved and read
+back on the test backend. (These are the figures after forms with a group inside a group were
+shut, later on 27 December; the last figure was not counted again on a backend.) Its features are counted in 98 rows (the survey's 162 was restated
 as 98 on 21 Dec and is no longer the denominator); 83 of the 98 name at least one locked
 check, and the proven figure is whatever a fresh run of the suites prints.
 

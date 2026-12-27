@@ -15,20 +15,6 @@
       "words": "“TB Treatment plan:” takes none of the answers tried (\"a899e0ac-1350-11df-a1f1-0026b9348838\", \"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b77aa-1350-11df-a1f1-0026b9348838\"): Patient marked as on TB Prophylaxis. Therefore cannot start TB treatment."
     },
     {
-      "form": "poc anc initial visit form v1.0",
-      "cause": "refusedByServer",
-      "question": "Urine microscopy:",
-      "required": false,
-      "words": "The server refuses what is entered at “Urine microscopy:” (\"Synthetic answer for the forms count.\"): its concept holds a list of answers. So too “Hepatitis B prophylaxis:” (its concept takes no answer). Without that the form is taken."
-    },
-    {
-      "form": "poc anc return visit form v1.0",
-      "cause": "refusedByServer",
-      "question": "Urine microscopy:",
-      "required": false,
-      "words": "The server refuses what is entered at “Urine microscopy:” (\"Synthetic answer for the forms count.\"): its concept holds a list of answers. So too “Hepatitis B prophylaxis:” (its concept takes no answer). Without that the form is taken."
-    },
-    {
       "form": "poc cancer screening form v1.1",
       "cause": "refusedByServer",
       "question": "Cervical cancer screening test/examination result:",
@@ -76,27 +62,6 @@
       "question": "Duration of fever?",
       "required": true,
       "words": "The server refuses what is entered at “Duration of fever?” (1): its concept holds a list of answers. Without that the form is taken."
-    },
-    {
-      "form": "poc pediatric return encounter form v2.1",
-      "cause": "noAnswerTaken",
-      "question": "TB Treatment plan:",
-      "required": true,
-      "words": "“TB Treatment plan:” takes none of the answers tried (\"a899e0ac-1350-11df-a1f1-0026b9348838\", \"a89b7908-1350-11df-a1f1-0026b9348838\", \"a89b77aa-1350-11df-a1f1-0026b9348838\"): Patient marked as on TB Prophylaxis. Therefore cannot start TB treatment."
-    },
-    {
-      "form": "poc pnc initial visit form v1.0",
-      "cause": "heldAtSave",
-      "question": "TB Treatment plan:",
-      "required": true,
-      "words": "“TB Treatment plan:”: Save is held: TB Treatment plan: is required"
-    },
-    {
-      "form": "poc pnc return visit form v1.1",
-      "cause": "refusedByServer",
-      "question": "Hepatitis B prophylaxis:",
-      "required": false,
-      "words": "The server refuses what is entered at “Hepatitis B prophylaxis:” (\"a89cc876-1350-11df-a1f1-0026b9348838\"): its concept takes no answer. So too “Urine microscopy:” (its concept holds a list of answers). Without that the form is taken."
     },
     {
       "form": "poc post moterm form v1.0",

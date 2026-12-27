@@ -174,13 +174,16 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 
 ## What does not work yet
 
-- The chart's forms list offers 29 forms. Twelve open and can be saved here: the adult initial
+- The chart's forms list offers 28 forms. Eleven open and can be saved here: the adult initial
   form v1.8, the adult return form v2.1, the age-friendly tool v1.1, the lab order form v1.3, the
-  medication refill form v1.6, the newborn and infant review form v1.0, the paediatric initial and
-  return forms, the post-exposure prophylaxis form v1.0, the triage form v1.2, the youth return
+  medication refill form v1.6, the newborn and infant review form v1.0, the paediatric initial
+  form, the post-exposure prophylaxis form v1.0, the triage form v1.2, the youth return
   form v2.2 and the youth AHD visit form v1.3. Two more open and could not be saved by the count
   (the paediatric AHD visit and youth initial forms). The other 15 say "This form cannot be opened
   yet" and why: the forms engine refuses them, or the test server lacks concepts they use.
+- The paediatric return visit form v2.1 was taken off the list on 27 Dec 2026: the answers in its
+  groups inside a group were not saved, and nothing said so. It returns when they are
+  (`docs/forms/nested-groups-finding.md`).
 - The triage form's "MUAC (cm)" box refuses anything under 60. AMPATH's form file asks for
   centimetres (0 to 80), and AMPATH's published dictionary (the 2020 export the test concepts are
   copied from) holds that measurement in millimetres (60 to 450). The two disagree at the source.
@@ -196,7 +199,9 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
   are not in it.
 - The clinical content has not been checked by a clinician.
 - Open questions and known faults are listed in this repository's issues.
-- By the count, 41 of the 61 forms in use that open are filled, saved and read back.
+- 41 of the 56 forms in use that the engine in `engine/` opens are filled, saved and read back.
+  The 41 is the last count's; the count was not run again after forms with a group inside a
+  group were shut.
 
 ## The layout
 

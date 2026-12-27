@@ -12,6 +12,10 @@ never opened on a weaker reading.
 
 ## 1. What was tried, and what it showed
 
+_Since the hold (H12) was built: the forms of the table below that have a group inside a group no
+longer open, paediatric return v2.1 is off the site's list, and 56 forms in use open. The table
+and the count are as found before it._
+
 ### The four questions, for each form named
 
 "Core only" means the engine's core was driven from a throwaway script outside the repository:
@@ -115,6 +119,8 @@ answer it, and hold that the answer is in the plan or that a stop names it. It n
 does not end at a form's first failure. The checks brief in section 5 asks for it.
 
 ## 2. The ruling
+
+_Step (i) is built. Slices A and B are not._
 
 **The fault is the engine's.** AMPATH's files are well formed here: a group inside a group is
 ordinary in its schema, and its own engine saves one (section 3). Nothing is added to the list
@@ -258,7 +264,9 @@ Do not make the held reason softer than a hold.
   check 1 are green for paediatric return v2.1, and the hold lets that shape open. Stop if the
   server refuses a group inside a group; stop if an existing check changes its figure.
 - **Slice B**, an architect's sitting first: the address and the path of a row inside a row is a
-  design choice that touches every saved path, and is not to be made by a builder alone.
+  design choice that touches every saved path, and is not to be made by a builder alone. When
+  ANC return v1.0 reopens, `s5-4f-date-rules-of-open-forms` is red again, the harness and the
+  README go back to expecting it, and that is not a regression.
 - **The holder**, one sitting, apart from both: the reader only.
 
 ## 6. For the project owner
@@ -456,6 +464,13 @@ ANC return v1.0, paediatric return v2.1, PNC initial v1.0, PNC return v1.1, newl
 clinical encounter v1.1 and telecare v1.4, held already and now for this too. A date with a time:
 pre operation checklist v1.0 and maternity admission v1.2, newly held; CWC follow up v1.1, held
 already. Eight forms are newly held and eleven gain a finding.
+
+**Hidden by the hold, not mended.** ANC return v1.0 has two date rules that cannot be worked out
+with an empty date; `s5-4f-date-rules-of-open-forms` is green only because the form is shut, and
+goes red again when it reopens:
+
+- `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2`
+- `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24`
 
 **The stand-in's list may be short.** By this sitting's count a fifteenth check must move:
 `fd-ampath-census`, with `PREDICTED.ampath` in `e2e/form-dialects/support/measure.ts`. The checks

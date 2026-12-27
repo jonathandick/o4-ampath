@@ -63,22 +63,39 @@ contact no server but that one.
 
 | Suite   | What it prints                                    | Exit code |
 | ------- | ------------------------------------------------- | --------- |
-| Core    | 861 passed, 1 failed, 42 skipped                  | 1         |
+| Core    | 879 passed, 0 failed, 25 skipped                  | 2         |
 | Backend | 146 passed, 1 pending                             | 2         |
 | Screen  | 372 passed, 8 pending                             | 2         |
 | Browser | 129 passed, 8 pending                             | 2         |
-| Count   | 41 of 61 forms in use filled, saved and read back | 2         |
+| Count   | 41 of 56 forms in use filled, saved and read back | 2         |
 
-The one red check of the core suite, `s5-4f-date-rules-of-open-forms`, is red on purpose. An
-exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
+An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-Of the core suite's 42 skipped, which are the pending ones, 37 were written on 27 Dec 2026 before
-what they wait for is built (`docs/forms/nested-groups-finding.md`, sections 5 to 7): the two holds,
-paediatric return v2.1 off the site's list, slices A and B, the reading of holders, and the build of
-a date with a time. So was the eighth of the screen's. The core suite also prints what it did not go
-through: the questions that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`,
-`e2e/forms/sweep.json` for `sweep-…`), and the two limits of the sweep.
+**No check of the core suite is expected red, and one is green for the wrong reason.**
+`s5-4f-date-rules-of-open-forms` is green because ANC return v1.0 is shut: the check looks only at
+forms that open. Its two date rules are **not mended**. An AMPATH rule of that form works out
+differences in weeks while one of its dates is empty:
+
+- `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2`
+- `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24`
+
+When the form reopens the check goes red again, and this page and `harness/check-engine.sh` go
+back to expecting it. That is not a regression.
+
+**The hold for a group inside a group** (H12, 27 Dec 2026;
+`docs/forms/nested-groups-finding.md`) changed these figures. Six forms in use no longer open
+for this engine that did (ANC initial and return, PNC initial and return, paediatric return, and
+ANC encounter, which the survey does not count in use), so 61 forms in use open became 56.
+The five of them in use left `e2e/forms-count/failing.json` as forms that do not open. The
+count's 41 of 56 is worked out from the files and was not run on a backend after the hold, nor
+were the backend and browser suites. Paediatric return v2.1 left the site's list.
+
+The core suite's 25 skipped include the pending ones, which wait for slices A and B, the reading
+of holders, the hold and the build of a date with a time, and some sprint 11 rows
+(`e2e/forms/pending.json`). The core suite also prints what it did not go through: the questions
+that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json`
+for `sweep-…`), and the two limits of the sweep.
 
 The form checker's checks (`npm run check:form-checker`, about 75 seconds) print 107 passed, 0
 failed and 1 pending, exit code 2. The one pending, `checks/form-checker/the-builds-line.test.ts`

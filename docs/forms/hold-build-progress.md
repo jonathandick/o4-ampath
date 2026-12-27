@@ -9,6 +9,8 @@ Branch `hold-build`, made from the checks sitting's step 1 commit (`1ab5070`). T
 harness's expected figures; 17 pending entries deleted. Core: 878 passed, 1 failed
 (`s10-Ra-again`, at the line section 12 (a) names), 25 pending.
 
-**In hand.** The figures on the pages.
+**Done since.** The figures on the pages; five forms off `failing.json` as forms that do not open.
 
-**Next.** The form checker's note (section 12 (b)); the other suites.
+**In hand.** The form checker's note (section 12 (b)).
+
+**Next.** The other suites; the report.
