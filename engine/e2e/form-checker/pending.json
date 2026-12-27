@@ -22,6 +22,14 @@
       "needs": "batch 3: --server. Red: the command ends 1 for a server that answers too."
     },
     {
+      "id": "fc24-same-faults",
+      "needs": "the sorting: rules 1, 4 and 5, over the 125 files, as the ruling changes this check. Red: no shelf has a heading, and the command has no `--all`. When green, delete `fc24-same-faults-before-sorting` in the same change."
+    },
+    {
+      "id": "fc24-counts",
+      "needs": "the sorting: rule 4, over the 125 files, as the ruling changes this check. Red: the result line says no places and no shelf, and the table has no column for shelf A. When green, delete `fc24-counts-before-sorting` in the same change."
+    },
+    {
       "id": "fc31-fold",
       "needs": "the sorting: rule 1. Red: five warnings with one place each."
     },

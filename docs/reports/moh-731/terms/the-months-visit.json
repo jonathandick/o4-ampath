@@ -1,0 +1,248 @@
+{
+  "mark": "Read from the code by an agent. Not confirmed by anyone who knows the report. It may only warn.",
+  "confirmed": false,
+  "term": "the month’s visit",
+  "answers": "which contact with the clinic speaks for the patient this month",
+  "as_of": "a month",
+  "numbers": {},
+  "term_version": "as at 27 Dec 2026/1",
+  "holds_from": null,
+  "ampath_column": "the row the monthly dataset joins to: is_clinical_encounter, next_clinical_datetime_hiv",
+  "uses_terms": [],
+  "ministry_wording": [
+    {
+      "report": "MOH 731 (July 2011 form)",
+      "words": ["from the tally sheet- this month only and from last 2 months"],
+      "hand": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf)"
+    },
+    {
+      "report": "MOH 731 (Ver. July 2023)",
+      "words": null,
+      "hand": "not found; not filled in from memory"
+    }
+  ],
+  "sentences": [
+    {
+      "id": "V1",
+      "says": "Only records of certain kinds of visit count as contact with HIV care at all; a patient seen only on a form of another kind has not been seen.",
+      "reads": ["kind of visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 269,
+          "has": "(r) => r.kind !== null && (kinds.read === null || kinds.read.has(r.kind))",
+          "does": "keeps the records whose kind is read; handed no list, it keeps every kind"
+        },
+        {
+          "file": "reports/step-3/handed.ts",
+          "line": 31,
+          "has": "read: null,",
+          "does": "hands over no list of kinds that are read"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 357,
+          "has": "t1.encounter_type in (1,2,3,4,10,14"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 314,
+          "has": "t1.encounter_type in (1,2,3,4,10,14"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "for_the_owner": "The lists are of numbers. Which of today’s forms save under a kind on no list, so that their patients \"have not been seen\", nobody has been able to say."
+    },
+    {
+      "id": "V2",
+      "says": "Of those, some kinds are a clinician’s visit and the rest (a transfer form, an outreach record) only add information; only a clinician’s visit can speak for the month.",
+      "reads": ["kind of visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 273,
+          "has": "(r) => r.kind !== null && kinds.clinical.has(r.kind),",
+          "does": "the last record whose kind is clinical"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 334,
+          "has": "when t1.encounter_type in (1,2,3,4,10"
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 297,
+          "has": "when t1.encounter_type in (1,2,3,4,10"
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 821,
+          "has": "and t2.is_clinical_encounter=1"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "note": "\"Only add information\" holds for the regimen and for a death, and not for the return date: see U2 on the sheet of \"active\"."
+    },
+    {
+      "id": "V3",
+      "says": "What is true of a patient at the month’s end is what was true at their last clinician’s visit on or before that day, however long ago it was.",
+      "reads": ["day of the visit"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 267,
+          "has": ".filter((r) => ms(r.at) < end && leftOutBy(r) === null)",
+          "does": "keeps the records up to the end of the month’s last day; no earliest day"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 277,
+          "has": "const upTo = read.slice(0, at + 1);",
+          "does": "what is on record up to that visit, and nothing after it"
+        }
+      ],
+      "programs": [
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 819,
+          "has": "t2.encounter_datetime < date_add(endDate, interval 1 day)"
+        },
+        {
+          "program": "monthly",
+          "file": "stored-procedures/generate_hiv_monthly_report_dataset_v1_4.sql",
+          "line": 820,
+          "has": "next_clinical_datetime_hiv >= date_add(t1.endDate"
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "otherwise",
+        "where": "the July 2011 form, first-hand (etl-scripts/moh_reports/MOH_731.pdf)",
+        "words": "from the tally sheet- this month only and from last 2 months"
+      },
+      "standing": "choice",
+      "for_the_owner": "The 2011 form counts people seen in three months; this sentence has no limit. A patient seen six months ago with six months of medicine is in by this sentence and on no tally sheet of the last three months."
+    },
+    {
+      "id": "V4",
+      "says": "A record that says the child’s HIV status is exposed, negative or unknown, or that the patient is HIV negative and no longer at risk, is left out altogether.",
+      "design_says": "A record carrying one of two particular answers is left out altogether.",
+      "reads": ["child's HIV status", "patient care status"],
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 252,
+          "has": "const answer = answersTo(record, question).find((a) =>",
+          "does": "finds an answer that leaves the record out"
+        },
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 267,
+          "has": ".filter((r) => ms(r.at) < end && leftOutBy(r) === null)",
+          "does": "and leaves the record out"
+        }
+      ],
+      "programs": [
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 359,
+          "has": "AND NOT obs regexp \"!!5303=(822|664|1067)!!\""
+        },
+        {
+          "program": "newer",
+          "file": "stored-procedures/build_flat_hiv_summary.sql",
+          "line": 360,
+          "has": "AND NOT obs regexp \"!!9082=9036!!\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 315,
+          "has": "AND NOT obs regexp \"!!5303=(822|664|1067)!!\""
+        },
+        {
+          "program": "older",
+          "file": "stored-procedures/generate_hiv_summary_v15_12.sql",
+          "line": 316,
+          "has": "AND NOT obs regexp \"!!9082=9036!!\""
+        }
+      ],
+      "said_by": ["practice"],
+      "ministry": {
+        "says": "nothing",
+        "where": null,
+        "words": null
+      },
+      "standing": "choice",
+      "for_the_owner": "Should a finding of \"HIV negative, no longer at risk\" take the patient out of the count, and not only its own record?",
+      "note": "The design had not traced the two answers; they are filled in here from the lines cited. The earlier records of the same patient still count: a patient found HIV negative goes on being judged by the visit before, and is counted while that one allows."
+    }
+  ],
+  "unsaid": [
+    {
+      "id": null,
+      "does": "Of two clinician’s visits at the same moment, the calculator takes the later in the list it is given; the programs state no order.",
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 271,
+          "has": ".sort((a, b) => ms(a.at) - ms(b.at));",
+          "does": "orders by day and time only"
+        }
+      ],
+      "programs": [],
+      "pair": null
+    },
+    {
+      "id": null,
+      "does": "THE CALCULATOR ALONE: a visit record that saved no answer at all still counts as a visit. AMPATH’s programs never see it, for their flat table is made from the answers.",
+      "rule": [
+        {
+          "file": "reports/step-3/shared-rules.ts",
+          "line": 275,
+          "has": "const visit = read[at];",
+          "does": "the record is taken by its kind and day alone"
+        }
+      ],
+      "programs": [],
+      "pair": null
+    },
+    {
+      "id": null,
+      "does": "A person whose record has been voided is left out.",
+      "rule": [
+        {
+          "file": "reports/step-3/currently-on-art.ts",
+          "line": 267,
+          "has": "if (facts.person.voided)",
+          "does": "asked first"
+        }
+      ],
+      "programs": [],
+      "pair": null
+    }
+  ]
+}
