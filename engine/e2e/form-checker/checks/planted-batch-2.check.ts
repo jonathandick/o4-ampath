@@ -13,6 +13,7 @@ import {
   dictionaryOf,
   formOf,
   listQuestion,
+  madeUpId,
   marks,
   pointerTo,
   question,
@@ -55,9 +56,9 @@ describe('one finding, one fault', () => {
           question('malformed', 'text', 'made-up-short-id'),
           text('ruled', hidden('isEmpty(notThere)')),
           emptyList('noAnswers'),
-          number('code', failsWhen('myValue.length !== 5')),
+          question('code', 'number', madeUpId(31), failsWhen('myValue.length !== 5')),
         ]),
-        dictionaryOf({ 'made-up-short-id': held('Text') }),
+        dictionaryOf({ 'made-up-short-id': held('Text'), [madeUpId(31)]: held('Numeric') }),
       );
       const list = result.faults.map((f) => [f.kind, f.readerCause ?? '', ...pointers([f])]);
       expect(list.sort()).toEqual([
@@ -224,7 +225,11 @@ describe('kind 6: setting-misplaced', () => {
     marks('fc9-other-settings'),
     () => {
       const result = check(
-        formOf([number('a', { questionOptions: { min: '', max: '' } }), number('b', { rows: 3 })]),
+        formOf([
+          number('a', { questionOptions: { min: '', max: '' } }),
+          question('b', 'number', madeUpId(31), { rows: 3 }),
+        ]),
+        dictionaryOf({ [madeUpId(31)]: held('Numeric') }),
       );
       expect(pointers(ofKind(result, 'setting-misplaced'))).toEqual([pointerTo(1)]);
       const other = result.faults.filter((f) => pointers([f]).includes(pointerTo(0)));
