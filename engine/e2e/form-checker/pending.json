@@ -2,34 +2,6 @@
   "about": "The form checker's checks written before what they check is built (specs/form-checker.md, part 11, and specs/form-checker-how.md, part 7). Each entry's test carries form-checker-pending, so `npm run check:form-checker` leaves it out and `CHECK_FORM_CHECKER_ONLY=pending npm run check:form-checker` runs exactly them. When the work for an entry is in, the builder deletes the entry, and nothing else. Never edit a pending test to make it pass; never add an entry to take a failing test out of the run.",
   "pending": [
     {
-      "id": "fc7-consent",
-      "needs": "batch 2: kind 5, shared-concept. Red: there is none."
-    },
-    {
-      "id": "fc8-groups",
-      "needs": "batch 2: kind 5. Red: a concept twice in one group, or twice outside any, is not found."
-    },
-    {
-      "id": "fc22-get-only",
-      "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-not-found",
-      "needs": "batch 3: --server. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-both-given",
-      "needs": "batch 3: --server, and the note `dictionary and server differ`. Red: the command ends 1 and says it is not built."
-    },
-    {
-      "id": "fc22-cannot-reach",
-      "needs": "batch 3: --server. Red: the command ends 1 for a server that answers too."
-    },
-    {
-      "id": "fc27-probably-meant",
-      "needs": "batch 2: kind 5 with `probablyMeant` and its heading. Red: there is none."
-    },
-    {
       "id": "fc24-same-faults",
       "needs": "the sorting: rules 1, 4 and 5, over the 125 files, as the ruling changes this check. Red: no shelf has a heading, and the command has no `--all`. When green, delete `fc24-same-faults-before-sorting` in the same change."
     },
@@ -118,16 +90,8 @@
       "needs": "the sorting: rule 4, over the 125 files. Red: the table has no column for shelf A."
     },
     {
-      "id": "fc14-name-says-dictionary",
-      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: a missing name or a malformed id with the word \"dictionary\" in it is a warning against the dictionary, not a certain fault of the file; with no dictionary given it is not listed."
-    },
-    {
       "id": "fc12-wrong-character",
-      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: an id of 36 characters with a question mark or a space in it is not found; the reader tells an id by its length alone."
-    },
-    {
-      "id": "fc18-count-said",
-      "needs": "a finding about the code as built (docs/form-checker/planted-faults-batch-2.md), the architect's to rule. Red: where the rule is on two of the three questions that share an id, the fault says \"One of the 2 questions with this id\", and the rule is on both."
+      "needs": "the code is not yet right (specs/form-checker-rulings.md, ruling D2b; found in docs/form-checker/planted-faults-batch-2.md). Red: an id of 36 characters with a question mark or a space in it is not found; the reader tells an id by its length alone."
     },
     {
       "id": "fc-builds-line",

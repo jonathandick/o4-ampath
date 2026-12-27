@@ -603,6 +603,18 @@ now, and none of the steps after it until AMPATH's forms in use are done._
 
 ### The experiment: can the reader here read the O3 dialect without the model moving?
 
+_Ruled, 27 December 2026 (`docs/one-engine/experiment-rulings.md`), after the checks were written
+(`docs/one-engine/experiment-checks.md`). The figures below are as first written and are kept so
+that the change can be seen. Three of them are restated there: today 2 of 5 open, not 1, because
+the made-up dictionary no longer masks the surgery form; the keys are 25 and 2 refused values,
+not 23; and the prediction is 3 of 5, not 4, because `calcPHQ9Score` has no definition this
+project has read and does not join until step 2. Also ruled there: what a form writes for every
+intent is acted on, as a re-spelling of plain keys, and named intents are reported; patient
+identifier, programme `meta`, post-submission action and comment hold the cookbook beside the
+widget and the content switcher; a kind of question the model gains is accepted by the O3 table
+only, so that AMPATH's census cannot move; and the stop is counted over the lines the command
+prints. One short checks sitting, about $3, restates the checks before the builder starts._
+
 - **What is done.** A second key table, for the O3 dialect, in which every key of the five
   public demo forms is classed as the AMPATH table classes its own: acted on, read and not
   acted on, or not carried, each with its reason. The reader chooses a table by a mark the

@@ -936,6 +936,8 @@ _Reason._ A check that says "and no other" must be given a form with no other fa
 
 ## E2. What a place for an answer is
 
+_Parts 1, 3 and 4 of this ruling, and its line on checks, are replaced by F1 of the sixth sitting; part 2 and the case stand._
+
 **The case.** D1's part 3 gave kind 8's fault every place, answers among them. Batch 3's builder built it and took it out, as the brief allowed: a place made for an answer is the question's place with the pointer moved on to the answer, so it carries the question's `id` and the question's `label` at a pointer where the file has an answer, and the green check `fc24-shape` asks that the part of the file at a place's pointer have the place's `id` and `label`. Kinds 7 and 9 make their answers' places the same way; no file of the 125 happens to show it today for them. `concept needed` is written 84 times in the SGBV form, most of them on answers.
 
 **The ruling. `fc24-shape` is right, and the places were wrong.** A place says what is at its pointer.
@@ -1034,3 +1036,89 @@ For the sorting's builder, on `form-checker-sorting`, once brief 4 is on `main`.
 - **E4 (a)'s "two or more"** is chosen so that a check with one lacked concept and nothing else would still pass; what `fc22-not-found` asks of the server was not read. Hence brief 2's stop.
 - **E3:** whether the command can read a rule's concept out as surely as the reader does was not tried. Hence the leave to take it out.
 - **The pass counts** are sums. The sorting's 107 supposes its 22 entries come off the list and two checks are deleted, as on its branch.
+
+---
+
+# Sixth sitting, 27 Dec 2026: a place for an answer, ruled again, because a green check reads the question's id there
+
+The mends' builder stopped at E2 by brief 3's own stop, having built D2a and nothing of E2. This sitting read the check it named, `fc24-shape`, the checker's code that makes places, and every line of the checks that reads a place's `id` or `pointer`. It changes no code and no check, and ran nothing but a count over one file.
+
+## In short
+
+1. **E2 was wrong and is ruled again; no green check moves and nothing goes to the owner.** A place for an answer is the **question's own place, whole** (its pointer, id and label), with one new part, `answer`, that says which answer: `{ pointer: string; label?: string }`. There is no `answerOf` and no place without an `id` for an answer (F1).
+2. **D2b's "every place"** is one place for each time the text is written, on a question or on an answer; two places are the same only when `pointer` and `answer.pointer` both agree (F2).
+3. **Brief 3's remaining steps** are E2 as F1 has it, then D2b: **86 passed, 24 pending** from `main`'s 85 and 25, or 87 and 23 once D2c with E5 is on `main` (F3).
+4. **Briefs 4 and 5 stand,** each with one sentence added (F4).
+
+## F1. A place for an answer: the question's place, and which answer
+
+**The case.** The green check `fc10-sgbv` (`engine/e2e/form-checker/checks/later-kinds.check.ts`, the test that begins at line 178; its lines 193 to 199) takes kind 7's one fault for `concept needed` in SGBV v1.0, against a dictionary with that concept taken out, and asks two things of its places: that there are 84, and that their `id`s, sorted, are the id of the naming question once for each time the text is written on it or on one of its answers. The file writes the text 84 times: 25 on questions and 59 on answers (counted again at this sitting; 13 questions write it more than once). E2 took the `id` off an answer's place, so 59 of the 84 would have none and the check turns red. The fifth sitting said nothing green asked for it; that was read from one search and was wrong, as its own "Unsure" allowed. The builder was right to stop.
+
+**The ruling. The check is right, and E2 is changed.**
+
+1. **A place for an answer is its question's place, unchanged:** `page`, `section`, `id`, `label` and `pointer` are all the question's, as written. It has one part more, **`answer: { pointer: string; label?: string }`**: the answer's own JSON pointer, and the answer's own label as written (absent if it has none). A place that is for the question itself has no `answer`.
+2. **Where the checker cannot tell which answer in the file a model's answer is** (the two lists differ in length), the place is the question's place with no `answer`, as E2's part 2 had it and as the code does now.
+3. **Kinds 7, 8 and 9 all make their answers' places so,** by one function; any later kind that places an answer uses the same. Kind 8 takes every place (D1's part 3).
+4. _(Withdrawn by F5: nothing new is printed until the sorting lands, and the words then are F5's.)_ **In print,** as E2's part 4: `"<the answer's label>", an answer of "<the question's label>"`, with the question's id where a question's place prints its own. The words are unchanged; they are read from `answer.label` and the place's own `label`.
+5. **`answerOf` is not built.** E2's parts 1, 3 and 4 and its line on checks are replaced by this; its part 2 stands.
+
+_Reason._ E2's principle was that a place says what is at its pointer, and that holds here better than it did there: every part of the place is true of the question at its pointer, which is what `fc24-shape` asks, and the finer part has its own pointer and its own label, true of the answer. What E2 got wrong was which of the two the place is. A place has always been a question (or a page, a section, the file): `id` is what the reader of a report searches for, what `fc10-sgbv` counts, and what a dozen green checks use to pick out the faults that touch a question (`where.some((place) => place.id === …)`). A fault that sits on a question's answers touches that question; a place without the id would have dropped it from every such reading, in the checks and in any tool built the same way. Both green checks are then satisfied without either being read loosely: `fc24-shape` finds the question's id and label at the place's pointer, and `fc10-sgbv` finds 84 places with the questions' ids. No green check asks that an answer's place point at the answer: every green line that reads a place's `pointer` reads a question's (searched at this sitting, over `checks/` whole).
+
+_What it gives up._ A tool that follows `pointer` alone lands on the question and not on the answer; it must read `answer.pointer` to go further. And the code changes the other way from what E2 expected: kind 7's places for answers today carry the answer's pointer with the question's id and label, so their `pointer` moves back to the question and the answer's goes into `answer`. Nothing green reads the old pointer. The interface still grows by one part, which the how page must say.
+
+**Checks.** None changes. `fc10-sgbv` and `fc24-shape` stay green and are the two that guard this. The checks for the new part are the planting's to write (E6), to this ruling and not to E2.
+
+## F2. D2b's "every place"
+
+D2b's brief stands word for word. Its "one fault for each text with every place" is read so: **one place for each time the text is written,** on a question or on an answer. A question that writes it on itself and on two of its answers gives three places with the same `pointer` and `id`: one without `answer`, two with. **Two places are the same place only when their `pointer`s agree and their `answer.pointer`s agree** (both absent counts as agreeing); nothing that removes repeated places may compare less than that. Where F1's part 2 applies, the places that cannot be told apart are still one for each time the text is written, alike in every part; they are kept, not folded, so that the count of places is the count of times written. For `concept needed` in SGBV v1.0 that count is **84: 25 without `answer` and 59 with,** whichever kind holds the fault.
+
+## F3. Brief 3, what remains
+
+For the mends' builder, on `form-checker-mends` with `main` merged in first. D2a is on `main`. D2c with E5 is being built apart from this and is not this brief's. Two steps, in this order; each ends with the whole of `npm run check:form-checker` and nothing else red.
+
+1. **E2, as F1 has it.** One function makes a place for an answer; kinds 7, 8 and 9 use it; kind 8 takes every place again. `FaultPlace` gains `answer`; the print reads it (F1's part 4); the how page says the new part in a sentence. No check turns green for this step and none turns red: **85 passed, 0 failed, 25 pending.**
+2. **D2b,** word for word, with F2's reading of "every place". Green and off the list: `fc12-wrong-character`. **86 passed, 0 failed, 24 pending,** exit 2.
+
+If D2c with E5 has landed on `main` before the last merge, the end is **87 passed, 0 failed, 23 pending.** `engine/README.md`'s figures follow the run.
+
+Over the 125 files neither step adds or removes a fault or moves a grade: the totals of certain faults, faults against the 2020 export and warnings are what `main` gives at the start of step 1, to be written down before anything is changed and met again at the end; kind 8 is still 12 faults; SGBV v1.0 still has one `concept-id-malformed` for `concept needed`, now with 84 places, 59 of them with `answer`. The report says how many places kind 8 gained over all files.
+
+Budget: 35 minutes and $5; two tries at one fix; stopping after step 1, reported, is a good outcome. **Stop,** beside D2's stops: when `fc10-sgbv` or `fc24-shape` is red after step 1 (say the form and the pointer); when any green check asks that an answer's place point at the answer, or that it have no `id`, or reads the printed line of an answer's place and is moved by step 1; when any total over the 125 files moves; when kind 8 is not 12.
+
+## F4. Briefs 4 and 5
+
+**Brief 4, the recount, stands,** with this added: places are counted from the run as F2 counts them, so two places that differ only in `answer` are two. Where a pending check tells places apart by page, section, id and rule alone, its author adds `answer.pointer` to what it compares or counts what the run gives by the check's own measure, and says which in the page of changed figures. It still waits for brief 3 and for D2c with E5.
+
+**Brief 5, the sorting, stands,** with "E2's part 4" read as F1's part 4: the printed words are the same, read from `answer.label`. Whatever the sorting's code does to group or fold places keeps to F2. Its count of 107 and 1 is not moved by this sitting.
+
+The order in E6's table is unchanged; step 3's row ends at 87 and 23 as it did.
+
+## F5. What the words say for an answer's place: nothing new until the sorting lands
+
+_Added later in the same sitting, after the builder built F1 and ran it. It replaces F1's part 4, the print's half of F3's step 1, and F4's sentence on brief 5._
+
+**The case.** F3's step 1 stopped by its own stop. With F1's words printed, the green check `fc24-same-faults-before-sorting` (`engine/e2e/form-checker/checks/every-form.check.ts`, the test at line 466, its helper `placeSaid` at line 424) turns red: it asks that each printed `Where:` line be exactly the page, the section, `id <id>` (or the label where there is no id) and `at <the place's pointer>`, made from the data. The first difference was in the critical assessment form v1.0, at `reactionToLight`. With the print left as it is and F1's data otherwise, the builder's run is green throughout: `fc10-sgbv` and `fc24-shape` green; 737 certain, 50 against the export, 2,044 warnings; kind 8 still 12 faults, SGBV's with 84 places, 59 of them with `answer`; kind 8 gained 83 places over all files. F1's "Unsure" had named this very risk; it should have been read, and was not.
+
+**The ruling, now: the print is not changed.** An answer's place is printed as its question's place, by the code as it stands: page, section, `id`, `at` the question's pointer. `answer` is in the data and not in the words. A question that names the text on itself and on two answers prints the same `Where:` line three times, which is what the check asks (one line for each place of the data). F1's part 4 is withdrawn until the sorting lands.
+
+_Reason._ The check is green and says in so many words what a `Where:` line is; the owner has already agreed that it holds until the sorting and is then replaced, so there is nothing to ask him and nothing to hurry. Every printed line stays true: the fault is on that question, at that pointer. _What it gives up, said plainly:_ for kinds 7 and 9 the words today end at the answer's pointer, and from this step until the sorting they end at the question's; a reader of the words must look among the question's answers for the text the `What:` sentence names, or read the data, which has `answer.pointer`. No green check and no count over the 125 files sees the difference (the builder's run). Lines that repeat look odd; they are counted right.
+
+**The ruling, once the sorting lands.** A `Where:` line for a place with `answer` is the question's line as now, with one part added at the end: `, answer "<answer.label>" at <answer.pointer>`, or `, answer at <answer.pointer>` where the answer has no label. So: `page "…", section "…", id reactionToLight, at /pages/1/sections/5/questions/3, answer "Fixed (Right eye)" at /pages/1/sections/5/questions/3/questionOptions/answers/5`. A place without `answer` prints as now. This replaces the wording of E2's part 4: the line stays the question's line whole, so anything that reads the old four parts still finds them, and both pointers are said.
+
+- **Brief 4** (whose author may edit pending checks) makes the pending `fc24-same-faults` ask for this line. It does so with a helper of the pending check's own: **`placeSaid` as the green `fc24-same-faults-before-sorting` uses it is not touched,** nor anything else that check reads. Until brief 5 the pending check is red for this among its other reasons, as it is today.
+- **Brief 5** prints the line in the same change that turns `fc24-same-faults` green and deletes `fc24-same-faults-before-sorting`. Not before: a branch that prints it while the before-sorting check stands is red.
+
+**F3, as it now reads.** Step 1 is F1's parts 1, 2, 3 and 5 with `print-check.ts` unchanged; the how page says the new part of a place and that the words do not yet show it. The builder's run above is step 1 done, if nothing else was changed. Step 2 is D2b as before. With D2c and E5 now on `main` (86 passed, 23 pending), step 1 ends where `main` stands and step 2 ends **one more passed and one fewer pending: 87 and 22,** exit 2; the totals 737, 50 and 2,044 and kind 8's 12 are to be met again at the end.
+
+## For the owner's eye, at the sixth sitting
+
+- **No question.** A check that was green would have turned red under the fifth sitting's ruling; the ruling was changed, not the check.
+- **What changed in substance:** in the report's data an answer's place keeps its question's id and pointer, and names the answer in a part of its own. The printed report reads as the fifth sitting said it would.
+
+## Unsure, at the sixth sitting
+
+- **Nothing was run** but a count of `concept needed` in the SGBV file (25 and 59). That step 1 leaves every check as it is was read from the checks, not tried.
+- **The search for a green check that reads an answer's pointer** covered `engine/e2e/form-checker/checks/` for `pointer`, `answers/` and `.id`; a check that reaches a place some other way, or a check of the printed text that happens to hold an answer's place, would not have been seen. Hence step 1's stops.
+- **The totals over the 125 files** are not restated as figures here, because D2a's effect on the warnings was not read at this sitting; the builder writes them down from `main` before step 1.
+- **86 and 24** is a sum from the 85 and 25 given, supposing `fc12-wrong-character` is the one check D2b turns green and `fc18-count-said` the one D2c does.
+- **Kind 9's places for answers** were not looked at beyond the fifth sitting's word that they are made the same way.
