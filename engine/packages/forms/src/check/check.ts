@@ -426,10 +426,16 @@ const MISPLACED =
 const NUMBER_LENGTH = /^The rule asks the length of a number: /;
 
 // ---------------------------------------------------------------------------------------------
-// Kind 9: a programmer's identifier shown as a heading or a label: one word with a capital in its
-// middle, or with an underscore.
+// Kind 9: a programmer's identifier shown as a heading or a label (rulings, C2): one word, with a
+// closing `:`, `?` or `.` set aside, that has an underscore between two letters, or begins with a
+// small letter and later begins a new word with a capital. `eGFR`, `CrAg` and `PrEP` are neither.
 
-const IDENTIFIER = /^(?=\S+$)(?=.*(?:[a-z][A-Z]|_))/;
+const UNDERSCORED = /\p{L}_\p{L}/u;
+const JOINED = /^\p{Ll}.*\p{Lu}\p{Ll}/u;
+const isIdentifier = (label: string): boolean => {
+  const word = label.replace(/[:?.]+$/, '');
+  return !/\s/.test(word) && (UNDERSCORED.test(word) || JOINED.test(word));
+};
 
 // ---------------------------------------------------------------------------------------------
 // Kind 14: which of the visit's date, place and provider a form asks for.
@@ -970,15 +976,18 @@ export function checkForm(
     const shown = new Map<string, { places: FaultPlace[]; order: number }>();
     const labels = [
       ...places.headings,
-      ...places.questions.map(({ question, place, order }) => ({
-        label: question.label,
-        place,
-        order,
-      })),
+      ...places.questions.flatMap(({ question, place, order, answerPointers }) => [
+        { label: question.label, place, order },
+        ...question.answers.map((answer, a) => ({
+          label: answer.label,
+          place: { ...place, pointer: answerPointers[a] ?? place.pointer },
+          order,
+        })),
+      ]),
     ];
     for (const { label, place, order } of labels) {
       const word = label.trim();
-      if (!IDENTIFIER.test(word)) continue;
+      if (!isIdentifier(word)) continue;
       const each = shown.get(word) ?? { places: [], order };
       shown.set(word, each);
       each.places.push(place);
