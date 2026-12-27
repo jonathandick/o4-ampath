@@ -1,0 +1,15 @@
+# Kind 6 takes every P3 sentence.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..bcf5733 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -787,7 +787,8 @@ export function checkForm(
+     }
+     // Kind 6: a setting written where it is not read, or one no engine reads.
+     const moved = finding.cause === 'P3' ? MISPLACED.exec(finding.what) : null;
+-    const setting = moved?.[1] ?? moved?.[2];
++    const setting =
++      moved?.[1] ?? moved?.[2] ?? (finding.cause === 'P3' ? finding.where.key : undefined);
+     if (setting !== undefined) {
+       own({
+         kind: 'setting-misplaced',

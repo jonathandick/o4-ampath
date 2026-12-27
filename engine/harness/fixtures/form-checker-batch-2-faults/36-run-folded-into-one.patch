@@ -1,0 +1,13 @@
+# B1a: two findings that cannot be told apart are folded into one fault.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..59814fc 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -721,6 +721,7 @@ export function checkForm(
+       return;
+     }
+     const among = unsure ? oneOf(spots.length) : '';
++    if (unsure && found.some(({ fault }) => fault.what.startsWith(finding.what))) return;
+     const fileOrDictionary: Fault['against'] = dictionaryRead
+       ? 'the dictionary given'
+       : 'the file itself';

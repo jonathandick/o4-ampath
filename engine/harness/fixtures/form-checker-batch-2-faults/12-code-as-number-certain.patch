@@ -1,0 +1,14 @@
+# Kind 15 is graded certain.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..a3dd57c 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -804,7 +804,7 @@ export function checkForm(
+     if (finding.cause === 'P4' && NUMBER_LENGTH.test(finding.what)) {
+       own({
+         kind: 'code-as-number',
+-        certainty: 'warning',
++        certainty: sure,
+         meets: 'wrong or lost record',
+         what: `${finding.what}${rule}`,
+         why: 'A code kept as a number loses its leading zeros: 00123 is kept as 123.',

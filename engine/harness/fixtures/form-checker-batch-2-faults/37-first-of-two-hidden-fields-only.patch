@@ -1,0 +1,14 @@
+# B1b: of two fields not asked, only the first is told.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..182713d 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -1020,7 +1020,7 @@ export function checkForm(
+     });
+     if (fields.some((field) => field.asked))
+       for (const { name, puts, first, asked, hidden } of fields) {
+-        if (asked) continue;
++        if (asked || found.some(({ fault }) => fault.kind === 'visit-field-not-asked')) continue;
+         found.push({
+           order: first?.order ?? -1,
+           fault: {

@@ -4,6 +4,101 @@ What the project owner decided, in paraphrase, newest first. No name and no quot
 kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
 to overturn.
 
+## 27 December 2026
+
+The owner's answers to the questions that the design and checks pages had left open. Each page
+named here carries a dated note where the question stood.
+
+**Forms in use that do not open or cannot be saved** (`specs/form-checker-rulings.md`, C7 and C8)
+
+- **Two are mended through the corrections list:** defaulter tracing v1.2 and telecare v1.4.
+  AMPATH's files are not edited, and each correction is written down for AMPATH.
+- **The MDT form v1.3 stays on the site's list and shows its error.** A change to the engine, so
+  that a form whose sub-forms are named and never used can open, is proposed for a later sprint.
+- **The PrEP initial form v1.4 keeps its error.** The right concept is AMPATH's to give.
+
+**The reports replica and our own summary** (`docs/design/extraction.md`)
+
+- **The replica may carry the two indexes and the statistics statement,** once they are shown to
+  change no cell. From then on the three are listed wherever the replica is described.
+- **The chart may read a fact from the new summary as soon as that one fact is shown equal to
+  AMPATH's,** without waiting for the rest. The screen says which source each fact came from.
+- **The column store stays out of the plan.** A full rebuild was rare, and a night was enough
+  for it.
+- **Our copy of AMPATH's summary program stays exactly as AMPATH's.** It is the referee.
+  Corrections belong in our own summary. (For this one program, this narrows the leave of
+  24 December to change AMPATH's code.)
+
+**What a report counts** (`docs/reports/moh-731/currently-on-art.md`)
+
+- **A regimen with no public concept number counts as a regimen.** This departs from the letter
+  of the definition page, and the page says so.
+- **A clinic visit and a record of another kind on one day:** the other record counts towards
+  that visit whatever the hour, as in AMPATH's program. Records that are not clinical come first
+  in their day.
+- **Two clinic visits of one day that disagree:** the later by the clock stands; if the clock is
+  the same, the one saved later.
+
+**The chart** (`docs/design/chart-from-the-replica.md`)
+
+- **AMPATH's HIV summary screen is corrected in the three ways the design names,** where it is
+  plainly wrong: the HPV result labelled as a return date, "missed" said of any visit within
+  four days of the return date, and "No Summary" said when the server does not answer. A list of
+  the differences is kept.
+- **The corrected wording of the ten scenarios for the chart's alerts is approved.**
+- **Both reminders are shown in the first slice.**
+- **The made-up-data notice is one plain grey line on the chart, above AMPATH's reminders.**
+
+**Building forms** (`docs/design/form-building.md`)
+
+- **A confirmed report term may hold a new form version back** until the report's keeper has
+  written "seen". That is not agreement, and there is a limit of days on it. An unconfirmed term
+  still only warns.
+- **A new concept is created by a named dictionary keeper at the site,** from the agent's draft,
+  and is offered to CIEL at the same time.
+- **The form owner's document asks who uses each answer.** "I don't know" is always allowed.
+
+**One engine, many schemas** (`docs/design/one-engine-many-schemas.md`)
+
+- **"A single forms engine" means one engine at a site that reads both ways of writing a form.**
+  AMPATH's files are not touched.
+- **A new form is written in the spelling both engines read.** Features only AMPATH has are
+  written AMPATH's way and listed at the head of the form.
+- **The small experiment (about $25) is run now,** and nothing after it until AMPATH's forms in
+  use are done.
+
+**O4 modules in O3** (general to O4; a pointer only, since the checks live in the public
+repository `o4-openmrs`)
+
+- **A chart panel that reads another patient's record fails the check,** unless its module
+  declares that it reads another patient on purpose.
+
+**How the work is run**
+
+- **Open questions are kept as cards on a private board and answered there.** Sessions' reports
+  are not relayed to the owner one by one.
+- **A reversible choice that has a recommendation is made in the owner's place** and listed for
+  the owner to overturn.
+- **From 28 December, three or four sessions at a time** work in parallel, and no more.
+- **The owner's computer is a Mac with an Apple chip.** The images the start command uses must
+  run on one.
+- **The ministry's MOH 731 definitions document:** the owner will try to obtain it, in some days.
+
+### Decided in the owner's place, 27 December 2026
+
+Each is the owner's to overturn.
+
+- **The stand-in keeps unedited copies of three of AMPATH's report-server files,** each with its
+  source and its fingerprint, under the owner's earlier leave to clone AMPATH's code.
+- **AMPATH's report-server repository was read, narrowly,** for the chart's reminders and
+  nothing else.
+- **The replica that is the referee runs on MySQL 5.7; 8.0 is for the site's summary only.** The
+  reasons are in the first entry of the list for 24 December, below.
+- **The form checker's batches 3 and 4 were built ahead of the sorting of its warnings**
+  (`specs/form-checker-rulings.md`, C4 and C5).
+- **The check of O4 modules in O3** opens one made-up patient. A module that declares nothing
+  fails it, and so does an older-style side panel. (The check is in `o4-openmrs`.)
+
 ## 24 December 2026, evening
 
 - **Reports and ETL are designed before they are built.** For reports, ETL and form building, a

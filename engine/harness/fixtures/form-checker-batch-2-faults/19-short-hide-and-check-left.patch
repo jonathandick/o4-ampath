@@ -1,0 +1,14 @@
+# Kind 10 takes the names in rules only: a short hide or a check that names a missing question stays under `reader`.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..1d35968 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -420,7 +420,7 @@ const NO_SOURCE = /^The list of answers has no source: /;
+ const MALFORMED = /^The form writes the concept `(.+)`, which is not an id of 36 characters/s;
+ /** A concept written as a mapping, such as `CIEL:5089`, is not a malformed id. */
+ const MAPPING = /^[^\s:]+:[^\s:]+$/;
+-const NAMES_MISSING = /names `([^`]+)`/;
++const NAMES_MISSING = /^The rule names `([^`]+)`/;
+ const MISPLACED =
+   /^(?:`([^`]+)` is written in the wrong place\.|No engine reads the key `([^`]+)`;)/;
+ const NUMBER_LENGTH = /^The rule asks the length of a number: /;

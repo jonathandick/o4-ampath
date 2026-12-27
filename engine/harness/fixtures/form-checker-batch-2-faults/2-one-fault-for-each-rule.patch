@@ -1,0 +1,14 @@
+# Kind 10 makes one fault for each rule, not one for each name.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..2e514ec 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -769,7 +769,7 @@ export function checkForm(
+     // Kind 10: gathered by the name, and listed below.
+     const name = finding.cause === 'P1' ? NAMES_MISSING.exec(finding.what)?.[1] : undefined;
+     if (name !== undefined) {
+-      const key = JSON.stringify([name, sure]);
++      const key = JSON.stringify([name, sure, finding.ruleText]);
+       const each = missing.get(key) ?? {
+         spots: new Map<string, { place: FaultPlace; order: number }>(),
+         rules: new Set<string>(),

@@ -1,0 +1,13 @@
+# Kind 8 leaves the id as written out of facts.concept.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..620f483 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -762,7 +762,6 @@ export function checkForm(
+         what: `The form writes the concept \`${written}\`, which is ${String(written.length)} characters long and not an id of 36: it is asked of the server as written.`,
+         why: 'The server has no concept by that id, so the answer cannot be saved.',
+         mend: "Write the concept's id as the dictionary has it.",
+-        facts: { concept: written },
+       });
+       return;
+     }

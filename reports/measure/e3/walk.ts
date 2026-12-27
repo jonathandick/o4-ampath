@@ -8,7 +8,7 @@
 // this visit?" by reading every record up to it again; here each is written as one step, and
 // walk.test.ts and replay.ts show the steps give what the originals give at every visit. What is
 // taken from them unchanged: every number, every concept, `answersTo`, `dayOf`, the day
-// arithmetic, `Kinds` and `Regimens`. What had to be written again, and why:
+// arithmetic, the order of records, `Kinds` and `Regimens`. What had to be written again, and why:
 //   - the four rules themselves (return date kept, death known from a visit, regimen on record,
 //     start date), each as a step from the state before, because the originals take a whole history;
 //   - which answers leave a record out whole: the original keeps that list to itself
@@ -50,6 +50,7 @@ import {
   dayOf,
   daysAfter,
   firstDay,
+  inOrder,
   lastDay,
   startOf,
   wholeDays,
@@ -320,22 +321,18 @@ const minutesOf = (m: Moment): number =>
   Date.UTC(m.date.year, m.date.month - 1, m.date.day) / 60_000 + m.minutes;
 
 /**
- * The walk: one patient's visit records, oldest first, each from the one before. Two records of
- * the same minute are taken in the order of their identifiers, so that the order is always stated.
+ * The walk: one patient's visit records, oldest first, each from the one before. Within a day, in
+ * the calculators' own order (`inOrder`): records that are not clinical first, whatever the hour,
+ * then the clinical by the clock, and at the same clock time by record number.
  */
 export function walk(
   facts: PatientFacts,
   kinds: Kinds,
   regimens?: Regimens,
 ): VisitState[] {
-  const inOrder = [...facts.records].sort(
-    (a, b) =>
-      minutesOf(a.at) - minutesOf(b.at) ||
-      (a.record < b.record ? -1 : a.record > b.record ? 1 : 0),
-  );
   const rows: VisitState[] = [];
   let carried = NOTHING_YET;
-  for (const record of inOrder) {
+  for (const record of [...facts.records].sort(inOrder(kinds))) {
     const { after, row } = step(carried, record, facts.person, kinds, regimens);
     carried = after;
     rows.push(row);

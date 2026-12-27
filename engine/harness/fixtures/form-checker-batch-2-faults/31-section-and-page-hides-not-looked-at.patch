@@ -1,0 +1,19 @@
+# B1b: only the hide rules of the question itself are looked at, not its section or its page.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..307c614 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -450,11 +450,11 @@ const HIDES: ReadonlySet<string> = new Set(['R1', 'R11', 'R12']);
+  * hidden. Every other hide rule is taken as asked.
+  */
+ function neverAsked(
+-  { question, holders }: Placed,
++  { question }: Placed,
+   date: string | undefined,
+   alwaysHidden: ReadonlySet<string>,
+ ): 'dated' | 'always' | null {
+-  const rules = [...question.rules, ...holders].filter((rule) => HIDES.has(rule.site) && rule.acts);
++  const rules = question.rules.filter((rule) => HIDES.has(rule.site) && rule.acts);
+   if (rules.some((rule) => alwaysHidden.has(rule.text))) return 'always';
+   const dated = date === undefined ? null : `!isEmpty(${date})`;
+   return rules.some((rule) => rule.text.replace(/\s+/g, '') === dated) ? 'dated' : null;

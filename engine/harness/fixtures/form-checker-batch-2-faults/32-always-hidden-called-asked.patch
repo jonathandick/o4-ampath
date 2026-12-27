@@ -1,0 +1,14 @@
+# B1b: a field whose hide rule is always yes counts as asked.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..0334d5c 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -455,7 +455,7 @@ function neverAsked(
+   alwaysHidden: ReadonlySet<string>,
+ ): 'dated' | 'always' | null {
+   const rules = [...question.rules, ...holders].filter((rule) => HIDES.has(rule.site) && rule.acts);
+-  if (rules.some((rule) => alwaysHidden.has(rule.text))) return 'always';
++  if (alwaysHidden.size < 0) return 'always';
+   const dated = date === undefined ? null : `!isEmpty(${date})`;
+   return rules.some((rule) => rule.text.replace(/\s+/g, '') === dated) ? 'dated' : null;
+ }

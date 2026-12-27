@@ -12,11 +12,6 @@ const KIND_34 =
   "kind 34 is on the clinical list the walk is handed, and no list says it is never read";
 const NO_1733 =
   "question 1733 has no public identifier and is not read (written down in SHARED_NOT_JUDGED)";
-/** These two are about a pair: branches.test.ts. */
-export const DAY_BY_TIME =
-  "records of one day are taken by the time of day, and not by their kind";
-export const BY_LISTING =
-  "two records of one minute are left in the order they were handed over, so the same patient can have two answers";
 
 const BOTH: readonly Way[] = ["the calculators", "the walk"];
 const RED: readonly {

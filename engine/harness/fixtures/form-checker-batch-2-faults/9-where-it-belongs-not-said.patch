@@ -1,0 +1,14 @@
+# Kind 6 does not say where the setting belongs.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..05bee7c 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -793,7 +793,7 @@ export function checkForm(
+         kind: 'setting-misplaced',
+         certainty: sure,
+         meets: 'nothing a user sees',
+-        what: finding.what,
++        what: `\`${setting}\` is written in the wrong place.`,
+         why: "The engine's own table of settings has no such setting at this place.",
+         mend: 'Write the setting where it belongs, or take it out.',
+         facts: { setting },

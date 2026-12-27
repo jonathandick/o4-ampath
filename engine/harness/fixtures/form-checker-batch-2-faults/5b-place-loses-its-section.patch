@@ -1,0 +1,14 @@
+# The places of kinds 6, 8, 11 and 15 lose their section.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..9bed432 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -733,7 +733,7 @@ export function checkForm(
+         fault: {
+           ...fault,
+           against: fileOrDictionary,
+-          where,
++          where: where.map(({ section, ...rest }) => (section === undefined ? rest : rest)),
+           what: `${fault.what}${named}${among}`,
+           readerCause: finding.cause,
+         },

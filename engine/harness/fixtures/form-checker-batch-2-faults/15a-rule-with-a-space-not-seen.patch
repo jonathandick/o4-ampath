@@ -1,0 +1,14 @@
+# B1b: a hide rule with a space in it is not seen.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index 4a1f0a8..63afce4 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -457,7 +457,7 @@ function neverAsked(
+   const rules = [...question.rules, ...holders].filter((rule) => HIDES.has(rule.site) && rule.acts);
+   if (rules.some((rule) => alwaysHidden.has(rule.text))) return 'always';
+   const dated = date === undefined ? null : `!isEmpty(${date})`;
+-  return rules.some((rule) => rule.text.replace(/\s+/g, '') === dated) ? 'dated' : null;
++  return rules.some((rule) => rule.text === dated) ? 'dated' : null;
+ }
+ 
+ // ---------------------------------------------------------------------------------------------
