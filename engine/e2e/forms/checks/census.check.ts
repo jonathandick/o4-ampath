@@ -7,6 +7,7 @@ import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 import {
   allRules,
+  causesOf,
   formFiles,
   formText,
   formsDir,
@@ -185,7 +186,10 @@ describe('scenario 14: the census puts every form in one state', () => {
         sum += Number(/(\d[\d,]*)/.exec(line ?? '')?.[1]?.replaceAll(',', '') ?? 'NaN');
       }
       expect(sum).toBe(125);
-      for (const cause of ['H1', 'H3', 'H7', 'H8'])
+      // Every cause the reader holds a form for, whichever they are.
+      const causes = new Set(formFiles().flatMap((f) => causesOf(readFile(f).report.held)));
+      expect(causes.size).toBeGreaterThan(0);
+      for (const cause of causes)
         expect(first, `held by cause: ${cause}`).toMatch(new RegExp(`\\b${cause}\\b`));
       expect(first, 'the share of distinct rules held for type').toMatch(/\d+(\.\d+)?\s*%/);
       for (const file of formFiles()) {

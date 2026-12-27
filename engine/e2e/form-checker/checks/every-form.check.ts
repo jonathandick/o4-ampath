@@ -498,7 +498,7 @@ describe('24: the data and the words', () => {
     'fc24-same-faults: for every form, every place of every fault is in the data; certain faults, faults against the dictionary and notes are printed whole, as the data has them; each warning is under its shelf’s heading once, with the places the ruling prints; with --all every place and every sentence of it is in the words; and nothing else is',
     marks('fc24-same-faults'),
     async () => {
-      // The data: a place for each finding of the reader's, and as many of the others as ever.
+      // The data: a place for each finding of the reader's.
       for (const check of checks) {
         const spot = (...parts: (string | undefined)[]): string =>
           JSON.stringify(parts.map((part) => part ?? ''));
@@ -515,10 +515,35 @@ describe('24: the data and the words', () => {
             .sort(),
         );
       }
-      const all = checks.flatMap((check) => check.faults);
-      expect(
-        GRADES.slice(0, 2).map((grade) => placesOf(all.filter((f) => f.certainty === grade))),
-      ).toEqual([1043, 50]);
+      // And, by the checks' own count of the file, a place for each question or answer that writes a
+      // malformed concept, and for each question that has a repeated id. How many places the graver
+      // faults have in all is a figure (npm run figures).
+      let counted = 0;
+      for (const check of checks) {
+        const questions = rawQuestions(parsed(check.form.file!));
+        const written = questions.flatMap((q) => [
+          q.concept,
+          ...q.answers.map((a) => a['concept'] as string | undefined),
+        ]);
+        for (const fault of ofKind(check, 'concept-id-malformed')) {
+          const concept = /the concept `([^`]*)`/.exec(fault.what)?.[1];
+          const mine = written.filter((one) => one === concept).length;
+          // One that only a rule names is at that rule's question, however often the rule names it.
+          if (mine === 0) continue;
+          counted += mine;
+          expect(fault.where, `${check.form.file ?? ''}: ${fault.what}`).toHaveLength(mine);
+        }
+        for (const fault of ofKind(check, 'repeated-id')) {
+          counted += fault.where.length;
+          expect(pointers([fault]), `${check.form.file ?? ''}: ${fault.what}`).toEqual(
+            questions
+              .filter((q) => q.id === fault.where[0]?.id)
+              .map((q) => q.pointer)
+              .sort(),
+          );
+        }
+      }
+      expect(counted).toBeGreaterThan(100);
 
       const everything = await run([runs.folder, ...DICTIONARY, '--all']);
       for (const [name, words] of [

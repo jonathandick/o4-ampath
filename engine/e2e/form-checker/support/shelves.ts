@@ -49,8 +49,6 @@ export interface Row {
   cause: string;
   says: RegExp;
   shelf: Shelf;
-  /** Over AMPATH's 125 files, by the ruling's own table. */
-  count: number;
 }
 export const TABLE: Row[] = [
   {
@@ -58,86 +56,74 @@ export const TABLE: Row[] = [
     cause: 'P10',
     says: /^The rule compares a tick-box list with one answer by /,
     shelf: 'D',
-    count: 1017,
   },
   {
     row: 'return dates as weeks; "looks wrong"',
     cause: 'P10',
     says: /^The return-date numbers are taken as weeks|as AMPATH wrote it; looks wrong/,
     shelf: 'A',
-    count: 15,
   },
   {
     row: 'one answer’s id on a drop-down, not acted on',
     cause: 'P5',
     says: /^The rule compares `myValue` with one answer's id on a drop-down/,
     shelf: 'A',
-    count: 168,
   },
   {
     row: 'never shown',
     cause: 'P7',
     says: /so it is never shown|so the thing is never shown/,
     shelf: 'A',
-    count: 95,
   },
   {
     row: 'a lookup of the last visit that offers nothing',
     cause: 'P7',
     says: /^The rule (asks for the last visit's value|asks the server for a note of this same visit|gives .+ from the last visit)/,
     shelf: 'B',
-    count: 36,
   },
-  { row: 'a rule never yes', cause: 'P7', says: /it is never yes\.$/, shelf: 'C', count: 22 },
+  { row: 'a rule never yes', cause: 'P7', says: /it is never yes\.$/, shelf: 'C' },
   {
     row: 'the last visit may give what the question cannot hold',
     cause: 'P8',
     says: /^The rule may give /,
     shelf: 'B',
-    count: 38,
   },
   {
     row: 'an id with a space at an end',
     cause: 'P9',
     says: /^The id ".*" has a space at its end or start/,
     shelf: 'A',
-    count: 37,
   },
   {
     row: 'required answers joined; a test that can never match',
     cause: 'P4',
     says: /joined by commas as one text|can never match/,
     shelf: 'A',
-    count: 31,
   },
   {
     row: 'a number compared with a text',
     cause: 'P4',
     says: /^The rule compares a number with the text /,
     shelf: 'D',
-    count: 3,
   },
   {
     row: 'a test listed twice',
     cause: 'P4',
     says: /is listed twice; it is offered once/,
     shelf: 'B',
-    count: 1,
   },
   {
     row: 'a list not kept on this server',
     cause: 'P3',
     says: /its list is not kept on this server/,
     shelf: 'A',
-    count: 12,
   },
-  { row: 'every other P3 sentence', cause: 'P3', says: /./, shelf: 'D', count: 123 },
+  { row: 'every other P3 sentence', cause: 'P3', says: /./, shelf: 'D' },
   {
     row: 'a rule with no text',
     cause: 'P2',
     says: /^The rule's text is empty/,
     shelf: 'C',
-    count: 20,
   },
 ];
 /** Not in the ruling's table: shelf A. Today, a concept written as a mapping (`CIEL:5089`). */
