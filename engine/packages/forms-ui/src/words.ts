@@ -271,6 +271,27 @@ export const WORDS = {
   testNotOrdered: (test: string): string => `the test ${test} was not ordered`,
   dateNow: (iso: string): string => `the form's date is now ${longDay(iso)}`,
   providerStill: (name: string): string => `the provider is still ${name}`,
+  /** The answers taken, the date then refused; `held` is the day the form still has. */
+  dateNotChanged: (held: string): string =>
+    `Your answers were saved. The date was not changed: the server refused it. The form is still dated ${longDay(held)}. Your new date is still here. Press 'Save changes' to send the date again.`,
+  /** In the confirmation of a new date, for an answer whose own date is the form's old day. */
+  ownDateMoves: (answer: string, from: string, to: string): string =>
+    `The date of '${answer}' is ${longDay(from)}, the form's old date. It will change with the form's date to ${longDay(to)}. To keep ${longDay(from).replace(/ \d{4}$/, '')}, set it again after saving.`,
+  // The sections give no sentence for these cases of a save in two requests. THEY WAIT TOO.
+  /** The answers taken, the place, or the date and the place, then refused. */
+  placeNotChanged: (place: string): string =>
+    `Your answers were saved. The place was not changed: the server refused it. The form's place is still ${place}. Your new place is still here. Press 'Save changes' to send the place again.`,
+  dateAndPlaceNotChanged: (held: string, place: string): string =>
+    `Your answers were saved. The date and the place were not changed: the server refused them. The form is still dated ${longDay(held)}, and its place is still ${place}. Your new date and place are still here. Press 'Save changes' to send them again.`,
+  /** The answers taken, and it cannot be told what became of the date or the place. */
+  fieldNotKnown: (what: 'date' | 'place' | 'date and the place'): string =>
+    `Your answers were saved. It is not known whether the ${what} ${what === 'date and the place' ? 'were' : 'was'} changed. Your new ${what === 'date and the place' ? 'date and place are' : `${what} is`} still here. When you press 'Save changes', O4 will read the form first and send nothing twice.`,
+  /** The server took the last save, it could not be read, and the form is now found changed. */
+  changedUnread:
+    'O4 could not read the form after your last save. It has now read it and found that it has changed, so nothing was sent this time.',
+  dateHeld: (meant: string, held: string): string =>
+    `The date: meant ${longDay(meant)}, held ${longDay(held)}`,
+  placeHeld: (meant: string, held: string): string => `The place: meant ${meant}, held ${held}`,
   /** After a refusal of a changed answer sent with a diagnosis or a test (section 18). */
   changedApart:
     'This server may refuse answers changed in the same save as diagnoses or tests. Save the changed answers first, then the diagnoses and tests.',

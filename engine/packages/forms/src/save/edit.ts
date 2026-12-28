@@ -660,6 +660,52 @@ export function planEdit(
   };
 }
 
+/**
+ * An edit that changes the date or the place and anything else is sent as two requests: all the rest
+ * first, then the date and the place alone (docs/forms/nested-groups-finding.md, at the top of the
+ * repository, section 16, part a, and section 17, part 3). `null` where one request does. An answer
+ * the plan sends again only because the date changed is not "anything else": each replacement's value
+ * and own date are compared with what `held`, the encounter the plan was made against, holds.
+ */
+export function dateApart(
+  edit: EditPlan,
+  held: HeldEncounter,
+  conceptIds?: ConceptIds,
+): { first: EditPlan; second: EditPlan } | null {
+  const { date, location, provider } = edit.encounter;
+  if (date === undefined && location === undefined) return null;
+  const saved = heldAsWritten(held, conceptIds);
+  const holds = new Map(saved.observations.map((each) => [each.uuid, each]));
+  const changed = edit.replace.some((each) => {
+    const was = holds.get(each.uuid);
+    // Only the kind, the value and the own date are compared, which a replacement has.
+    const as = each as unknown as PlannedObservation;
+    return was === undefined || !sameValue(as, was.value) || !sameDay(as, was, saved.instant);
+  });
+  const rows = (of: { void: unknown[]; add: unknown[] } | undefined): number =>
+    (of?.void.length ?? 0) + (of?.add.length ?? 0);
+  if (
+    !changed &&
+    provider === undefined &&
+    edit.void.length + edit.add.length + rows(edit.diagnoses) + rows(edit.orders) === 0
+  )
+    return null;
+  return {
+    first: { ...edit, encounter: provider === undefined ? {} : { provider }, words: [] },
+    second: {
+      void: [],
+      replace: [],
+      add: [],
+      keep: [],
+      encounter: {
+        ...(date === undefined ? {} : { date }),
+        ...(location === undefined ? {} : { location }),
+      },
+      words: edit.words,
+    },
+  };
+}
+
 // ---- Naming the answer the backend refused.
 
 /**
