@@ -131,6 +131,13 @@ interface PlannedDiagnosis {
   rank: number;
   certainty: string;
 }
+/** As this page's server holds it: the one a check spoils may be a diagnosis of nothing. */
+interface HeldDiagnosis extends Omit<PlannedDiagnosis, 'concept'> {
+  uuid: string;
+  namespace: string;
+  concept: string | null;
+  display: string;
+}
 interface PlannedOrder {
   concept: string;
   careSetting: string;
@@ -138,7 +145,7 @@ interface PlannedOrder {
 }
 const nameOf = (concept: string): string => setup.names?.[concept] ?? `Concept ${concept}`;
 function sprint6(plan: Record<string, unknown>): Record<string, unknown> {
-  let diagnoses = ((plan['diagnoses'] ?? []) as PlannedDiagnosis[]).map((d) => ({
+  let diagnoses = ((plan['diagnoses'] ?? []) as PlannedDiagnosis[]).map((d): HeldDiagnosis => ({
     uuid: madeUpId(),
     namespace: 'o4-forms',
     path: d.path,

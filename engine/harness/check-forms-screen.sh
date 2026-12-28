@@ -12,6 +12,7 @@
 #   FORMS_SCREEN_PORT                 the page's port (default 4310)
 set -uo pipefail
 cd "$(dirname "$0")/.."
+npx tsc -p e2e/forms-screen/page/tsconfig.json || { echo "check:forms-screen: the type check of the made-up page failed"; exit 1; }
 
 pw=(npx playwright test -c e2e/forms-screen/playwright.config.ts --trace off)
 started_at=$(date +%s)
