@@ -76,13 +76,13 @@ moved: it prints them. `engine/e2e/form-dialects/ampath-findings.json` stays as 
 Left alone because a line of each says something about the app, or because it counts AMPATH's files,
 which no decision moves.
 
-| Check                                                                                                        | Why it was doubtful                                                                                                               |
-| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| `fc5-telecare`, `fc18-right-question`                                                                        | They say how many questions of telecare v1.4 have no id or no kind, each at its place. **They will go red when holders are read** |
-| `fd-intents-told`, `fd-three-features`                                                                       | They name what may hold two demo forms: a feature told nowhere must be caught. They move when one of those features is built      |
-| `s9-Fg-dialysis`, `s8-Tc-reported`, `corrected-tracing-opens`                                                | A named form is held, but the check is on the cause and the place it names                                                        |
-| `s5-L16-readonly`, `s5-most-recent-shown`, `s5-20d-disabled-encounter`, `s5-23-list-of-3c`, `s9-Fg-stand-in` | Each ends by saying that a named form opens, after what the form does. A new hold would move them; a form reopening would not     |
-| `nested-count`, `s13-…`, `s2-amendment-table`, `s2-code-table`, `s7-Kf-forms`, `s8-Da-all`, `fc13-16-files`  | Counts, but of AMPATH's pinned files or of the list of keys: they move when AMPATH's files or the list do                         |
+| Check                                                                                                        | Why it was doubtful                                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fc5-telecare`, `fc18-right-question`                                                                        | They say how many entries of telecare v1.4 have no id or no kind, each at its place. Changed on 28 December 2026: holders are read, so they ask for one warning |
+| `fd-intents-told`, `fd-three-features`                                                                       | They name what may hold two demo forms: a feature told nowhere must be caught. They move when one of those features is built                                    |
+| `s9-Fg-dialysis`, `s8-Tc-reported`, `corrected-tracing-opens`                                                | A named form is held, but the check is on the cause and the place it names                                                                                      |
+| `s5-L16-readonly`, `s5-most-recent-shown`, `s5-20d-disabled-encounter`, `s5-23-list-of-3c`, `s9-Fg-stand-in` | Each ends by saying that a named form opens, after what the form does. A new hold would move them; a form reopening would not                                   |
+| `nested-count`, `s13-…`, `s2-amendment-table`, `s2-code-table`, `s7-Kf-forms`, `s8-Da-all`, `fc13-16-files`  | Counts, but of AMPATH's pinned files or of the list of keys: they move when AMPATH's files or the list do                                                       |
 
 Not touched, as decided: `s5-4f-date-rules-of-open-forms`. `fc18-none-lost` is changed too, but on another
 answer of the owner's (27 December, 23:06): what this engine has not built is a note and not a fault. For a

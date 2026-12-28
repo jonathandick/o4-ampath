@@ -62,6 +62,11 @@ call's date. Nothing says so. A form that stays shut is safer. The other way of 
 needs a concept, which AMPATH's file does not give. Either the engine learns a holder that is not
 saved, or AMPATH's file gives up the three holders and keeps the questions inside them.
 
+The engine in `engine/` now reads such an entry as a holder: a heading over its questions, with
+nothing saved for it (`docs/forms/holder-build-progress.md`). The groups inside a group are saved
+there too. So in `engine/`, with the correction above, the form opens. The site does not run
+`engine/` yet.
+
 The engine has a second gap to close before this form may open. "Chronic illness, detailed" and
 "Problem taking medication detailed:" are groups inside a group: their questions are asked, and
 their answers are left out of what is saved.

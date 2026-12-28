@@ -778,6 +778,70 @@ function LongText(props: KindProps): React.ReactElement {
   });
 }
 
+/**
+ * The rows of a list of questions, those of a holder under its label. The label is a heading and
+ * no more: it takes no answer, and is drawn while one of its questions is shown.
+ */
+export function underHeadings(
+  questions: Question[],
+  context: QuestionContext,
+  /** The rows the questions are in, as their addresses end. */
+  row: string,
+  draw: (question: Question, at: number) => React.ReactNode,
+  depth = 0,
+): React.ReactNode[] {
+  const out: React.ReactNode[] = [];
+  for (let at = 0; at < questions.length;) {
+    const question = questions[at] as Question;
+    const holder = question.holders?.[depth];
+    if (!holder) {
+      out.push(draw(question, at));
+      at += 1;
+      continue;
+    }
+    const from = at;
+    while (questions[at]?.holders?.[depth] === holder) at += 1;
+    const inside = questions.slice(from, at);
+    out.push(
+      h(
+        HolderBlock,
+        {
+          key: `holder-${context.keyOf(question)}`,
+          label: holder.label,
+          questions: inside,
+          context,
+          row,
+        },
+        ...underHeadings(inside, context, row, (each, i) => draw(each, from + i), depth + 1),
+      ),
+    );
+  }
+  return out;
+}
+
+function HolderBlock(props: {
+  label: string;
+  questions: Question[];
+  context: QuestionContext;
+  row: string;
+  children?: React.ReactNode;
+}): React.ReactElement {
+  const { context, row } = props;
+  const anyShown = React.useSyncExternalStore(
+    (listener) => context.store.subscribeAll(listener),
+    () =>
+      props.questions.some(
+        (question) => context.store.question(`${context.keyOf(question)}${row}`)?.shown === true,
+      ),
+  );
+  return h(
+    'div',
+    { 'data-o4-holder': props.label },
+    anyShown ? h('h5', { style: { marginBlockEnd: '0.75rem' } }, props.label) : null,
+    props.children,
+  );
+}
+
 /** A group that does not repeat: its questions, each a row of its own; no answer of its own. */
 function PlainGroup(props: KindProps): React.ReactElement {
   const { question, state, context } = props;
@@ -787,7 +851,7 @@ function PlainGroup(props: KindProps): React.ReactElement {
     'fieldset',
     { className: 'cds--fieldset', 'data-o4-group': question.id, 'data-o4-address': state.address },
     h('legend', { className: 'cds--label' }, label(question, state)),
-    ...question.questions.map((child) =>
+    ...underHeadings(question.questions, context, row, (child) =>
       h(QuestionRow, {
         key: context.keyOf(child),
         question: child,
@@ -833,7 +897,7 @@ function RepeatingGroup(props: KindProps): React.ReactElement {
           style: { marginBlockEnd: '1rem' },
         },
         h('legend', { className: 'cds--label' }, WORDS.rowOf(name, position + 1)),
-        ...question.questions.map((child, at) =>
+        ...underHeadings(question.questions, context, `${above}#${String(row)}`, (child, at) =>
           h(QuestionRow, {
             key: context.keyOf(child),
             question: child,
