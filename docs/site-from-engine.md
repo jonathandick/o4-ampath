@@ -7,8 +7,8 @@ files or run, unless it says otherwise.
 **In short.** The site's forms code is bundled from the private foundation at `e73a357`, the same commit that
 `engine/` was copied from on 24 December. Every cure since then was made in `engine/` only, so none is
 in the site. Moving the pin would not bring them: the private repository has changed no engine code
-since. The smallest change is to point the site's one bundling step at `engine/`. **That is done on this
-branch** (last section).
+since. The smallest change is to point the site's one bundling step at `engine/`. **That was done first
+(way 2), and then the other readers were moved too (way 3)**: the last two sections.
 
 ## What the site was built from, before this branch
 
@@ -162,3 +162,20 @@ date changed alone); a Mac; `./check clean-start`; `./check engine`, since nothi
 **Seen on the way, on the old site, and not looked into:** a form opened for editing straight after a new one was saved, with
 no reload between, was filled in while its panel stood hidden behind the page, so that Save could not be pressed. The script loads the
 chart again first, as scenario 9 does.
+
+## Done after it: way 3, on the branch `site-pages-from-engine`
+
+The owner said yes on 28 December 2026. `site/why.mjs`, `test-backend/lib/engine.mjs`, `load.mjs`, `count.mjs`
+and `checks/lib/repo.ts` read `engine/`. Checks 12c and 12d ask `engine/`; what they check is as it was. The
+site's build takes the made-up concepts and fixtures from `engine/` too. From the foundation it still takes
+the build tool (way 4).
+
+`site/forms-here.json` was counted again on the test backend. What moved:
+
+- Forms the engine opens: 91 to 93. No other total moved.
+- Ebola screening v1.0: from refused to opening, with 31 concepts that this server lacks.
+- Post-exposure prophylaxis follow-up v1.0: from refused to opening, with 12 that it lacks.
+- Telecare v1.4: still refused, now for one reason (a list the form does not give) where three were given.
+
+The page and the count read each file without the corrections of `forms/corrections.json`, as before.
+

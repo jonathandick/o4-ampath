@@ -17,16 +17,18 @@ RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd site && npm ci --ignore-scripts --no-audit --no-fund
 
-# 2. The pinned foundation and its packages: the build tool, and for now the copy of the forms
-#    engine that loads the made-up data and says why a form is refused (docs/site-from-engine.md).
+# 2. The pinned foundation and its packages: the build tool.
 COPY foundation/ foundation/
 RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd foundation && npm ci --no-audit --no-fund
 
-# 2a. The forms engine of this repository, and its packages: what the site's forms are made from.
+# 2a. The forms engine of this repository, and its packages: what the site's forms are made from,
+#     what loads the made-up data and what says why a form is refused.
 COPY engine/package.json engine/package-lock.json engine/tsconfig.base.json engine/
 COPY engine/packages/ engine/packages/
+COPY engine/harness/ engine/harness/
+COPY engine/sites/forms-checks/o4-form/forms/ engine/sites/forms-checks/o4-form/forms/
 RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd engine && npm ci --ignore-scripts --no-audit --no-fund

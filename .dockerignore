@@ -6,4 +6,5 @@ foundation/harness/**/.work
 foundation/e2e
 foundation/docs
 foundation/specs
+engine/harness/**/.work
 modules/form/src/generated

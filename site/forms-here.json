@@ -1,7 +1,7 @@
 {
   "totals": {
     "forms": 125,
-    "engineOpens": 91,
+    "engineOpens": 93,
     "opensHere": 25,
     "savesHere": 16,
     "inTheList": 25,
@@ -318,11 +318,11 @@
       "file": "poc ebola screening form v1.0.json",
       "name": "POC Ebola Screening Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
       "conceptsMissing": 31,
-      "whyNot": "the forms engine does not open it yet"
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc enhanced adherence encounter form v1.1.json",
@@ -402,7 +402,7 @@
       "opensHere": true,
       "savesHere": false,
       "conceptsMissing": 0,
-      "whyNot": "encounter 986be69c-88e6-4d4f-a5cc-78a685b5460c is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
+      "whyNot": "encounter 54a754e9-6c60-4c48-8dc2-59e794ddaa65 is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
     },
     {
       "file": "poc inpatient discharge form v1.0.json",
@@ -922,11 +922,11 @@
       "file": "poc post exposure prophylaxis follow up form v1.0.json",
       "name": "AMPATH POC Post Exposure Prophylaxis Follow Up Form v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
       "conceptsMissing": 12,
-      "whyNot": "the forms engine does not open it yet"
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc post exposure prophylaxis initial encounter form v1.0.json",

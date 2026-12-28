@@ -73,6 +73,22 @@ its card.
   are not changed, and the faults are listed in `forms/SOURCE.md`. This replaces, for PrEP initial
   v1.4, the answer of 27 December that it stays and keeps its error.
 
+### Later still the same day
+
+The project owner's answers, on the question board, to five more cards. Each follows the
+recommendation on its card.
+
+- **Telecare stays off the list as a defective file:** its rules name a question that the file
+  does not have.
+- **A design sitting for a first trial of form authoring may be held.** Nothing is built without
+  the owner.
+- **The warning before a change of date says "critically low" or "critically high"**, and names
+  only numbers whose mark changes because of the date. A changed number is judged by its new
+  value.
+- **The edit panel that opens hidden waits for O3's next release,** and is noted as a known issue.
+- **The site's "What this is" page, its count of forms and the checks 12c and 12d read the engine
+  in `engine/`.**
+
 ### Decided in the owner's place, 28 December 2026
 
 Each is the owner's to overturn.

@@ -37,7 +37,7 @@ changes it runs, and says that the result is for no commit.
 type checker and Node's types. They are kept here, not at the top of the repository, because the
 top needs none: `./start` runs on Docker and git alone, and the site has its own list in `site/`.
 `./check` installs them when they are missing. The browser itself is the session's own; nothing
-here downloads one. The engine's count of the forms is asked of the pinned foundation, whose
+here downloads one. The engine's count of the forms is asked of the engine in `engine/`, whose
 packages are installed the first time.
 
 ## What holds which scenario

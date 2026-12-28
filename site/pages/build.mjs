@@ -5,7 +5,7 @@
 //                       logged in and with no server behind it
 //   o4-ampath-line.js   the demonstration line (login and home) and the "no server" words
 // and adds that script to the site's index.html. Every fact on the page is read from the files of
-// this repository and of the pinned foundation; none is typed here but the sentences. The commit
+// this repository; none is typed here but the sentences. The commit
 // and the date are left as @O4_COMMIT@, @O4_FOUNDATION@ and @O4_BUILT@, which site/Dockerfile
 // fills in.
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';

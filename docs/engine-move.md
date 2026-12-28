@@ -358,8 +358,8 @@ it; its own last colon may stay.
 
 ## What still leans on the old home
 
-- **The site** in this repository takes its build tool, the loader's copy of the engine and the reasons
-  for a refused form from `foundation/`, a pinned copy of the old home. Its forms are made from
+- **The site** in this repository takes its build tool from `foundation/`, a pinned copy of the old
+  home. Its forms, its made-up data, its count and its reasons for a refused form are made from
   `engine/` (`docs/site-from-engine.md`).
 - **The backend's two images** are published under the old home's name in the container
   registry, and the recipe that built them has not moved.

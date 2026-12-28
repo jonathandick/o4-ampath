@@ -24,7 +24,7 @@ const json = (path) => JSON.parse(readFileSync(at(path), 'utf8'));
 const { forms, providerRole } = json('../forms/forms.json');
 const { clinicians, patients } = json('patients.json');
 const recordOf = new Map(Object.entries(forms).map(([record, form]) => [form.file, record]));
-const publicDictionary = json('../foundation/harness/forms-dictionary/ampath-dictionary.json').concepts;
+const publicDictionary = json('../engine/harness/forms-dictionary/ampath-dictionary.json').concepts;
 const files = readdirSync(at('../forms/files/')).sort((a, b) => a.localeCompare(b, 'en'));
 const texts = new Map(files.map((file) => [file, engine.formText(file)]));
 const all = [...new Set([...texts.values()].flatMap((text) => engine.conceptsIn(text)))];

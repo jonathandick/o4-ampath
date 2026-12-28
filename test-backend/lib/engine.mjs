@@ -1,4 +1,4 @@
-// O4's forms engine under Node, from the pinned foundation: a form opened, answered, planned and
+// O4's forms engine under Node, from engine/: a form opened, answered, planned and
 // saved by the same code the form's screen in the chart uses (its reader, its store, its plan and
 // its backend calls). So what a script here saves is what the form would save.
 import { readFileSync } from 'node:fs';
@@ -6,12 +6,12 @@ import { registerHooks } from 'node:module';
 import { BACKEND } from './backend.mjs';
 
 const root = new URL('../../', import.meta.url);
-const foundation = new URL('foundation/packages/', root);
+const packages = new URL('engine/packages/', root);
 
-// The foundation's sources import each other as './x.js'; run from source, the file is './x.ts'.
+// The engine's sources import each other as './x.js'; run from source, the file is './x.ts'.
 registerHooks({
   resolve(specifier, context, next) {
-    const ours = /\/foundation\/packages\/(forms|forms-ui|clinical|core)\/src\//;
+    const ours = /\/engine\/packages\/(forms|forms-ui|clinical|core)\/src\//;
     return next(
       specifier.startsWith('.') && specifier.endsWith('.js') && ours.test(context.parentURL ?? '')
         ? `${specifier.slice(0, -3)}.ts`
@@ -20,7 +20,7 @@ registerHooks({
     );
   },
 });
-const source = (path) => import(new URL(path, foundation).href);
+const source = (path) => import(new URL(path, packages).href);
 const { readForm, planSave, compareSaved, describeDifference } = await source('forms/src/index.ts');
 const { createFormStore } = await source('forms-ui/src/store.ts');
 const { createEncounter, readEncounter, lastVisit, referenceRanges, saveDetails } = await source(

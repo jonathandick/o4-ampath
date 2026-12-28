@@ -193,8 +193,11 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
   centimetres (0 to 80), and AMPATH's published dictionary (the 2020 export the test concepts are
   copied from) holds that measurement in millimetres (60 to 450). The two disagree at the source.
 - That reason comes from `site/forms-here.json`, counted on this test backend
-  (`test-backend/count.mjs --write`). Count again when the pin or the test concepts change, or a
-  form that now opens will still say that it cannot.
+  (`test-backend/count.mjs --write`). Count again when the engine in `engine/` or the test
+  concepts change, or a form that now opens will still say that it cannot.
+- If the "Clinical forms" list is open in the side panel and "Edit this encounter" is pressed on a
+  saved form, the edit panel opens hidden. Reloading the page cures it. The cause is in O3's own
+  workspace code (`docs/edit-panel-behind.md`).
 - Seven of the nineteen kinds of visit that the adult return form names have made-up names, marked
   so; no public name was found for them.
 - The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
@@ -219,7 +222,7 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 | `forms/extensions/`                    | A distribution's own additions to the engine. Empty                                                                                                                                                                                       |
 | `test-backend/`                        | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved                                                                                                                                 |
 | `modules/`                             | O4 modules written for this distribution: `form/`, `what-this-is/` (the app menu's link)                                                                                                                                                  |
-| `engine/`                              | The forms engine. The site's forms are made from it; what still reads the foundation's copy is in `docs/site-from-engine.md`                                                                                                                                         |
+| `engine/`                              | The forms engine. The site's forms, the made-up data, the count and the "What this is" page are made with it (`docs/site-from-engine.md`)                                                                                                                                         |
 | `checks/`                              | The guard, and the distribution's checks (`checks/README.md`)                                                                                                                                                                             |
 | `docs/`                                | Notes on the backend, and what production would need                                                                                                                                                                                      |
 
