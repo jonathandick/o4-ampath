@@ -252,3 +252,21 @@ describe('rows in rows, read back and edited', () => {
     expect(out.add).toMatchObject([{ path: 'o4-forms-deep-2-0', inGroup: 'o4-forms-inner-2-0' }]);
   });
 });
+
+describe('a whole inner row held in the wrong place', () => {
+  it.each(['o4-forms-outer-0', null])('is struck out with its answers, none kept (%s)', (to) => {
+    const held = heldFor(SAVED);
+    const wrong = held.observations.find((each) => each.uuid === 'o4-forms-inner-2-0');
+    if (!wrong) throw new Error('no inner row');
+    wrong.group = to;
+    const out = edited({}, held);
+    expect(out.void).toEqual(['o4-forms-deep-2-0', 'o4-forms-inner-2-0']);
+    expect(out.add).toMatchObject([
+      {
+        path: 'o4-forms-inner-2-0',
+        inGroup: 'o4-forms-outer-2',
+        members: [{ path: 'o4-forms-deep-2-0', value: 7 }],
+      },
+    ]);
+  });
+});

@@ -486,10 +486,13 @@ export function planEdit(
       above.unshift(at);
     return above.length === 0 ? {} : { above };
   };
-  // A held observation is one wanted only in the group it is planned in, told by that group's path.
-  const pathOfHeld = new Map(saved.observations.map((each) => [each.uuid, each.path]));
+  // A held observation is one wanted only in the group it is planned in, and only where that very
+  // held group is kept. A group held in the wrong place is struck out and added again, though its
+  // path is the same, and nothing under it may be kept. A group is planned before its members, so
+  // it has been matched by the time they are looked for.
+  const heldGroups = new Map<string, string>();
   const tied = (item: Wanted, held: HeldObservation): boolean =>
-    (held.group === null ? null : pathOfHeld.get(held.group)) === item.group;
+    item.group === null ? held.group === null : held.group === heldGroups.get(item.group);
   const left = new Map<string, HeldObservation[]>();
   for (const each of saved.observations) {
     if (each.namespace !== FORM_FIELD_NAMESPACE || each.path === null) continue;
@@ -500,7 +503,6 @@ export function planEdit(
   const keptAs = new Map<string, { planned: PlannedObservation; held: HeldObservation }>();
   const replace: Replacement[] = [];
   const add: (PlannedObservation & { inGroup?: string; above?: string[] })[] = [];
-  const heldGroups = new Map<string, string>();
   const unmatched: Wanted[] = [];
   for (const item of wanted) {
     const candidates = left.get(keyOf(item.planned.path, item.planned.concept)) ?? [];
