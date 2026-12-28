@@ -65,17 +65,19 @@ contact no server but that one.
 
 | Suite        | Failed            | Exit code | Passed, when last run                             |
 | ------------ | ----------------- | --------- | ------------------------------------------------- |
-| Core         | `s5-4f-…`, below  | 1         | 902, 16 pending                                   |
+| Core         | `s5-4f-…`, below  | 1         | 914, 6 pending                                    |
 | Backend      | none              | 2         | 148, 1 pending                                    |
-| Screen       | none              | 2         | 375, 8 pending                                    |
+| Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
-| Count        | none off its list | 2         | 41 of 56 forms in use filled, saved and read back |
+| Count        | none off its list | 2         | 42 of 62 forms in use filled, saved and read back |
 | Form checker | none              | 2         | 106, 1 pending                                    |
 | O3 dialect   | none              | 0         | 27                                                |
 
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. A red check that is not named here is a finding, not a thing to adjust a
-check for. How many passed moves whenever a check is added or retired, and judges nothing.
+check for. How many passed moves whenever a check is added or retired, and judges nothing. The
+pending figures are the lists' of 28 December 2026. The core suite and the count were run that day;
+the backend, screen and browser suites' figures of what passed are from before.
 
 **How many forms open, and which, is no check.** Neither is how many faults a tool lists. By the project
 owner's decision of 27 Dec 2026 such figures are printed and kept, and a changed one is explained in a
@@ -107,17 +109,18 @@ That is not a regression (`docs/forms/slice-b-progress.md`, at the top of the re
 **The hold for a group inside a group** (H12, 27 Dec 2026; `docs/forms/nested-groups-finding.md`)
 now holds only a group inside a repeating group, or three deep: a plain or repeating group inside a
 plain group is saved (`docs/forms/slice-a-progress.md`). The forms in use that it shut left
-`e2e/forms-count/failing.json` as forms that do not open. The count's 41 of 56 is worked out from the
-files and was not run on a backend after the hold, nor were the backend and browser suites. Paediatric
-return v2.1 opens again and is not back on the site's list.
+`e2e/forms-count/failing.json` as forms that do not open.
 
 **Since slice B** (a group inside a repeating group is saved), H12 holds only a group three deep.
 ANC initial and return and PNC initial and return open again, and ANC
-encounter opens too. None is on the site's list. The screen draws an inner group for each outer
-row. The backend suite has been run since; the count and the browser suite have not.
+encounter opens too. None of these is on the site's list. Paediatric return v2.1 opens again too, is
+on the site's list (`forms/forms.json`) and was found fit (`docs/forms/reopened-forms-look.md`, at the
+top of the repository). The screen draws an inner group for each outer row. The backend suite and the
+count have been run since; the browser suite has not. The forms that failed the count and had left its
+list are on it again; `e2e/forms-count/failing.json` says why each fails.
 
-The core suite's pending checks (`e2e/forms/pending.json`) are the hold of a date with a time and
-some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
+The core suite's pending checks (`e2e/forms/pending.json`) are sprint 11 rows and one check of a
+date with a time (`docs/forms/pending-audit.md`). `docs/forms/datetime-build-progress.md` says what of a
 date with a time is built. The core suite also prints what it did not go through: the questions that no
 answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json` for `sweep-…`),
 and the two limits of the sweep.
