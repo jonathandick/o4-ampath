@@ -69,6 +69,42 @@
     {
       "id": "time-edit-never-silent",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the edit carries no time, and no stop names the question."
+    },
+    {
+      "id": "changed-23-alone",
+      "needs": "the mend of a changed answer (docs/forms/nested-groups-finding.md, at the top of the repository, section 18, parts 1 and 4, piece 5; docs/forms/changed-answer-trial.md). Red: each changed answer is sent as the held identity with a new value."
+    },
+    {
+      "id": "changed-23-member",
+      "needs": "the mend, as changed-23-alone. Red: the member is sent as its held identity with a new value."
+    },
+    {
+      "id": "changed-23-date",
+      "needs": "the mend, as changed-23-alone. Red: the first of the two requests sends every answer again by its identity with its value, the unchanged ones too."
+    },
+    {
+      "id": "changed-23-date-alone",
+      "needs": "the mend, as changed-23-alone. Red: where one answer has a date of its own, a new date alone sends every answer again by its identity with its value, beside the date."
+    },
+    {
+      "id": "changed-24-beside",
+      "needs": "the mend, as changed-23-alone. Red: refused with 400, \"Editing the fields [valueNumeric] on Obs is not allowed\".",
+      "backend": true
+    },
+    {
+      "id": "changed-24-member",
+      "needs": "the mend, as changed-23-alone. Red: refused with 400, as changed-24-beside.",
+      "backend": true
+    },
+    {
+      "id": "changed-24-date",
+      "needs": "the mend, as changed-23-alone. Red only for the way it is sent: the server takes both requests today and holds them as meant, but the first carries identities with values. The rest of the check guards what works today.",
+      "backend": true
+    },
+    {
+      "id": "changed-24-date-beside",
+      "needs": "the mend, as changed-23-alone. Red: the first request is refused with 400, as changed-24-beside.",
+      "backend": true
     }
   ],
   "dropped": [
