@@ -28,20 +28,19 @@ it is true.
 
 All in `engine/e2e/forms-backend/checks/s4-date-answer.check.ts`, on the Docker backend, a made-up patient.
 
-- **`s4-15f-date-and-answer`** (pending). Four edits with a new date: the engine's own plan whole, one
+- **`s4-15f-date-and-answer`** (green since the refusal was built). Four edits with a new date: the engine's own plan whole, one
   answer changed, one struck out, one added. Each is refused as above and nothing is sent. Then the
   encounter is as it was, the same date, place and observations by identity, and every reading is held
   once: nothing is in force for the patient that the encounter does not list. **Red on main:** the first
   edit is sent and told as saved, `{ ok: true }`.
-- **`s4-15f-location-and-answer`** (pending). The same with a new place, red for the same reason.
+- **`s4-15f-location-and-answer`** (green since the refusal was built). The same with a new place.
 - **`s4-15f-edit-path-grouped`** (new, green). The date and an answer in a group changed in one edit and
   sent as the engine parts it: both requests are taken, the date last and alone, and every reading is held
   once. It must stay green when the refusal is built. The nearest before it are `changed-24-date-beside`,
   which holds the same of a larger change (a diagnosis and a test too, so three requests), and
   `changed-24-date-member-range`, which sends this one and does not look for readings held twice.
 
-While the two are pending, `features.json` names the new check in their place, for it may name none that is
-pending.
+The refusal is built and the two are no longer pending; `features.json` names them again.
 
 **Tried, and taken out again.** With a refusal as above in the function for the length of a run, the two
 turn green as they stand. With the two's asking for the refusal taken out, on main's code, each of the other

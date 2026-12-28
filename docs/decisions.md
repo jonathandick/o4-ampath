@@ -61,6 +61,12 @@ its card.
   saving function is to refuse a request that changes the date or place and names an observation
   in one. Each of the two is to hold that the shape is refused and that every reading is held once.
 
+- **The check `s9-Fb-date-saved` may change** (the project owner, in the chat at about 15:55 UTC,
+  following the recommendation): it sent a new date and a number in one request, the shape the
+  saving function now refuses. It sends the answers first and the date last and alone, as the
+  engine does, and holds what it held: the new date, the number and every time are read back as
+  sent. With it the saving function's refusal goes on main.
+
 ## 27 December 2026
 
 The owner's answers to the questions that the design and checks pages had left open. Each page
