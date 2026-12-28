@@ -4,7 +4,7 @@
     "engineOpens": 91,
     "opensHere": 25,
     "savesHere": 16,
-    "inTheList": 29,
+    "inTheList": 25,
     "inTheListOpensHere": 14,
     "inTheListSavesHere": 12
   },
@@ -109,7 +109,7 @@
     {
       "file": "poc cancer screening form v1.1.json",
       "name": "POC Cancer Screening Form v1.1",
-      "inTheList": true,
+      "inTheList": false,
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
@@ -565,7 +565,7 @@
     {
       "file": "poc mental health screening form v1.5.json",
       "name": "POC Mental Health Screening Form v1.4",
-      "inTheList": true,
+      "inTheList": false,
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
@@ -991,7 +991,7 @@
     {
       "file": "POC pre exposure prophylaxis follow up form v1.4.json",
       "name": "POC Pre Exposure Prophylaxis Follow Up Form v1.4",
-      "inTheList": true,
+      "inTheList": false,
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
@@ -1001,7 +1001,7 @@
     {
       "file": "poc pre exposure prophylaxis initial encounter form v1.4.json",
       "name": "POC Pre Exposure Prophylaxis Initial Form v1.4",
-      "inTheList": true,
+      "inTheList": false,
       "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
