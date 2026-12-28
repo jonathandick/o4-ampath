@@ -148,8 +148,8 @@ const READ_BACK =
   'visit:(uuid),patient:(uuid),encounterProviders:(uuid,provider:(uuid),encounterRole:(uuid)),' +
   'obs:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
   // Members two levels down: a group may be a member of a group.
-  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,' +
-  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath))),' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange))),' +
   'diagnoses:(uuid,diagnosis:(coded:(uuid,display),nonCoded),certainty,rank,voided,formFieldNamespace,' +
   'formFieldPath),' +
   'orders:(uuid,voided,action,concept:(uuid,display),orderNumber,orderer:(uuid),careSetting:(uuid),' +
@@ -633,8 +633,8 @@ async function providerChange(
 }
 
 /**
- * An edit in one `POST /encounter/{uuid}` that writes, which the backend takes whole or not at all (trial 9).
- * A void goes by identity; a group is voided with each of its members named (trial 8, D1); a
+ * An edit in one `POST /encounter/{uuid}` that writes, which the backend does not always take whole or
+ * not at all (below). A void goes by identity; a group is voided with each of its members named (trial 8, D1); a
  * replacement is the old identity with the new value, and the backend makes the new observation
  * pointing back; a new answer goes as in a create. Only the encounter fields that changed are sent
  * (D5). A refused request may still keep part of itself (a struck order, a new date), so what a

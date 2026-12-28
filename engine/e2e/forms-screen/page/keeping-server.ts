@@ -11,7 +11,12 @@
 //     answered as taken (row E3);
 //   - a provider changed and a diagnosis struck out in one request are refused with 400 every time, and
 //     with a new test order there too the struck orders and the new date are kept (rows W0 to W-sdx).
+//   - where `setup.server.guards` is set, a held answer changed in place beside a diagnosis or a test is
+//     refused with 400, as the server's guard does (page/guard.ts).
+//   - where `setup.server.judgesAgain` is set, a changed date or place has every number held with a range
+//     inside a group judged by today's, which are `setup.ranges`, and no other (date-rejudges-trial.md).
 // `setup.server.answers` says, one entry to each edit, where it is to do otherwise.
+import { guardRefuses } from './guard.js';
 import type { EditAnswer, KeepingServer, Setup } from '../support/types.js';
 
 interface Obs {
@@ -248,7 +253,9 @@ export function keepingCalls(
       await aMoment();
       const how: EditAnswer = setup.server.answers?.[edits] ?? {};
       edits += 1;
+      const guarded = setup.server.guards ? await guardRefuses(uuid, edit) : null;
       const answer = () => {
+        if (guarded !== null) return refusal(400, guarded);
         if (how.noAnswer !== undefined) {
           if (how.noAnswer === 'late') late = structuredClone(edit);
           return unreached(how.noAnswerStatus);
@@ -287,6 +294,13 @@ export function keepingCalls(
           if (error instanceof Refused) return refusal(400, error.message);
           throw error;
         }
+        const { date, location } = edit.encounter;
+        if (setup.server.judgesAgain && (date !== undefined || location !== undefined))
+          for (const o of held.observations) {
+            const ranges = (setup.ranges ?? []) as { concept: string }[];
+            const today = ranges.find((r) => r.concept === o.concept);
+            if (o.group !== null && o['range'] !== undefined && today) o['range'] = today;
+          }
         if (how.holds) held = spoil(held, how.holds);
         return { ok: true as const };
       };

@@ -128,6 +128,10 @@ export interface KeepingServer {
   reorders?: boolean;
   /** Reading the encounter is answered with a 500, until `window.__o4Server.readsAgain()`. */
   readsFail?: boolean;
+  /** A changed date or place has every number in a group judged by today's range: `ranges` (section 20). */
+  judgesAgain?: boolean;
+  /** A held answer changed in place beside a diagnosis or a test is refused (page/guard.ts). */
+  guards?: boolean;
 }
 export interface EditAnswer {
   /** Refused, with this status. Nothing is kept of it but what `keeping` says. */

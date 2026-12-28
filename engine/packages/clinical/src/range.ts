@@ -67,3 +67,15 @@ export function rangeAlert(
     };
   return null;
 }
+
+/** The mark a range gives a number, as the server names it in words. */
+export type RangeMark = 'critically low' | 'low' | 'normal' | 'high' | 'critically high';
+
+/** The mark of a value by a range: `rangeAlert`'s limits, with the side that was left. */
+export function rangeMark(value: number, range: ReferenceRangeSides): RangeMark {
+  const alert = rangeAlert(value, range);
+  if (alert === null) return 'normal';
+  const below = alert.low !== null && value <= alert.low;
+  if (alert.kind === 'critical') return below ? 'critically low' : 'critically high';
+  return below ? 'low' : 'high';
+}

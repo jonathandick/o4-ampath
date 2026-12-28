@@ -279,6 +279,12 @@ export const WORDS = {
   /** In the confirmation of a new date, for an answer whose own date is the form's old day. */
   ownDateMoves: (answer: string, from: string, to: string): string =>
     `The date of '${answer}' is ${longDay(from)}, the form's old date. It will change with the form's date to ${longDay(to)}. To keep ${longDay(from).replace(/ \d{4}$/, '')}, set it again after saving.`,
+  /**
+   * In the confirmation of a new date or place, for a number in a group whose mark will be another
+   * (section 20, parts (1) and (5)). That it is said was decided by the owner, 28 December 2026.
+   */
+  judgedAgain: (label: string, value: number, now: string, then: string): string =>
+    `${label} ${String(value)}, ${now}, will be marked ${then}: the server judges it again by the patient's age today`,
   // The sections give no sentence for these cases of a save in two requests. THEY WAIT TOO.
   /** The answers taken, the place, or the date and the place, then refused. */
   placeNotChanged: (place: string): string =>
@@ -288,15 +294,22 @@ export const WORDS = {
   /** The answers taken, and it cannot be told what became of the date or the place. */
   fieldNotKnown: (what: 'date' | 'place' | 'date and the place'): string =>
     `Your answers were saved. It is not known whether the ${what} ${what === 'date and the place' ? 'were' : 'was'} changed. Your new ${what === 'date and the place' ? 'date and place are' : `${what} is`} still here. When you press 'Save changes', O4 will read the form first and send nothing twice.`,
+  // The diagnoses and tests sent in a request of their own, after the answers (section 19).
+  /** No answer came to them, or they were taken and could not be read. Approved, 28 December 2026. */
+  restNotKnown:
+    'Your answers were saved. It is not known whether the diagnoses and tests were recorded. Press Save changes to check.',
+  /** They were refused, and the form could not then be read. NOT APPROVED: IT WAITS. */
+  restRefusedNotRead:
+    "Your answers were saved. The server refused the diagnoses and tests, and O4 could not then read the form to see what was recorded. It is not known whether the diagnoses and tests were recorded. Your answers are still here. When you press 'Save changes', O4 will read the form first and send nothing twice.",
+  /** They were saved too, and it cannot be told what became of the date or the place, sent last. NOT APPROVED: IT WAITS. */
+  restSavedFieldNotKnown: (what: 'date' | 'place' | 'date and the place'): string =>
+    `Your answers were saved. The diagnoses and tests were saved too. It is not known whether the ${what} ${what === 'date and the place' ? 'were' : 'was'} changed. Your new ${what === 'date and the place' ? 'date and place are' : `${what} is`} still here. When you press 'Save changes', O4 will read the form first and send nothing twice.`,
   /** The server took the last save, it could not be read, and the form is now found changed. */
   changedUnread:
     'O4 could not read the form after your last save. It has now read it and found that it has changed, so nothing was sent this time.',
   dateHeld: (meant: string, held: string): string =>
     `The date: meant ${longDay(meant)}, held ${longDay(held)}`,
   placeHeld: (meant: string, held: string): string => `The place: meant ${meant}, held ${held}`,
-  /** After a refusal of a changed answer sent with a diagnosis or a test (section 18). */
-  changedApart:
-    'This server may refuse answers changed in the same save as diagnoses or tests. Save the changed answers first, then the diagnoses and tests.',
   // Not among the sections' sentences: the few words their cases also need. THEY WAIT TOO.
   testNow: (test: string): string => `the test ${test} is now ordered`,
   testStill: (test: string): string => `the test ${test} is still ordered`,
