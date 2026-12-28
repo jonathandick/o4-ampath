@@ -66,6 +66,22 @@
       "needs": "the same loop and words, as changed-26-no-answer."
     },
     {
+      "id": "changed-26-date-no-answer",
+      "needs": "the same loop, as changed-26-date, and words for a third request that got no answer (section 20, part 3): the answers, the diagnoses and the tests as saved, the date not known. The sentence is the project owner's; the check asks for a few words of it. Red: the first request holds the answers with the diagnosis and the test, and is refused."
+    },
+    {
+      "id": "changed-26-date-late",
+      "needs": "the same loop and words, as changed-26-date-no-answer."
+    },
+    {
+      "id": "changed-26-place-no-answer",
+      "needs": "the same loop and words, as changed-26-date-no-answer, for a changed place."
+    },
+    {
+      "id": "changed-26-place-late",
+      "needs": "the same loop and words, as changed-26-date-no-answer, for a changed place."
+    },
+    {
       "id": "refused-16-ordinary-400",
       "needs": "re-shaped by section 20, part 2, of docs/forms/nested-groups-finding.md, at the top of the repository, for the two requests of section 19 (`requestsOf`, and the panel's loop over it), and off this list with them. In its shape before, one request, it was green. Red: one request, which the made-up server's guard refuses."
     },
@@ -79,7 +95,7 @@
     },
     {
       "id": "refused-9-changed",
-      "needs": "as refused-16-ordinary-400, and words for a second request refused where the form could not then be read: today's sentence says that nothing is known of any of it. They are the project owner's."
+      "needs": "as refused-16-ordinary-400, and words for a second request refused where the form could not then be read: the answers saved, the tests not known. The sentence is the project owner's; the check asks for a few words of it."
     },
     {
       "id": "refused-10-late",
