@@ -48,6 +48,7 @@ import {
   rest,
   restOk,
   saveCaseCommand,
+  serverMidnight,
   unwrap,
   withPatient,
   byPath,
@@ -128,10 +129,10 @@ async function expectEncounterFields(raw: RawEncounter, plan: SavePlan): Promise
   expect(raw.form).toBe(f.form);
   expect(raw.location).toBe(f.location.uuid);
   expect(raw.providers).toEqual([{ provider: f.provider.uuid, role: f.role.uuid }]);
-  // Dated as entered (D5): today with the instant sent, a past day at 00:00 UTC.
+  // Dated as entered (D5): today with the instant sent, a past day at 00:00 by the server's clock.
   if (plan.date.kind === 'instant')
     expect(Date.parse(raw.datetime)).toBe(Date.parse(plan.date.sent));
-  else expect(Date.parse(raw.datetime)).toBe(Date.parse(`${plan.date.sent}T00:00:00Z`));
+  else expect(Date.parse(raw.datetime)).toBe(await serverMidnight(plan.date.sent));
   expect(raw.datetime.slice(0, 10)).toBe(CASE_DAY);
 }
 
@@ -564,7 +565,7 @@ describe('scenario 15: opened again and saved', () => {
               ? { ...saved.plan, date: { kind: 'day', sent: '2026-12-20' } }
               : { ...saved.plan, location: (set as { encLocation: string }).encLocation };
           if (which === 'date')
-            expect(Date.parse(e.after.datetime)).toBe(Date.parse('2026-12-20T00:00:00Z'));
+            expect(Date.parse(e.after.datetime)).toBe(await serverMidnight('2026-12-20'));
           else expect(e.after.location).toBe((set as { encLocation: string }).encLocation);
           expect(save.compareSaved(expected, await read(saved.uuid))).toEqual({ same: true });
         });

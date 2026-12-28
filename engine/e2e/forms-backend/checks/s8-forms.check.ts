@@ -455,7 +455,7 @@ test(
 // ---- The day of a date on a concept held with a time.
 
 test(
-  's8-Zd: v2.1’s two dates held with a time, given 15 Dec: sent as the 15th at 00:00:00 UTC and taken; read back as the 15th by a browser in UTC, Nairobi or New York; an edit elsewhere sends nothing for them',
+  's8-Zd: v2.1’s two dates held with a time, given 15 Dec: sent as the 15th at 00:00:00 with no zone and taken; read back as the 15th by a browser in UTC, Nairobi or New York; an edit elsewhere sends nothing for them',
   marks('s8-Zd'),
   async () => {
     const TIMED = ['cercanDate', 'diagnosisDate'];
@@ -478,7 +478,7 @@ test(
           model,
           async (v) => {
             const { uuid, sent } = await saveAndTake(await planOf7(v, [{ ...GIVEN, q0: 70 }]));
-            const midnights = JSON.stringify(sent.body).match(/"2026-12-15T00:00:00(\.000)?Z"/g);
+            const midnights = JSON.stringify(sent.body).match(/"2026-12-15T00:00:00(\.000)?"/g);
             expect(midnights, zone).toHaveLength(2);
             const again = await planEdit7(v, uuid, []);
             expect(again.opened, zone).toMatchObject(GIVEN);

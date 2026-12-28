@@ -413,7 +413,7 @@ for (const [place, timezoneId] of [
     test(
       titled(
         `s8-browser-Zd-${place.replace(' ', '-')}`,
-        `S8-Zd, S8-Ze, the browser’s clock in ${place}: v2.1’s "Cervical cancer result date" and "Date of diagnosis" given 15 Dec 2026: each is sent as that day at 00:00:00 UTC and taken; opened to edit, each shows the 15th; another answer changed: nothing is sent for them, and each is the same record (planted fault 44)`,
+        `S8-Zd, S8-Ze, the browser’s clock in ${place}: v2.1’s "Cervical cancer result date" and "Date of diagnosis" given 15 Dec 2026: each is sent as that day at 00:00:00 with no zone and taken; opened to edit, each shows the 15th; another answer changed: nothing is sent for them, and each is the same record (planted fault 44)`,
       ),
       PIECE,
       async ({ page }) => {
@@ -444,7 +444,7 @@ for (const [place, timezoneId] of [
           const writes = writesOf(page);
           await save(page, 'saved');
           const sent = JSON.stringify(writes[0]?.body);
-          expect(sent.match(new RegExp(`${DAY}T00:00:00.000Z`, 'g')) ?? []).toHaveLength(2);
+          expect(sent.match(new RegExp(`${DAY}T00:00:00.000"`, 'g')) ?? []).toHaveLength(2);
           await gone(page);
           const uuid = await newest(made.patient);
           const instants = async (): Promise<[string, number][]> => {

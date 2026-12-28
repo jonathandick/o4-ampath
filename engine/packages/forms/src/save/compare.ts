@@ -138,11 +138,13 @@ export type SaveDifference =
 export type Comparison = { same: true } | { same: false; differences: SaveDifference[] };
 
 /**
- * The day of a date as held: for an instant with a zone, its UTC calendar day, never the clock's
- * of whoever reads it; for a bare day, that day.
+ * The day of a date as held, never read by the clock of whoever reads it. A bare day, or a day at
+ * exactly 00:00:00 in any zone (the day alone, by the server's clock): the day as written. Any other
+ * instant with a zone: its UTC calendar day.
  */
 export function dayOf(written: string): string {
-  if (!/T.*(Z|[+-]\d{2}:?\d{2})$/.test(written)) return written.slice(0, 10);
+  if (!/T.*(Z|[+-]\d{2}:?\d{2})$/.test(written) || /T00:00:00(\.0+)?[Z+-]/.test(written))
+    return written.slice(0, 10);
   const at = instantOf(written);
   return Number.isNaN(at) ? written.slice(0, 10) : new Date(at).toISOString().slice(0, 10);
 }

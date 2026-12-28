@@ -250,9 +250,12 @@ function valueAt(walked: Walked, address: string): Value {
   return value === '' || (Array.isArray(value) && value.length === 0) ? null : value;
 }
 
-/** A day on a concept the server holds with a time is sent as that day at 00:00:00 (section 21a, A4). */
+/**
+ * A day on a concept the server holds with a time is sent as that day at 00:00:00 (section 21a, A4),
+ * with no zone: the server reads it by its own clock.
+ */
 function daySent(walked: Walked, concept: string, day: string): string {
-  return walked.datatypes[concept]?.toLowerCase() === 'datetime' ? `${day}T00:00:00.000Z` : day;
+  return walked.datatypes[concept]?.toLowerCase() === 'datetime' ? `${day}T00:00:00.000` : day;
 }
 
 /** One question at one address, as observations: none when hidden or empty, one for each tick. */

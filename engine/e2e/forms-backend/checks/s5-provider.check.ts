@@ -32,6 +32,7 @@ import {
   providerRows,
   read,
   restOk,
+  serverMidnight,
   withPatient,
   type RawEncounter,
 } from '../../forms/support/backend.js';
@@ -161,7 +162,7 @@ describe('the provider changed in an edit, on the backend', () => {
         const set = { encProvider: second, encDate: '2026-12-20' };
         const { before, after } = await edit(saved, saved.enc, set);
         await expectAlone(after, second);
-        expect(Date.parse(after.datetime)).toBe(Date.parse('2026-12-20T00:00:00Z'));
+        expect(Date.parse(after.datetime)).toBe(await serverMidnight('2026-12-20'));
         expect(after.obs).toHaveLength(before.obs.length);
         const old = new Set(ids(before));
         expect(ids(after).filter((id) => old.has(id))).toEqual([]);

@@ -100,6 +100,12 @@ Each is the owner's to overturn.
   `s10-Ga-forms` and `s10-screen-Ga-date` ask the same question without the mark, so that they still
   hold that a date refused on a time of day is named; `fc1-every-form` no longer counts such a
   question among the faults (one place in the pre-operation checklist, where there were three).
+- **Eight checks that expected midnight UTC expect the day at 00:00 instead, and nothing else in them
+  changes** (`docs/forms/backend-on-nairobi-time.md`): `s3-1-saved`, `s3-2-saved`, `s3-3-saved`,
+  `s3-16-date` and `s5-P2-provider-date` expect it by the clock of the server, in the zone the server
+  says it is on; `s8-Zd-core`, `s8-Zd` and the S8-Zd browser scenario expect a day on a date-and-time
+  concept to be sent with no zone. 00:00 UTC is the right day only on a server at or ahead of UTC;
+  behind it, it is the evening before, and on any server not on UTC it is a time nobody entered.
 
 ## 27 December 2026
 

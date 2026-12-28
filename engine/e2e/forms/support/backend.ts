@@ -125,6 +125,25 @@ export function nowForBackend(): Now {
   return { day: instant.slice(0, 10), instant };
 }
 
+/** The instant of 00:00 on a day by the server's clock, in the zone the server says it is on. */
+export async function serverMidnight(day: string): Promise<number> {
+  const { systemInfo } = await restOk<{ systemInfo: Record<string, Record<string, string>> }>(
+    'GET',
+    '/systeminformation',
+  );
+  const zone =
+    systemInfo['SystemInfo.title.javaRuntimeEnvironmentInformation']?.[
+      'SystemInfo.JavaRuntimeEnv.systemTimezone'
+    ];
+  if (!zone) throw new Error('the server does not say which zone it is on');
+  // "GMT+03:00", or "GMT" alone on UTC.
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: zone, timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${day}T00:00:00Z`))
+    .find((part) => part.type === 'timeZoneName')
+    ?.value.slice(3);
+  return Date.parse(`${day}T00:00:00${offset || 'Z'}`);
+}
+
 // ---- The checks' own reading of the backend, by REST.
 
 export async function rest(

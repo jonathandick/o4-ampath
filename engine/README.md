@@ -67,8 +67,8 @@ contact no server but that one.
 | Suite        | Failed            | Exit code | Passed, when last run                             |
 | ------------ | ----------------- | --------- | ------------------------------------------------- |
 | Core         | `s5-4f-…`, below  | 1         | 914, 6 pending                                    |
-| Backend      | none              | 2         | 159, 1 pending                                    |
-| On Nairobi   | none off its list | 2         | 154, 7 left out                                   |
+| Backend      | none              | 2         | 161, 1 pending                                    |
+| On Nairobi   | none              | 2         | 161, 1 pending                                    |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
 | Count        | none off its list | 2         | 50 of 62 forms in use filled, saved and read back |

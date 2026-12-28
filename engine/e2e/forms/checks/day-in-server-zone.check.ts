@@ -36,7 +36,7 @@ function held(plan: SavePlan, instant: string, value: string = DAY): HeldEncount
 const fields = (back: HeldEncounter, plan: SavePlan = PLAN): string[] => {
   const result = save.compareSaved(plan, back);
   if (result.same) return [];
-  return result.differences.map((d) => (d.kind === 'encounterField' ? d.field : d.kind));
+  return result.differences.map((d) => (d.kind === 'encounterField' ? String(d.field) : d.kind));
 };
 
 describe('a bare day, against a server on a time of its own', () => {

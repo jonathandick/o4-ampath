@@ -286,7 +286,7 @@ describe('the day of a date', () => {
     }
   };
   test(
-    's8-Zd-core: the 15th is planned as the 15th at 00:00:00 UTC, whatever the clock of the browser',
+    's8-Zd-core: the 15th is planned as the 15th at 00:00:00 with no zone, whatever the clock of the browser',
     marks('s8-Zd-core'),
     () => {
       for (const zone of ZONES)
@@ -295,7 +295,7 @@ describe('the day of a date', () => {
           expect(
             planned7(w).observations.map((o) => o.value),
             zone,
-          ).toEqual(['2026-12-15T00:00:00.000Z']);
+          ).toEqual(['2026-12-15T00:00:00.000']);
         });
     },
   );
