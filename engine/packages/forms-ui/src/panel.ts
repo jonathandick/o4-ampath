@@ -1578,12 +1578,13 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       address.startsWith('date_')
         ? WORDS.dateOf(plain(byAddress(address.slice(5))?.label ?? address))
         : plain(byAddress(address)?.label ?? address);
-    /** A list of diagnoses or tests is the same list whatever its order. */
-    const same = (address: string, one: Value | undefined, other: Value | undefined): boolean => {
+    /**
+     * A list is the same list whatever its order: ticks, diagnoses and tests are sets, and the
+     * server lists them as it likes. Sorted, not made into sets: how many times each is there counts.
+     */
+    const same = (_address: string, one: Value | undefined, other: Value | undefined): boolean => {
       const sorted = (value: Value | undefined): unknown =>
-        ['diagnosis', 'testOrder'].includes(byAddress(address)?.save ?? '') && Array.isArray(value)
-          ? [...value].sort()
-          : (value ?? null);
+        Array.isArray(value) ? [...value].sort() : (value ?? null);
       return JSON.stringify(sorted(one)) === JSON.stringify(sorted(other));
     };
     const isCalculated = (address: string): boolean =>
