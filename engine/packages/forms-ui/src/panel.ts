@@ -221,10 +221,11 @@ function fileFacts(fileText: string): {
         if (typeof id === 'string' && typeof button === 'string') buttonLabels[id] = button;
         const named = (options as { workspaceName?: unknown } | undefined)?.workspaceName;
         if (typeof id === 'string' && typeof named === 'string') panels[id] = named;
-        // `numeric` is read as `number` (model.ts), so it wants the patient's ranges too.
+        // `numeric` is read as `number` (model.ts) and `decimal` as a number too, so both want
+        // the patient's ranges.
         const rendering = options?.rendering;
         if (
-          (rendering === 'number' || rendering === 'numeric') &&
+          (rendering === 'number' || rendering === 'numeric' || rendering === 'decimal') &&
           typeof options?.concept === 'string'
         )
           numeric.add(options.concept);
