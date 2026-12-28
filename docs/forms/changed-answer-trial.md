@@ -1,8 +1,15 @@
 # A changed answer sent as voided and added: the trial of section 18
 
-**Verdict: DOES NOT pass. One of the eight rows, the date changed with a number changed, is
-refused most of the time when sent the new way, and is taken today. Nothing was built. It goes
-back to an architect.**
+**Verdicts**
+
+1. **As one request: DOES NOT pass.** One of the eight rows, the date changed with a number
+   changed, is refused most of the time when sent the new way, and is taken today.
+2. **As two requests (the answers first, with no date; then the date and location alone), as
+   section 17 part 3 rules for such an edit: every row that changes the date or location passes
+   sent the new way**, 20 of 20, with no member left under a voided group. See the last part of
+   this page.
+
+Nothing was built. It goes back to an architect.
 
 The ruling tried is section 18 of `nested-groups-finding.md` (on the branch
 `refused-edit-ruling-3`): a changed answer is sent as the held observation voided plus a new
@@ -28,7 +35,7 @@ cd engine && harness/reset.sh && cd .. && node docs/forms/changed-answer-trial.m
 ```
 
 The whole table takes longer than ten minutes. The engine, its checks and its screen were not
-changed. `planEdit` and `editEncounter` were not run: step 2 did not start.
+changed. `planEdit` and `editEncounter` were not run: step 2 did not start. The two-request rows are in a second script.
 
 ## The eight rows, sent the new way
 
@@ -98,12 +105,67 @@ not show them, so the screen and the engine's compare read as saved. Anything th
 observations directly would find the answers twice. Only this shape was looked at for it (date and
 number, today's sending); what else does it was not tried, nor what `GET /obs` lists.
 
+## Sent as two requests
+
+Section 17 part 3 already rules that every edit that changes the date or location and anything
+else goes as two requests. The rows that carry a date or location change were run again that way,
+by `changed-answer-two-requests.mjs`: request 1 is the answers (voided and added), with the
+diagnoses and orders and no date; request 2 is the date and location alone. 20 tries for each row,
+a new made-up patient each time, the backend reset first, four rows running side by side.
+
+```sh
+cd engine && harness/reset.sh && cd .. && node docs/forms/changed-answer-two-requests.mjs 20
+```
+
+Five encounters were used: **none** (no group), **plain** (one group), **repeating** (two rows),
+**nested** (two rows, each with a group inside) and **all** (the plain group and the nested rows,
+the encounter of the tables above). Each also holds the answers outside any group.
+
+"As meant" asks for: each live observation with its value, path, group and day (an answer with its
+own date keeps it); no unvoided member under a voided group; no live group dated the old day; the
+old changed one voided; nothing twice; the orders, diagnoses, provider, date and location; and the
+read-back listing what the database holds. Spare voided copies were not counted here.
+
+Two forms of request 1 were tried: **full**, every kept answer voided and added (the plan with the
+date taken out), and **lean**, only the changed answers. **Both pass.**
+
+| Rows, new way, two requests                                            | Rows | As meant |
+| ---------------------------------------------------------------------- | ---- | -------- |
+| R4 to R7 on each of the five encounters, full and lean                 | 40   | 20 of 20 |
+| one member or all, in each kind of group; with and without dx and test | 24   | 20 of 20 |
+| a member struck at the top level, with diagnosis and test              | 4    | 20 of 20 |
+| text, coded, date answer, tick and own-date answer, diagnosis and test | 10   | 20 of 20 |
+| location and number; date, location and number                         | 4    | 20 of 20 |
+
+Both requests were taken every time on these 82 rows.
+
+**Today's sending as two requests does not leave the unvoided members.** The date with a number
+changed, sent by identity and value, full and lean, on all five encounters: 20 of 20 as meant, all
+ten rows. Beside a diagnosis and a test it is still refused at request 1, 20 of 20 with "Editing
+the fields [valueNumeric] on Obs is not allowed", **and part of it is kept**: section 18's fault,
+which splitting the date off does not touch.
+
+The date alone in one request, as the engine sends it today, was as meant 20 of 20 on all five.
+
+**The control: the same edit (date and number) as one request**, same script, same backend:
+
+| Encounter | New way, as meant of 20        | Today's way, as meant of 20 |
+| --------- | ------------------------------ | --------------------------- |
+| none      | 20                             | 20                          |
+| plain     | 16 (4 refused)                 | 3 (17 left members)         |
+| repeating | 10 (10 refused)                | 0 (all left members)        |
+| nested    | 0 (12 refused, 8 left members) | 0 (all left members)        |
+| all       | 0 (17 refused, 3 left members) | 0 (all left members)        |
+
+So it is the date in the same request as the answers that brings both faults.
+
+Not tried: request 2 failing after request 1 was taken (the half-saved state of section 16);
+`planEdit`, `editEncounter` and the screen; a changed provider beside these.
+
 ## For the architect
 
 - The new sending cures every shape refused today that was tried, with the date unchanged.
-- A date change with a changed answer on an encounter with a group is taken today and would be
-  refused, sometimes or mostly, after the change. Section 17 already rules that a date change goes
-  as two requests, answers first; whether that removes R7's shape was **not tried**: it needs its
-  own trial of the first request without the date followed by the date alone.
-- A rule that sends the new way only when the date and location are unchanged would fit the rows
-  here. It leaves the date rows that are refused today refused, and was not tried as such.
+- With the date or location changed it needs section 17 part 3's two requests, and with them
+  every row tried passes. The mend and the two requests have to be built together, or the two
+  requests first: the mend alone would refuse an edit that is taken today.
+- The two requests also stop today's sending from leaving unvoided members, on these rows.
