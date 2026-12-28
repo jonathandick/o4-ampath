@@ -38,7 +38,7 @@ export const TELECARE = 'poc telecare form v1.4.json';
 export const HOLD_WORDS = 'a group inside a group is not built: its answers would not be saved';
 
 interface Engine extends Core {
-  pathOf(question: string, row?: number): string;
+  pathOf(question: string, row?: number | number[]): string;
   planSave(
     model: FormModel,
     state: FormState,
@@ -111,11 +111,14 @@ export function placesOf(
     ...placesOf(o.members ?? [], path, [...inside, o]),
   ]);
 }
-const parted = (address: string): [key: string, row?: number] => {
-  const [, key = address, row] = /^(.*?)(?:#(\d+))?$/.exec(address) ?? [];
-  return row === undefined ? [key] : [key, Number(row)];
+export const parted = (address: string): [key: string, rows: number[]] => {
+  const [, key = address, after = ''] = /^(.*?)((?:#\d+)*)$/.exec(address) ?? [];
+  return [key, after.split('#').slice(1).map(Number)];
 };
-export const pathAt = (address: string): string => engine.pathOf(...parted(address));
+export const pathAt = (address: string): string => {
+  const [key, rows] = parted(address);
+  return engine.pathOf(key, rows);
+};
 
 /**
  * Why an answer is lost, or null: it is in the plan with its value and inside as many groups, of the
@@ -324,8 +327,8 @@ export function walk(model: FormModel, known: string[] = [], most = 2000, full?:
   for (const q of keys.values()) if (q.id) byId.set(q.id, [...(byId.get(q.id) ?? []), q]);
   const addressOf = (q: Question): string => {
     const key = keyOf.get(q) ?? q.id;
-    const repeats = (inside.get(q) ?? []).some((g) => g.kind === 'repeating');
-    return repeats ? `${key}#0` : key;
+    const repeats = (inside.get(q) ?? []).filter((g) => g.kind === 'repeating').length;
+    return `${key}${'#0'.repeat(repeats)}`;
   };
   const quoted = (text: string): string[] =>
     [...text.matchAll(/'([^']*)'|"([^"]*)"/g)].map((m) => m[1] ?? m[2] ?? '');
