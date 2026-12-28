@@ -1109,7 +1109,10 @@ else. As it would stand after slice A:
     "H12": {
       "words": "a group inside a group is not built: its answers would not be saved",
       "held": ["a group in a repeating group", "a group three deep"],
-      "built": ["a plain group in a plain group", "a repeating group in a plain group"]
+      "built": [
+        "a plain group in a plain group",
+        "a repeating group in a plain group"
+      ]
     }
   },
   "forms": [
