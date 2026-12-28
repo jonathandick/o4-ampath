@@ -312,6 +312,12 @@ export const PROVIDER_NOT_BUILT = 'changing the provider of a saved encounter is
  */
 export const PROVIDER_WITH_STRUCK_DIAGNOSIS =
   'Not sent. The server does not take a change of provider and the removal of a diagnosis in one save. Nothing has been sent. Put the diagnosis back and save the change of provider. Then remove the diagnosis and save again.';
+/**
+ * A refused edit keeps part of itself where it adds a test order and also strikes one out or changes
+ * the form's date (section 18, part 2b, of the same page). So no such edit is planned, for now.
+ */
+export const TEST_ADDED_WITH_REMOVAL_OR_DATE =
+  'Not sent. On this server a save that adds a test and also removes a test or changes the form\u2019s date can lose a test if anything in it is refused. Nothing has been sent. Save the removal or the date first. Then add the new test and save again.';
 
 function sameDay(planned: PlannedObservation, held: HeldObservation, instant: string): boolean {
   return planned.date === undefined || (held.date ?? encounterDay(instant)) === planned.date;
@@ -470,10 +476,15 @@ export function planEdit(
   const fieldChanged = encounter.date !== undefined || encounter.location !== undefined;
 
   const diagnoses = diagnosisEdit(model, saved, parts.diagnoses);
+  const refusedByName: string[] = [];
   if (encounter.provider !== undefined && diagnoses.void.length > 0)
+    refusedByName.push(PROVIDER_WITH_STRUCK_DIAGNOSIS);
+  if (orders.add.length > 0 && (orders.void.length > 0 || encounter.date !== undefined))
+    refusedByName.push(TEST_ADDED_WITH_REMOVAL_OR_DATE);
+  if (refusedByName.length > 0)
     return {
       planned: false,
-      stops: [{ kind: 'encounterField', message: PROVIDER_WITH_STRUCK_DIAGNOSIS }],
+      stops: refusedByName.map((message) => ({ kind: 'encounterField', message })),
     };
   // What is saved beside the observations: absent where there is nothing to do.
   const beside: Pick<EditPlan, 'diagnoses' | 'orders' | 'details'> = {

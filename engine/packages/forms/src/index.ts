@@ -103,6 +103,7 @@ export {
   DIAGNOSIS_EDIT_NOT_BUILT,
   PROVIDER_NOT_BUILT,
   PROVIDER_WITH_STRUCK_DIAGNOSIS,
+  TEST_ADDED_WITH_REMOVAL_OR_DATE,
   type EditPlan,
   type EditResult,
   type EncounterChange,
