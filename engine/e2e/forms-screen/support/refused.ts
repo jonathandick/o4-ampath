@@ -7,7 +7,7 @@
 //   - each of the two requests is one call of `editEncounter`, the second straight after a
 //     `readEncounter`: the page builds the two requests in the panel, which reads and compares between;
 //   - the words stand in the form's banner, as all that follows a press on Save does.
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { fourJson, rawIn } from '../../forms/support/s6.js';
 import { AGGRESSION, C, PAIN, coded, number, onePage, type Json } from './made-up.js';
 import { CD4, CREATININE, LIST, MALARIA, NAMES, VIRAL_LOAD, action, banner, diagnosis, order } from './s6.js'; // prettier-ignore
@@ -19,6 +19,8 @@ export { CD4, CREATININE, MALARIA, VIRAL_LOAD, PAIN, AGGRESSION };
 /** The form's day as it was saved, the day it is changed to, and a third day of an answer's own. */
 export const HELD_DAY = '2026-12-18';
 export const NEW_DAY = '2026-12-15';
+/** Later than the form's day: an answer's own date may not be after the form's. */
+export const LATER_DAY = '2026-12-20';
 export const OWN_DAY = '2026-12-12';
 export const at = (day: string): string => `${day}T00:00:00.000+0000`;
 export const WARD = 'location-made-up-2';
@@ -160,13 +162,17 @@ export async function saveConfirmed(page: Page): Promise<void> {
  * asked about again: if it is, it is agreed to again.
  */
 export async function saveAgain(page: Page): Promise<void> {
-  const before = (await calls(page)).length;
   await expect(action(page, 'save')).toBeEnabled();
+  const [edits, words] = [(await sentEdits(page)).length, await said(page)];
   await action(page, 'save').click();
-  await expect
-    .poll(async () => (await confirming(page)) || (await calls(page)).length > before)
-    .toBe(true);
-  if (await confirming(page)) await action(page, 'confirm').click();
+  const outcome = async (): Promise<string> => {
+    if (await confirming(page)) return 'asked';
+    if ((await sentEdits(page)).length > edits) return 'sent';
+    const now = await said(page);
+    return now !== '' && now !== words ? 'said' : 'nothing yet';
+  };
+  await expect.poll(outcome).not.toBe('nothing yet');
+  if ((await outcome()) === 'asked') await action(page, 'confirm').click();
 }
 const confirming = async (page: Page): Promise<boolean> =>
   (await panel(page).getAttribute('data-o4-form-state')) === 'confirmDateOrLocation';
@@ -213,20 +219,25 @@ export async function sinceFirstEdit(page: Page): Promise<string[]> {
     .slice(names.indexOf('editEncounter'))
     .filter((c) => c === 'editEncounter' || c === 'readEncounter');
 }
-/** What the banner says, on one line, with straight quotation marks: the page writes them so. */
-export async function said(page: Page): Promise<string> {
-  if ((await banner(page).count()) === 0) return '';
-  const words = await banner(page).first().innerText();
+/** The words of a part of the page on one line, with straight quotation marks: the page writes them so. */
+async function wordsOf(part: Locator): Promise<string> {
+  if ((await part.count()) === 0) return '';
+  const words = await part.first().innerText();
   return words.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 }
+/** What the banner says. */
+export const said = (page: Page): Promise<string> => wordsOf(banner(page));
+/** What the confirmation of a new date or place says, above the form, in the banner or under it. */
+export const confirmationSaid = async (page: Page): Promise<string> =>
+  `${await said(page)} ${await wordsOf(page.locator('[data-o4-confirm]'))}`;
 /** Waits until the banner says the words. */
 export const says = (page: Page, words: string): Promise<void> =>
-  expect.poll(() => said(page), { timeout: 15_000 }).toContain(words);
+  expect.poll(() => said(page), { timeout: 10_000 }).toContain(words);
 export const saysNot = async (page: Page, words: string): Promise<void> => {
   expect(await said(page)).not.toContain(words);
 };
 export const stateIs = (page: Page, state: string): Promise<void> =>
-  expect(panel(page)).toHaveAttribute('data-o4-form-state', state, { timeout: 15_000 });
+  expect(panel(page)).toHaveAttribute('data-o4-form-state', state, { timeout: 10_000 });
 /** The form can be saved again: the answers are free and the button is not off. */
 export async function canSaveAgain(page: Page): Promise<void> {
   await expect(page.locator('[data-o4-lock]')).toHaveAttribute('data-o4-lock', 'free');

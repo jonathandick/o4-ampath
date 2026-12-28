@@ -66,6 +66,13 @@ const instantOf = (sent: string): string =>
 
 class Refused extends Error {}
 
+/**
+ * No server answers within the press itself. Were an answer to come that soon, "Save changes" of the
+ * confirmation would be the form's own button again before the browser had done with the press, and the
+ * browser would press it.
+ */
+const aMoment = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 20));
+
 /** The encounter after the edit; throws where the server would refuse it for what it names. */
 function after(before: Encounter, edit: Edit, nameOf: (concept: string) => string): Encounter {
   const e = structuredClone(before);
@@ -236,9 +243,11 @@ export function keepingCalls(
     },
   };
   return {
-    editEncounter: (uuid: string, edit: Edit) => {
+    editEncounter: async (uuid: string, edit: Edit) => {
       log('editEncounter', uuid, edit);
-      const how: EditAnswer = setup.server.answers?.[edits++] ?? {};
+      await aMoment();
+      const how: EditAnswer = setup.server.answers?.[edits] ?? {};
+      edits += 1;
       const answer = () => {
         if (how.noAnswer !== undefined) {
           if (how.noAnswer === 'late') late = structuredClone(edit);
@@ -283,16 +292,17 @@ export function keepingCalls(
       };
       const answered = answer();
       if (how.thenReadsFail) setup.server.readsFail = true;
-      return Promise.resolve(answered);
+      return answered;
     },
-    readEncounter: (uuid: string) => {
+    readEncounter: async (uuid: string) => {
       log('readEncounter', uuid);
-      if (uuid !== held.uuid) return Promise.resolve(refusal(404, 'no such encounter'));
-      if (setup.server.readsFail) return Promise.resolve(refusal(500, 'made-up failure to read'));
+      await aMoment();
+      if (uuid !== held.uuid) return refusal(404, 'no such encounter');
+      if (setup.server.readsFail) return refusal(500, 'made-up failure to read');
       const encounter = structuredClone(held);
       // After an edit the server lists them in another order (two-request-trial.md, "The rows").
       if (setup.server.reorders && edits > 0) encounter.observations.reverse();
-      return Promise.resolve({ ok: true as const, encounter });
+      return { ok: true as const, encounter };
     },
   };
 }
