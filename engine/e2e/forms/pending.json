@@ -71,10 +71,6 @@
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the edit carries no time, and no stop names the question."
     },
     {
-      "id": "refused-20-read-back",
-      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1 and check 20): `obsDatetime` asked for with the members of a group, at both depths. Red: no member's own date is given."
-    },
-    {
       "id": "refused-server-member-date",
       "needs": "piece 2 of the refused edit, as refused-20-read-back, on the Docker backend. Red: the read-back opens a member's date as the form's day, and the save is told as held otherwise.",
       "backend": true
