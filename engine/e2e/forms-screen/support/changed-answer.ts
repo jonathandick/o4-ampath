@@ -18,7 +18,17 @@ export async function correct(page: Page, server: KeepingServer): Promise<void> 
   await removeOf(page, 'order1', CD4).click();
   await addTest(page, VIRAL_LOAD);
 }
-/** The same, and "Save changes" pressed. */
+/**
+ * A number changed and a test added, with nothing struck out. Before a test is struck out the form is read
+ * again whatever came before, which would hide a next save planned on what was read too early.
+ */
+export async function correctAndAdd(page: Page, server: KeepingServer): Promise<void> {
+  await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), server);
+  await typeInto(page, 'pulse', '90');
+  await addTest(page, VIRAL_LOAD);
+  await action(page, 'save').click();
+}
+/** The three changes, and "Save changes" pressed. */
 export async function correctAndSave(page: Page, server: KeepingServer): Promise<void> {
   await correct(page, server);
   await action(page, 'save').click();

@@ -28,7 +28,7 @@ import {
   sinceFirstEdit,
   stateIs,
 } from '../support/refused.js';
-import { DIAGNOSIS, correct, correctAndSave } from '../support/changed-answer.js';
+import { DIAGNOSIS, correct, correctAndAdd, correctAndSave } from '../support/changed-answer.js';
 import { FRAGMENT, PARTLY, WORDS } from '../support/refused-words.js';
 import { HYPERTENSION } from '../../forms/support/s6.js';
 import { NAMES, chosen } from '../support/s6.js';
@@ -86,39 +86,68 @@ async function allHeld(page: Page): Promise<void> {
   expect(held['diagnoses']).toMatchObject([{ concept: HYPERTENSION }]);
   expect(held['orders']).toMatchObject([{ concept: VIRAL_LOAD }]);
 }
-/** The two lists: the pulse in the first and not the second, the diagnosis and the test the other way. */
-async function listsBoth(page: Page): Promise<string> {
+/** The two lists: the pulse in the first and not the second, and the new test the other way about. */
+async function listsBoth(page: Page): Promise<{ held: string; not: string }> {
   await expect.poll(() => said(page), { timeout: 10_000 }).toContain(PARTLY.notSaved);
   const words = await said(page);
   inOrder(words, [PARTLY.saved, PARTLY.notSaved]);
   const [held = '', not = ''] = words.slice(words.indexOf(PARTLY.saved)).split(PARTLY.notSaved);
   expect(held).toMatch(PULSE_SAVED);
-  expect(held).not.toContain(NEW_DIAGNOSIS);
   expect(held).not.toContain(TEST.viralLoad);
-  expect(held).not.toContain(PARTLY.testStruck(TEST.cd4));
-  expect(not).toContain(NEW_DIAGNOSIS);
   expect(not).toContain(PARTLY.testNotOrdered(TEST.viralLoad));
   expect(not).not.toMatch(PULSE_SAVED);
   expect(words).not.toContain(FRAGMENT.nothingRecorded);
+  return { held, not };
+}
+/** The same, with the diagnosis replaced among what is not saved, and the held test not told as gone. */
+async function listsAll(page: Page): Promise<string> {
+  const { held, not } = await listsBoth(page);
+  expect(held).not.toContain(NEW_DIAGNOSIS);
+  expect(held).not.toContain(PARTLY.testStruck(TEST.cd4));
+  expect(not).toContain(NEW_DIAGNOSIS);
   return not;
 }
-for (const status of [400, 500])
-  test(
-    titled(
-      `changed-26-refused-${String(status)}`,
-      `check 26: the answer taken, and the diagnosis and the test after it refused with a ${String(status)}: the form is read between the two and after the refusal; the two lists, the number as saved, the diagnosis and the test as not, and never "Nothing was recorded"; the next "Save changes" sends the diagnosis and the test alone, and all is held once. The faults: "nothing was recorded" is said of a save in part; the struck test is told as gone when it stands; or the answer is sent a second time`,
-    ),
-    PIECE,
-    async ({ page }) => {
-      await correctAndSave(page, { guards: true, answers: [{}, { refused: status }] });
-      await listsBoth(page);
-      expect(await sinceFirstEdit(page)).toEqual(['editEncounter', 'readEncounter', 'editEncounter', 'readEncounter']); // prettier-ignore
-      await halfHeld(page);
-      await saveAgain(page);
-      await allHeld(page);
-      expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, REST]);
-    },
-  );
+const TWICE = ['editEncounter', 'readEncounter', 'editEncounter', 'readEncounter'];
+test(
+  titled(
+    'changed-26-refused',
+    'check 26: the answer taken, and the diagnosis replaced and the test swapped after it refused with a 400: the form is read between the two and after the refusal; the two lists, the number as saved, the diagnosis and the test as not, and never "Nothing was recorded"; the next "Save changes" sends the diagnosis and the test alone, and all is held once. The faults: "nothing was recorded" is said of a save in part; or the struck test is told as gone when it stands',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await correctAndSave(page, { guards: true, answers: [{}, { refused: 400 }] });
+    await listsAll(page);
+    expect(await sinceFirstEdit(page)).toEqual(TWICE);
+    await halfHeld(page);
+    await saveAgain(page);
+    await allHeld(page);
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, REST]);
+  },
+);
+/** The number as entered, and the tests in force. */
+async function holdsTests(page: Page, ...tests: string[]): Promise<void> {
+  expect(await heldFor(page, 'pulse')).toEqual([90]);
+  const orders = (await heldNow(page))['orders'] as { concept: string }[];
+  expect(orders.map((o) => o.concept)).toEqual(tests);
+}
+test(
+  titled(
+    'changed-26-refused-added',
+    'check 26, with nothing struck out and a 500: a number changed and a test added; the answer taken and the test refused: the two lists, and the next "Save changes" sends the test alone, and it is ordered once. The fault: the next save is planned on the form as it was opened, and the answer is sent a second time, by an identity the server no longer holds',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await correctAndAdd(page, { guards: true, answers: [{}, { refused: 500 }] });
+    await listsBoth(page);
+    expect(await sinceFirstEdit(page)).toEqual(TWICE);
+    await holdsTests(page, CD4);
+    await canSaveAgain(page);
+    await saveAgain(page);
+    await stateIs(page, 'editSaved');
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers'], ['orders'], ['orders']]);
+    await holdsTests(page, CD4, VIRAL_LOAD);
+  },
+);
 test(
   titled(
     'changed-26-date',
@@ -129,7 +158,7 @@ test(
     await correct(page, { guards: true, answers: [{}, { refused: 400 }] });
     await setDate(page);
     await saveConfirmed(page);
-    expect(await listsBoth(page)).toMatch(/\bdate\b/);
+    expect(await listsAll(page)).toMatch(/\bdate\b/);
     expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST]);
     await halfHeld(page);
     await expect(input(page, 'encDate')).toHaveValue(NEW_DAY);
@@ -145,27 +174,51 @@ test(
  * does here: what comes after them must name the diagnosis and the test, by name or by kind.
  */
 const NOT_KNOWN_OR_NOT = new RegExp(`${FRAGMENT.notKnown}|${PARTLY.notSaved}`);
+/** The answer told as saved, before the words for the rest; gives what follows them. */
+async function answerSavedRestNot(page: Page): Promise<string> {
+  await expect.poll(() => said(page), { timeout: 10_000 }).toMatch(NOT_KNOWN_OR_NOT);
+  const words = await said(page);
+  const from = words.search(NOT_KNOWN_OR_NOT);
+  expect(words.slice(0, from)).toMatch(new RegExp(`${FRAGMENT.answersSaved}|${PULSE_SAVED.source}`)); // prettier-ignore
+  expect(words).not.toContain(FRAGMENT.nothingRecorded);
+  const rest = words.slice(from);
+  expect(rest).toMatch(new RegExp(`\\btests?\\b|${TEST.viralLoad}`, 'i'));
+  return rest;
+}
 test(
   titled(
     'changed-26-no-answer',
-    'check 26, the other half: the answer taken, and no answer to the diagnosis and the test after it: the answer is told as saved, the diagnosis and the test as not, or as not known to be, and never "Nothing was recorded"; the next "Save changes" reads the form before it sends, and sends the diagnosis and the test alone. The faults: today’s words for no answer, which leave the whole save unknown, though the answer is known to be held; the next press sends blind, and a test could be ordered twice; or the answer is sent again',
+    'check 26, the other half: the answer taken, and no answer to the diagnosis and the test after it: the answer is told as saved, the diagnosis and the test as not, or as not known to be, and never "Nothing was recorded"; the next "Save changes" sends the diagnosis and the test alone. The faults: today’s words for no answer, which leave the whole save unknown, though the answer is known to be held; or the next save finds the answer held and takes it for somebody else’s change',
   ),
   PIECE,
   async ({ page }) => {
     await correctAndSave(page, { guards: true, answers: [{}, { noAnswer: 'lost' }] });
-    await expect.poll(() => said(page), { timeout: 10_000 }).toMatch(NOT_KNOWN_OR_NOT);
-    const words = await said(page);
-    const from = words.search(NOT_KNOWN_OR_NOT);
-    const [known, rest] = [words.slice(0, from), words.slice(from)];
-    expect(known).toMatch(new RegExp(`${FRAGMENT.answersSaved}|${PULSE_SAVED.source}`));
-    expect(rest).toMatch(new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'));
-    expect(rest).toMatch(new RegExp(`\\btests?\\b|${TEST.viralLoad}`, 'i'));
-    expect(words).not.toContain(FRAGMENT.nothingRecorded);
+    expect(await answerSavedRestNot(page)).toMatch(new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'));
     await halfHeld(page);
-    const before = (await sinceFirstEdit(page)).length;
     await saveAgain(page);
     await allHeld(page);
-    expect((await sinceFirstEdit(page))[before]).toBe('readEncounter');
     expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, REST]);
+  },
+);
+test(
+  titled(
+    'changed-26-late',
+    'check 26, and section 17’s check 10 for a second request: a number changed and a test added; the answer taken, no answer to the test, and the test comes through afterwards: the next "Save changes" reads the form before it sends, finds the test there and sends nothing: it is ordered once. The fault: the next press sends blind, and the test is ordered twice',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await correctAndAdd(page, { guards: true, answers: [{}, { noAnswer: 'late' }] });
+    await answerSavedRestNot(page);
+    await page.evaluate(() => {
+      window.__o4Server.arrive();
+    });
+    const [words, before] = [await said(page), (await sinceFirstEdit(page)).length];
+    await saveAgain(page);
+    await expect.poll(async () => (await sinceFirstEdit(page))[before]).toBe('readEncounter');
+    // The save is over when something else is said than before it.
+    await expect.poll(async () => ['', words].includes(await said(page))).toBe(false);
+    await saysNot(page, FRAGMENT.nothingRecorded);
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers'], ['orders']]);
+    await holdsTests(page, CD4, VIRAL_LOAD);
   },
 );

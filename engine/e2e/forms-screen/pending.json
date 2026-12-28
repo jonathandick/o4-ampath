@@ -46,20 +46,24 @@
       "needs": "the answers sent apart from the diagnoses and tests (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, parts 1 and 3, piece 5): `requestsOf`, and the panel's loop over it with the read between. Red: the server refuses the one request, and the screen says that nothing was recorded."
     },
     {
-      "id": "changed-26-refused-400",
+      "id": "changed-26-refused",
       "needs": "the same loop, as changed-24-screen (check 26). Red: there is one request, and the first refusal says that nothing was recorded."
     },
     {
-      "id": "changed-26-refused-500",
-      "needs": "the same loop, as changed-26-refused-400."
+      "id": "changed-26-refused-added",
+      "needs": "the same loop, as changed-26-refused."
     },
     {
       "id": "changed-26-date",
-      "needs": "the same loop, as changed-26-refused-400, with the date as a third request. Red: the first of two requests holds the answers with the diagnosis and the test, and is refused."
+      "needs": "the same loop, as changed-26-refused, with the date as a third request. Red: the first of two requests holds the answers with the diagnosis and the test, and is refused."
     },
     {
       "id": "changed-26-no-answer",
-      "needs": "the same loop, as changed-26-refused-400, and words for a second request that was not answered; section 19 rules none, and any new sentence is the owner's. Red: the one request is refused."
+      "needs": "the same loop, as changed-26-refused, and words for a second request that was not answered; section 19 rules none, and any new sentence is the owner's. Red: the one request is refused."
+    },
+    {
+      "id": "changed-26-late",
+      "needs": "the same loop and words, as changed-26-no-answer."
     },
     {
       "id": "changed-24-screen-no-hint",
