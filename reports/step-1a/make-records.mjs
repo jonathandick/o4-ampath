@@ -52,6 +52,8 @@ const {
   onNoPage = [],
   /** What to say when the patients are there already; without it the run stops. */
   alreadyThere = null,
+  /** Test forms of this run, by record, that no chart may offer once the records are made. */
+  withdrawnForms = [],
   what: whatList = 'Step 1a: the fourteen invented patients of MOH 731 line 3.2 as records on the Docker test backend. Made-up data. Written by reports/1a.sh; not edited by hand.',
 } = LIST ?? {};
 
@@ -127,11 +129,20 @@ if (shiftDays !== 0) {
 const session = await ok('GET', '/session');
 if (!Array.isArray(session.allowedLocales) || session.allowedLocales.some((x) => x === null))
   stopNow('the backend came up with a broken list of languages: reset it again');
+/** Unpublished and retired, so that the chart's forms list does not offer them. The encounters made
+ * through them stay. */
+async function withdrawForms() {
+  for (const uuid of withdrawnForms) {
+    await ok('POST', `/form/${uuid}`, { published: false });
+    await ok('DELETE', `/form/${uuid}?reason=a+test+form%2C+not+one+of+the+distribution`);
+  }
+}
 const there = [];
 for (const p of PATIENTS)
   if ((await call('GET', `/person/${fixedId(`patient ${p.patient}`)}`)).status === 200)
     there.push(p.patient);
 if (there.length === PATIENTS.length && alreadyThere) {
+  await withdrawForms(); // a run of an earlier commit left them published
   process.stdout.write(`${step}: ${alreadyThere}\n`);
   process.exit(0);
 }
@@ -478,6 +489,7 @@ const kept = made.flatMap((p) => {
   const was = listed?.patients.find((x) => x.patient === p.patient);
   return was ? [[p.patient, content(was) === content(p)]] : [];
 });
+await withdrawForms();
 writeFileSync(fromRoot(recordsFile), `${JSON.stringify(list, null, 2)}\n`);
 process.stdout.write(
   `${step}: ${made.filter((p) => p.enteredThrough === 'form').length} of ${made.length} patients through the forms; list in ${recordsFile}\n` +

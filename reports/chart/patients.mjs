@@ -54,6 +54,8 @@ export const LIST = {
   clinic: 'Mto Clinic (made up)',
   shiftDays,
   onNoPage: ['T'],
+  // The antenatal form H's visit is filled in is published to be saved, and is not one the site offers.
+  withdrawnForms: [FORMS.ancEncounter.record],
   alreadyThere:
     'the fourteen and T are there already, and are left as they are (they can be made once only; ./start-over throws them away)',
   what: 'The chart: the fourteen invented patients of MOH 731 line 3.2 and patient T as records on the SITE’s test backend, every date moved by the same number of days. Made-up data. Written by reports/chart.sh; not edited by hand; not kept in git.',
