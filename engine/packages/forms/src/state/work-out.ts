@@ -478,7 +478,9 @@ function stripped(input: FormInput): { ranges?: RangesGiven; lastVisit?: LastVis
 }
 
 /** A concept's range, by the concept as the form writes it (case aside). */
-function rangeLookup(ranges: RangesGiven | undefined): (concept: string) => RangeGiven | undefined {
+export function rangeLookup(
+  ranges: RangesGiven | undefined,
+): (concept: string) => RangeGiven | undefined {
   const byConcept = new Map<string, RangeGiven>();
   if (Array.isArray(ranges))
     for (const each of ranges as readonly RangeGiven[])

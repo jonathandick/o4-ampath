@@ -8,6 +8,8 @@ import {
   compareSaved,
   conceptsNamed,
   requestsOf,
+  judgedAgain,
+  type RangesGiven,
   describeDifference,
   lookFor,
   nameRefused,
@@ -131,6 +133,8 @@ interface Opened {
   what: string;
   /** The server's own id for each concept the form writes under another. */
   conceptIds: ConceptIds;
+  /** The reference ranges for the patient as fetched today, at opening. */
+  ranges: RangesGiven;
   /** The kind of answer the server holds for each concept, under each id it goes by. */
   datatypes: Record<string, string>;
   locations: Named[];
@@ -425,6 +429,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     changed: string[];
     /** Each answer whose own date is the old day, and will move with the form's. */
     moving: string[];
+    /** Each number in a group that will be marked otherwise. */
+    judged: string[];
     field: string;
   } | null>(null);
   const [spoken, setSpoken] = React.useState<string | null>(null);
@@ -778,6 +784,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
           model,
           report,
           conceptIds,
+          ranges: gotRanges.ranges,
           datatypes,
           saved,
           store,
@@ -2022,6 +2029,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         moving: moving.map((address) =>
           WORDS.ownDateMoves(plain(byAddress(address.slice(5))?.label ?? address), oldDay, newDay),
         ),
+        judged: judgedAgain(model, edit, against, opened.ranges, opened.conceptIds).map((each) =>
+          WORDS.judgedAgain(plain(each.label), each.value, each.now, each.then),
+        ),
         field: dateChanged ? 'date' : 'location',
       });
       setState('confirmDateOrLocation');
@@ -2658,6 +2668,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         { 'data-o4-confirm': confirm.field },
         h('p', null, confirm.changed.length === 0 ? WORDS.confirmNone : WORDS.confirmChanges),
         ...confirm.moving.map((each, index) => h('p', { key: String(index) }, each)),
+        ...confirm.judged.map((each, index) => h('p', { key: `judged-${String(index)}` }, each)),
         (heldOrders ?? []).some((each) => !each.stopped) ? h('p', null, WORDS.datesKept) : null,
         h(
           'ul',

@@ -90,6 +90,7 @@ export {
   type SaveDifference,
 } from './save/compare.js';
 export { printSaved, describeDifference } from './save/print-save.js';
+export { judgedAgain, type JudgedAgain } from './save/judged-again.js';
 export {
   readAnswers,
   requestsOf,

@@ -279,6 +279,12 @@ export const WORDS = {
   /** In the confirmation of a new date, for an answer whose own date is the form's old day. */
   ownDateMoves: (answer: string, from: string, to: string): string =>
     `The date of '${answer}' is ${longDay(from)}, the form's old date. It will change with the form's date to ${longDay(to)}. To keep ${longDay(from).replace(/ \d{4}$/, '')}, set it again after saving.`,
+  /**
+   * In the confirmation of a new date or place, for a number in a group whose mark will be another
+   * (section 20, parts (1) and (5)). That it is said was decided by the owner, 28 December 2026.
+   */
+  judgedAgain: (label: string, value: number, now: string, then: string): string =>
+    `${label} ${String(value)}, ${now}, will be marked ${then}: the server judges it again by the patient's age today`,
   // The sections give no sentence for these cases of a save in two requests. THEY WAIT TOO.
   /** The answers taken, the place, or the date and the place, then refused. */
   placeNotChanged: (place: string): string =>

@@ -28,18 +28,6 @@
     {
       "id": "s10-screen-Kc-press",
       "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: it is not closed."
-    },
-    {
-      "id": "judged-again-date",
-      "needs": "the warning of docs/forms/nested-groups-finding.md, at the top of the repository, section 20 (part 1, way c, and part 4, piece 7), by the project owner's decision of 28 December 2026. Red: the confirmation says nothing of the numbers in groups."
-    },
-    {
-      "id": "judged-again-place",
-      "needs": "the warning, as judged-again-date, for a changed place."
-    },
-    {
-      "id": "judged-again-changed",
-      "needs": "the warning, as judged-again-date, with a number changed, one taken away and one new in the same save."
     }
   ],
   "dropped": [

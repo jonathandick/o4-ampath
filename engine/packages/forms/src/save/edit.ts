@@ -151,6 +151,19 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
   }
 }
 
+/** The question that owns a path, and the rows the path names; null for a path no question has. */
+export function pathReader(
+  model: FormModel,
+): (path: string) => { question: Question; rows: number[]; order: number } | null {
+  const questions = everyQuestion(model);
+  const byId = byPlace(model, questions);
+  const order = new Map(questions.map((each, index) => [each.question, index]));
+  return (path) => {
+    const found = questionAt(byId, path);
+    return found === null ? null : { ...found, order: order.get(found.question) ?? 0 };
+  };
+}
+
 /**
  * A held encounter as answers, by address (`id`, with `#row` for each row): each entered question's answer from
  * the observations at its path, numbers as numbers, a date as its day, a tick-box as its list of
