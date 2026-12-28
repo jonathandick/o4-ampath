@@ -2,7 +2,7 @@
 // Everything here is made up.
 import { describe, expect, it } from 'vitest';
 import type { HeldEncounter, Value } from '@o4/forms';
-import { sameAsOpened, sortAddresses } from './sorting.js';
+import { changesHeld, sameAsOpened, sortAddresses } from './sorting.js';
 
 const same = (_: string, one: Value | undefined, other: Value | undefined): boolean =>
   JSON.stringify(one ?? null) === JSON.stringify(other ?? null);
@@ -77,5 +77,20 @@ describe('the encounter read, against the one opened', () => {
     ])
       expect(sameAsOpened(held(), held({ observations }))).toBe(false);
     expect(sameAsOpened(held(), held({ instant: '2026-12-15T00:00:00.000+0000' }))).toBe(false);
+  });
+});
+
+describe('whether an edit changes a held answer', () => {
+  it('does not where each is only sent again, as with a new date', () => {
+    expect(changesHeld(held(), [{ uuid: 'one', value: 1, kind: 'number' }])).toBe(false);
+    expect(changesHeld(held(), [])).toBe(false);
+  });
+  it('does where one is sent with another value', () => {
+    expect(
+      changesHeld(held(), [
+        { uuid: 'one', value: 1 },
+        { uuid: 'two', value: 2 },
+      ]),
+    ).toBe(true);
   });
 });
