@@ -13,7 +13,7 @@ get() { curl -s -m 60 -u admin:Admin123 "$url/ws/rest/v1/$1"; }
 echo '== core'
 get systeminformation | grep -oE '"SystemInfo.OpenMRSInstallation.openmrsVersion": *"[^"]*"|openmrsVersion[^,]*' | head -1
 echo '== modules'
-get 'module?v=custom:(uuid,version,started)&limit=200' | node -e '
+get 'module?v=custom:(uuid,version,started)&limit=100' | node -e '
   const { results } = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
   results.sort((a, b) => a.uuid.localeCompare(b.uuid));
   for (const m of results) console.log(`${m.uuid} ${m.version} ${m.started ? "started" : "NOT STARTED"}`);
