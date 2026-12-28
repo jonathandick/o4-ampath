@@ -4,8 +4,8 @@ The forms engine was written in a private repository. It is being moved here, un
 in slices, each copied without history from one commit of the old home (`e73a357`) and each
 passed through `engine/scripts/scrub-for-publication.mjs` before it was committed. This page
 says what moved, what the checks print in the old home and in the new, what the scrub found,
-and what is still to come. **The site does not use `engine/` yet:** it builds from the pinned
-foundation.
+and what is still to come. The site's forms are made from `engine/` since 28 Dec 2026; the rest of
+its build still comes from the pinned foundation (`docs/site-from-engine.md`).
 
 ## What moved
 
@@ -358,7 +358,9 @@ it; its own last colon may stay.
 
 ## What still leans on the old home
 
-- **The site** in this repository builds from `foundation/`, a pinned copy of the old home.
+- **The site** in this repository takes its build tool, the loader's copy of the engine and the reasons
+  for a refused form from `foundation/`, a pinned copy of the old home. Its forms are made from
+  `engine/` (`docs/site-from-engine.md`).
 - **The backend's two images** are published under the old home's name in the container
   registry, and the recipe that built them has not moved.
 - **Documents that comments name and that are not here:** the engine's specification and its
@@ -372,7 +374,7 @@ it; its own last colon may stay.
 
 1. The remaining planted faults, the browser's among them, by a session that did not do the move.
 2. The forms specification and its mockups, written fresh for a public reader.
-3. The site here switched from the foundation to `engine/`.
+3. The rest of the site's build switched from the foundation to `engine/` (its forms are).
 4. The old home's copy of the engine frozen, with a note of where it went.
 
 ## Not sure of
