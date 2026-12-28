@@ -51,3 +51,14 @@ What it costs, and where it does not apply:
   have nothing to read and what to do. If `reports/chart.sh` stops, the last line says so and the
   command ends with exit code 1.
 - `./start` on a new computer is not changed: there `reports/chart.sh` is still run by hand.
+
+## Not finished: check 6a is red with this mend
+
+While `reports/chart.sh` makes its patients, its record-maker
+(`reports/step-1a/make-records.mjs`) also publishes a form on the test backend, "POC ANC Encounter
+Form v1.1 (AMPATH test data)". The chart's forms list then offers it, although the distribution
+does not. Check 6a ("every one and no other") was green on `a6916ba` and is red in `./check` with
+this mend, because the reset at its start now runs `reports/chart.sh`. From reading the scripts,
+running `reports/chart.sh` by hand lists the form too; that was not tried against 6a.
+
+So this mend is not ready to merge. Nothing was changed to hide the form.
