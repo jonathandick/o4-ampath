@@ -28,14 +28,24 @@ One line for each place where the backend made a screen or a script harder than 
   and the answers alone, are taken. The forms engine is to send every edit that changes the date
   or location and anything else as two requests, the answers first
   (`docs/forms/nested-groups-finding.md`, sections 16 and 17). Not yet built.
+- A refused edit does not mean nothing was recorded. When the refused request adds a test order,
+  a held order it struck out stays struck out, and a date it changed stays changed; the rest is
+  not held. Any refusal does it (400 or 500), with no change of provider: a test can be cancelled
+  and its replacement never ordered. The forms engine today says "Nothing was recorded" after a
+  400. It is to stop a save that adds a test and also strikes a test or changes the date, and to
+  read the encounter after every refused edit and say what the read shows
+  (`docs/forms/nested-groups-finding.md`, section 17 part 1 and section 18). Not yet built.
+- An edit that changes a held answer's value in the same request as a diagnosis or a test order is
+  refused, "Editing the fields [valueNumeric] on Obs is not allowed"; the value alone, or with the
+  date, is taken. So a number and a diagnosis cannot be corrected in one save. The server's REST
+  layer edits the held observation in place and its guard against that fires before its own
+  repair. The forms engine is to send a changed answer as the held one struck out and a new one
+  added, after a short trial (section 18, part 1). The new one then does not point back to the
+  old. Not yet built.
 - An edit that replaces the provider and strikes out a held diagnosis in one request is answered
-  400 every time; each alone is taken. The forms engine is to stop such an edit before sending it
-  and ask for two saves (section 17, part 2). Not yet built.
-- That 400 does not mean nothing was recorded. When the same request adds a test order, a held
-  order it struck out stays struck out, and a date it changed stays changed; the rest is not
-  held. The forms engine today says "Nothing was recorded" after any 400. It is to read the
-  encounter after every refused edit and say what the read shows (section 17, part 1). Not yet
-  built.
+  400 every time; each alone is taken, in either order. The forms engine is to stop such an edit
+  before sending it and ask for two saves (section 17, part 2). Built on its branch.
+- A coded answer that is not one of its concept's answers is taken by the server (201).
 - An edit that changes the date and adds a test order in one request is answered 200 and leaves
   the observations the encounter already held under the old date. Without the order they move to
   the new date. Two requests avoid it.

@@ -2061,3 +2061,104 @@ taken off for editing if he wants none on any stop.
 > not rely on the trials' table, the surer choice is to refuse the editing of any saved form
 > that holds a test until the second step is in; that takes away every correction to such forms
 > for that time. The decision is yours.
+
+### (4) What changes in section 17's pieces, their order and their checks
+
+**The order now**, each piece with its checks first, each its own commit:
+
+1. **The stop for the provider and a struck diagnosis.** Built, as section 17 wrote it; the third
+   trial confirmed its condition and its words. Nothing changes.
+2. **1b, the stop for an added test** (part 2b; check 21). At once, alone. In the plan's stops
+   beside piece 1: `edit.orders.add` is not empty, and either `edit.orders.void` is not empty or
+   `edit.encounter.date` is set. Nothing is sent; the answers stay.
+3. **The read after every answered refusal** (section 17's piece 2, unchanged in what it does;
+   checks 7, 9, 10, 16, 17, 18, 20, and 22). A 500 is an answered refusal. The hint of part 2a
+   is added to the words after a refusal whose plan had an entry in `replace` and anything in
+   `diagnoses` or `orders`. The comment on `editEncounter` is corrected.
+4. **The trial of part 1**, by a trial sitting, while 2 and 3 are built. It gates only piece 5.
+5. **The mend: a changed answer struck and added** (part 1; checks 23 and 24). In
+   `editEncounter`, the loop over `edit.replace`; `Replacement` gains the concept, namespace and
+   path from the held observation. The hint of piece 3 is taken out in the same commit.
+6. **The two requests** (section 17's piece 3). Unchanged, except that its first request now
+   carries no replacement of the old kind.
+7. **Section 16, part c** (section 17's piece 4). Unchanged.
+
+The mend goes before the two requests because it is what ends the refusal of ordinary edits; the
+two requests cure a rarer fault. Piece 1b is looked at again by an architect when pieces 3 and 5
+are on main: whether one press is still worth paying.
+
+**Section 17's checks.** 13, 14, 15, 17, 19 and 20 stand as written. Changed:
+
+- **16** gains two cases. The partial record **with no provider change**: a number changed and a
+  test swapped, refused 400, the read showing the held order struck: the partial words, the
+  struck order first, never "nothing was recorded". And the same refused with a **500**, the
+  read showing the date changed and the order struck: the same words, not "not known". Until
+  piece 1b is withdrawn the screen cannot plan these two in one save, so the check drives them
+  where the stop does not reach (the keeping server answers a refusal and keeps part for a plan
+  the stop lets through, such as a struck test with a refusal that keeps a date; the checks
+  sitting chooses the row, and says in the check why).
+- **18** stands, and is tried with a 500 as well as a 400.
+
+New:
+
+21. An edit that adds a test and removes a held test sends nothing: the stop's words are on the
+    screen, the answers stay, no request to change the encounter is made. The same for a test
+    added beside a changed date. A test added alone is sent; a test removed alone is sent; a
+    test removed beside a changed date is sent.
+22. After a refusal whose plan held a changed answer beside a diagnosis or a test, the read
+    equal to the form as opened: "nothing was recorded" and the hint. With no changed answer in
+    the plan, no hint.
+23. An edit that changes a held number sends that observation struck out and a new one with
+    the new value, the same concept and the same place in the form; no observation in the
+    request carries both an identity and a value. The same for a member of a held group, sent
+    inside its group. The saved message still says "label, old to new".
+24. On the Docker backend: a number changed, a diagnosis replaced and a test swapped, each in
+    its own save while piece 1b stands and the first two in one save: told as saved, and held as
+    meant. A number changed alone is still told as saved.
+
+Checks 21 and 22 can be written now; 23 and 24 wait for the trial's verdict on where a struck
+member goes, and are written against the request as the trial found it.
+
+**The words, for the project owner** (the owner's to settle; 1b's first, since it is built
+first):
+
+> **When a test is added in the same save as a test removed or a change of the form's date:**
+> "Not sent. On this server a save that adds a test and also removes a test or changes the
+> form's date can lose a test if anything in it is refused. Nothing has been sent. Save the
+> removal or the date first. Then add the new test and save again."
+>
+> **Added to the words after a refused change, where answers and diagnoses or tests were
+> changed together:** "This server may refuse answers changed in the same save as diagnoses or
+> tests. Save the changed answers first, then the diagnoses and tests."
+
+### (5) The friction page, and what the owner alone could report
+
+`docs/backend-friction.md` is rewritten with this section: the line on the 400 that keeps part
+now says it needs no provider change and leads; two lines are added (a changed answer refused
+beside a diagnosis or an order; a coded answer outside its concept's answers taken).
+
+What could be reported to the backend's maintainers, gravest first. **Only the project owner
+reports anything to anyone.** This list replaces section 17 part 7's order; its items 2 to 5
+stand behind these.
+
+1. **A refused edit keeps part of the request.** One `POST /encounter/{uuid}` that voids a held
+   order and adds an order, refused for any cause (400 for a number over the concept's limit, a
+   concept or ordered test the server lacks, or the refusal of item 2; 500 in one row). The held
+   order is voided afterwards; with `encounterDatetime` in the request, the date is changed. A
+   new order in the request is what makes anything stay. Expected: a refused request changes
+   nothing. Rows 3-1 to 3-17 of the kept script (`TRIAL=3`).
+2. **An observation's value changed in the same request as a diagnosis or an order is
+   refused**, "Editing the fields [valueNumeric] on Obs is not allowed"; the same change alone
+   or with `encounterDatetime` is taken. By reading: the REST module edits the held observation
+   in place, the encounter service saves new orders before it replaces changed observations,
+   and the immutable-observation guard fires in between. Expected: taken, as the REST module's
+   way of changing an observation's value is taken elsewhere; or refused always, and
+   documented. This one the engine can avoid on its own side (part 1), so it is reported as a
+   fault that others will meet, not as one that blocks.
+3. **A coded answer that is not among its concept's answers is taken** (201) on a create. It
+   may be by design; reported as a question.
+
+For each: the Docker test backend's versions and modules, and the kept script. The builder's
+rows of this section were sent through the engine and have no kept script yet; the trial of
+part 1 leaves one. No patient data is in any of it. Whether to report, where and when is the
+owner's.
