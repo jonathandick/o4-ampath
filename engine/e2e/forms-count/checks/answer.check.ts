@@ -30,7 +30,7 @@ import {
   type Listed,
 } from '../support/answer.js';
 import { canBeDatedAsWritten, core, notSent } from '../support/one-form.js';
-import { failingList, firstList, printPage } from '../support/page.js';
+import { failingList, firstList, openedSinceList, printPage } from '../support/page.js';
 
 const PIECE = { tags: ['piece'] };
 const DAYS = { today: '2026-12-24', yesterday: '2026-12-23', visitBegan: '2026-12-21' };
@@ -382,12 +382,17 @@ test(
 
 describe('the list of forms that fail', () => {
   test(
-    'only shrinks: every form on failing.json is on first-count.json, and none twice; its words may move',
+    'only shrinks: every form on failing.json is on first-count.json, or did not open then and is on opened-since.json, and none twice; its words may move',
     PIECE,
     () => {
       const first = firstList().map((f) => f.form);
       const names = failingList().map((f) => f.form);
-      for (const name of names) expect(first).toContain(name);
+      const since = openedSinceList();
+      for (const { form, reason } of since) {
+        expect(first).not.toContain(form);
+        expect(reason.trim()).not.toBe('');
+      }
+      for (const name of names) expect([...first, ...since.map((o) => o.form)]).toContain(name);
       expect(new Set(names).size).toBe(names.length);
     },
   );

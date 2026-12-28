@@ -71,7 +71,7 @@ contact no server but that one.
 | On Nairobi   | none              | 2         | 161, 1 pending                                    |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
-| Count        | none off its list | 2         | 50 of 62 forms in use filled, saved and read back |
+| Count        | none off its list | 2         | 50 of 63 forms in use filled, saved and read back |
 | Form checker | none              | 2         | 113, 1 pending                                    |
 | O3 dialect   | none              | 0         | 27                                                |
 
@@ -147,6 +147,12 @@ what is known of it.
 should catch it, takes it out again and says whether it was caught. The patches are in
 `harness/fixtures/`. A check that still passes with its fault planted is not looking at the
 engine.
+
+**A question spelled `Time`** on a concept that holds a time of day is asked as a time. **This departs
+from the old Angular engine,** which matched the spellings of a kind of question by their letters
+exactly and showed a plain text box for this one. A text typed there cannot be kept on a concept that
+holds a time. No other spelling is read without regard to its letters' case, and on a number `Time`
+still holds its form.
 
 ## What has not moved
 

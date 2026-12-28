@@ -3,13 +3,13 @@
   "figures": {
     "AMPATH's forms": {
       "forms": 125,
-      "forms that open": 93,
+      "forms that open": 94,
       "forms that open with nothing reported": 8,
-      "forms that open with things reported": 85,
-      "forms held": 32,
+      "forms that open with things reported": 86,
+      "forms held": 31,
       "forms in use": 72,
-      "forms in use that open": 62,
-      "forms in use that the screen would open, with every concept on the server": 62,
+      "forms in use that open": 63,
+      "forms in use that the screen would open, with every concept on the server": 63,
       "distinct rules": 3049,
       "distinct rules held for type": 12
     },
@@ -17,9 +17,9 @@
       "forms held for H1": 8,
       "entries held for H1": 22,
       "forms held for H1 alone": 2,
-      "forms held for H2": 7,
-      "entries held for H2": 7,
-      "forms held for H2 alone": 2,
+      "forms held for H2": 6,
+      "entries held for H2": 6,
+      "forms held for H2 alone": 1,
       "forms held for H3": 1,
       "entries held for H3": 1,
       "forms held for H3 alone": 0,
@@ -65,8 +65,8 @@
       "entries of P11 reported": 107
     },
     "The form checker": {
-      "certain faults": 726,
-      "places of the certain faults": 1032,
+      "certain faults": 725,
+      "places of the certain faults": 1031,
       "faults against the 2020 export": 48,
       "places of the faults against the 2020 export": 48,
       "warnings": 735,
@@ -84,7 +84,7 @@
       "certain faults of the kind concept-id-malformed": 12,
       "certain faults of the kind list-without-source": 3,
       "certain faults of the kind no-id": 23,
-      "certain faults of the kind reader": 126,
+      "certain faults of the kind reader": 125,
       "certain faults of the kind repeated-id": 69,
       "certain faults of the kind rule-names-missing": 230,
       "certain faults of the kind second-visit-field": 5,
@@ -1601,14 +1601,12 @@
     },
     "poc who labour care guide v1.0.json": {
       "inUse": true,
-      "state": "held",
-      "heldFor": {
-        "H2": 1
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P9": 3
       },
-      "findings": "35987c4236"
+      "findings": "e4dfd868e6"
     },
     "poc youth ahd visit form v1.3.json": {
       "inUse": true,

@@ -1,5 +1,5 @@
 {
-  "about": "The forms that fail the count, each with what the count says of it today. Every form here was on the first count's list (first-count.json), as answer.check.ts asks: the list only shrinks. Whose fault each is: docs/forms/in-use-forms-triage.md, at the top of the repository.",
+  "about": "The forms that fail the count, each with what the count says of it today. Every form here was on the first count's list (first-count.json), or did not open then and is named on opened-since.json, as answer.check.ts asks: otherwise the list only shrinks. Whose fault each is: docs/forms/in-use-forms-triage.md, at the top of the repository.",
   "failing": [
     {
       "form": "POC pre exposure prophylaxis follow up form v1.4",
@@ -84,6 +84,13 @@
       "question": "Medically eligible to start PrEP:",
       "required": true,
       "words": "“Medically eligible to start PrEP:” takes none of the answers tried (\"a899b35c-1350-11df-a1f1-0026b9348838\", \"a899b42e-1350-11df-a1f1-0026b9348838\"): Patient's HIV test marked as positive, therefore should not be enrolled to PrEP."
+    },
+    {
+      "form": "poc who labour care guide v1.0",
+      "cause": "heldAtSave",
+      "question": "Provider:",
+      "required": true,
+      "words": "“Provider:”: Save is held: its file has two identical required Provider questions; one provider can be kept"
     }
   ]
 }

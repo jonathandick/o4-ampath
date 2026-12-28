@@ -11,10 +11,17 @@ export interface Listed extends Failure {
 }
 const listIn = (file: string): Listed[] =>
   (JSON.parse(readFileSync(path.join(folder, file), 'utf8')) as { failing: Listed[] }).failing;
-/** The forms that fail today. Only shrinks. */
+/** The forms that fail today. Only shrinks, but for a form named on opened-since.json. */
 export const failingList = (): Listed[] => listIn('failing.json');
 /** The same list as the first run printed it. Never edited. */
 export const firstList = (): Listed[] => listIn('first-count.json');
+/** Forms that did not open at the first count and open now, each with why. */
+export const openedSinceList = (): { form: string; reason: string }[] =>
+  (
+    JSON.parse(readFileSync(path.join(folder, 'opened-since.json'), 'utf8')) as {
+      opened: { form: string; reason: string }[];
+    }
+  ).opened;
 
 const mark = (required: boolean | null): string =>
   required === null ? 'no one question' : required ? 'required' : 'not required';

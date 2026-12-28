@@ -1164,7 +1164,13 @@ function readNaming(
             type === 'obs' &&
             findConcept(dictionary, question.concept ?? '')?.datatype === 'Text'
           ? 'encounter-location'
-          : kind;
+          : // AMPATH's `Time`, on a concept that holds a time only. The old engine matched `time` by its
+            // letters exactly and drew a plain text box for this one, so no other spelling is folded.
+            !o3 &&
+              kind === 'Time' &&
+              findConcept(dictionary, question.concept ?? '')?.datatype === 'Time'
+            ? 'time'
+            : kind;
     let kindIsHeld = false;
     if (rendering !== undefined && dialect.kinds.includes(rendering)) {
       question.kind = rendering as QuestionKind | MoreQuestionKind;
@@ -1180,8 +1186,8 @@ function readNaming(
         toDo: `${AUTHOR} correct the form, or ask for the kind's meaning to be added to the engine.`,
       });
     }
-    // A time of day on a concept that holds a number (S9-Fg). `Time`, held for its spelling, is
-    // taken for a time here and nowhere else. A stand-in of our own file has no datatype to go by.
+    // A time of day on a concept that holds a number (S9-Fg). `Time`, still held for its spelling
+    // there, is taken for a time. A stand-in of our own file has no datatype to go by.
     const timed = findConcept(dictionary, question.concept ?? '');
     if (
       (rendering === 'time' || rendering === 'Time') &&

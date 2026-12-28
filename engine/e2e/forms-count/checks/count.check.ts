@@ -1,7 +1,7 @@
 // The new count: every form in use that opens is filled by one fixed rule, saved on the Docker
 // backend and read back, one form at a time (the design note, section 22i,
 // item 3; specs/o4-forms-s10-amendment.md, S10-Qa to Qf). A form passes only whole. The forms that
-// fail are on failing.json, which only shrinks. Every person is made up.
+// fail are on failing.json, which only shrinks but for opened-since.json. Every person is made up.
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { repoRoot, type FormModel } from '../../forms/support/forms.js';

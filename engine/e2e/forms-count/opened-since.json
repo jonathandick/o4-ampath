@@ -1,0 +1,9 @@
+{
+  "about": "Forms that did not open at the first count, so are not on first-count.json, and open now. Only a form named here may join failing.json without being on the first count's list (answer.check.ts). A form that opened then is never written here: that it did not is for whoever reads an entry to make sure of, as the first count kept no list of the forms that opened.",
+  "opened": [
+    {
+      "form": "poc who labour care guide v1.0",
+      "reason": "Held at the first count: its time question is spelled \"Time\", which the engine did not read. It opens since that spelling is read on a concept that holds a time of day."
+    }
+  ]
+}
