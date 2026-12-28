@@ -3,6 +3,15 @@
 Branch `slice-b`, made from `slice-b-design` (`e8b58fd`). The brief is section 13 of
 `nested-groups-finding.md`.
 
+## For an architect
+
+Seen by the checks' sitting; no check was written for either, and neither is mended.
+
+- **Rows that do not run on.** Where the caller gives no `rows`, the state fills 0 to the highest
+  row. A required question can then be refused in an empty row between.
+- **A number named from outside its group.** A rule outside a repeating group that names a number
+  question inside it sees an empty list. A coded question named so is seen rightly.
+
 ## Done
 
 - **State** (sitting 1): an address is the key and one `#row` for each repeating group above,

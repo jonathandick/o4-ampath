@@ -3,13 +3,13 @@
   "figures": {
     "AMPATH's forms": {
       "forms": 125,
-      "forms that open": 86,
+      "forms that open": 91,
       "forms that open with nothing reported": 8,
-      "forms that open with things reported": 78,
-      "forms held": 39,
+      "forms that open with things reported": 83,
+      "forms held": 34,
       "forms in use": 72,
-      "forms in use that open": 57,
-      "forms in use that the screen would open, with every concept on the server": 57,
+      "forms in use that open": 61,
+      "forms in use that the screen would open, with every concept on the server": 61,
       "distinct rules": 3049,
       "distinct rules held for type": 12
     },
@@ -40,10 +40,7 @@
       "forms held for H9 alone": 1,
       "forms held for H11": 1,
       "entries held for H11": 1,
-      "forms held for H11 alone": 0,
-      "forms held for H12": 6,
-      "entries held for H12": 18,
-      "forms held for H12 alone": 5
+      "forms held for H11 alone": 0
     },
     "Reported, by cause": {
       "forms with P1 reported": 57,
@@ -76,7 +73,7 @@
       "places of the warnings": 2702,
       "warnings that are the reader's, folded": 314,
       "places of the reader's warnings": 1626,
-      "notes": 163,
+      "notes": 157,
       "forms with the result \"certain faults\"": 100,
       "forms with the result \"faults against the dictionary\"": 2,
       "forms with the result \"no faults found\"": 12,
@@ -254,10 +251,8 @@
     },
     "poc anc encounter form v1.1.json": {
       "inUse": false,
-      "state": "held",
-      "heldFor": {
-        "H12": 3
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P1": 10,
         "P3": 6,
@@ -268,14 +263,12 @@
         "P10": 19,
         "P11": 1
       },
-      "findings": "5f1d9a4f3f"
+      "findings": "637ec62763"
     },
     "poc anc initial visit form v1.0.json": {
       "inUse": true,
-      "state": "held",
-      "heldFor": {
-        "H12": 3
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P1": 4,
         "P3": 5,
@@ -286,14 +279,12 @@
         "P10": 17,
         "P11": 1
       },
-      "findings": "9ad57be600"
+      "findings": "88127e1e0e"
     },
     "poc anc return visit form v1.0.json": {
       "inUse": true,
-      "state": "held",
-      "heldFor": {
-        "H12": 3
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P1": 7,
         "P3": 4,
@@ -303,7 +294,7 @@
         "P10": 17,
         "P11": 1
       },
-      "findings": "df93230029"
+      "findings": "c47ca045bc"
     },
     "poc breast and cervical cancer screening form v1.0.json": {
       "inUse": false,
@@ -886,8 +877,7 @@
       "state": "held",
       "heldFor": {
         "H1": 3,
-        "H7": 1,
-        "H12": 3
+        "H7": 1
       },
       "reported": {
         "P1": 36,
@@ -900,7 +890,7 @@
         "P10": 53,
         "P11": 1
       },
-      "findings": "200efe784d"
+      "findings": "1106a86e5d"
     },
     "poc mnch clinical encounter form v1.2.json": {
       "inUse": false,
@@ -1270,10 +1260,8 @@
     },
     "poc pnc initial visit form v1.0.json": {
       "inUse": true,
-      "state": "held",
-      "heldFor": {
-        "H12": 3
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P1": 6,
         "P3": 6,
@@ -1284,14 +1272,12 @@
         "P10": 17,
         "P11": 1
       },
-      "findings": "c37258a6b0"
+      "findings": "cec3f85bca"
     },
     "poc pnc return visit form v1.1.json": {
       "inUse": true,
-      "state": "held",
-      "heldFor": {
-        "H12": 3
-      },
+      "state": "opens, with things reported",
+      "heldFor": {},
       "reported": {
         "P1": 3,
         "P3": 6,
@@ -1302,7 +1288,7 @@
         "P10": 16,
         "P11": 1
       },
-      "findings": "5e1a4a29c8"
+      "findings": "ea550db4b7"
     },
     "poc post anaesthesia care unit notes v1.0.json": {
       "inUse": false,

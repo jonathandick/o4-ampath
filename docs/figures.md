@@ -12,13 +12,13 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | What                                                                      | Figure |
 | ------------------------------------------------------------------------- | ------ |
 | forms                                                                     | 125    |
-| forms that open                                                           | 86     |
+| forms that open                                                           | 91     |
 | forms that open with nothing reported                                     | 8      |
-| forms that open with things reported                                      | 78     |
-| forms held                                                                | 39     |
+| forms that open with things reported                                      | 83     |
+| forms held                                                                | 34     |
 | forms in use                                                              | 72     |
-| forms in use that open                                                    | 57     |
-| forms in use that the screen would open, with every concept on the server | 57     |
+| forms in use that open                                                    | 61     |
+| forms in use that the screen would open, with every concept on the server | 61     |
 | distinct rules                                                            | 3049   |
 | distinct rules held for type                                              | 12     |
 
@@ -53,9 +53,6 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | forms held for H11       | 1      |
 | entries held for H11     | 1      |
 | forms held for H11 alone | 0      |
-| forms held for H12       | 6      |
-| entries held for H12     | 18     |
-| forms held for H12 alone | 5      |
 
 ## Reported, by cause
 
@@ -94,7 +91,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | places of the warnings                                | 2702   |
 | warnings that are the reader's, folded                | 314    |
 | places of the reader's warnings                       | 1626   |
-| notes                                                 | 163    |
+| notes                                                 | 157    |
 | forms with the result "certain faults"                | 100    |
 | forms with the result "faults against the dictionary" | 2      |
 | forms with the result "no faults found"               | 12     |
@@ -190,9 +187,9 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | adult return encounter form v2.1                      | yes    | opens |                         | P1 2, P3 4, P4 1, P5 14, P7 4, P8 1, P9 2, P10 32, P11 1  |
 | age friendly encounter form v1.1                      | yes    | opens |                         | P1 1, P2 8, P3 2, P4 3, P11 1                             |
 | anc clinical encounter form v1.0                      | no     | held  | H4 2, H5 1, H7 1        | P1 23, P2 1, P3 6, P4 2, P7 5, P8 1, P9 2, P10 41, P11 1  |
-| anc encounter form v1.1                               | no     | held  | H12 3                   | P1 10, P3 6, P4 1, P7 2, P8 1, P9 5, P10 19, P11 1        |
-| anc initial visit form v1.0                           | yes    | held  | H12 3                   | P1 4, P3 5, P4 1, P7 4, P8 1, P9 3, P10 17, P11 1         |
-| anc return visit form v1.0                            | yes    | held  | H12 3                   | P1 7, P3 4, P4 1, P7 4, P8 1, P10 17, P11 1               |
+| anc encounter form v1.1                               | no     | opens |                         | P1 10, P3 6, P4 1, P7 2, P8 1, P9 5, P10 19, P11 1        |
+| anc initial visit form v1.0                           | yes    | opens |                         | P1 4, P3 5, P4 1, P7 4, P8 1, P9 3, P10 17, P11 1         |
+| anc return visit form v1.0                            | yes    | opens |                         | P1 7, P3 4, P4 1, P7 4, P8 1, P10 17, P11 1               |
 | breast and cervical cancer screening form v1.0        | no     | opens |                         | P1 2, P11 1                                               |
 | cancer screening and early diagnosis form v1.0        | no     | held  | H8 1                    | P3 7, P7 34, P9 2, P10 37, P11 1                          |
 | cancer screening form v1.1                            | yes    | opens |                         | P1 2, P11 1                                               |
@@ -243,7 +240,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | mental health screening form v1.4                     | yes    | opens |                         | P1 2, P3 4, P11 1                                         |
 | mental health screening form v1.5                     | yes    | opens |                         | P1 2, P3 4, P11 1                                         |
 | mental health treatment form v1.0                     | yes    | opens |                         | P3 3, P4 2, P9 1, P10 2, P11 1                            |
-| mnch clinical encounter form v1.1                     | no     | held  | H1 3, H7 1, H12 3       | P1 36, P2 1, P3 9, P4 2, P7 5, P8 1, P9 5, P10 53, P11 1  |
+| mnch clinical encounter form v1.1                     | no     | held  | H1 3, H7 1              | P1 36, P2 1, P3 9, P4 2, P7 5, P8 1, P9 5, P10 53, P11 1  |
 | mnch clinical encounter form v1.2                     | no     | held  | H4 2, H7 1              | P1 26, P2 1, P3 8, P4 2, P7 5, P8 1, P9 2, P10 41, P11 1  |
 | mnch immnunization form v1.1                          | no     | held  | H5 1                    | P1 1, P3 9, P9 2, P11 1                                   |
 | moh 733 nutrition encounter form v1.0                 | no     | opens |                         |                                                           |
@@ -273,8 +270,8 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | physical wellness check form v1.0                     | yes    | opens |                         | P3 2, P11 1                                               |
 | physiotherapy clinic form v1.0                        | yes    | opens |                         | P1 10, P3 2, P9 1, P11 1                                  |
 | pnc clinical encounter form v1.0                      | no     | held  | H5 1, H7 1              | P1 23, P2 1, P3 13, P4 1, P7 5, P8 1, P9 2, P10 31, P11 1 |
-| pnc initial visit form v1.0                           | yes    | held  | H12 3                   | P1 6, P3 6, P4 1, P7 4, P8 1, P9 3, P10 17, P11 1         |
-| pnc return visit form v1.1                            | yes    | held  | H12 3                   | P1 3, P3 6, P4 1, P7 4, P8 1, P9 3, P10 16, P11 1         |
+| pnc initial visit form v1.0                           | yes    | opens |                         | P1 6, P3 6, P4 1, P7 4, P8 1, P9 3, P10 17, P11 1         |
+| pnc return visit form v1.1                            | yes    | opens |                         | P1 3, P3 6, P4 1, P7 4, P8 1, P9 3, P10 16, P11 1         |
 | post anaesthesia care unit notes v1.0                 | no     | held  | H8 1                    | P1 1, P11 1                                               |
 | post exposure prophylaxis encounter form v1.0         | yes    | opens |                         | P3 1, P10 1, P11 1                                        |
 | post exposure prophylaxis follow up form v1.0         | no     | held  | H2 1                    | P3 1, P9 1, P10 2, P11 1                                  |
