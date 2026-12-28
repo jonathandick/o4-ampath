@@ -69,7 +69,7 @@ contact no server but that one.
 | Backend      | none              | 2         | 159, 1 pending                                    |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
-| Count        | none off its list | 2         | 42 of 62 forms in use filled, saved and read back |
+| Count        | none off its list | 2         | 50 of 62 forms in use filled, saved and read back |
 | Form checker | none              | 2         | 113, 1 pending                                    |
 | O3 dialect   | none              | 0         | 27                                                |
 

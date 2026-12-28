@@ -33,6 +33,10 @@ export interface Days {
 
 export const SENTENCE = 'Synthetic answer for the forms count.';
 export const PICTURE = 'synthetic.png';
+/** A made-up telephone number, for a text box that takes nothing else. */
+export const PHONE = '0700000000';
+/** How far ahead a date is offered, where the form refuses every day up to today. */
+const AHEAD_DAYS = 30;
 const once = (values: Value[]): Value[] =>
   values.filter((v, i) => values.findIndex((o) => JSON.stringify(o) === JSON.stringify(v)) === i);
 
@@ -60,13 +64,12 @@ function numbers(q: Question): Value[] {
       : [Math.floor(((low + high) / 2) * step + 1e-9) / step];
   return once([...middle, ...(low === undefined ? [] : [low]), ...(high === undefined ? [] : [high]), 1]); // prettier-ignore
 }
-/** The first three of a list that the question allows as worked out and the server holds. */
-function firstThree(q: Question, asked: AskedState, listed: Listed): string[] {
+const ahead = (today: string): string =>
+  new Date(Date.parse(today) + AHEAD_DAYS * 86_400_000).toISOString().slice(0, 10);
+/** Those of a list that the question allows as worked out and the server holds, in its order. */
+function choosable(q: Question, asked: AskedState, listed: Listed): string[] {
   const shut = new Set([...(asked.greyed ?? []), ...(asked.notOffered ?? [])]);
-  return q.answers
-    .map((a) => a.concept)
-    .filter((c) => !shut.has(c) && listed.holds(c))
-    .slice(0, 3);
+  return q.answers.map((a) => a.concept).filter((c) => !shut.has(c) && listed.holds(c));
 }
 
 /** An answer's own date, by its address (`date_<the answer's address>`). */
@@ -86,13 +89,14 @@ export function triesFor(q: Question, asked: AskedState, listed: Listed, days: D
   const as = (concepts: string[]): Value[] => concepts.map((c) => (several ? [c] : c));
   if (q.save === 'diagnosis') return as(listed.diagnosis.slice(0, 1));
   const choices = q.settings['numberChoices'] as { value: number }[] | undefined;
-  if (choices) return choices.slice(0, 3).map((c) => c.value);
+  if (choices) return choices.map((c) => c.value);
   switch (q.kind) {
     case 'number':
     case 'decimal':
       return numbers(q);
     case 'date':
-      return once([days.yesterday, days.today, days.visitBegan]);
+      // A day ahead is tried last: a day to come back on.
+      return once([days.yesterday, days.today, days.visitBegan, ahead(days.today)]);
     case 'datetime':
       return [`${days.yesterday}T10:30`];
     case 'time':
@@ -100,13 +104,13 @@ export function triesFor(q: Question, asked: AskedState, listed: Listed, days: D
     case 'text':
     case 'textarea':
       // The box will say that the answer is kept as a number (S10-Gc), and a nurse reads the box.
-      return listed.datatypes[q.concept ?? ''] === 'Numeric' ? ['30'] : [SENTENCE, '30'];
+      return listed.datatypes[q.concept ?? ''] === 'Numeric' ? ['30'] : [SENTENCE, '30', PHONE];
     case 'file':
       return [PICTURE];
     case 'encounter-location':
       return listed.places.slice(0, 1);
   }
-  if (q.answers.length > 0) return as(firstThree(q, asked, listed));
+  if (q.answers.length > 0) return as(choosable(q, asked, listed));
   switch (q.kind) {
     case 'drug':
       return as(listed.drug.slice(0, 1));
@@ -158,6 +162,7 @@ export interface Filled {
 export type AnswerFailure =
   | { cause: 'neverSettles'; address: string }
   | { cause: 'noAnswerTaken'; address: string; tried: Value[]; said: string };
+/** How many passes may answer something not answered before. Trying again is bounded by the tries. */
 export const PASSES = 20;
 
 export const calendar = (day: string): CalendarDate => {
@@ -225,7 +230,9 @@ export function oneRowEach(model: FormModel, core: Core): Record<string, number[
 /**
  * Answers every question that is shown and can be typed in, in the form's own order, works the form
  * out again, and answers what is newly asked, until nothing new is asked. An answer that the
- * question itself refuses gives way to the next try; one it does not refuse is never changed.
+ * question itself refuses gives way to the next try; one it does not refuse is never changed. A
+ * question whose tries run out goes through them once more, since the answer that refused an earlier
+ * one may have changed since (two answers that the form says exclude each other).
  */
 export function answerForm(f: Filling): Filled | AnswerFailure {
   const { model, core, listed, days } = f;
@@ -259,7 +266,8 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
   };
   let state = work();
   let last = '';
-  for (let pass = 0; pass <= PASSES; pass += 1) {
+  let asking = 0;
+  for (let pass = 0; ; pass += 1) {
     const set: [string, Value][] = [];
     const inSight = seen(state, keys);
     for (const asked of state.questions as AskedState[]) {
@@ -272,7 +280,7 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
       if (!answered && !isEmpty(asked.value) && !canBeDated(q, asked)) continue;
       const tries = triesFor(q, asked, listed, days);
       const n = tried.get(address) ?? 0;
-      if (n >= tries.length) {
+      if (n >= tries.length * 2) {
         // A date that is a list, or locked, is not answered: the form is dated today only.
         if (q.save === 'encounterDatetime' && !canBeDated(q, asked)) continue;
         return {
@@ -283,7 +291,7 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
         };
       }
       tried.set(address, n + 1);
-      set.push([address, tries[n] ?? null]);
+      set.push([address, tries[n % tries.length] ?? null]);
     }
     if (set.length === 0) {
       // Answered while the form could not work it out, and worked out since: no longer hers.
@@ -299,6 +307,7 @@ export function answerForm(f: Filling): Filled | AnswerFailure {
         passes: pass,
       };
     }
+    if (set.some(([address]) => !given.has(address)) && (asking += 1) > PASSES + 1) break;
     for (const [address, value] of set) {
       answers[address] = value;
       given.set(address, value);
