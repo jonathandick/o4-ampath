@@ -168,6 +168,14 @@
     {
       "id": "refused-19-entered",
       "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Its words wait for the project owner's yes (support/refused-words.ts). Red: the confirmation says nothing of the answer's own date."
+    },
+    {
+      "id": "refused-11-order",
+      "needs": "piece 4 of the refused edit, lists compared whatever their order (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part c, and section 17, part 4). Red: \"Not confirmed as saved\", for two ticks listed the other way about."
+    },
+    {
+      "id": "refused-13-rows",
+      "needs": "piece 4 of the refused edit, lists compared whatever their order (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part c, and section 17, part 4). Red: \"Not confirmed as saved\", for ticks listed the other way about."
     }
   ],
   "dropped": [
