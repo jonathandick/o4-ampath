@@ -31,26 +31,6 @@
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: three questions that ask a date with a time (timeGiven, regularMedicationTimeGiven, timeArrivedReception) given 2026-12-21T10:30 are planned as 2026-12-21, and nothing says so."
     },
     {
-      "id": "holder-asked",
-      "needs": "the holder's reading (docs/forms/nested-groups-finding.md, section 5, \"The holder\"). Red: the form is held for H2, an entry with no kind."
-    },
-    {
-      "id": "holder-saved",
-      "needs": "the holder's reading. Red: the form is held for H2."
-    },
-    {
-      "id": "holder-required",
-      "needs": "the holder's reading. Red: the form is held for H2."
-    },
-    {
-      "id": "holder-report",
-      "needs": "the holder's reading. Red: the form is held for H2, and the report does not speak of a holder."
-    },
-    {
-      "id": "holder-telecare",
-      "needs": "the holder's reading. Red: the report says nothing of telecare v1.4's three holders. It does not ask that telecare opens: that waits for slice A too."
-    },
-    {
       "id": "sweep-pre-operation-checklist-clinical-form-v1-0",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the time is cut from its three dates with a time."
     },

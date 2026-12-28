@@ -55,6 +55,7 @@ import {
   pressStarted,
   QuestionRow,
   type QuestionContext,
+  underHeadings,
 } from './questions.ts';
 import { createFormStore, dayOf, type FormStore } from './store.ts';
 import { WORDS } from './words.ts';
@@ -2608,7 +2609,7 @@ function FormSection(props: {
     h(
       'div',
       { hidden: !open },
-      ...props.questions.map((question) =>
+      ...underHeadings(props.questions, props.context, '', (question) =>
         h(QuestionRow, {
           key: props.context.keyOf(question),
           question,
