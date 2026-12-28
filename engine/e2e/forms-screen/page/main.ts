@@ -88,8 +88,8 @@ interface PlannedObs {
 /** What the backend would hold for a plan, faithfully (as e2e/forms/support/save.ts's heldFrom). */
 function heldFrom(plan: Record<string, unknown>, uuid: string) {
   const observations: Record<string, unknown>[] = [];
-  for (const o of plan['observations'] as PlannedObs[]) {
-    const id = madeUpId();
+  // A group's members, and theirs: a group may be a member of a group (rows in rows).
+  const hold = (o: PlannedObs, id: string, group: string | null): void => {
     const members = (o.members ?? []).map((m) => ({ m, id: madeUpId() }));
     observations.push({
       uuid: id,
@@ -97,20 +97,13 @@ function heldFrom(plan: Record<string, unknown>, uuid: string) {
       path: o.path,
       concept: o.concept,
       value: o.value,
-      group: null,
+      group,
       ...(o.kind === 'group' ? { members: members.map((x) => x.id) } : {}),
-      ...(o.date === undefined ? {} : { date: o.date }),
+      ...(o.date === undefined || group !== null ? {} : { date: o.date }),
     });
-    for (const { m, id: mid } of members)
-      observations.push({
-        uuid: mid,
-        namespace: 'o4-forms',
-        path: m.path,
-        concept: m.concept,
-        value: m.value,
-        group: id,
-      });
-  }
+    for (const { m, id: mid } of members) hold(m, mid, id);
+  };
+  for (const o of plan['observations'] as PlannedObs[]) hold(o, madeUpId(), null);
   sprint7(observations);
   if (setup.serverTimes) heldTimes(observations);
   sprint10(observations);
