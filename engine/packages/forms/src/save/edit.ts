@@ -311,7 +311,7 @@ export const PROVIDER_NOT_BUILT = 'changing the provider of a saved encounter is
  * So no such edit is planned.
  */
 export const PROVIDER_WITH_STRUCK_DIAGNOSIS =
-  'The provider cannot be changed in the same save as a diagnosis is removed. Nothing was sent. Your answers are still here. Set the provider back and save your other changes, then change the provider in a separate save.';
+  'Not sent. The server does not take a change of provider and the removal of a diagnosis in one save. Nothing has been sent. Put the diagnosis back and save the change of provider. Then remove the diagnosis and save again.';
 
 function sameDay(planned: PlannedObservation, held: HeldObservation, instant: string): boolean {
   return planned.date === undefined || (held.date ?? encounterDay(instant)) === planned.date;
