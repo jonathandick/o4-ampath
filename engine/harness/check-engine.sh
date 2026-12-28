@@ -42,7 +42,7 @@ run() { # <name> <expected exit code> <command...>
 }
 reset() { echo "== reset of the backend"; harness/reset.sh > "$out/reset.log" 2>&1 || { tail -n 20 "$out/reset.log"; echo "check engine: the backend could not be reset"; exit 1; }; }
 
-run core 2 npm run check:forms
+run core 1 npm run check:forms
 reset
 run backend 2 npm run check:forms-backend
 run screen 2 npm run check:forms-screen

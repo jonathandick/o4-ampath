@@ -64,9 +64,9 @@ contact no server but that one.
 
 | Suite        | Failed            | Exit code | Passed, when last run                             |
 | ------------ | ----------------- | --------- | ------------------------------------------------- |
-| Core         | none              | 2         | 873, 19 pending                                   |
-| Backend      | none              | 2         | 146, 1 pending                                    |
-| Screen       | none              | 2         | 372, 8 pending                                    |
+| Core         | `s5-4f-…`, below  | 1         | 902, 16 pending                                   |
+| Backend      | none              | 2         | 148, 1 pending                                    |
+| Screen       | none              | 2         | 375, 8 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
 | Count        | none off its list | 2         | 41 of 56 forms in use filled, saved and read back |
 | Form checker | none              | 2         | 106, 1 pending                                    |
@@ -113,7 +113,7 @@ return v2.1 opens again and is not back on the site's list.
 **Since slice B** (a group inside a repeating group is saved), H12 holds only a group three deep.
 ANC initial and return and PNC initial and return open again, and ANC
 encounter opens too. None is on the site's list. The screen draws an inner group for each outer
-row. The count and the backend and browser suites were not run.
+row. The backend suite has been run since; the count and the browser suite have not.
 
 The core suite's pending checks (`e2e/forms/pending.json`) are the reading of holders, the hold of
 a date with a time, and some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a

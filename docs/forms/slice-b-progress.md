@@ -3,6 +3,8 @@
 Branch `slice-b`, made from `slice-b-design` (`e8b58fd`). The brief is section 13 of
 `nested-groups-finding.md`.
 
+Branch `slice-b-ready`, made from `main` (`eaf1b94`), holds `slice-b` and `slice-b-checks` together.
+
 ## For an architect
 
 Seen by the checks' sitting; no check was written for either, and neither is mended.
@@ -29,6 +31,17 @@ Seen by the checks' sitting; no check was written for either, and neither is men
 - `README.md` and `harness/check-engine.sh` expect `s5-4f-date-rules-of-open-forms` red.
 - Own tests: `engine/packages/forms/src/state/nested-rows.test.ts` (read back, and the edit's
   table), `engine/e2e/forms/support/rows.test.ts` (the helpers).
+
+## After the checks (branch `slice-b-ready`)
+
+- **Mended:** an inner row held in the wrong outer row's group, or in none, was struck out and added
+  again while its answers were kept under the struck group, so each was held twice.
+  `save/edit.ts` now ties a held observation to the very group that was kept, not to any group of
+  the same path. Own test in `nested-rows.test.ts`. Tried on the Docker backend with a throwaway
+  script, for both cases: before the mend 11 observations were live where 9 are right; after it, 9.
+- The three `rows-in-rows-screen-*` entries are off `e2e/forms-screen/pending.json`; the screen
+  met them as built.
+- The only red check is `s5-4f-date-rules-of-open-forms`. The count and browser suites were not run.
 
 ## Changes to check files, and why
 
@@ -77,7 +90,7 @@ difference, the encounter's time: the throwaway run planned it anew a second lat
 
 ## Not done
 
-- The count, backend and browser suites. Through the browser against the Docker backend.
+- The count and browser suites. Through the browser against the Docker backend.
 - `forms-count/support/one-form.ts` has an `addressOf` of its own that writes one row, used to
   name a refused answer when its path is not among the filled ones.
 - A rule's outcome (`FormState.rules`) says only the innermost `row`.
