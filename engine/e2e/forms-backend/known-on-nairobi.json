@@ -1,0 +1,17 @@
+{
+  "about": "Backend tests known to fail on a server on Africa/Nairobi's time, and passing on UTC. Read only by `npm run check:forms-backend:nairobi`, which leaves them out and names them; the UTC run does not read this file. Sorted and explained in docs/forms/backend-on-nairobi-time.md, at the top of the repository. When an entry's fault is mended, the pull request that mends it deletes the entry. `CHECK_FORMS_ONLY=pending npm run check:forms-backend:nairobi` runs exactly these.",
+  "pending": [
+    {
+      "id": "s7-date-on-time",
+      "needs": "the product. A day answered on a concept the server holds with a time is sent as 00:00 UTC, and held as 03:00 (packages/forms/src/save/plan.ts, daySent)."
+    },
+    {
+      "id": "s3-1-saved",
+      "needs": "the check. It expects a past day held at 00:00 UTC; the server holds that day at 00:00 of its own clock, which is right."
+    },
+    { "id": "s3-2-saved", "needs": "the check, as s3-1-saved." },
+    { "id": "s3-3-saved", "needs": "the check, as s3-1-saved." },
+    { "id": "s3-16-date", "needs": "the check, as s3-1-saved." },
+    { "id": "s5-P2-provider-date", "needs": "the check, as s3-1-saved." }
+  ]
+}

@@ -1,0 +1,15 @@
+# The same test backend as docker-compose.yml, with the application server and the database both on
+# Africa/Nairobi (UTC+3), as AMPATH's servers are. Nothing but the clock's zone differs: images,
+# volumes and port are the other file's. It is one file, so it can be named to harness/reset.sh by
+# OPENMRS_COMPOSE_FILE. Used by `npm run check:forms-backend:nairobi` (docs/forms/backend-on-nairobi-time.md,
+# at the top of the repository).
+services:
+  backend:
+    extends: { file: docker-compose.yml, service: backend }
+    environment: { TZ: Africa/Nairobi }
+  db:
+    extends: { file: docker-compose.yml, service: db }
+    environment: { TZ: Africa/Nairobi }
+volumes:
+  openmrs-data:
+  db-data:

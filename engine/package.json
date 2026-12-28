@@ -23,6 +23,7 @@
     "check:form-checker": "harness/check-form-checker.sh",
     "check:form-dialects": "harness/check-form-dialects.sh",
     "check:forms-backend": "harness/check-forms-backend.sh",
+    "check:forms-backend:nairobi": "harness/check-forms-backend-nairobi.sh",
     "check:forms-count": "harness/check-forms-count.sh",
     "check:forms-screen": "harness/check-forms-screen.sh",
     "check:forms-browser": "harness/check-forms-browser.sh",

@@ -50,6 +50,7 @@ docker compose -f openmrs/docker-compose.yml up -d   # the backend, on localhost
 harness/reset.sh               # the backend back to its starting state, test data loaded
 npm run check:forms            # the core suite: no browser, no backend
 npm run check:forms-backend    # after a reset
+npm run check:forms-backend:nairobi  # the same, server and database on Africa/Nairobi; resets itself
 npm run check:forms-screen     # a browser, no backend
 npm run check:forms-browser    # after a reset; installs and builds the checks' site first
 npm run check:forms-count      # last: its loader leaves data on the backend
@@ -67,6 +68,7 @@ contact no server but that one.
 | ------------ | ----------------- | --------- | ------------------------------------------------- |
 | Core         | `s5-4f-…`, below  | 1         | 914, 6 pending                                    |
 | Backend      | none              | 2         | 159, 1 pending                                    |
+| On Nairobi   | none off its list | 2         | 154, 7 left out                                   |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
 | Count        | none off its list | 2         | 50 of 62 forms in use filled, saved and read back |
