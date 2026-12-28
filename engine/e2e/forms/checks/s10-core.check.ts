@@ -503,7 +503,7 @@ describe('which planned answers the server cannot take', () => {
     },
   );
   test(
-    's10-Ga-forms: "Urine microscopy" of ANC initial v1.0 answered with a text, and "Time done" of the pre-operation checklist with a date',
+    's10-Ga-forms: "Urine microscopy" of ANC initial v1.0 answered with a text, and "Time done" of the pre-operation checklist, asked as a plain date, with a date',
     marks('s10-Ga-forms'),
     () => {
       const entries = (dictionary as { concepts: Record<string, { datatype?: string }> }).concepts;
@@ -519,8 +519,10 @@ describe('which planned answers the server cannot take', () => {
       expect(one(urine, 'urineMiscroscopy', 'no growth')).toEqual([
         { address: 'urineMiscroscopy', why: 'textOnList' },
       ]);
+      // To show a real question that asks a date where the server holds a time of day. Its mark `timer`
+      // makes it a question of the time (timer-read), so it is asked here without the mark.
       const [time] = allLifted(PRE_OPERATION, 'timeDone');
-      expect(one(time ?? {}, 'timeDone', DAY)).toEqual([
+      expect(one(bare(time ?? {}, 'datePickerFormat'), 'timeDone', DAY)).toEqual([
         { address: 'timeDone', why: 'dateOnTime' },
       ]);
     },

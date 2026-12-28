@@ -85,8 +85,8 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | ----------------------------------------------------- | ------ |
 | certain faults                                        | 726    |
 | places of the certain faults                          | 1032   |
-| faults against the 2020 export                        | 50     |
-| places of the faults against the 2020 export          | 50     |
+| faults against the 2020 export                        | 48     |
+| places of the faults against the 2020 export          | 48     |
 | warnings                                              | 735    |
 | places of the warnings                                | 2708   |
 | warnings that are the reader's, folded                | 317    |
@@ -111,7 +111,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | certain faults of the kind second-visit-field          | 5      |
 | certain faults of the kind setting-misplaced           | 186    |
 | certain faults of the kind visit-field-kind            | 9      |
-| faults against the 2020 export of the kind answer-kind | 48     |
+| faults against the 2020 export of the kind answer-kind | 46     |
 | faults against the 2020 export of the kind reader      | 2      |
 | warnings of the kind answer-kind                       | 6      |
 | warnings of the kind code-as-number                    | 2      |

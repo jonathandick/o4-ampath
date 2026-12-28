@@ -114,6 +114,9 @@ const DRAWS: Record<string, 'number' | 'text' | 'date' | 'time' | 'list'> = {
   'select-concept-answers': 'list',
   'ui-select-extended': 'list',
 };
+/** A date marked `timer`: on a concept that holds a time of day it asks the time, and is no fault. */
+const asksTheTime = (q: RawQuestion): boolean =>
+  q.rendering === 'date' && q.raw['datePickerFormat'] === 'timer';
 export function isOneOfTheFive(q: RawQuestion): boolean {
   const held = concepts.get((q.concept ?? '').toLowerCase());
   const drawn = q.answers.some((a) => typeof a['concept'] === 'number')
@@ -125,7 +128,7 @@ export function isOneOfTheFive(q: RawQuestion): boolean {
   return (
     holds === 'n/a' ||
     (holds === 'coded' && (drawn === 'text' || drawn === 'number')) ||
-    (holds === 'time' && drawn === 'date') ||
+    (holds === 'time' && drawn === 'date' && !asksTheTime(q)) ||
     (holds === 'numeric' && drawn === 'text')
   );
 }

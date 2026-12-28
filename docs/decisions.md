@@ -67,6 +67,18 @@ its card.
   engine does, and holds what it held: the new date, the number and every time are read back as
   sent. With it the saving function's refusal goes on main.
 
+### Decided in the owner's place, 28 December 2026
+
+Each is the owner's to overturn.
+
+- **A question drawn as a date and marked `timer`, on a concept that holds a time of day, asks the
+  time.** It is not a date, and not a fault of the form's file. On a date, or a date and time, the
+  mark changes nothing.
+- **Three checks that had the old reading as their example are changed for it, and no other:**
+  `s10-Ga-forms` and `s10-screen-Ga-date` ask the same question without the mark, so that they still
+  hold that a date refused on a time of day is named; `fc1-every-form` no longer counts such a
+  question among the faults (one place in the pre-operation checklist, where there were three).
+
 ## 27 December 2026
 
 The owner's answers to the questions that the design and checks pages had left open. Each page

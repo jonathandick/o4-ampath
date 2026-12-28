@@ -117,7 +117,7 @@ for (const [id, file, question, label, what, give] of [
     'poc pre operation checklist clinical form v1.0.json',
     'timeDone',
     'Time Done',
-    'a date, where the server holds a time of day',
+    'a date, asked as a plain date where the server holds a time of day',
     async (page: Page) => {
       await input(page, 'timeDone').fill('2026-12-22');
       await input(page, 'timeDone').blur();
@@ -136,9 +136,13 @@ for (const [id, file, question, label, what, give] of [
     `s10-screen-Ga-${id}`,
     `S10-Ga: “${label}” answered with ${what}, and the server refuses the form: the question is named by its label, and at it that the server does not take an answer there and whom to tell, and nowhere a way round it; no other question is; the answers are kept${id === 'number' ? '' : '; cleared, the rest is saved'}; axe clean (S10 117; planted fault 6)`,
     async ({ page }) => {
+      const asked = shownAlways(ampath(file), question);
+      // To show a date typed where the server holds a time of day. The mark `timer` of "Time Done" makes
+      // it a question of the time (timer-screen), so it is asked here without the mark.
+      if (id === 'date') delete asked['datePickerFormat'];
       await open(
         page,
-        nine(onePage(`refused, ${label}`, [shownAlways(ampath(file), question), PULSE]), {
+        nine(onePage(`refused, ${label}`, [asked, PULSE]), {
           refuseCreate: true,
           refusalWords: JAVA,
         }),
