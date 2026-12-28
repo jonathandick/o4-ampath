@@ -3,7 +3,13 @@
 // from that section; the engine's code was not read.
 import { describe, expect, test } from 'vitest';
 import type { FormModel, Question } from '../../forms/support/forms.js';
-import { NUMERIC, codedQuestion, numberQuestion } from '../../forms/support/forms.js';
+import {
+  ANSWER_A,
+  ANSWER_B,
+  NUMERIC,
+  codedQuestion,
+  numberQuestion,
+} from '../../forms/support/forms.js';
 import type { Value } from '../../forms/support/state.js';
 import { FIELDS, changed } from '../../forms/support/s6.js';
 import { groupOf, opened, seven, type Json } from '../../forms/support/s7.js';
@@ -11,6 +17,7 @@ import { hiddenWhen, refusedWhen } from '../../forms/support/s8.js';
 import { textQuestion, timeQuestion } from '../../forms/support/s9.js';
 import {
   PASSES,
+  PHONE,
   PICTURE,
   SENTENCE,
   answerForm,
@@ -95,13 +102,13 @@ describe('the tries, in order, by the kind of question', () => {
     },
   );
   test(
-    'a list written in the form: the first three that the question allows and the server holds; one tick at a time where several may be ticked',
+    'a list written in the form: every one, in order, that the question allows and the server holds; one tick at a time where several may be ticked',
     PIECE,
     () => {
-      expect(tries(asQuestion('select', { answers: five }))).toEqual(['a', 'b', 'c']);
-      expect(tries(asQuestion('radio', { answers: five }))).toEqual(['a', 'b', 'c']);
+      expect(tries(asQuestion('select', { answers: five }))).toEqual(['a', 'b', 'c', 'd']);
+      expect(tries(asQuestion('radio', { answers: five }))).toEqual(['a', 'b', 'c', 'd']);
       const list = asQuestion('multiCheckbox', { answers: five });
-      expect(tries(list)).toEqual([['a'], ['b'], ['c']]);
+      expect(tries(list)).toEqual([['a'], ['b'], ['c'], ['d']]);
       expect(tries(list, { greyed: ['a'] })).toEqual([['b'], ['c'], ['d']]);
       const tests = asQuestion('repeating', { save: 'testOrder', answers: five });
       expect(tries(tests, { notOffered: ['a', 'b'] })).toEqual([['c'], ['d']]);
@@ -109,17 +116,17 @@ describe('the tries, in order, by the kind of question', () => {
       const numbered = asQuestion('select', {
         settings: { numberChoices: [4, 3, 2, 1].map((value) => ({ value, label: '' })) },
       });
-      expect(tries(numbered)).toEqual([4, 3, 2]);
+      expect(tries(numbered)).toEqual([4, 3, 2, 1]);
     },
   );
   test('dates, times, texts and a file', PIECE, () => {
     const three = ['2026-12-23', '2026-12-24', '2026-12-21'];
-    expect(tries(asQuestion('date'))).toEqual(three);
+    expect(tries(asQuestion('date'))).toEqual([...three, '2027-01-23']);
     expect(tries(asQuestion('select', { answers: five }), { address: 'date_x' })).toEqual(three);
     expect(tries(asQuestion('datetime'))).toEqual(['2026-12-23T10:30']);
     expect(tries(asQuestion('time'))).toEqual(['10:30']);
     for (const kind of ['text', 'textarea']) {
-      expect(tries(asQuestion(kind, { concept: 'written' }))).toEqual([SENTENCE, '30']);
+      expect(tries(asQuestion(kind, { concept: 'written' }))).toEqual([SENTENCE, '30', PHONE]);
       expect(tries(asQuestion(kind, { concept: 'counted' }))).toEqual(['30']);
     }
     expect(tries(asQuestion('file'))).toEqual([PICTURE]);
@@ -236,6 +243,24 @@ describe('a form answered until nothing new is asked', () => {
     },
   );
   test(
+    'two answers that exclude each other are not both kept, and a choice passed over is gone back to',
+    PIECE,
+    () => {
+      const [yes, no] = [ANSWER_A, ANSWER_B];
+      // Pass by pass: all take yes; treatment turns to no, the plan to no; the plan goes back to yes.
+      const got = filled([
+        codedQuestion('prophylaxis'),
+        codedQuestion('treatment', 'select', refusedWhen(`prophylaxis === '${yes}' && myValue === '${yes}'`, 'both')), // prettier-ignore
+        codedQuestion('plan', 'select', refusedWhen(`(treatment === '${yes}' && myValue === '${yes}') || (treatment === '${no}' && myValue === '${no}')`, 'not so')), // prettier-ignore
+      ]);
+      expect(Object.fromEntries(got.given)).toMatchObject({
+        prophylaxis: yes,
+        treatment: no,
+        plan: yes,
+      });
+    },
+  );
+  test(
     'every try refused: the form fails at that question, with the tries and the question’s own words',
     PIECE,
     () => {
@@ -243,7 +268,7 @@ describe('a form answered until nothing new is asked', () => {
       expect(got).toEqual({
         cause: 'noAnswerTaken',
         address: 'a',
-        tried: [SENTENCE, '30'],
+        tried: [SENTENCE, '30', PHONE],
         said: 'never',
       });
     },
@@ -357,12 +382,12 @@ test(
 
 describe('the list of forms that fail', () => {
   test(
-    'only shrinks: every form on failing.json is on first-count.json, word for word, and none twice',
+    'only shrinks: every form on failing.json is on first-count.json, and none twice; its words may move',
     PIECE,
     () => {
-      const first = firstList();
-      for (const entry of failingList()) expect(first).toContainEqual(entry);
+      const first = firstList().map((f) => f.form);
       const names = failingList().map((f) => f.form);
+      for (const name of names) expect(first).toContain(name);
       expect(new Set(names).size).toBe(names.length);
     },
   );
