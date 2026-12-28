@@ -3,9 +3,8 @@
 // docs/forms/changed-answer-trial.md). Written from those pages before the mend was built. Each edit is
 // the engine's own plan, sent by the data layer in the requests the panel sends, and judged by what the
 // server holds afterwards. Section 18 asks for the three changes in two saves while a stop for an added
-// test stands; that stop is the panel's and the plan's to make, and is not on the branch these checks
-// were written on, so the three go in one save, as the trial's rows R2 and R4 did. Every patient and answer
-// is made up, and removed.
+// test stands; that stop was taken out again before these were written, so the three go in one save, as
+// the trial's rows R2 and R4 did. Every patient and answer is made up, and removed.
 import { describe, expect, test } from 'vitest';
 import { inRequests, noneChangedInPlace } from '../../forms/support/changed-answer.js';
 import { nowForBackend, obsById, obsOf } from '../../forms/support/backend.js';
