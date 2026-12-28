@@ -4,9 +4,9 @@
     "engineOpens": 91,
     "opensHere": 25,
     "savesHere": 16,
-    "inTheList": 28,
-    "inTheListOpensHere": 13,
-    "inTheListSavesHere": 11
+    "inTheList": 29,
+    "inTheListOpensHere": 14,
+    "inTheListSavesHere": 12
   },
   "forms": [
     {
@@ -833,7 +833,7 @@
     {
       "file": "poc pediatric return encounter form v2.1.json",
       "name": "POC Pediatric Return Encounter Form v2.1",
-      "inTheList": false,
+      "inTheList": true,
       "engineOpens": true,
       "opensHere": true,
       "savesHere": true,
