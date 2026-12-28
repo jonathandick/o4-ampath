@@ -1,7 +1,8 @@
 # The forms engine's home
 
-The forms engine and its checks, being moved here in slices. **The site does not use this copy
-yet:** it still takes the engine from the pinned foundation (`foundation/`). Nothing in this
+The forms engine and its checks, being moved here in slices. **The site's forms are made from this
+copy** (since 28 Dec 2026). The loader of the made-up data and the reasons for a refused form still
+read the pinned foundation's (`docs/site-from-engine.md`, at the top of the repository). Nothing in this
 folder may read from `site/`, `modules/` or `test-backend/`; `./check guard` refuses it.
 
 The folder keeps the layout the engine was written in, so that its checks run unchanged.

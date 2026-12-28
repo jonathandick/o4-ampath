@@ -6,9 +6,9 @@ A check that is not on main is said to be so.
 
 **Two things are true of every entry below.**
 
-- **The site does not have these cures yet.** They are in `engine/`. The site is still built from the
-  pinned foundation (`engine/README.md`), whose pin was last moved before them. What the foundation's
-  copy of the engine does in these cases was not tried here.
+- **The site has these cures since its forms are made from `engine/`** (`docs/site-from-engine.md`, 28
+  December 2026). A site built before that has none of them: its forms came from the pinned foundation,
+  whose pin was last moved before them. Entry 3 was tried on both sites; the others on neither.
 - Everything was found on the Docker test backend, on made-up patients. None was seen in use.
 
 ## 28 December 2026: four about the correction of a saved form

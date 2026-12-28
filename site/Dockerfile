@@ -1,8 +1,8 @@
 # The site of the AMPATH demonstration, built inside Docker by ./start.
 #
-# Stage "build" holds Node, the pinned foundation with its packages, the site's packages, and
-# the built site. ./start also uses it to load the made-up data. Stage 2 is a web server that
-# holds the built site and nothing else.
+# Stage "build" holds Node, the pinned foundation and the forms engine with their packages, the
+# site's packages, and the built site. ./start also uses it to load the made-up data. Stage 2 is
+# a web server that holds the built site and nothing else.
 #
 # `extra_ca` is optional: a network that inspects HTTPS can hand in its certificate from
 # outside with `--secret id=extra_ca,src=<file>`. Nothing about such a network is kept here.
@@ -17,11 +17,19 @@ RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd site && npm ci --ignore-scripts --no-audit --no-fund
 
-# 2. The pinned foundation (the build tool and, for now, the forms engine) and its packages.
+# 2. The pinned foundation and its packages: the build tool, and for now the copy of the forms
+#    engine that loads the made-up data and says why a form is refused (docs/site-from-engine.md).
 COPY foundation/ foundation/
 RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd foundation && npm ci --no-audit --no-fund
+
+# 2a. The forms engine of this repository, and its packages: what the site's forms are made from.
+COPY engine/package.json engine/package-lock.json engine/tsconfig.base.json engine/
+COPY engine/packages/ engine/packages/
+RUN --mount=type=secret,id=extra_ca \
+    if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+    cd engine && npm ci --ignore-scripts --no-audit --no-fund
 
 # 2b. The stand-in's own packages (etl-stand-in/README.md), from its lock file. It runs on this
 #     image as its own service; nothing of it goes into the built site.
@@ -38,7 +46,7 @@ COPY modules/ modules/
 COPY test-backend/ test-backend/
 RUN node modules/form/scripts/prepare.mjs \
  && node site/held.mjs \
- && node foundation/packages/forms-ui/scripts/bundle.mjs modules/form/src \
+ && node engine/packages/forms-ui/scripts/bundle.mjs modules/form/src \
  && node foundation/packages/assemble/bin/o4-assemble.js build --site site \
  && node site/pages/build.mjs \
  && date -u '+%Y-%m-%d %H:%M:%S UTC' > /built-at
