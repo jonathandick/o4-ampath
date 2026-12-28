@@ -70,7 +70,7 @@ contact no server but that one.
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
 | Count        | none off its list | 2         | 42 of 62 forms in use filled, saved and read back |
-| Form checker | none              | 2         | 106, 1 pending                                    |
+| Form checker | none              | 2         | 113, 1 pending                                    |
 | O3 dialect   | none              | 0         | 27                                                |
 
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms

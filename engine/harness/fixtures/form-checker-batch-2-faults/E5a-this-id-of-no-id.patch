@@ -1,0 +1,14 @@
+# E5: of questions that have no id the doubt says "with this id".
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..c4e9d51 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -438,7 +438,7 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
+       const own = shown.length === 1 || shown.length === run.length;
+       const found = own ? shown[Math.min(turn, shown.length - 1)] : undefined;
+       const spots = found ? [found] : shown.length > 0 ? shown : alike;
+-      const noId = finding.where.question === '';
++      const noId = finding.where.question === undefined;
+       out.set(finding, {
+         spots,
+         ...(spots.length > 1 ? { doubt: { listed: spots.length, alike: alike.length, noId } } : {}),

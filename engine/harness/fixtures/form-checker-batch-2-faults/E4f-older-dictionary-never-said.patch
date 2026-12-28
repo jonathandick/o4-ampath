@@ -1,0 +1,14 @@
+# E4 (b): the sentence on the dictionary's age is left out with a dictionary file too.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..80abc97 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -1019,7 +1019,7 @@ export function checkForm(
+   // A server has just been asked, so under --server nothing speaks of a dictionary's age.
+   const mayBeOlder =
+     serverName === undefined
+-      ? ' If the concept has changed since the dictionary was made, the form may be right.'
++      ? ''
+       : '';
+   const askedFor = new Set(
+     serverName === undefined ? [] : conceptsNamed(fileText).map((concept) => concept.toLowerCase()),

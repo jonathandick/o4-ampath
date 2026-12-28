@@ -1,0 +1,14 @@
+# E3: a concept that only a rule names is not asked for: only those of questions and answers are.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..128e66b 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -859,7 +859,7 @@ export function conceptsNamed(fileText: string): string[] {
+   // until it names nothing new.
+   // A Map, so that no text a rule writes (`__proto__`) can fail to count as found.
+   const found = new Map<string, { source: string }>();
+-  let held = report.held;
++  let held: typeof report.held = [];
+   for (;;) {
+     const lookedUp = held.flatMap((finding) => {
+       const concept = finding.cause === 'H10' ? LOOKED_UP.exec(finding.what)?.[1] : undefined;

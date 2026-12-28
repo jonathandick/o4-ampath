@@ -1,0 +1,14 @@
+# E4 (a): the line does not say how many concepts were asked for, nor that the address may be wrong.
+diff --git a/packages/forms/bin/_ask-server.mjs b/packages/forms/bin/_ask-server.mjs
+index 6cd9109..f0318fd 100644
+--- a/packages/forms/bin/_ask-server.mjs
++++ b/packages/forms/bin/_ask-server.mjs
+@@ -131,7 +131,7 @@ export async function askServer(address, concepts, login) {
+     // A wrong path answers 404 to everything, which would read as a form with every concept missing.
+     if (asked >= 2 && held.size === 0)
+       throw new ServerProblem(
+-        `the server at ${address} has none of the ${String(asked)} concepts asked for; the address may not be the backend's root.`,
++        `the server at ${address} could not be used.`,
+       );
+   } finally {
+     agent.destroy();

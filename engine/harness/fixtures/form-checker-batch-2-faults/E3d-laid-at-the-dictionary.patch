@@ -1,0 +1,14 @@
+# E3: a rule's concept the server lacks is said to be lacked by the dictionary file.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..66166cb 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -1222,7 +1222,7 @@ export function checkForm(
+         ? finding.what
+         : finding.what.replace(
+             'which the dictionary file does not have',
+-            'which the server does not have',
++            'which the dictionary file does not have',
+           );
+     const row = held
+       ? undefined

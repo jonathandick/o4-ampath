@@ -1,0 +1,14 @@
+# E3: a rule's concept is asked for, and one the server lacks is still only counted in the note.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..500fa82 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -1077,7 +1077,7 @@ export function checkForm(
+       serverName !== undefined && finding.cause === 'H10'
+         ? LOOKED_UP.exec(finding.what)?.[1]
+         : undefined;
+-    if (lookedUp !== undefined && !askedFor.has(lookedUp.toLowerCase())) {
++    if (lookedUp !== undefined) {
+       notAsked += 1;
+       return;
+     }

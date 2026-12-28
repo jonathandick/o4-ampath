@@ -1,0 +1,17 @@
+# E5: only the longer sentence ("One of the m listed") says "with this id" of questions that have none.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..15689d5 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -450,7 +450,10 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
+ /** The sentence that says the doubt: its number is of the questions the sentence names. */
+ function oneOf({ listed, alike, noId }: Doubt): string {
+   const which = `${String(alike)} questions with ${noId ? 'no' : 'this'} id in this section`;
+-  const of = listed === alike ? `the ${which}` : `the ${String(listed)} listed, of the ${which}`;
++  const of =
++    listed === alike
++      ? `the ${which}`
++      : `the ${String(listed)} listed, of the ${which.replace('with no id', 'with this id')}`;
+   return ` (One of ${of}; the reader does not say which.)`;
+ }
+ 

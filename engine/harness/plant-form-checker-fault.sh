@@ -1,15 +1,16 @@
 #!/bin/bash
-# Plants one of the form checker's planted faults (docs/form-checker/planted-faults-batch-2.md, at
-# the top of the repository), runs `npm run check:form-checker` as it is, takes the plant out again,
-# and says whether it was caught and by which checks.
+# Plants one of the form checker's planted faults (docs/form-checker/planted-faults-batch-2.md and,
+# for E3a to E5c, docs/forms/form-checker-planted-faults.md, at the top of the repository), runs
+# `npm run check:form-checker` as it is, takes the plant out again, and says whether it was caught
+# and by which checks.
 #
-#   harness/plant-form-checker-fault.sh 1..37|<n><letter>   one fault (about 40 seconds)
+#   harness/plant-form-checker-fault.sh 1..37|<n><letter>|E3a..E5c   one fault (about 75 seconds)
 #   harness/plant-form-checker-fault.sh all                 every fault, one after another
 #   PLANT_FILES=batch-2 harness/plant-form-checker-fault.sh 8
 #                                    only the files of checks whose name holds these words (seconds)
 #
 # The plants are the patches in harness/fixtures/form-checker-batch-2-faults/, each a thin change to
-# the checker's own code (packages/forms/src/check or packages/forms/bin/check-form.mjs); they are
+# the checker's own code (packages/forms/src/check or packages/forms/bin); they are
 # never merged. This script writes no check and changes none. The patch is applied to this checkout
 # for the run and reversed on exit, whatever happens. It refuses to start where packages/forms has
 # changes of its own. Made in the manner of harness/plant-o4-forms-fault.sh, which is the entry
@@ -34,7 +35,7 @@ fi
 fault="${1:-}"
 patch=$(ls "$dir"/"$fault"-*.patch 2>/dev/null | head -1)
 if [ -z "$fault" ] || [ -z "$patch" ]; then
-  echo "usage: $0 1..37|<n><letter>|all" >&2
+  echo "usage: $0 1..37|<n><letter>|E3a..E5c|all" >&2
   exit 2
 fi
 if [ -n "$(git status --porcelain -- "$watched")" ]; then

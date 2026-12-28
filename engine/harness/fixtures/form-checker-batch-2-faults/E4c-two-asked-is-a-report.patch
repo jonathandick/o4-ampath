@@ -1,0 +1,14 @@
+# E4 (a): the run ends from three concepts asked for, not from two.
+diff --git a/packages/forms/bin/_ask-server.mjs b/packages/forms/bin/_ask-server.mjs
+index 6cd9109..5a3582b 100644
+--- a/packages/forms/bin/_ask-server.mjs
++++ b/packages/forms/bin/_ask-server.mjs
+@@ -129,7 +129,7 @@ export async function askServer(address, concepts, login) {
+   try {
+     await Promise.all(Array.from({ length: AT_ONCE }, worker));
+     // A wrong path answers 404 to everything, which would read as a form with every concept missing.
+-    if (asked >= 2 && held.size === 0)
++    if (asked > 2 && held.size === 0)
+       throw new ServerProblem(
+         `the server at ${address} has none of the ${String(asked)} concepts asked for; the address may not be the backend's root.`,
+       );

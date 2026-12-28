@@ -1,0 +1,14 @@
+# E3: of a lookup inside a group the group is asked for and the concept inside it is not.
+diff --git a/packages/forms/src/check/check.ts b/packages/forms/src/check/check.ts
+index a89fa42..1d7e2e7 100644
+--- a/packages/forms/src/check/check.ts
++++ b/packages/forms/src/check/check.ts
+@@ -870,7 +870,7 @@ export function conceptsNamed(fileText: string): string[] {
+       take(concept);
+       found.set(concept, { source: 'made-up' });
+     }
+-    held = readForm(fileText, { concepts: Object.fromEntries(found) }).report.held;
++    held = [];
+   }
+ }
+ 

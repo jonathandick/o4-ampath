@@ -1,0 +1,16 @@
+# E3: with a dictionary file as well, the file's word stands for a concept the server lacks.
+diff --git a/packages/forms/bin/check-form.mjs b/packages/forms/bin/check-form.mjs
+index 311a332..3961982 100644
+--- a/packages/forms/bin/check-form.mjs
++++ b/packages/forms/bin/check-form.mjs
+@@ -133,7 +133,9 @@ const fromServer = (concepts) => {
+   const askedHere = new Set(concepts.map((concept) => concept.toLowerCase()));
+   return {
+     concepts: Object.fromEntries([
+-      ...Object.entries(dictionary.concepts).filter(([id]) => !askedHere.has(id.toLowerCase())),
++      ...Object.entries(dictionary.concepts).filter(
++        ([id]) => !askedHere.has(id.toLowerCase()) || !held.has(id.toLowerCase()),
++      ),
+       ...concepts.flatMap((concept) => {
+         const entry = held.get(concept.toLowerCase());
+         return entry ? [[concept, entry]] : [];
