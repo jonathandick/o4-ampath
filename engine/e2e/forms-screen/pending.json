@@ -43,11 +43,33 @@
     },
     {
       "id": "changed-24-screen",
-      "needs": "the mend of a changed answer (docs/forms/nested-groups-finding.md, at the top of the repository, section 18, parts 1 and 4, piece 5; docs/forms/changed-answer-trial.md). Red: the server refuses the edit, and the screen says that nothing was recorded and gives the hint."
+      "needs": "the answers sent apart from the diagnoses and tests (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, parts 1 and 3, piece 5): `requestsOf`, and the panel's loop over it with the read between. Red: the server refuses the one request, and the screen says that nothing was recorded."
+    },
+    {
+      "id": "changed-26-refused-400",
+      "needs": "the same loop, as changed-24-screen (check 26). Red: there is one request, and the first refusal says that nothing was recorded."
+    },
+    {
+      "id": "changed-26-refused-500",
+      "needs": "the same loop, as changed-26-refused-400."
+    },
+    {
+      "id": "changed-26-date",
+      "needs": "the same loop, as changed-26-refused-400, with the date as a third request. Red: the first of two requests holds the answers with the diagnosis and the test, and is refused."
+    },
+    {
+      "id": "changed-26-no-answer",
+      "needs": "the same loop, as changed-26-refused-400, and words for a second request that was not answered; section 19 rules none, and any new sentence is the owner's. Red: the one request is refused."
+    },
+    {
+      "id": "changed-24-screen-no-hint",
+      "group": "no-hint",
+      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the edit is refused and the hint is given. It is green as soon as changed-24-screen is, for a save that is taken gives no hint; it stays here with its group."
     },
     {
       "id": "changed-22-no-hint",
-      "needs": "the same mend, whose commit takes the hint out. Red: the hint is given. It asks for the opposite of refused-22-test, refused-22-diagnosis and refused-22-partly, which go or are turned with that commit, by the project owner's yes."
+      "group": "no-hint",
+      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the hint is given. It asks for the opposite of refused-22-test, refused-22-diagnosis and refused-22-partly, which stop asserting the hint in the same commit."
     }
   ],
   "dropped": [
