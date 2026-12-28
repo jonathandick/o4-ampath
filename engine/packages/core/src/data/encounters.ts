@@ -633,8 +633,8 @@ async function providerChange(
 }
 
 /**
- * An edit in one `POST /encounter/{uuid}` that writes, which the backend takes whole or not at all (trial 9).
- * A void goes by identity; a group is voided with each of its members named (trial 8, D1); a
+ * An edit in one `POST /encounter/{uuid}` that writes, which the backend does not always take whole or
+ * not at all (below). A void goes by identity; a group is voided with each of its members named (trial 8, D1); a
  * replacement is the old identity with the new value, and the backend makes the new observation
  * pointing back; a new answer goes as in a create. Only the encounter fields that changed are sent
  * (D5). A refused request may still keep part of itself (a struck order, a new date), so what a

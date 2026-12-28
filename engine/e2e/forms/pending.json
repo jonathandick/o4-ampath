@@ -49,43 +49,6 @@
     {
       "id": "time-edit-never-silent",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the edit carries no time, and no stop names the question."
-    },
-    {
-      "id": "changed-23-alone",
-      "needs": "the answers sent apart from the diagnoses and tests: `requestsOf` in the forms package (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, parts 1 and 3, piece 5; docs/forms/three-requests-trial.md, on the branch three-requests-trial). Red: one request holds the changed answers and the diagnoses and orders."
-    },
-    {
-      "id": "changed-23-member",
-      "needs": "`requestsOf`, as changed-23-alone. Red: the changed member goes in one request with the diagnoses and orders."
-    },
-    {
-      "id": "changed-23-date",
-      "needs": "`requestsOf`, as changed-23-alone. Red: two requests, the first with the changed answers and the diagnoses and orders."
-    },
-    {
-      "id": "changed-24-beside",
-      "needs": "`requestsOf`, as changed-23-alone. Red: one request, refused with 400, \"Editing the fields [valueNumeric] on Obs is not allowed\".",
-      "backend": true
-    },
-    {
-      "id": "changed-24-member",
-      "needs": "`requestsOf`, as changed-23-alone. Red: refused with 400, as changed-24-beside.",
-      "backend": true
-    },
-    {
-      "id": "changed-24-date",
-      "needs": "nothing: it is green today, in the two requests of `dateApart`, since section 19 takes out its clause on an identity with a value. It is on this list until piece 5 is in, so that what works today is asked again of `requestsOf`; the coordinator may take it off sooner.",
-      "backend": true
-    },
-    {
-      "id": "changed-24-date-beside",
-      "needs": "`requestsOf`, as changed-23-alone. Red: the first of two requests is refused with 400, as changed-24-beside.",
-      "backend": true
-    },
-    {
-      "id": "changed-25-held-range",
-      "needs": "`requestsOf`, as changed-23-alone (check 25). Red: the pulse goes in one request with the diagnosis and all is refused with 400.",
-      "backend": true
     }
   ],
   "dropped": [
