@@ -32,7 +32,8 @@ export interface BackendRefusal {
   message?: string;
   /**
    * True only where it is known that nothing was recorded: a create answered with 400 (the
-   * amendment's trial 2). Not to be trusted for an edit: the screen does not read it there. When no
+   * amendment's trial 2), or an edit this layer refused before sending it, which has no `status`.
+   * Not to be trusted for an edit the server answered: the screen does not read it there. When no
    * answer came, the request may or may not have arrived.
    */
   nothingRecorded: boolean;
@@ -640,12 +641,26 @@ async function providerChange(
  * (D5). A refused request may still keep part of itself (a struck order, a new date), so what a
  * refusal left is told only by reading the encounter (docs/forms/refusal-trial-3.md, at the top of
  * the repository).
+ *
+ * A new date or place with any observation named (`void`, `replace`, `add`) is refused before any
+ * request: it is to be sent last and alone (docs/forms/shape-refused.md, there too).
  */
 export async function editEncounter(
   uuid: string,
   edit: EditToSend,
   backend?: Backend,
 ): Promise<{ ok: true } | BackendRefusal> {
+  if (
+    (edit.encounter.date !== undefined || edit.encounter.location !== undefined) &&
+    edit.void.length + edit.replace.length + edit.add.length > 0
+  )
+    return {
+      ok: false,
+      reached: false,
+      message:
+        'Refused, nothing sent: an edit that names an observation may not change the date or place, which is to be sent last and alone.',
+      nothingRecorded: true,
+    };
   const voidedUuids = new Set(edit.void.map((each) => each.uuid));
   const obs: Record<string, unknown>[] = [];
   // A group being voided carries each of its members, named voided (trial 8), to any depth.
