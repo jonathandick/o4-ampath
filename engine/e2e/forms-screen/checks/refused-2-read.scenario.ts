@@ -1,7 +1,7 @@
 // A refused edit, piece 2, the read after every refusal: the form is read again whatever the refusal's
 // status, and the screen says only what the read shows (docs/forms/nested-groups-finding.md, at the top
 // of the repository: section 16, part (b) and checks 7, 9 and 10; section 17, part (1) and checks 16, 17,
-// 18 and 20; section 18, part (4), what it adds to 16 and 18). Written from that page before the piece was built; the screen's code is not read. The words
+// 18 and 20; section 18, part (4), checks 16, 18 and 22). Written from that page before the piece was built; the screen's code is not read. The words
 // are in ../support/refused-words.ts. Each check names the fault it is there to catch.
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -9,7 +9,7 @@ import {
   CD4,
   CLINICIAN,
   HELD,
-  LABEL,
+  MALARIA,
   NEW_DAY,
   NURSE,
   ORDERED,
@@ -34,7 +34,7 @@ import {
   stateIs,
 } from '../support/refused.js';
 import { FRAGMENT, PARTLY, WORDS } from '../support/refused-words.js';
-import { action, addTest, chosen, removeOf } from '../support/s6.js';
+import { action, addTest, chosen, pick, removeOf } from '../support/s6.js';
 import { PIECE, input, titled, typeInto } from '../support/screen.js';
 import type { EditAnswer } from '../support/types.js';
 
@@ -169,16 +169,15 @@ check(
     expect((await heldNow(page))['instant']).toBe(at(NEW_DAY));
   },
 );
-// Section 18: an ordinary change, of a number and of the tests, with no change of provider. The page's own
-// row takes one test off and puts another on; the test put on is left out here, since the stop of section
-// 18, part (2) b, would not let such a save through where it stands, and these two are about the words.
+// Section 18, and item 3 of the third trial (refusal-trial-3.md): an ordinary change, a number and one test
+// taken off for another, with no change of provider. The refusal keeps the test taken off.
 for (const [status, dateToo] of [
   [400, false],
   [500, true],
 ] as const)
   check(
     `refused-16-ordinary-${String(status)}`,
-    `check 16, as section 18 adds to it: a number changed and a test removed${dateToo ? ', and the date changed' : ''}, refused with a ${String(status)}, and the form read and found with the test struck out${dateToo ? ' and the date changed' : ''}: the two lists, the struck test first, the number as not saved, never "Nothing was recorded" and not "it is not known". The fault: ${status === 400 ? 'a refusal is looked into only where the provider was changed' : 'a 500 is taken for no answer'}`,
+    `check 16, as section 18 adds to it: a number changed and one test removed for another${dateToo ? ', and the date changed' : ''}, refused with a ${String(status)}, and the form read and found with the test struck out${dateToo ? ' and the date changed' : ''}: the two lists, the struck test first, the new test and the number as not saved, never "Nothing was recorded" and not "it is not known". The fault: ${status === 400 ? 'a refusal is looked into only where the provider was changed' : 'a 500 is taken for no answer'}`,
     async ({ page }) => {
       await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
         answers: [
@@ -190,6 +189,7 @@ for (const [status, dateToo] of [
       });
       await typeInto(page, 'pulse', '90');
       await removeOf(page, 'order1', CD4).click();
+      await addTest(page, VIRAL_LOAD);
       if (dateToo) {
         await setDate(page);
         await saveConfirmed(page);
@@ -200,9 +200,10 @@ for (const [status, dateToo] of [
         `${PARTLY.saved} ${PARTLY.testStruck(TEST.cd4)}`,
         ...(dateToo ? [PARTLY.dateNow(NEW_DAY)] : []),
         PARTLY.notSaved,
-        LABEL.pulse,
-        '90',
       ]);
+      const [, notSaved = ''] = words.split(PARTLY.notSaved);
+      expect(notSaved).toContain(PARTLY.testNotOrdered(TEST.viralLoad));
+      expect(notSaved).toMatch(/Pulse \(made up\).*\b90\b/);
       expect(words).not.toContain(FRAGMENT.nothingRecorded);
       expect(words).not.toContain(FRAGMENT.notKnown);
       await answersKept(page);
@@ -219,6 +220,73 @@ check(
     const listed = words.slice(words.indexOf(PARTLY.saved)).split(PARTLY.notSaved)[0] ?? '';
     if (words.includes(PARTLY.saved)) expect(listed).not.toMatch(/Pulse \(made up\)[^;.]*\b90\b/);
     expect(words).not.toContain(FRAGMENT.nothingRecorded);
+  },
+);
+
+// ---- The hint, while a changed answer beside a diagnosis or a test may be refused (section 18, 2a).
+
+const changedPulse = (page: Page): Promise<void> => typeInto(page, 'pulse', '90');
+const swap = async (page: Page): Promise<void> => {
+  await removeOf(page, 'order1', CD4).click();
+  await addTest(page, VIRAL_LOAD);
+};
+const HINTED: [string, string, (page: Page) => Promise<void>, boolean][] = [
+  [
+    'test',
+    'a number changed and a test added',
+    async (page) => {
+      await changedPulse(page);
+      await addTest(page, VIRAL_LOAD);
+    },
+    true,
+  ],
+  [
+    'diagnosis',
+    'a number changed and a diagnosis added',
+    async (page) => {
+      await changedPulse(page);
+      await pick(page, 'finalDiagnosisId', MALARIA);
+    },
+    true,
+  ],
+  ['not-beside', 'a number changed, and no diagnosis and no test', changedPulse, false],
+  [
+    'not-changed',
+    'an answer added and one test taken off for another, and no held answer changed',
+    async (page) => {
+      await typeInto(page, 'three', '55');
+      await swap(page);
+    },
+    false,
+  ],
+];
+for (const [id, what, change, hinted] of HINTED)
+  check(
+    `refused-22-${id}`,
+    `check 22: ${what}, refused with a 400, and the form read and found as it was: "nothing was recorded", ${hinted ? 'and to save the changed answers first, then the diagnoses and tests' : 'and no such hint'}. The fault: ${hinted ? 'the same save is offered again, and is refused again, with no word of the way through' : 'the hint is given after every refusal, or for either half alone'}`,
+    async ({ page }) => {
+      await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
+        answers: [{ refused: 400 }],
+      });
+      await change(page);
+      await action(page, 'save').click();
+      await says(page, WORDS.nothingRecorded);
+      if (hinted) await says(page, WORDS.answersFirst);
+      else await saysNot(page, WORDS.answersFirst);
+    },
+  );
+check(
+  'refused-22-partly',
+  'section 18, part (2) a, the hint where part was kept: a number changed and one test taken off for another, refused, the test taken off kept so: the two lists and the hint, since the rest, sent as it is, would be refused again. The fault: the hint is given only where nothing was recorded',
+  async ({ page }) => {
+    await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
+      answers: [{ refused: 400, keeping: { struckOrders: true } }],
+    });
+    await changedPulse(page);
+    await swap(page);
+    await action(page, 'save').click();
+    await says(page, PARTLY.opening);
+    await says(page, WORDS.answersFirst);
   },
 );
 

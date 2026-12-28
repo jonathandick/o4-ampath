@@ -263,6 +263,8 @@ export const WORDS = {
   /** The server refused, and part of the change is held: the two lists stand between these. */
   partlyOpening:
     'Only part of your changes was saved. The server refused the change, but O4 has read the form and found that part of it was kept.',
+  /** A day written in one of the two lists, as `dateNow` writes the form's. */
+  listDay: longDay,
   partlySaved: 'Saved:',
   partlyNotSaved: 'Not saved:',
   partlyClosing:

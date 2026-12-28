@@ -50,6 +50,22 @@ function heldInShort(held: HeldEncounter): string {
   ]);
 }
 
+/**
+ * Whether an edit changes an answer already held. Its list of replacements alone does not say so:
+ * with a new date or place every answer is sent again, unchanged ones too.
+ */
+export function changesHeld(
+  opened: HeldEncounter,
+  replace: { uuid: string; value: number | string; kind?: string }[],
+): boolean {
+  return replace.some((each) => {
+    const held = opened.observations.find((one) => one.uuid === each.uuid)?.value;
+    // A time of day is sent again as its clock time, however the server wrote it.
+    if (each.kind === 'time') return !String(held).includes(String(each.value));
+    return held !== each.value;
+  });
+}
+
 /** True where the server holds the encounter as it was opened: nothing of an edit was recorded. */
 export const sameAsOpened = (opened: HeldEncounter, read: HeldEncounter): boolean =>
   heldInShort(opened) === heldInShort(read);

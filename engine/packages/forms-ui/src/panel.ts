@@ -56,7 +56,7 @@ import {
   QuestionRow,
   type QuestionContext,
 } from './questions.ts';
-import { sameAsOpened, sortAddresses, type Became } from './sorting.ts';
+import { changesHeld, sameAsOpened, sortAddresses, type Became } from './sorting.ts';
 import { createFormStore, dayOf, type FormStore } from './store.ts';
 import { WORDS } from './words.ts';
 
@@ -1760,7 +1760,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         unread.current = null;
         const lists = listed(read, what);
         const list = (heading: string, items: string[]): string =>
-          items.length === 0 ? '' : `${heading} ${items.join('; ')}.`;
+          items.length === 0
+            ? ''
+            : `${heading} ${items.join('; ').replace(/\d{4}-\d{2}-\d{2}/g, WORDS.listDay)}.`;
         words = [
           first,
           what.refused ? WORDS.partlyOpening : WORDS.changedUnheard,
@@ -1783,7 +1785,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       const beside =
         (edit.diagnoses?.void.length ?? 0) + (edit.diagnoses?.add.length ?? 0) > 0 ||
         (edit.orders?.void.length ?? 0) + (edit.orders?.add.length ?? 0) > 0;
-      if (what.refused && edit.replace.length > 0 && beside)
+      if (what.refused && beside && changesHeld(saved, edit.replace))
         words = `${words} ${WORDS.changedApart}`;
       setState(
         ended.session

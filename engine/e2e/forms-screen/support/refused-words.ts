@@ -1,6 +1,6 @@
 // The sentences of a refused edit, and of a date sent apart, each in ONE place: a change of wording is
 // a change of one line here, and of no check. They are those of docs/forms/nested-groups-finding.md, at
-// the top of the repository: section 16, part (b), and section 17, part (6). THEY WAIT FOR THE PROJECT
+// the top of the repository: section 16, part (b), section 17, part (6), and section 18, part (4). THEY WAIT FOR THE PROJECT
 // OWNER'S YES. Where the page gives no whole sentence, the few words asked for are said to be so.
 
 /**
@@ -28,6 +28,9 @@ export const WORDS = {
   /** The provider changed and a diagnosis struck out: stopped before anything is sent. */
   providerAndDiagnosis:
     'Not sent. The server does not take a change of provider and the removal of a diagnosis in one save. Nothing has been sent. Put the diagnosis back and save the change of provider. Then remove the diagnosis and save again.',
+  /** Added after a refusal where a held answer was changed beside a diagnosis or a test (section 18). */
+  answersFirst:
+    'This server may refuse answers changed in the same save as diagnoses or tests. Save the changed answers first, then the diagnoses and tests.',
   /** In the confirmation of a new date, for an answer whose own date is the form's old day. */
   ownDateMoves: (answer: string, from: string, to: string): string =>
     `The date of '${answer}' is ${day(from)}, the form's old date. It will change with the form's date to ${day(to)}. To keep ${day(from).replace(/ \d{4}$/, '')}, set it again after saving.`,
