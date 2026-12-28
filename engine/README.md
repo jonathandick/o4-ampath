@@ -72,16 +72,15 @@ contact no server but that one.
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
 
-**No check of the core suite is expected red, and one is green for the wrong reason.**
-`s5-4f-date-rules-of-open-forms` is green because ANC return v1.0 is shut: the check looks only at
-forms that open. Its two date rules are **not mended**. An AMPATH rule of that form works out
-differences in weeks while one of its dates is empty:
+**`s5-4f-date-rules-of-open-forms` is expected red** since ANC return v1.0 reopened (slice B). The
+check looks only at forms that open, and that form's two date rules are **not mended**. An AMPATH
+rule of the form works out differences in weeks while one of its dates is empty:
 
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2`
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24`
 
-When the form reopens the check goes red again, and this page and `harness/check-engine.sh` go
-back to expecting it. That is not a regression.
+That is not a regression. Other checks are red too, until the lists they keep are changed
+(`docs/forms/slice-b-progress.md`, at the top of the repository).
 
 **The hold for a group inside a group** (H12, 27 Dec 2026;
 `docs/forms/nested-groups-finding.md`) changed these figures. Six forms in use no longer open
@@ -96,6 +95,12 @@ inside a repeating group, or three deep. Paediatric return v2.1 opens again, so 
 open; it is not back on the site's list. The figures above are the hold's. Checks written for the
 hold are red until they are changed (`docs/forms/slice-a-progress.md`, at the top of the
 repository).
+
+**Since slice B** (a group inside a repeating group is saved), H12 holds only a group three deep.
+ANC initial and return and PNC initial and return open again, so 61 forms in use open; ANC
+encounter opens too. None is on the site's list. **The screen does not yet draw an inner group for
+each outer row**, so these forms must not be filled through it until it does. The count and the
+backend and browser suites were not run.
 
 The core suite's 25 skipped include the pending ones, which wait for slices A and B, the reading
 of holders, the hold and the build of a date with a time, and some sprint 11 rows

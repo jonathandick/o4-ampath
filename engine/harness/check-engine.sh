@@ -16,13 +16,11 @@
 # suite exited 0, so today it exits 1: the line "as README.md says" is there to be read, and
 # marks nothing as allowed to fail.
 #
-# NO CHECK IS EXPECTED RED, and one is green for the wrong reason: s5-4f-date-rules-of-open-forms
-# looks only at forms that open, and ANC return v1.0 is shut (a group inside a group, H12). Its
-# two date rules are NOT mended:
+# s5-4f-date-rules-of-open-forms IS EXPECTED RED: it looks only at forms that open, and ANC return
+# v1.0 opens again (a group inside a repeating group is saved). Its two date rules are NOT mended:
 #   !isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2
 #   !isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24
-# When that form reopens the check is red again, this script and README.md go back to expecting
-# it, and that is not a regression (docs/forms/nested-groups-finding.md, section 10).
+# That is not a regression (docs/forms/nested-groups-finding.md, sections 10 and 13).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 out=test-results/engine-suites

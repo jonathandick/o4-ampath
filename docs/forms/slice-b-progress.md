@@ -3,57 +3,57 @@
 Branch `slice-b`, made from `slice-b-design` (`e8b58fd`). The brief is section 13 of
 `nested-groups-finding.md`.
 
-## Stopped after sitting 1: one green check turns red
+## Do not merge before the screen is built
 
-`nested-plan-never-silent` was green and is now red: "a repeating group in a repeating group,
-deep#0#0: no question stands at deep#0#0". Two helpers of the checks read one `#row` only:
+The hold is lifted for this shape, and the screen (sitting 3) is not built. The screen keeps rows
+by a group's bare id and writes `key#row`, so what is typed into an inner group on these branches
+is not at an address the core reads, and would not be saved. No form of the four is on
+`forms/forms.json`.
 
-- `questionAt` (`engine/e2e/forms-count/support/answer.ts`) takes `/#\d+$/` off an address.
-- `pathAt` (`engine/e2e/forms/support/nested.ts`), through `parted`, splits off one row.
+## Done
 
-Any address of the designed shape (`deep#0#0`) fails them, whether the plan is made or stopped.
-Section 13 asks for that address and asks this check to stay green; both cannot hold until the
-helpers read any number of rows. The builder may not edit them. Needed from a checks sitting:
+- **State** (sitting 1): an address is the key and one `#row` for each repeating group above,
+  outermost first; `row` is the innermost, `outerRows` the ones above; `rows` for a group inside a
+  row is keyed `id#<outer row>`; the inner group is laid once for each outer row; a rule reads a
+  name from the rows it shares with the asker; a required group is asked in each row.
+- **Plan**: the inner group is a member of its outer row's group, at `o4-forms-<key>-<o>-<i>`.
+- **Read back and edit**: a path is read with as many row numbers as the question is repeats deep;
+  a held observation is matched only inside the group whose path it is planned in.
+  `save/compare.ts` already held this and is not changed. `print-save.ts` takes the rows.
+- **Reader**: H12 holds a group with two groups above it, and a group written inside something in a
+  group that is no group. A rule in an inner row naming a question of its outer row is typed as one
+  answer.
+- The three `nested-rows-in-rows*` entries are off `pending.json`; the checks pass.
+- `README.md` and `harness/check-engine.sh` expect `s5-4f-date-rules-of-open-forms` red.
+- Own tests: `engine/packages/forms/src/state/nested-rows.test.ts` (read back, and the edit's
+  table), `engine/e2e/forms/support/rows.test.ts` (the helpers).
 
-- `questionAt`: take off `/(#\d+)+$/`.
-- `pathAt`: the key is what stands before the first `#`, the rows are all that follow; `pathOf`
-  takes the list.
-- Look too at `oneRowEach` (same file as `questionAt`), which gives `rows` by bare id: a group
-  inside a row now needs `id#0`. So does the walk's `addressOf` (`nested.ts`), which writes `#0` once.
+## Changes to check files, and why
 
-Tried in a throwaway copy, then put back: with the first two changed and H12 let past for this run,
-all 16 checks of `nested-groups.check.ts` passed, the three pending ones included.
+- `nested-groups.check.ts`: `BEGUN` gained `'inner#0': [0]`, `'inner#1': [0]`.
+- With the coordinating session's leave, helpers only, the same for no row or one row:
+  `questionAt` and `oneRowEach` (`forms-count/support/answer.ts`); `parted`, `pathAt` and the
+  walk's `addressOf` (`forms/support/nested.ts`). No assertion or expected value changed.
 
-## Done (sitting 1: state and plan)
+## Red checks of the core suite, after the hold was narrowed (17)
 
-- State: an address is the key and one `#row` for each repeating group above, outermost first.
-  `row` is the innermost, `outerRows` the ones above. `rows` for a group inside a row is keyed
-  `id#<outer row>`; a bare id is not read for it. The inner group is laid once for each outer row.
-  A rule reads a name from the rows it shares with the asker. A required group is asked in each row.
-- Plan: the inner group is a member of its outer row's group, at `o4-forms-<key>-<o>-<i>`.
-  `pathOf(key, rows)` also takes a list. Only a group with two groups above it is stopped.
-- Reader: a rule in an inner row that names a question of its outer row is typed as one answer, not
-  a list. The hold H12 is as it was: this shape does not open yet.
-- One change to a check: `BEGUN` in `nested-groups.check.ts` gained `'inner#0': [0]` and
-  `'inner#1': [0]`. The bare `inner: [0]` stays, because the same value begins the made-up repeating
-  group in a plain group. No assertion changed.
-- Builder's own tests: `engine/packages/forms/src/state/nested-rows.test.ts`.
+| Checks | Why |
+| --- | --- |
+| `s10-Ra-not-required`, `-again`, `-answer`, `s8-Na-settings`, `corrected-telecare` | Red before this branch. |
+| `s5-4f-date-rules-of-open-forms` | Named by section 13. |
+| `s10-Ra-pnc`, `s8-Ae`, `s8-Na-eight`, `s7-Rm-open`, `s7-Id-own-group` | Expect one of the reopened forms held for H12: the kept list. |
+| `in-plan-` and `in-plan-outside-anc-{initial,return}-…` (4), `sweep-anc-{initial,return}-…` (2) | `not-shown.json` and `sweep.json` name `mhealth#0` and the two beside it; the address is now `mhealth#0#0`. No answer can show them: "Chronic illness" does not offer the concept the group asks for (section 4). Nothing else in them is out. |
 
-The reader's findings, the addresses walked, the answers given and the answers lost were compared
-for all 125 files, before and after: the same.
+A walk of the four forms and ANC encounter: nothing lost and nothing stopped. For a checks sitting:
+those two lists, and the kept list.
 
-## In hand
+## Not done
 
-Nothing. Sitting 2 is not begun.
-
-## Next (sitting 2)
-
-1. The helpers above, by a checks sitting. Then run `check:forms`.
-2. `save/edit.ts`: reading back (`inRepeat` becomes a depth; `questionAt` takes off as many numbers
-   as that), every place that writes `key#row`, matching by path, concept and the group's path.
-3. `save/compare.ts`, `save/print-save.ts` (`pathOf(question, row)`), `state/print-state.ts`.
-4. Only then narrow the hold in `reader/read.ts`. Until then the plan makes rows in rows, and a
-   plain group in rows, that the edit cannot yet read back; no such form opens.
-5. For the checks of rows that do not run on: without `rows`, the state fills 0 to the highest row
-   at both levels, as it did at one level before. A required question is then refused in the empty
-   row between.
+- The screen and its store; the try on the Docker backend; the count, backend and browser suites.
+- `forms-count/support/one-form.ts` has an `addressOf` of its own that writes one row, used to
+  name a refused answer when its path is not among the filled ones.
+- A rule's outcome (`FormState.rules`) says only the innermost `row`.
+- Without `rows`, the state fills 0 to the highest row at both levels, as at one level before. A
+  required question is then refused in an empty row between: allow for it in the check of rows that
+  do not run on.
+- Section 14's stop, and three deep.

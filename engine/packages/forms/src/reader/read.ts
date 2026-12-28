@@ -501,7 +501,6 @@ function readNaming(
     return rule;
   }
 
-  /** The questions that are a group, or sit inside one. */
   /** For a repeating group inside a repeating group, by its id: the outer one's. */
   const repeatAbove = new Map<string, string>();
   /** Whether a rule asked in `asker` shares the rows of a name in `named`, so it means one answer. */
@@ -509,9 +508,8 @@ function readNaming(
     for (let at = asker; at !== undefined; at = repeatAbove.get(at)) if (at === named) return true;
     return named === undefined;
   };
-  const inGroups = new Set<Question>();
-  /** The plain groups that are in no group: a group may be written inside one of these (slice A). */
-  const outerPlain = new Set<Question>();
+  /** How many groups each question is inside, itself among them where it is one. */
+  const groupsDownTo = new Map<Question, number>();
 
   function readQuestion(
     written: Json,
@@ -1326,19 +1324,18 @@ function readNaming(
         });
       }
     }
-    // A group inside a plain group that is in none is saved. Inside a repeating group, or deeper, it
-    // is read, and held: the plan has no place for its answers.
-    const underGroup = inside !== undefined && inGroups.has(inside);
-    if (question.save === 'obsGroup' && underGroup && !outerPlain.has(inside))
+    // A group inside a group is saved, plain or repeating. With two groups above it, or written
+    // inside something in a group that is no group itself, it is read, and held: the plan has no
+    // place for its answers.
+    const above = inside === undefined ? 0 : (groupsDownTo.get(inside) ?? 0);
+    if (question.save === 'obsGroup' && above > 0 && (above > 1 || inside?.save !== 'obsGroup'))
       held.push({
         cause: 'H12',
         where: { ...at, key: `${Q}.questionOptions.rendering` },
         what: `"${question.label || id}": a group inside a group is not built: its answers would not be saved.`,
         toDo: `${AUTHOR} nothing is wrong in the form; it opens when the engine can save this.`,
       });
-    if (question.save === 'obsGroup' || underGroup) inGroups.add(question);
-    if (question.save === 'obsGroup' && !underGroup && question.kind !== 'repeating')
-      outerPlain.add(question);
+    groupsDownTo.set(question, above + (question.save === 'obsGroup' ? 1 : 0));
     questions.push({ question, repeat, where: at, groups, ...(inside ? { inside } : {}) });
     const innerRepeat = question.kind === 'repeating' ? id : repeat;
     if (question.kind === 'repeating' && repeat !== undefined) repeatAbove.set(id, repeat);

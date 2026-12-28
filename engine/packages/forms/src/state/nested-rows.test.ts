@@ -1,7 +1,9 @@
 // The builder's own small tests of a repeating group inside a repeating group (slice B, the state
 // and the plan). These are NOT the locked checks. Everything here is made up.
 import { describe, expect, it } from 'vitest';
-import { parseRule, pathOf, planSave, typeRule, workOut } from '../index.js';
+import { parseRule, pathOf, planEdit, planSave, readAnswers, typeRule, workOut } from '../index.js';
+import type { HeldEncounter, HeldObservation } from '../save/compare.js';
+import type { PlannedObservation } from '../save/plan.js';
 import type { FormModel, Question, Rule, RuleSite } from '../model/model.js';
 import type { Value } from '../rules/evaluate.js';
 
@@ -127,5 +129,126 @@ describe('a repeating group inside a repeating group', () => {
     expect(pathOf('deep', [1, 3])).toBe('o4-forms-deep-1-3');
     expect(pathOf('direct', 1)).toBe('o4-forms-direct-1');
     expect(pathOf('deep')).toBe('o4-forms-deep');
+  });
+});
+
+// ---- Read back and edited.
+
+const FORM = modelOf([
+  question('when', { save: 'encounterDatetime', valueType: 'date', kind: 'date' }),
+  question('where', { save: 'encounterLocation', valueType: 'text', kind: 'text' }),
+  question('who', { save: 'encounterProvider', valueType: 'text', kind: 'text' }),
+  group('outer', 'repeating', [
+    question('direct'),
+    group('inner', 'repeating', [question('beside'), question('deep')]),
+  ]),
+]);
+FORM.encounterType = 'e';
+const NOW = { day: '2026-12-22', instant: '2026-12-22T05:00:00.000Z' };
+const FILLED = { when: NOW.day, where: 'a place', who: 'a provider' };
+const stateOf = (answers: Record<string, Value>) => work(FORM, answers) as ReturnType<typeof work>;
+
+/** What a server would hold for the answers, each observation named by its path. */
+function heldFor(answers: Record<string, Value>): HeldEncounter {
+  const planned = planSave(
+    FORM,
+    stateOf(answers),
+    answers,
+    { patient: 'p', form: 'f', providerRole: 'r', encounterType: 'e' },
+    NOW,
+  );
+  if (!planned.planned) throw new Error(JSON.stringify(planned.stops));
+  const observations: HeldObservation[] = [];
+  const add = (list: PlannedObservation[], above: string | null): void => {
+    for (const each of list) {
+      observations.push({
+        uuid: each.path,
+        namespace: 'o4-forms',
+        path: each.path,
+        concept: each.concept,
+        value: each.value,
+        group: above,
+      });
+      add(each.members ?? [], each.path);
+    }
+  };
+  add(planned.plan.observations, null);
+  return {
+    instant: NOW.instant,
+    location: 'a place',
+    providers: [{ uuid: 'row', provider: 'a provider', role: 'r' }],
+    observations,
+  } as unknown as HeldEncounter;
+}
+/** Outer rows 0 and 2; inner rows 1 and 3 of the first, the same value in the second's. */
+const SAVED = {
+  ...FILLED,
+  'direct#0': 20,
+  'direct#2': 22,
+  'deep#0#1': 7,
+  'beside#0#3': 8,
+  'deep#2#0': 7,
+};
+function edited(change: Record<string, Value>, held = heldFor(SAVED)) {
+  const answers: Record<string, Value> = { ...FILLED, ...readAnswers(FORM, held) };
+  Object.assign(answers, change);
+  for (const [address, value] of Object.entries(change))
+    if (value === null) delete answers[address];
+  const result = planEdit(FORM, stateOf(answers), answers, held, NOW);
+  if (!('planned' in result) || !result.planned) throw new Error(JSON.stringify(result));
+  return {
+    void: result.edit.void.map((each) => each.uuid).sort(),
+    replace: result.edit.replace.map((each) => [each.uuid, each.group, each.above]),
+    add: result.edit.add,
+  };
+}
+
+describe('rows in rows, read back and edited', () => {
+  it('reads every answer back at its own address, rows that do not run on among them', () => {
+    const { when, where, who, ...entered } = SAVED;
+    expect([when, where, who]).toHaveLength(3);
+    expect(readAnswers(FORM, heldFor(SAVED))).toEqual(entered);
+  });
+
+  it('changes, clears and removes by path, and nothing else', () => {
+    expect(edited({ 'deep#2#0': 9 })).toEqual({
+      void: [],
+      replace: [['o4-forms-deep-2-0', 'o4-forms-inner-2-0', ['o4-forms-outer-2']]],
+      add: [],
+    });
+    expect(edited({ 'deep#2#0': null }).void).toEqual(['o4-forms-deep-2-0', 'o4-forms-inner-2-0']);
+    expect(edited({ 'direct#0': null, 'deep#0#1': null, 'beside#0#3': null }).void).toEqual([
+      'o4-forms-beside-0-3',
+      'o4-forms-deep-0-1',
+      'o4-forms-direct-0',
+      'o4-forms-inner-0-1',
+      'o4-forms-inner-0-3',
+      'o4-forms-outer-0',
+    ]);
+  });
+
+  it('adds inside the held groups', () => {
+    expect(edited({ 'beside#0#1': 1 }).add).toMatchObject([
+      {
+        path: 'o4-forms-beside-0-1',
+        inGroup: 'o4-forms-inner-0-1',
+        above: ['o4-forms-outer-0'],
+      },
+    ]);
+    expect(edited({ 'deep#0#4': 1 }).add).toMatchObject([
+      { path: 'o4-forms-inner-0-4', inGroup: 'o4-forms-outer-0', members: [{ value: 1 }] },
+    ]);
+    expect(edited({ 'deep#3#0': 1 }).add).toMatchObject([
+      { path: 'o4-forms-outer-3', members: [{ path: 'o4-forms-inner-3-0' }] },
+    ]);
+  });
+
+  it('moves an observation held in the wrong group for its path', () => {
+    const held = heldFor(SAVED);
+    const wrong = held.observations.find((each) => each.uuid === 'o4-forms-deep-2-0');
+    if (wrong) wrong.group = 'o4-forms-inner-0-1';
+    const out = edited({}, held);
+    expect(out.void).toEqual(['o4-forms-deep-2-0']);
+    expect(out.add).toMatchObject([{ path: 'o4-forms-deep-2-0', inGroup: 'o4-forms-inner-2-0' }]);
   });
 });
