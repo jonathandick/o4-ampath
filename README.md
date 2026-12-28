@@ -154,6 +154,11 @@ To throw away what you entered and begin again from the made-up patients:
 ./start-over
 ```
 
+The chart's alerts are worked out from a copy of the record, which goes too. With Node 22.18 or
+later on the computer, `./start-over` makes it again, and adds fifteen more made-up patients
+(family name "Reportline") that the alerts are tried on. Without it, the last line says that the
+alerts have nothing to read ([why](docs/reset-and-chart.md)).
+
 ## The made-up patients
 
 Search for "Sample". The days are counted back from the day the data was loaded.

@@ -19,7 +19,7 @@
 #
 # A LATER RUN takes a new copy of the same records and builds again. For a moment in each run
 # there is no table; the stand-in then says that it failed, and answers again afterwards.
-# What ./start-over throws away, this makes again.
+# What ./start-over throws away, this makes again, and ./start-over runs it itself.
 #
 # The site's replica is for the chart ONLY. Its patients' dates are shifted by days, so its months
 # are not the definition pages' months: never check a report's line against it. The referee for

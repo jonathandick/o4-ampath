@@ -30,3 +30,24 @@ On the chart of any patient, for example Wanjiru Sample:
 
 Nothing reads as "no reminder". `./check chart-alerts`, run in that state, ended with 3 of 48
 checks green.
+
+## The mend
+
+`./start-over` makes the copy again: after `./start` it runs `reports/chart.sh`, as it is, so
+AMPATH's programs run unchanged.
+
+Remaking was chosen over only saying so: a reset that leaves every chart with an error notice is
+not the starting state a person asked for, and the command that mends it can be run without a
+question to anybody.
+
+What it costs, and where it does not apply:
+
+- The reset takes longer: `reports/chart.sh` took a little over two minutes here.
+- It brings back the fifteen "Reportline" patients, also for someone who never ran
+  `reports/chart.sh`. The five "Sample" patients are as before.
+- `./start` and `./start-over` otherwise need only Docker and git; `reports/chart.sh` needs Node
+  22.18 or later, and the first time the engine's packages and AMPATH's public ETL repository.
+  Without a new enough Node the reset ends well, and its last line says that the chart's alerts
+  have nothing to read and what to do. If `reports/chart.sh` stops, the last line says so and the
+  command ends with exit code 1.
+- `./start` on a new computer is not changed: there `reports/chart.sh` is still run by hand.

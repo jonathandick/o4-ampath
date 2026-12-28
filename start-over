@@ -1,10 +1,24 @@
 #!/bin/bash
 # Return the made-up data to its starting state: everything entered since is thrown away, the
 # test server starts from its image again, and ./start loads the made-up data afresh.
+# The copy of the record that the chart's alerts are worked out from goes with the rest, so
+# reports/chart.sh is run again at the end, where this computer can run it (Node 22.18 or later);
+# where it cannot, the last line says so (docs/reset-and-chart.md).
 set -u
 case "$0" in */*) cd "${0%/*}" || exit 1 ;; esac
 docker info >/dev/null 2>&1 || { echo "Docker is not running. Start Docker Desktop, then run ./start-over again."; exit 1; }
 echo "Returning the data to its starting state. Everything entered since is thrown away..."
 docker compose -f test-backend/docker-compose.yml --profile tools down --volumes ||
   { echo "Docker could not remove the old data. The reason is in the lines above."; exit 1; }
-exec ./start
+./start || exit 1
+
+echo
+if ! node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 18) ? 0 : 1)' >/dev/null 2>&1; then
+  echo "The chart's alerts have nothing to read: the copy of the record was thrown away too. To make it again, install Node 22.18 or later, then run reports/chart.sh."
+  exit 0
+fi
+echo "Making the copy of the record for the chart's alerts again (reports/chart.sh, some minutes)..."
+reports/chart.sh || {
+  echo "The chart's alerts have nothing to read: the copy of the record was thrown away, and reports/chart.sh, which makes it again, stopped (why is above). Run reports/chart.sh again."
+  exit 1
+}
