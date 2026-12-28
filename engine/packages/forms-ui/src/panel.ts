@@ -7,6 +7,7 @@ import {
   cannotTake,
   compareSaved,
   conceptsNamed,
+  dateApart,
   describeDifference,
   lookFor,
   nameRefused,
@@ -157,6 +158,8 @@ interface Sent {
   wanted: Record<string, Value>;
   /** Whether the server answered it, with a refusal. */
   refused: boolean;
+  /** The server took it, and it could not be read back. */
+  taken?: boolean;
 }
 
 /** What is said, and done, once the person's details have been seen to. */
@@ -413,7 +416,12 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
   const [announced, setAnnounced] = React.useState<string[]>([]);
   const [report, setReport] = React.useState<FormReport | null>(null);
   const [corrections, setCorrections] = React.useState<CorrectionsDone>({ applied: [] });
-  const [confirm, setConfirm] = React.useState<{ changed: string[]; field: string } | null>(null);
+  const [confirm, setConfirm] = React.useState<{
+    changed: string[];
+    /** Each answer whose own date is the old day, and will move with the form's. */
+    moving: string[];
+    field: string;
+  } | null>(null);
   const [spoken, setSpoken] = React.useState<string | null>(null);
   const [orderStops, setOrderStops] = React.useState<Record<string, string>>({});
   const [heldOrders, setHeldOrders] = React.useState<HeldEncounter['orders']>([]);
@@ -1571,12 +1579,13 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       address.startsWith('date_')
         ? WORDS.dateOf(plain(byAddress(address.slice(5))?.label ?? address))
         : plain(byAddress(address)?.label ?? address);
-    /** A list of diagnoses or tests is the same list whatever its order. */
-    const same = (address: string, one: Value | undefined, other: Value | undefined): boolean => {
+    /**
+     * A list is the same list whatever its order: ticks, diagnoses and tests are sets, and the
+     * server lists them as it likes. Sorted, not made into sets: how many times each is there counts.
+     */
+    const same = (_address: string, one: Value | undefined, other: Value | undefined): boolean => {
       const sorted = (value: Value | undefined): unknown =>
-        ['diagnosis', 'testOrder'].includes(byAddress(address)?.save ?? '') && Array.isArray(value)
-          ? [...value].sort()
-          : (value ?? null);
+        Array.isArray(value) ? [...value].sort() : (value ?? null);
       return JSON.stringify(sorted(one)) === JSON.stringify(sorted(other));
     };
     const isCalculated = (address: string): boolean =>
@@ -1728,6 +1737,23 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       return out;
     };
 
+    /** From here the next save is planned against what the server holds: only the rest is sent. */
+    const adopt = (read: HeldEncounter): void => {
+      for (const each of read.diagnoses ?? [])
+        if (each.concept !== null && each.display) opened.names.set(each.concept, each.display);
+      for (const each of read.orders ?? []) opened.names.set(each.concept, each.display);
+      setHeldOrders(read.orders ?? []);
+      setOpened({ ...opened, saved: read });
+    };
+    const saidEnded = (ended: { session: boolean; visit: string | null }): string =>
+      ended.session
+        ? WORDS.loggedOutAgain
+        : ended.visit === null
+          ? ''
+          : WORDS.visitEndedAgain(ended.visit);
+    const placeName = (uuid: string | null): string =>
+      opened.locations.find((each) => each.uuid === uuid)?.display ?? uuid ?? 'none';
+
     /**
      * What became of an edit the server did not take, said from what was read of the encounter and
      * from nothing else. Where part of it is held, the read becomes the saved encounter.
@@ -1738,11 +1764,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       ended: { session: boolean; visit: string | null },
       author = '',
     ): void => {
-      const first = ended.session
-        ? WORDS.loggedOutAgain
-        : ended.visit === null
-          ? ''
-          : WORDS.visitEndedAgain(ended.visit);
+      const first = saidEnded(ended);
       const unchanged = read !== null && sameAsOpened(saved, read);
       let words: string;
       if (read === null) {
@@ -1766,21 +1788,20 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
             : `${heading} ${items.join('; ').replace(/\d{4}-\d{2}-\d{2}/g, WORDS.listDay)}.`;
         words = [
           first,
-          what.refused ? WORDS.partlyOpening : WORDS.changedUnheard,
+          what.refused
+            ? WORDS.partlyOpening
+            : what.taken
+              ? WORDS.changedUnread
+              : WORDS.changedUnheard,
           list(WORDS.partlySaved, lists.saved),
           list(WORDS.partlyNotSaved, lists.notSaved),
           WORDS.partlyClosing,
         ]
           .filter(Boolean)
           .join(' ');
-        // From here the next save is planned against what the server holds: only the rest is sent.
         for (const [address, day] of lists.moved)
           if (same(address, store.answers()[address], before[address])) store.set(address, day);
-        for (const each of read.diagnoses ?? [])
-          if (each.concept !== null && each.display) opened.names.set(each.concept, each.display);
-        for (const each of read.orders ?? []) opened.names.set(each.concept, each.display);
-        setHeldOrders(read.orders ?? []);
-        setOpened({ ...opened, saved: read });
+        adopt(read);
       }
       const { edit } = what;
       const beside =
@@ -1796,6 +1817,57 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
             : 'refusedGeneral',
       );
       setMessage({ words, details: [], ...(author === '' ? {} : { author }) });
+    };
+
+    /**
+     * The answers are held, as `mid` shows, and the date and the place that went after them are not
+     * known to be: refused, not answered, or not read back.
+     */
+    const tellHalf = async (
+      mid: HeldEncounter,
+      what: Sent,
+      whole: Sent,
+      author = '',
+    ): Promise<void> => {
+      const fields = what.edit.encounter;
+      const ended =
+        what.refused || what.taken ? await whatEnded() : { session: false, visit: null };
+      // No answer at all: the request may still be at work, so a read now would prove nothing.
+      const got = what.refused ? await calls.readEncounter(saved.uuid) : null;
+      const read = got?.ok ? got.encounter : null;
+      if (read !== null && !sameAsOpened(mid, read)) {
+        // Refused, and part of it is held: told from the form as it was opened, as any such refusal.
+        tellUnsaved(read, whole, ended, author);
+        return;
+      }
+      const asked =
+        fields.location === undefined
+          ? 'date'
+          : fields.date === undefined
+            ? 'place'
+            : 'date and the place';
+      let words: string;
+      if (read === null) {
+        unread.current = what;
+        words = WORDS.fieldNotKnown(asked);
+      } else {
+        unread.current = null;
+        const day = encounterDay(read.instant);
+        const place = placeName(read.location);
+        words =
+          asked === 'date'
+            ? WORDS.dateNotChanged(day)
+            : asked === 'place'
+              ? WORDS.placeNotChanged(place)
+              : WORDS.dateAndPlaceNotChanged(day, place);
+      }
+      adopt(mid);
+      setState(ended.session ? 'sessionEnded' : what.refused ? 'refusedGeneral' : 'noAnswer');
+      setMessage({
+        words: [saidEnded(ended), words].filter(Boolean).join(' '),
+        details: [],
+        ...(author === '' ? {} : { author }),
+      });
     };
 
     // After a save whose outcome could not be read, the encounter is read before anything is sent.
@@ -1842,6 +1914,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       setOrderStops(Object.fromEntries(begun.map((stop) => [stop.question ?? '', stop.message])));
       holdSave(stops);
     };
+    // The encounter the plan was made against.
+    let against = saved;
     let result = planAgainst(saved);
     if ('nothingChanged' in result) {
       setState('nothingChanged');
@@ -1865,7 +1939,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         setMessage({ words: WORDS.ordersNotRead, details: [] });
         return;
       }
-      result = planAgainst(fresh.encounter);
+      against = fresh.encounter;
+      result = planAgainst(against);
       if ('nothingChanged' in result) {
         setState('nothingChanged');
         setMessage({ words: WORDS.nothingChanged, details: [] });
@@ -1890,10 +1965,35 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       }
       return out;
     };
-    const dateChanged = edit.encounter.date !== undefined;
+    const sentDate = edit.encounter.date?.sent;
+    const dateChanged = sentDate !== undefined;
+    const oldDay = encounterDay(saved.instant);
+    const newDay =
+      sentDate === undefined ? oldDay : sentDate.length === 10 ? sentDate : encounterDay(sentDate);
+    // The server cannot tell an answer's own date that is the form's day from none, so such a date
+    // moves with the form's (section 17, part 3): said before, and expected after.
+    const moving =
+      oldDay === newDay
+        ? []
+        : Object.entries(store.answers()).flatMap(([address, value]) => {
+            if (!address.startsWith('date_') || value !== oldDay) return [];
+            const answered = store.answers()[address.slice(5)];
+            const none =
+              answered === undefined ||
+              answered === null ||
+              answered === '' ||
+              (Array.isArray(answered) && answered.length === 0);
+            return none || store.question(address.slice(5))?.shown === false ? [] : [address];
+          });
     const fieldChanged = dateChanged || edit.encounter.location !== undefined;
     if (fieldChanged && !confirmed) {
-      setConfirm({ changed: changes(store.answers()), field: dateChanged ? 'date' : 'location' });
+      setConfirm({
+        changed: changes(store.answers()),
+        moving: moving.map((address) =>
+          WORDS.ownDateMoves(plain(byAddress(address.slice(5))?.label ?? address), oldDay, newDay),
+        ),
+        field: dateChanged ? 'date' : 'location',
+      });
       setState('confirmDateOrLocation');
       setMessage({ words: WORDS.confirmHeading(dateChanged ? 'date' : 'location'), details: [] });
       return;
@@ -1908,11 +2008,55 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       await runDetails(edit.details, { state: 'editSaved', words: '', encounter: saved });
       return;
     }
+    /** What of the edit the server does not hold as it is on the screen. */
+    const differencesIn = (held: HeldEncounter, wanted: Record<string, Value>): string[] => {
+      const after = readAnswers(model, held, opened.conceptIds);
+      // What the server holds must be what is now on screen, answer by answer.
+      const differences: string[] = [];
+      for (const address of new Set([...Object.keys(wanted), ...Object.keys(after)])) {
+        if (isField(address) || store.question(address)?.calculation?.outcome === 'value') continue;
+        if (!same(address, wanted[address], after[address]))
+          differences.push(
+            `${(byAddress(address)?.label ?? address).trim()}: entered ${wordsFor(byAddress(address), wanted[address])}, held ${wordsFor(byAddress(address), after[address])}`,
+          );
+      }
+      for (const each of edit.diagnoses?.add ?? [])
+        if (
+          !held.diagnoses?.some(
+            (row) =>
+              row.path === each.path &&
+              row.concept === each.concept &&
+              row.rank === each.rank &&
+              row.certainty === each.certainty,
+          )
+        )
+          differences.push(`${labelOf(each.question)}: the diagnosis is not held as entered`);
+      for (const each of edit.orders?.add ?? [])
+        if (
+          !held.orders?.some((row) => row.concept === each.concept && row.orderer === each.orderer)
+        )
+          differences.push(`${labelOf(each.question)}: an order is not held as entered`);
+      // And the provider: exactly one in force, the one meant (section 18b, item 6).
+      const meant = edit.encounter.provider?.provider ?? saved.providers[0]?.provider;
+      const inForce = held.providers.map((each) => each.provider);
+      if (inForce.length !== 1 || inForce[0] !== meant) {
+        const named = (uuid: string): string =>
+          opened.providers.find((each) => each.uuid === uuid)?.display ?? uuid;
+        differences.push(
+          WORDS.providerHeld(
+            named(meant ?? 'none'),
+            inForce.length === 0 ? 'none' : inForce.map(named).join(' and '),
+          ),
+        );
+      }
+      return differences;
+    };
     setState('saving');
     setMessage({ words: WORDS.saving, details: [] });
     unread.current = null;
     const entered = { ...store.answers() };
-    const done = await calls.editEncounter(saved.uuid, edit);
+    const apart = dateApart(edit, against, opened.conceptIds);
+    const done = await calls.editEncounter(saved.uuid, apart?.first ?? edit);
     if (!done.ok) {
       const what: Sent = { edit, wanted: entered, refused: done.reached };
       // No answer at all: the request may still be at work, so a read now would prove nothing.
@@ -1928,59 +2072,53 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       tellUnsaved(now.ok ? now.encounter : null, what, ended, done.message ?? '');
       return;
     }
-    const read = await calls.readEncounter(saved.uuid);
+    const expected = { ...store.answers() };
+    for (const address of moving) expected[address] = newDay;
+    let read = await calls.readEncounter(saved.uuid);
     if (!read.ok) {
       readBackFailed(read);
       return;
     }
-    const after = readAnswers(model, read.encounter, opened.conceptIds);
-    // What the server holds must be what is now on screen, answer by answer.
-    const wanted = store.answers();
-    const differences: string[] = [];
-    for (const address of new Set([...Object.keys(wanted), ...Object.keys(after)])) {
-      if (isField(address) || store.question(address)?.calculation?.outcome === 'value') continue;
-      if (!same(address, wanted[address], after[address]))
+    // The first of two requests holds no new date yet: the answers' own dates have not moved.
+    let differences = differencesIn(read.encounter, apart ? store.answers() : expected);
+    if (apart && differences.length === 0) {
+      const mid = read.encounter;
+      const sent = await calls.editEncounter(saved.uuid, apart.second);
+      const what: Sent = { edit: apart.second, wanted: entered, refused: false };
+      const whole: Sent = { edit, wanted: entered, refused: true };
+      if (!sent.ok) {
+        await tellHalf(mid, { ...what, refused: sent.reached }, whole, sent.message ?? '');
+        return;
+      }
+      read = await calls.readEncounter(saved.uuid);
+      if (!read.ok) {
+        await tellHalf(mid, { ...what, taken: true }, whole);
+        return;
+      }
+      differences = differencesIn(read.encounter, expected);
+      // The date and the place must be held as sent.
+      const { encounter } = apart.second;
+      const heldDay = encounterDay(read.encounter.instant);
+      const at = (instant: string): number =>
+        Date.parse(instant.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
+      if (
+        sentDate !== undefined &&
+        (sentDate.length === 10
+          ? heldDay !== sentDate
+          : at(read.encounter.instant) !== at(sentDate))
+      )
+        differences.push(WORDS.dateHeld(newDay, heldDay));
+      if (encounter.location !== undefined && read.encounter.location !== encounter.location)
         differences.push(
-          `${(byAddress(address)?.label ?? address).trim()}: entered ${wordsFor(byAddress(address), wanted[address])}, held ${wordsFor(byAddress(address), after[address])}`,
+          WORDS.placeHeld(placeName(encounter.location), placeName(read.encounter.location)),
         );
-    }
-    for (const each of edit.diagnoses?.add ?? [])
-      if (
-        !read.encounter.diagnoses?.some(
-          (held) =>
-            held.path === each.path &&
-            held.concept === each.concept &&
-            held.rank === each.rank &&
-            held.certainty === each.certainty,
-        )
-      )
-        differences.push(`${labelOf(each.question)}: the diagnosis is not held as entered`);
-    for (const each of edit.orders?.add ?? [])
-      if (
-        !read.encounter.orders?.some(
-          (held) => held.concept === each.concept && held.orderer === each.orderer,
-        )
-      )
-        differences.push(`${labelOf(each.question)}: an order is not held as entered`);
-    // And the provider: exactly one in force, the one meant (section 18b, item 6).
-    const meant = edit.encounter.provider?.provider ?? saved.providers[0]?.provider;
-    const inForce = read.encounter.providers.map((each) => each.provider);
-    if (inForce.length !== 1 || inForce[0] !== meant) {
-      const named = (uuid: string): string =>
-        opened.providers.find((each) => each.uuid === uuid)?.display ?? uuid;
-      differences.push(
-        WORDS.providerHeld(
-          named(meant ?? 'none'),
-          inForce.length === 0 ? 'none' : inForce.map(named).join(' and '),
-        ),
-      );
     }
     if (differences.length > 0) {
       setState('notTheSame');
       setMessage({ words: WORDS.notTheSame, details: differences });
       return;
     }
-    const changed = changes(after);
+    const changed = changes(readAnswers(model, read.encounter, opened.conceptIds));
     const provider = edit.encounter.provider?.provider;
     const providerWords =
       provider === undefined
@@ -2443,6 +2581,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         'div',
         { 'data-o4-confirm': confirm.field },
         h('p', null, confirm.changed.length === 0 ? WORDS.confirmNone : WORDS.confirmChanges),
+        ...confirm.moving.map((each, index) => h('p', { key: String(index) }, each)),
         (heldOrders ?? []).some((each) => !each.stopped) ? h('p', null, WORDS.datesKept) : null,
         h(
           'ul',

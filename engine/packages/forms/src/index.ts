@@ -92,6 +92,7 @@ export {
 export { printSaved, describeDifference } from './save/print-save.js';
 export {
   readAnswers,
+  dateApart,
   planEdit,
   nameRefused,
   cannotTake,
