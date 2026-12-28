@@ -4,6 +4,44 @@ What the project owner decided, in paraphrase, newest first. No name and no quot
 kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
 to overturn.
 
+## 28 December 2026
+
+The project owner's answers, in the chat at about 06:00 UTC, to the cards then on the question
+board. Each follows the recommendation on its card.
+
+- **The words on screen when a change to a saved form is stopped or refused are approved as
+  worded** (sections 17 to 19 of `docs/forms/nested-groups-finding.md` and the builders' lists in
+  `engine/packages/forms-ui/src/words.ts`): the stop for a change of provider with the removal of
+  a diagnosis; "nothing was recorded" only after the form was read and found unchanged; the two
+  lists of what was and was not saved; "not known" where the form could not be read or no answer
+  came; answers saved with the date or place refused or not known; the line before a date change
+  for an answer carrying the form's old date; the short phrases of the lists. The sentence for a
+  test-order stop is withdrawn with that stop. So the read after every refused edit and the
+  provider stop go on main.
+- **The check `s5-browser-P2-date` may change:** it expects one write when the provider and the
+  date are changed together; it is to expect two, the provider first and the date after. What
+  else it asserts stays. So the date and place sent as a last request, and the list answers
+  compared whatever their order, go on main once the check is changed by a checks sitting.
+- **A changed answer stays an edit in place** (section 19): it keeps the range it was first
+  judged by and its link to the answer it replaced. Where a save changes an answer and also a
+  diagnosis or a test, the engine sends the answers first and the diagnoses and tests after, in
+  one press. When that is built the hint "save the changed answers first" is taken out, and the
+  checks `refused-22-test`, `refused-22-diagnosis` and `refused-22-partly` stop asserting it. No
+  other check changes for it.
+- **A date or place change that makes the server judge numbers in groups again is warned of, not
+  refused** (section 20): the confirmation names each number whose mark will differ, and the
+  date can still be corrected. The sentence for a save whose second half got no answer is
+  approved: "Your answers were saved. It is not known whether the diagnoses and tests were
+  recorded. Press Save changes to check."
+- **The six HIV forms that can order tests stay on the site's list** while this is built.
+- **The checks `fc5-telecare` and `fc18-right-question` may change** to expect telecare's
+  holders as one warning, as their card says; the holder build then goes on main.
+
+Found the same night on the test backend with made-up patients, and why the second item is
+urgent: a request that changes the form's date or place and names a member of a group is
+answered as saved while the record is damaged (`docs/forms/date-rejudges-trial.md`). The date
+sent last and alone avoids it.
+
 ## 27 December 2026
 
 The owner's answers to the questions that the design and checks pages had left open. Each page

@@ -54,3 +54,12 @@ One line for each place where the backend made a screen or a script harder than 
 - After a change of date the server lists the rows of a repeating group, their members and the
   ticks of a list in another order, each under a new identity. The place each holds in the form
   is kept.
+- A change of an encounter's date has the server judge again, by the patient's age today, every
+  number inside a group the encounter holds, changed or not: range and mark are replaced (NORMAL
+  can become HIGH on a child who has crossed an age band). Numbers outside a group keep theirs.
+  Read in the core's source: a remade group saves copies of its members through the door for new
+  observations, where the validator sets a fresh range; a place changed should do the same (not
+  tried). The REST API takes no range, and overwrites a mark that is sent. Met on the Docker
+  backend with made-up data (`changed-24-date-member-range`). The forms engine cannot prevent it;
+  it is to name such numbers before the date is changed, or hold the change, as the owner decides
+  (`docs/forms/nested-groups-finding.md`, section 20). Not yet built.
