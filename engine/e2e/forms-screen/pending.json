@@ -74,6 +74,26 @@
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"Nothing was recorded\", of an answer the server holds otherwise."
     },
     {
+      "id": "refused-22-test",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1, and section 18, part 4: the hint, which goes when a changed answer is sent struck out and added). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"Nothing was recorded\" is said unread, in today's words."
+    },
+    {
+      "id": "refused-22-diagnosis",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1, and section 18, part 4: the hint, which goes when a changed answer is sent struck out and added). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"Nothing was recorded\" is said unread, in today's words."
+    },
+    {
+      "id": "refused-22-not-beside",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1, and section 18, part 4: the hint, which goes when a changed answer is sent struck out and added). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"Nothing was recorded\" is said unread, in today's words."
+    },
+    {
+      "id": "refused-22-not-changed",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1, and section 18, part 4: the hint, which goes when a changed answer is sent struck out and added). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"Nothing was recorded\" is said unread, in today's words."
+    },
+    {
+      "id": "refused-22-partly",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 1, and section 18, part 4: the hint, which goes when a changed answer is sent struck out and added). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"Nothing was recorded\", of an edit kept in part."
+    },
+    {
       "id": "refused-9-not-read",
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Its words wait for the project owner's yes (support/refused-words.ts). Red: \"No answer came from the server\"; and the next edit is sent blind."
     },
