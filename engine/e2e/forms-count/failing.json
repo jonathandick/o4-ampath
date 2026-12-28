@@ -84,13 +84,6 @@
       "question": "Medically eligible to start PrEP:",
       "required": true,
       "words": "“Medically eligible to start PrEP:” takes none of the answers tried (\"a899b35c-1350-11df-a1f1-0026b9348838\", \"a899b42e-1350-11df-a1f1-0026b9348838\"): Patient's HIV test marked as positive, therefore should not be enrolled to PrEP."
-    },
-    {
-      "form": "poc pre operation checklist clinical form v1.0",
-      "cause": "refusedByServer",
-      "question": "Time Done",
-      "required": false,
-      "words": "The server refuses what is entered at “Time Done” (\"2026-12-27\"): its concept holds a time of day. So too “Time emptied:” (its concept holds a time of day). Without that the form is taken."
     }
   ]
 }
