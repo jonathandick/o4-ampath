@@ -305,6 +305,13 @@ export const DIAGNOSIS_EDIT_NOT_BUILT =
   'editing a saved form that has a diagnosis question is not built';
 /** D4's words; sprint 3's refusal, kept by name for what still reads it. */
 export const PROVIDER_NOT_BUILT = 'changing the provider of a saved encounter is not built';
+/**
+ * The server refuses (400) every edit that changes the provider and strikes out a diagnosis, and
+ * may keep part of what else the request carried (docs/forms/nested-groups-finding.md, section 17).
+ * So no such edit is planned.
+ */
+export const PROVIDER_WITH_STRUCK_DIAGNOSIS =
+  'Not sent. The server does not take a change of provider and the removal of a diagnosis in one save. Nothing has been sent. Put the diagnosis back and save the change of provider. Then remove the diagnosis and save again.';
 
 function sameDay(planned: PlannedObservation, held: HeldObservation, instant: string): boolean {
   return planned.date === undefined || (held.date ?? encounterDay(instant)) === planned.date;
@@ -463,6 +470,11 @@ export function planEdit(
   const fieldChanged = encounter.date !== undefined || encounter.location !== undefined;
 
   const diagnoses = diagnosisEdit(model, saved, parts.diagnoses);
+  if (encounter.provider !== undefined && diagnoses.void.length > 0)
+    return {
+      planned: false,
+      stops: [{ kind: 'encounterField', message: PROVIDER_WITH_STRUCK_DIAGNOSIS }],
+    };
   // What is saved beside the observations: absent where there is nothing to do.
   const beside: Pick<EditPlan, 'diagnoses' | 'orders' | 'details'> = {
     ...(diagnoses.void.length + diagnoses.add.length === 0 ? {} : { diagnoses }),

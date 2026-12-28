@@ -2,6 +2,20 @@
 type Searched = 'drug' | 'problem' | 'facility';
 const PLURAL = { drug: 'drugs', problem: 'problems', facility: 'facilities' };
 
+/** A day as the sentences of a refused edit write it: "12 March 2026". */
+const longDay = (iso: string): string =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+/** What a visit that has ended, and a session that has, say after what is known of the save. */
+const visitHasEnded = (at: string): string =>
+  `This visit was ended at ${at}, while the form was open, so the server does not take a form dated after that.`;
+const LOGGED_OUT = 'You are no longer logged in.';
+const NOTHING_RECORDED = 'Not saved. Nothing was recorded.';
+
 export const WORDS = {
   opening: 'Opening the form…',
   needs: {
@@ -191,7 +205,7 @@ export const WORDS = {
   visitEndedPanel: (at: string): string =>
     `Not available: this visit was ended at ${at}. Your answers here are kept. Start a visit, or prescribe from the patient\u2019s chart.`,
   visitEndedSave: (at: string): string =>
-    `Not saved. Nothing was recorded. This visit was ended at ${at}, while the form was open, so the server does not take a form dated after that. Your answers are still here. Ask for the visit to be opened again, then save.`,
+    `${NOTHING_RECORDED} ${visitHasEnded(at)} Your answers are still here. Ask for the visit to be opened again, then save.`,
   loggedOutLook:
     'You are no longer logged in. It is not known whether this form was recorded. Your answers are still here. Log in again in another tab, then press \u201cLook and save\u201d: O4 looks for the form on the server first, so it is not recorded twice.',
   alreadySaved: 'This form is already saved.',
@@ -206,8 +220,7 @@ export const WORDS = {
     'Not saved. Nothing was recorded. The server refused the form, and the server did not say which answer. Your answers are still here.',
   administratorDictionary:
     'Tell your administrator: the form and the server’s dictionary disagree about this question.',
-  sessionEnded:
-    'Not saved. Nothing was recorded. You are no longer logged in. Your answers are still here. Log in again, then save again.',
+  sessionEnded: `${NOTHING_RECORDED} ${LOGGED_OUT} Your answers are still here. Log in again, then save again.`,
   noAnswer:
     'No answer came from the server. It is not known whether the form was recorded. Your answers are still here.',
   noAnswerLook: 'Before sending again, O4 will look for this triage on the server.',
@@ -239,4 +252,44 @@ export const WORDS = {
   providerRefused:
     'Changing the provider of a saved encounter is not built. Nothing was sent. Set it back to save your other changes.',
   editFetch: 'The saved form',
+  // ---- A refused edit. The sentences of docs/forms/nested-groups-finding.md, at the top of the
+  // repository, sections 16 to 18. THEY WAIT FOR THE PROJECT OWNER'S YES.
+  /** The server refused, and what was then read is the form as it was opened. */
+  editNothingRecorded:
+    "Not saved. Nothing was recorded: the server refused the change, and the form on the server is as it was before. Your answers are still here. You can press 'Save changes' again.",
+  /** The server refused, and the form could not then be read. */
+  editNotRead:
+    "The server refused the change, and O4 could not then read the form to see what was recorded. It is not known whether your changes were saved. Your answers are still here. When you press 'Save changes', O4 will read the form first and send nothing twice.",
+  /** The server refused, and part of the change is held: the two lists stand between these. */
+  partlyOpening:
+    'Only part of your changes was saved. The server refused the change, but O4 has read the form and found that part of it was kept.',
+  /** A day written in one of the two lists, as `dateNow` writes the form's. */
+  listDay: longDay,
+  partlySaved: 'Saved:',
+  partlyNotSaved: 'Not saved:',
+  partlyClosing:
+    "Your answers are still here. Check this list, then press 'Save changes' to send what was not saved.",
+  testStruck: (test: string): string => `the test ${test} is no longer ordered`,
+  testNotOrdered: (test: string): string => `the test ${test} was not ordered`,
+  dateNow: (iso: string): string => `the form's date is now ${longDay(iso)}`,
+  providerStill: (name: string): string => `the provider is still ${name}`,
+  /** After a refusal of a changed answer sent with a diagnosis or a test (section 18). */
+  changedApart:
+    'This server may refuse answers changed in the same save as diagnoses or tests. Save the changed answers first, then the diagnoses and tests.',
+  // Not among the sections' sentences: the few words their cases also need. THEY WAIT TOO.
+  testNow: (test: string): string => `the test ${test} is now ordered`,
+  testStill: (test: string): string => `the test ${test} is still ordered`,
+  dateStill: (iso: string): string => `the form's date is still ${longDay(iso)}`,
+  placeNow: (name: string): string => `the place is now ${name}`,
+  placeStill: (name: string): string => `the place is still ${name}`,
+  providerNow: (name: string): string => `the provider is now ${name}`,
+  enteredNotSaved: (label: string, entered: string): string => `${label}: ${entered}`,
+  heldAsNeither: (label: string, was: string, entered: string, held: string): string =>
+    `${label}: was ${was}, entered ${entered}, now ${held}`,
+  /** No answer came to the last save, and the form is found changed: nothing is sent. */
+  changedUnheard:
+    'No answer came from the server to your last save. O4 has now read the form and found that it has changed, so nothing was sent this time.',
+  loggedOutAgain: `${LOGGED_OUT} Log in again, then save again.`,
+  visitEndedAgain: (at: string): string =>
+    `${visitHasEnded(at)} Ask for the visit to be opened again, then save.`,
 } as const;

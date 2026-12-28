@@ -102,6 +102,7 @@ export {
   DATE_OR_LOCATION_WORDS,
   DIAGNOSIS_EDIT_NOT_BUILT,
   PROVIDER_NOT_BUILT,
+  PROVIDER_WITH_STRUCK_DIAGNOSIS,
   type EditPlan,
   type EditResult,
   type EncounterChange,

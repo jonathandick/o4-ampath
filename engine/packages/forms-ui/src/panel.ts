@@ -56,6 +56,7 @@ import {
   QuestionRow,
   type QuestionContext,
 } from './questions.ts';
+import { changesHeld, sameAsOpened, sortAddresses, type Became } from './sorting.ts';
 import { createFormStore, dayOf, type FormStore } from './store.ts';
 import { WORDS } from './words.ts';
 
@@ -147,6 +148,15 @@ interface Opened {
 }
 
 type Held = { value: string; display: string };
+
+/** An edit that was sent and whose outcome is not yet known from the server. */
+interface Sent {
+  edit: EditPlan;
+  /** What was on the screen when it was sent. */
+  wanted: Record<string, Value>;
+  /** Whether the server answered it, with a refusal. */
+  refused: boolean;
+}
 
 /** What is said, and done, once the person's details have been seen to. */
 interface Tail {
@@ -424,6 +434,8 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
   const root = React.useRef<HTMLDivElement | null>(null);
   const began = React.useRef(0);
   const sent = React.useRef(false);
+  // An edit whose outcome could not be read: the next "Save changes" reads before it sends.
+  const unread = React.useRef<Sent | null>(null);
   const fileText = forms.files[handed.formUuid];
   const today = localDay(now());
 
@@ -447,6 +459,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     setPlanStops({});
     setConceptAnswers({});
     setJob(null);
+    unread.current = null;
     setSavedOnce(false);
     setNeeded(null);
     setCorrections({ applied: [] });
@@ -1016,8 +1029,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     return { at: got.stopped === null ? null : clockOf(got.stopped) };
   };
 
-  /** A refusal of a sending that was not read back: what it was, said as the screen says it. */
-  const refusedSend = async (answer: CallRefused, plan: SavePlan | null): Promise<void> => {
+  /** A refusal of a new form's sending: what it was, said as the screen says it. An edit's is not
+   *  told here: nothing but a read of the encounter says what a refused edit left. */
+  const refusedSend = async (answer: CallRefused, plan: SavePlan): Promise<void> => {
     if (!opened) return;
     // Not known whether the form arrived: the answers stay, and the look comes before another sending.
     if (!answer.reached || !answer.nothingRecorded) {
@@ -1025,7 +1039,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       setState('noAnswer');
       setMessage({
         words: WORDS.noAnswer,
-        details: plan === null ? [] : [WORDS.noAnswerLook],
+        details: [WORDS.noAnswerLook],
       });
       return;
     }
@@ -1046,9 +1060,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       setMessage({ words: WORDS.visitEndedSave(stopped), details: [] });
       return;
     }
-    const named = plan === null ? [] : nameRefused(opened.model, plan);
+    const named = nameRefused(opened.model, plan);
     // The answers the server cannot take, by what it says of their concepts (S10-Ga).
-    const cannot = plan === null ? [] : cannotTake(plan, opened.datatypes);
+    const cannot = cannotTake(plan, opened.datatypes);
     // A question whose answer the server cannot take: named by its label above the buttons,
     // and told at the question what she can do (S9 107, S10 117).
     const unanswerable = new Set([
@@ -1543,6 +1557,261 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
         opened.shownDetails,
         opened.conceptIds,
       );
+    const before = readAnswers(model, saved, opened.conceptIds);
+    const questions = questionsOf(model);
+    const keyOf = keysOf(model);
+    const byAddress = (address: string): Question | undefined =>
+      everyQuestion(questions).find((each) => keyOf(each) === address.split('#')[0]);
+    const isField = (address: string): boolean =>
+      ['encounterDatetime', 'encounterProvider', 'encounterLocation', 'personAttribute'].includes(
+        byAddress(address)?.save ?? '',
+      );
+    const labelOf = (address: string): string =>
+      address.startsWith('date_')
+        ? WORDS.dateOf(plain(byAddress(address.slice(5))?.label ?? address))
+        : plain(byAddress(address)?.label ?? address);
+    /** A list of diagnoses or tests is the same list whatever its order. */
+    const same = (address: string, one: Value | undefined, other: Value | undefined): boolean => {
+      const sorted = (value: Value | undefined): unknown =>
+        ['diagnosis', 'testOrder'].includes(byAddress(address)?.save ?? '') && Array.isArray(value)
+          ? [...value].sort()
+          : (value ?? null);
+      return JSON.stringify(sorted(one)) === JSON.stringify(sorted(other));
+    };
+    const isCalculated = (address: string): boolean =>
+      store.question(address)?.calculation?.outcome === 'value';
+
+    /** Whether the session or the visit has ended, for what is said before anything else. */
+    const whatEnded = async (): Promise<{ session: boolean; visit: string | null }> => {
+      const session = await calls.session();
+      const over = session.ok
+        ? !session.session.authenticated
+        : (session.message ?? '').startsWith('Privileges required');
+      return { session: over, visit: over ? null : ((await visitStopped())?.at ?? null) };
+    };
+
+    /** The two lists of a change kept in part, and the answers' dates that moved with the form's. */
+    const listed = (
+      read: HeldEncounter,
+      { edit, wanted: entered }: Sent,
+    ): { saved: string[]; notSaved: string[]; moved: [string, Value][] } => {
+      const held = readAnswers(model, read, opened.conceptIds);
+      const [oldDay, newDay] = [encounterDay(saved.instant), encounterDay(read.instant)];
+      const three = [before, entered, held].map((answers) =>
+        Object.fromEntries(
+          Object.entries(answers).filter(
+            ([address]) => !isField(address) && !isCalculated(address),
+          ),
+        ),
+      );
+      const [was, meant, now] = three as [
+        Record<string, Value>,
+        Record<string, Value>,
+        Record<string, Value>,
+      ];
+      // An answer with no date of its own is at the form's: it moved because the form's date did.
+      const moved: [string, Value][] = [];
+      if (oldDay !== newDay)
+        for (const address of Object.keys(now))
+          if (
+            address.startsWith('date_') &&
+            was[address] === oldDay &&
+            meant[address] === oldDay &&
+            now[address] === newDay
+          ) {
+            moved.push([address, newDay]);
+            for (const each of three) Reflect.deleteProperty(each, address);
+          }
+      // Each test by itself: it is named by itself.
+      for (const each of three)
+        for (const [address, value] of Object.entries(each)) {
+          if (byAddress(address)?.save !== 'testOrder' || !Array.isArray(value)) continue;
+          Reflect.deleteProperty(each, address);
+          for (const test of value) each[`${address}\n${test}`] = 'held';
+        }
+      const sentDay = edit.encounter.date?.sent;
+      const provider = saved.providers[0]?.provider ?? null;
+      was['@date'] = oldDay;
+      meant['@date'] =
+        sentDay === undefined ? oldDay : sentDay.length === 10 ? sentDay : encounterDay(sentDay);
+      now['@date'] = newDay;
+      was['@location'] = saved.location;
+      meant['@location'] = edit.encounter.location ?? saved.location;
+      now['@location'] = read.location;
+      was['@provider'] = provider;
+      meant['@provider'] = edit.encounter.provider?.provider ?? provider;
+      now['@provider'] = read.providers
+        .map((each) => each.provider)
+        .sort()
+        .join(' ');
+
+      const became = sortAddresses(was, meant, now, same);
+      const nameIn = (list: Named[], ids: Value | undefined): string =>
+        typeof ids === 'string' && ids !== ''
+          ? ids
+              .split(' ')
+              .map((uuid) => list.find((each) => each.uuid === uuid)?.display ?? uuid)
+              .join(' and ')
+          : 'none';
+      const tests = became.flatMap(({ address }) => {
+        const [question, test] = address.split('\n');
+        if (question === undefined || test === undefined) return [];
+        const changed = !same(address, was[address], now[address]);
+        return [
+          {
+            question,
+            name: wordsFor(byAddress(question), test),
+            changed,
+            held: now[address] === 'held',
+          },
+        ];
+      });
+      const struck = tests.filter((each) => each.changed && !each.held);
+      const added = tests.filter((each) => each.changed && each.held);
+      // A test struck out with no new one in its place leads: the laboratory no longer has it.
+      const replaced = (each: (typeof tests)[number]): number =>
+        added.some((other) => other.question === each.question) ? 1 : 0;
+      const out = {
+        saved: [...struck]
+          .sort((a, b) => replaced(a) - replaced(b))
+          .map((each) => WORDS.testStruck(each.name)),
+        notSaved: tests
+          .filter((each) => !each.changed)
+          .map((each) =>
+            each.held ? WORDS.testStill(each.name) : WORDS.testNotOrdered(each.name),
+          ),
+        moved,
+      };
+      const field = (address: string, is: Became): boolean =>
+        became.some((each) => each.address === address && each.became === is);
+      const fields: [string, (value: Value | undefined) => string, typeof WORDS.dateNow][] = [
+        ['@date', (value) => String(value), WORDS.dateNow],
+        ['@location', (value) => nameIn(opened.locations, value), WORDS.placeNow],
+        ['@provider', (value) => nameIn(opened.providers, value), WORDS.providerNow],
+      ];
+      const stills = [WORDS.dateStill, WORDS.placeStill, WORDS.providerStill];
+      for (const [index, [address, name, said]] of fields.entries()) {
+        if (field(address, 'recorded')) out.saved.push(said(name(now[address])));
+        else if (field(address, 'notRecorded'))
+          out.notSaved.push((stills[index] ?? said)(name(now[address])));
+        else if (field(address, 'otherwise'))
+          out.notSaved.push(
+            WORDS.heldAsNeither(
+              address.slice(1),
+              name(was[address]),
+              name(meant[address]),
+              name(now[address]),
+            ),
+          );
+      }
+      out.saved.push(...added.map((each) => WORDS.testNow(each.name)));
+      for (const { address, became: is } of became) {
+        if (address.startsWith('@') || address.includes('\n')) continue;
+        const question = byAddress(address);
+        const words = (value: Value | undefined): string => wordsFor(question, value);
+        const label = labelOf(address);
+        if (is === 'recorded')
+          out.saved.push(`${label}, ${words(was[address])} to ${words(now[address])}`);
+        else if (is === 'notRecorded')
+          out.notSaved.push(WORDS.enteredNotSaved(label, words(meant[address])));
+        else
+          out.notSaved.push(
+            WORDS.heldAsNeither(
+              label,
+              words(was[address]),
+              words(meant[address]),
+              words(now[address]),
+            ),
+          );
+      }
+      return out;
+    };
+
+    /**
+     * What became of an edit the server did not take, said from what was read of the encounter and
+     * from nothing else. Where part of it is held, the read becomes the saved encounter.
+     */
+    const tellUnsaved = (
+      read: HeldEncounter | null,
+      what: Sent,
+      ended: { session: boolean; visit: string | null },
+      author = '',
+    ): void => {
+      const first = ended.session
+        ? WORDS.loggedOutAgain
+        : ended.visit === null
+          ? ''
+          : WORDS.visitEndedAgain(ended.visit);
+      const unchanged = read !== null && sameAsOpened(saved, read);
+      let words: string;
+      if (read === null) {
+        unread.current = what;
+        words = [first, what.refused ? WORDS.editNotRead : WORDS.noAnswer]
+          .filter(Boolean)
+          .join(' ');
+      } else if (unchanged) {
+        unread.current = null;
+        words = ended.session
+          ? WORDS.sessionEnded
+          : ended.visit === null
+            ? WORDS.editNothingRecorded
+            : WORDS.visitEndedSave(ended.visit);
+      } else {
+        unread.current = null;
+        const lists = listed(read, what);
+        const list = (heading: string, items: string[]): string =>
+          items.length === 0
+            ? ''
+            : `${heading} ${items.join('; ').replace(/\d{4}-\d{2}-\d{2}/g, WORDS.listDay)}.`;
+        words = [
+          first,
+          what.refused ? WORDS.partlyOpening : WORDS.changedUnheard,
+          list(WORDS.partlySaved, lists.saved),
+          list(WORDS.partlyNotSaved, lists.notSaved),
+          WORDS.partlyClosing,
+        ]
+          .filter(Boolean)
+          .join(' ');
+        // From here the next save is planned against what the server holds: only the rest is sent.
+        for (const [address, day] of lists.moved)
+          if (same(address, store.answers()[address], before[address])) store.set(address, day);
+        for (const each of read.diagnoses ?? [])
+          if (each.concept !== null && each.display) opened.names.set(each.concept, each.display);
+        for (const each of read.orders ?? []) opened.names.set(each.concept, each.display);
+        setHeldOrders(read.orders ?? []);
+        setOpened({ ...opened, saved: read });
+      }
+      const { edit } = what;
+      const beside =
+        (edit.diagnoses?.void.length ?? 0) + (edit.diagnoses?.add.length ?? 0) > 0 ||
+        (edit.orders?.void.length ?? 0) + (edit.orders?.add.length ?? 0) > 0;
+      if (what.refused && beside && changesHeld(saved, edit.replace))
+        words = `${words} ${WORDS.changedApart}`;
+      setState(
+        ended.session
+          ? 'sessionEnded'
+          : read === null && !what.refused
+            ? 'noAnswer'
+            : 'refusedGeneral',
+      );
+      setMessage({ words, details: [], ...(author === '' ? {} : { author }) });
+    };
+
+    // After a save whose outcome could not be read, the encounter is read before anything is sent.
+    let readFirst: HeldEncounter | null = null;
+    const waiting = unread.current;
+    if (waiting !== null) {
+      setState('saving');
+      setMessage({ words: WORDS.saving, details: [] });
+      const got = await calls.readEncounter(saved.uuid);
+      if (!got.ok || !sameAsOpened(saved, got.encounter)) {
+        setConfirm(null);
+        tellUnsaved(got.ok ? got.encounter : null, waiting, await whatEnded());
+        return;
+      }
+      readFirst = got.encounter;
+    }
+
     /** Held, and a begun order that was taken off the list is put back with its reason. */
     const hold = (
       stops: { message: string; address?: string; question?: string; kind?: string }[],
@@ -1586,7 +1855,10 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     if (result.edit.orders && result.edit.orders.void.length > 0) {
       setState('saving');
       setMessage({ words: WORDS.saving, details: [] });
-      const fresh = await calls.readEncounter(saved.uuid);
+      const fresh =
+        readFirst === null
+          ? await calls.readEncounter(saved.uuid)
+          : { ok: true as const, encounter: readFirst };
       if (!fresh.ok) {
         setState('saveHeld');
         setMessage({ words: WORDS.ordersNotRead, details: [] });
@@ -1604,27 +1876,6 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       }
     }
     const edit: EditPlan = result.edit;
-    const before = readAnswers(model, saved, opened.conceptIds);
-    const questions = questionsOf(model);
-    const keyOf = keysOf(model);
-    const byAddress = (address: string): Question | undefined =>
-      everyQuestion(questions).find((each) => keyOf(each) === address.split('#')[0]);
-    const isField = (address: string): boolean =>
-      ['encounterDatetime', 'encounterProvider', 'encounterLocation', 'personAttribute'].includes(
-        byAddress(address)?.save ?? '',
-      );
-    const labelOf = (address: string): string =>
-      address.startsWith('date_')
-        ? WORDS.dateOf(plain(byAddress(address.slice(5))?.label ?? address))
-        : plain(byAddress(address)?.label ?? address);
-    /** A list of diagnoses or tests is the same list whatever its order. */
-    const same = (address: string, one: Value | undefined, other: Value | undefined): boolean => {
-      const sorted = (value: Value | undefined): unknown =>
-        ['diagnosis', 'testOrder'].includes(byAddress(address)?.save ?? '') && Array.isArray(value)
-          ? [...value].sort()
-          : (value ?? null);
-      return JSON.stringify(sorted(one)) === JSON.stringify(sorted(other));
-    };
     /** Each answer the nurse changed (not calculated, not an encounter field) as words. */
     const changes = (after: Record<string, Value>): string[] => {
       const out: string[] = [];
@@ -1658,9 +1909,22 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     }
     setState('saving');
     setMessage({ words: WORDS.saving, details: [] });
+    unread.current = null;
+    const entered = { ...store.answers() };
     const done = await calls.editEncounter(saved.uuid, edit);
     if (!done.ok) {
-      await refusedSend(done, null);
+      const what: Sent = { edit, wanted: entered, refused: done.reached };
+      // No answer at all: the request may still be at work, so a read now would prove nothing.
+      if (!done.reached) {
+        unread.current = what;
+        setState('noAnswer');
+        setMessage({ words: WORDS.noAnswer, details: [] });
+        return;
+      }
+      // Answered with a refusal, whatever its status: part of it may be held all the same.
+      const ended = await whatEnded();
+      const now = await calls.readEncounter(saved.uuid);
+      tellUnsaved(now.ok ? now.encounter : null, what, ended, done.message ?? '');
       return;
     }
     const read = await calls.readEncounter(saved.uuid);

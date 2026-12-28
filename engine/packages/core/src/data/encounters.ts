@@ -32,7 +32,8 @@ export interface BackendRefusal {
   message?: string;
   /**
    * True only where it is known that nothing was recorded: a create answered with 400 (the
-   * amendment's trial 2). When no answer came, the request may or may not have arrived.
+   * amendment's trial 2). Not to be trusted for an edit: the screen does not read it there. When no
+   * answer came, the request may or may not have arrived.
    */
   nothingRecorded: boolean;
 }
@@ -147,8 +148,8 @@ const READ_BACK =
   'visit:(uuid),patient:(uuid),encounterProviders:(uuid,provider:(uuid),encounterRole:(uuid)),' +
   'obs:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
   // Members two levels down: a group may be a member of a group.
-  'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath,' +
-  'groupMembers:(uuid,concept:(uuid),value,voided,formFieldNamespace,formFieldPath))),' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath))),' +
   'diagnoses:(uuid,diagnosis:(coded:(uuid,display),nonCoded),certainty,rank,voided,formFieldNamespace,' +
   'formFieldPath),' +
   'orders:(uuid,voided,action,concept:(uuid,display),orderNumber,orderer:(uuid),careSetting:(uuid),' +
@@ -636,7 +637,9 @@ async function providerChange(
  * A void goes by identity; a group is voided with each of its members named (trial 8, D1); a
  * replacement is the old identity with the new value, and the backend makes the new observation
  * pointing back; a new answer goes as in a create. Only the encounter fields that changed are sent
- * (D5). A refusal changes nothing.
+ * (D5). A refused request may still keep part of itself (a struck order, a new date), so what a
+ * refusal left is told only by reading the encounter (docs/forms/refusal-trial-3.md, at the top of
+ * the repository).
  */
 export async function editEncounter(
   uuid: string,
