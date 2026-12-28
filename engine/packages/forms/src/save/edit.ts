@@ -312,13 +312,6 @@ export const PROVIDER_NOT_BUILT = 'changing the provider of a saved encounter is
  */
 export const PROVIDER_WITH_STRUCK_DIAGNOSIS =
   'Not sent. The server does not take a change of provider and the removal of a diagnosis in one save. Nothing has been sent. Put the diagnosis back and save the change of provider. Then remove the diagnosis and save again.';
-/**
- * The server refuses a changed answer beside a swapped test, or a changed date with a new test, and
- * keeps part of it: the struck test, the date (docs/forms/refused-number-matrix.md). So no edit that
- * changes an answer, adds a test and also strikes one out or changes the date is planned, for now.
- */
-export const CHANGED_ANSWER_WITH_ADDED_TEST =
-  'Not sent. On this server a save that changes an answer, adds a test and also removes a test or changes the form\u2019s date is refused, and can lose a test. Nothing has been sent. Save your changed answers first. Then make the changes to tests and the date and save again.';
 
 function sameDay(planned: PlannedObservation, held: HeldObservation, instant: string): boolean {
   return planned.date === undefined || (held.date ?? encounterDay(instant)) === planned.date;
@@ -579,17 +572,6 @@ export function planEdit(
   const voided: Voiding[] = [...left.values()]
     .flat()
     .map((each) => ({ uuid: each.uuid, path: each.path, group: each.group }));
-
-  // Here `replace` holds the changed answers only; those a new date sends again are not yet in it.
-  if (
-    replace.length > 0 &&
-    orders.add.length > 0 &&
-    (orders.void.length > 0 || encounter.date !== undefined)
-  )
-    return {
-      planned: false,
-      stops: [{ kind: 'encounterField', message: CHANGED_ANSWER_WITH_ADDED_TEST }],
-    };
 
   if (
     fieldChanged &&

@@ -1,13 +1,7 @@
-// The builder's own small tests of the two stops on an edit the server would refuse and might keep
-// part of. These are NOT the locked checks. Everything here is made up.
+// The builder's own small tests of the stop on an edit that changes the provider and strikes out a
+// diagnosis. These are NOT the locked checks. Everything here is made up.
 import { describe, expect, it } from 'vitest';
-import {
-  CHANGED_ANSWER_WITH_ADDED_TEST,
-  planEdit,
-  PROVIDER_WITH_STRUCK_DIAGNOSIS,
-  readAnswers,
-  workOut,
-} from '../index.js';
+import { planEdit, PROVIDER_WITH_STRUCK_DIAGNOSIS, readAnswers, workOut } from '../index.js';
 import type { HeldEncounter } from './compare.js';
 import type { FormModel, Question } from '../model/model.js';
 import type { Value } from '../rules/evaluate.js';
@@ -153,31 +147,5 @@ describe('a change of provider with a diagnosis struck out', () => {
     expect(
       planned({ problems: ['problem-b'], when: '2026-12-20', tests: ['test-b'] }),
     ).toMatchObject({ planned: true, edit: { orders: { void: [{ uuid: 'order-a' }] } } });
-  });
-});
-
-describe('a changed answer, a test added, and a test struck out or the date changed', () => {
-  const stopped = {
-    planned: false,
-    stops: [{ kind: 'encounterField', message: CHANGED_ANSWER_WITH_ADDED_TEST }],
-  };
-  const note = 'other words';
-
-  it('is stopped with a test swapped, the date changed, or both', () => {
-    expect(planned({ note, tests: ['test-b'] })).toEqual(stopped);
-    expect(planned({ note, tests: ['test-a', 'test-b'], when: '2026-12-20' })).toEqual(stopped);
-    expect(planned({ note, tests: ['test-b'], when: '2026-12-20' })).toEqual(stopped);
-  });
-
-  it('is not stopped with no answer changed', () => {
-    expect(planned({ tests: ['test-b'] })).toMatchObject({ planned: true });
-    expect(planned({ tests: ['test-b'], when: '2026-12-20' })).toMatchObject({ planned: true });
-  });
-
-  it('is not stopped for a changed answer with less than both changes of tests', () => {
-    expect(planned({ note, tests: ['test-a', 'test-b'] })).toMatchObject({ planned: true });
-    expect(planned({ note, tests: [] })).toMatchObject({ planned: true });
-    expect(planned({ note, tests: [], when: '2026-12-20' })).toMatchObject({ planned: true });
-    expect(planned({ note, when: '2026-12-20' })).toMatchObject({ planned: true });
   });
 });
