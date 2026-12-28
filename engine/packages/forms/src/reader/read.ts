@@ -9,6 +9,7 @@ import type {
   Finding,
   FormModel,
   FormReport,
+  Holder,
   NotBuilt,
   Page,
   Place,
@@ -98,6 +99,22 @@ const LOOKS_WRONG: Readonly<Record<string, readonly (readonly [string, string])[
 };
 const isObject = (value: Json | undefined): value is JsonObject =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/**
+ * True for a holder (docs/forms/nested-groups-finding.md, section 3): a label and questions and no
+ * id, `type` or `questionOptions`. Any other key, such as a hide, would be lost with it, so such an
+ * entry is not read as a holder. `isExpanded` only says how it starts out.
+ */
+export function isHolder(entry: unknown): entry is { label: string; questions: unknown[] } {
+  if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) return false;
+  const { label, questions, isExpanded, ...rest } = entry as Record<string, unknown>;
+  void isExpanded;
+  return typeof label === 'string' && Array.isArray(questions) && Object.keys(rest).length === 0;
+}
+
+/** What the report says of a holder that was read. */
+export const holderWords = (label: string): string =>
+  `"${label}": this entry has no id and no kind. It is read as a holder: a heading over its questions, which are asked in its place and saved as they are. Nothing is saved for the holder itself.`;
 
 interface PendingRule {
   rule: Rule;
@@ -510,6 +527,38 @@ function readNaming(
   };
   /** How many groups each question is inside, itself among them where it is one. */
   const groupsDownTo = new Map<Question, number>();
+
+  /** One entry of a list of questions: the question it is, or those of the holder it is. */
+  function readEntry(
+    written: Json,
+    where: Place,
+    repeat: string | undefined,
+    groups: string[] = [],
+    inside?: Question,
+    holders: Holder[] = [],
+  ): Question[] {
+    // AMPATH's matter alone: its own engine reads such an entry so (the page, section 3).
+    if (!o3 && isObject(written) && isHolder(written)) {
+      const holder: Holder = { label: written.label };
+      let inner: Json[] = [];
+      meet(written, Q, where, {
+        label: () => undefined,
+        questions: (value) => (inner = value as Json[]),
+      });
+      reported.push({
+        cause: 'P3',
+        where: { ...where, key: Q },
+        what: holderWords(holder.label),
+        toDo: `${AUTHOR} an entry with no id and no kind is a slip in the file: say what it is meant to be.`,
+      });
+      return inner.flatMap((item) =>
+        readEntry(item, where, repeat, groups, inside, [...holders, holder]),
+      );
+    }
+    const question = readQuestion(written, where, repeat, groups, inside);
+    if (question && holders.length > 0) question.holders = holders;
+    return question ? [question] : [];
+  }
 
   function readQuestion(
     written: Json,
@@ -1339,10 +1388,10 @@ function readNaming(
     questions.push({ question, repeat, where: at, groups, ...(inside ? { inside } : {}) });
     const innerRepeat = question.kind === 'repeating' ? id : repeat;
     if (question.kind === 'repeating' && repeat !== undefined) repeatAbove.set(id, repeat);
-    for (const item of inner) {
-      const read = readQuestion(item, where, innerRepeat, [...groups, question.label], question);
-      if (read) question.questions.push(read);
-    }
+    for (const item of inner)
+      question.questions.push(
+        ...readEntry(item, where, innerRepeat, [...groups, question.label], question),
+      );
     return question;
   }
 
@@ -1504,10 +1553,8 @@ function readNaming(
                       refuse(inSection, Q, list);
                       return;
                     }
-                    for (const item of list) {
-                      const question = readQuestion(item, inSection, undefined);
-                      if (question) section.questions.push(question);
-                    }
+                    for (const item of list)
+                      section.questions.push(...readEntry(item, inSection, undefined));
                   },
                 });
                 page.sections.push(section);
