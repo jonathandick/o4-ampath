@@ -92,6 +92,82 @@
     {
       "id": "refused-18-visit",
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"Nothing was recorded. This visit was ended\", of an edit kept in part."
+    },
+    {
+      "id": "refused-1-date",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-2-place",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-2-both",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-14-value",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-14-cleared",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-14-provider",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-14-diagnosis",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-14-order",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both, and the server leaves the held answers under the old date."
+    },
+    {
+      "id": "refused-4-refused",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). It needs piece 2 too. Red: one request carries both."
+    },
+    {
+      "id": "refused-4-otherwise",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-4-not-read",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-5-date",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-5-place",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-5-answer",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
+    },
+    {
+      "id": "refused-6-date-refused",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). It needs piece 2 too. Its words wait for the project owner's yes (support/refused-words.ts). Red: one request carries both."
+    },
+    {
+      "id": "refused-6-no-answer",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). It needs piece 2 too. Red: one request carries both."
+    },
+    {
+      "id": "refused-6-not-read",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). It needs piece 2 too. Red: one request carries both."
+    },
+    {
+      "id": "refused-19-own-date",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Its words wait for the project owner's yes (support/refused-words.ts). Red: the confirmation says nothing of the answer's own date."
+    },
+    {
+      "id": "refused-19-entered",
+      "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Its words wait for the project owner's yes (support/refused-words.ts). Red: the confirmation says nothing of the answer's own date."
     }
   ],
   "dropped": [
