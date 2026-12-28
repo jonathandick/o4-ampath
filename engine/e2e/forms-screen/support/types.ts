@@ -115,6 +115,42 @@ export interface Setup {
    * `conceptAnswers` lists, and with the concept itself where it is asked for by its own id.
    */
   medicines?: Record<string, boolean>;
+  // The refused edit (docs/forms/nested-groups-finding.md, sections 16 and 17, at the top of the
+  // repository). Absent by default, and the page is then what it was.
+  /** The saved encounter is kept by a server that carries out each edit (page/keeping-server.ts). */
+  server?: KeepingServer;
+}
+/** What the keeping server does otherwise than carry out an edit and tell what came of it. */
+export interface KeepingServer {
+  /** One entry to each `editEncounter`, in turn; none, or an empty one: it is carried out. */
+  answers?: EditAnswer[];
+  /** After an edit the observations are listed the other way about: rows, members and ticks. */
+  reorders?: boolean;
+  /** Reading the encounter is answered with a 500, until `window.__o4Server.readsAgain()`. */
+  readsFail?: boolean;
+}
+export interface EditAnswer {
+  /** Refused, with this status. Nothing is kept of it but what `keeping` says. */
+  refused?: number;
+  /** What is kept of a refused edit: its struck orders, this new date, these values in place of its own. */
+  keeping?: { struckOrders?: boolean; date?: string; values?: Record<string, unknown> };
+  /** No answer comes, and the edit is not there: 'lost' for good, 'late' until `__o4Server.arrive()`. */
+  noAnswer?: 'lost' | 'late';
+  /** With `noAnswer`: the status of what stood in front of the server (502, 503 or 504). */
+  noAnswerStatus?: number;
+  /** Taken, and held otherwise than sent: by question, or in the encounter's own fields. */
+  holds?: {
+    values?: Record<string, unknown>;
+    ownDates?: Record<string, string>;
+    /** One of the question's observations fewer. */
+    without?: string;
+    /** One of the question's observations twice. */
+    twice?: string;
+    instant?: string;
+    location?: string;
+  };
+  /** From this answer on the encounter cannot be read. */
+  thenReadsFail?: boolean;
 }
 export interface LogEntry {
   call: string;
@@ -128,6 +164,13 @@ declare global {
     __o4Release: (name: string) => void;
     /** Sprint 9: draws the form of the text in place of the one on the page. */
     __o4Draw: (formText: string) => void;
+    /** The server that keeps, where `setup.server` is set (page/keeping-server.ts). */
+    __o4Server: {
+      held: () => Record<string, unknown>;
+      /** The edit that got no answer and was still on its way is carried out now. */
+      arrive: () => void;
+      readsAgain: () => void;
+    };
     /** The core and the screen as the page compiled them, for the checks to run in the page. */
     __o4: {
       forms: unknown;

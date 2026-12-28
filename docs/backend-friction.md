@@ -23,9 +23,25 @@ One line for each place where the backend made a screen or a script harder than 
 - An edit that in one request changes an encounter's date or location and adds a number inside a
   group the encounter already holds is answered 500, "possible non-threadsafe access to session",
   in part of the tries, and in every try when it also voids every member the group holds. Nothing
-  is changed. Met on the Docker backend with made-up data (`docs/forms/refused-edit-trial.md`, on
-  the branch `backend-tries`). The date or location alone, and the answers alone, are taken. The
-  forms engine is to send such an edit as two requests, the answers first and then the date and
-  location, and to say plainly when a refusal recorded nothing
-  (`docs/forms/nested-groups-finding.md`, section 16). Not yet built: until then the screen says
-  that it is not known whether the form was recorded.
+  is changed. Met on the Docker backend with made-up data (`docs/forms/refused-edit-trial.md`, and
+  `docs/forms/two-request-trial.md` on the branch `two-request-trial`). The date or location alone,
+  and the answers alone, are taken. The forms engine is to send every edit that changes the date
+  or location and anything else as two requests, the answers first
+  (`docs/forms/nested-groups-finding.md`, sections 16 and 17). Not yet built.
+- An edit that replaces the provider and strikes out a held diagnosis in one request is answered
+  400 every time; each alone is taken. The forms engine is to stop such an edit before sending it
+  and ask for two saves (section 17, part 2). Not yet built.
+- That 400 does not mean nothing was recorded. When the same request adds a test order, a held
+  order it struck out stays struck out, and a date it changed stays changed; the rest is not
+  held. The forms engine today says "Nothing was recorded" after any 400. It is to read the
+  encounter after every refused edit and say what the read shows (section 17, part 1). Not yet
+  built.
+- An edit that changes the date and adds a test order in one request is answered 200 and leaves
+  the observations the encounter already held under the old date. Without the order they move to
+  the new date. Two requests avoid it.
+- An observation's own date equal to the encounter's date is not told from no date of its own:
+  when the encounter's date is changed, it moves too. The forms engine is to say so before the
+  date is changed (section 17, part 3).
+- After a change of date the server lists the rows of a repeating group, their members and the
+  ticks of a list in another order, each under a new identity. The place each holds in the form
+  is kept.

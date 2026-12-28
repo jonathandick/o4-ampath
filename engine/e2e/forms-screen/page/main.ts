@@ -15,6 +15,7 @@ import triageText from '../../../harness/forms/ampath/poc triage encounter form 
 import dictionaryFile from '../../../harness/forms-dictionary/ampath-dictionary.json';
 
 import type { Setup } from '../support/types.js';
+import { keepingCalls } from './keeping-server.js';
 
 export const FORM_RECORD = 'b7a1f2e0-03a3-4c1e-9d0f-0f4a5e3c2a01';
 export const PROVIDER_ROLE = 'role-made-up-1';
@@ -474,6 +475,8 @@ const calls = {
   ...inPartsCalls,
   ...sprint9Calls,
   ...(setup.noOpenPanel ? {} : panelCalls),
+  // A server that carries out the edits handed to it, for the checks of a refused edit.
+  ...(setup.server ? keepingCalls({ ...setup, server: setup.server }, log) : {}),
 };
 
 const slot =
