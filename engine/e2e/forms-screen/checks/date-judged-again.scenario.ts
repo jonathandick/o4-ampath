@@ -164,3 +164,74 @@ test(
     expect((await heldNow(page))['instant']).toBe(at(NEW_DAY));
   },
 );
+
+// Two details the project owner settled: how the five marks are written, and that a number changed in
+// the same save is judged by its new value. The sentences with a critical mark are written out whole,
+// so that the words of the marks are held here and not only passed through.
+const CRITICAL = [
+  [
+    'judged-again-critically-low',
+    'critically low',
+    { ...STEADY, low: 62 },
+    "Resting pulse 62, critically low, will be marked low: the server judges it again by the patient's age today",
+  ],
+  [
+    'judged-again-critically-high',
+    'critically high',
+    { ...STEADY, fast: 125 },
+    "Running pulse 125, high, will be marked critically high: the server judges it again by the patient's age today",
+  ],
+] as const;
+for (const [id, mark, values, sentence] of CRITICAL)
+  test(
+    titled(
+      id,
+      `section 20, part (1): a number whose mark at one of the two ages is ${mark}: the mark is written “${mark}”. The fault: it is written in other words`,
+    ),
+    PIECE,
+    async ({ page }) => {
+      await openChild(page, childs(values));
+      await setDate(page);
+      namesOnly(await confirmation(page), [sentence]);
+    },
+  );
+test(
+  titled(
+    'judged-again-unchanged',
+    'section 20, part (1): the date changed and a number left as it was, normal at 5 and high at 6: it is named. The fault: only numbers changed in the same save are named',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await openChild(page, childs({ ...STEADY, sitting: 113 }));
+    await setDate(page);
+    namesOnly(await confirmation(page), [WORDS.judgedAgain(LABEL.sitting, 113, 'normal', 'high')]);
+  },
+);
+test(
+  titled(
+    'judged-again-changed-same-mark',
+    'section 20, part (1): the date changed and, in the same save, a pulse changed from 113 to 118, high at 5 and at 6: nothing is said of it, though the value held before would have had another mark. The faults: the value held before is judged; or a mark that changes with the value is said to change with the date',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await openChild(page, childs({ ...STEADY, sitting: 113 }));
+    await typeInto(page, 'sitting', '118');
+    await setDate(page);
+    const words = await confirmation(page);
+    expect(words).toContain(`${LABEL.sitting}, 113 to 118`);
+    namesOnly(words, []);
+  },
+);
+test(
+  titled(
+    'judged-again-changed-other-mark',
+    'section 20, part (1): the date changed and, in the same save, a pulse changed from 100, normal at both ages, to 113, normal at 5 and high at 6: it is named, with the new value. The faults: a changed number is never named; or it is named with the value held before',
+  ),
+  PIECE,
+  async ({ page }) => {
+    await openChild(page, childs(STEADY));
+    await typeInto(page, 'sitting', '113');
+    await setDate(page);
+    namesOnly(await confirmation(page), [WORDS.judgedAgain(LABEL.sitting, 113, 'normal', 'high')]);
+  },
+);
