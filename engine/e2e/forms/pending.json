@@ -83,10 +83,6 @@
       "needs": "`requestsOf`, as changed-23-alone. Red: two requests, the first with the changed answers and the diagnoses and orders."
     },
     {
-      "id": "changed-23-date-alone",
-      "needs": "the date alone (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 2, and part 3, piece 2: built before `requestsOf`, and this entry goes with it). Red: where one answer has a date of its own, a new date alone sends every answer again by its identity with its value, beside the date."
-    },
-    {
       "id": "changed-24-beside",
       "needs": "`requestsOf`, as changed-23-alone. Red: one request, refused with 400, \"Editing the fields [valueNumeric] on Obs is not allowed\".",
       "backend": true
