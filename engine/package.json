@@ -27,6 +27,7 @@
     "check:forms-count": "harness/check-forms-count.sh",
     "check:forms-screen": "harness/check-forms-screen.sh",
     "check:forms-browser": "harness/check-forms-browser.sh",
+    "check:forms-browser:nairobi": "harness/check-forms-browser-nairobi.sh",
     "forms-checks:install": "cd sites/forms-checks && IBM_TELEMETRY_DISABLED=true npm ci --ignore-scripts --no-audit --no-fund",
     "forms-checks:bundle": "node packages/forms-ui/scripts/bundle.mjs sites/forms-checks/o4-form/src",
     "forms-checks:build": "npm run forms-checks:bundle && node packages/assemble/bin/o4-assemble.js build --site sites/forms-checks",

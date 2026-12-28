@@ -71,6 +71,7 @@ contact no server but that one.
 | On Nairobi   | none              | 2         | 161, 1 pending                                    |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
+| On Nairobi   | none off its list | 2         | 121, 8 pending, 8 known                           |
 | Count        | none off its list | 2         | 50 of 63 forms in use filled, saved and read back |
 | Form checker | none              | 2         | 113, 1 pending                                    |
 | O3 dialect   | none              | 0         | 27                                                |

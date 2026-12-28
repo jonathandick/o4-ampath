@@ -52,8 +52,8 @@ The last three passed the first Nairobi run: they asked for what the product the
 
 ## What this does not show
 
-- **Only the backend suite was run on Nairobi time.** No screen and no browser was tried on such a
-  server.
+- **The screen suite was not run on Nairobi time.** It uses no backend. The browser suite was; see
+  "The browser suite" below.
 - **The command leaves the computer that runs the tests on its own zone** (UTC here). A clinic's
   computer is on Nairobi time. The first run was also made once with `TZ=Africa/Nairobi` set for the
   tests: 154 passed, the same six left out. That was not repeated after the mending.
@@ -63,3 +63,90 @@ The last three passed the first Nairobi run: they asked for what the product the
 - `s10-Mb-clock` is pending on UTC too, so it was not run here.
 - A passing test is not proof that nothing depends on the zone: a test sees only what it looks at,
   at the hours its made-up data uses.
+
+## The browser suite
+
+Run on 28 Dec 2026 between 22:27 and 23:15 UTC (from 01:27 on 29 Dec in Nairobi), with made-up data
+only. From `engine/`:
+
+```sh
+npm run check:forms-browser:nairobi
+FORMS_BROWSER_TIMEZONE=America/New_York npm run check:forms-browser:nairobi
+```
+
+It resets the backend, starts it on Africa/Nairobi as above, and runs the browser suite's checks as
+they are, with the browser on Africa/Nairobi, or on the zone named. It first prints the zone the
+application server, the database and the browser each report. A check that names its own zone for
+the browser keeps it. The computer running the tests stayed on UTC. **It throws away what was saved,
+and leaves the backend on Nairobi time.**
+
+### What came out
+
+| Server  | Browser          | Passed | Failed | Pending, not run |
+| ------- | ---------------- | ------ | ------ | ---------------- |
+| UTC     | UTC              | 129    | 0      | 8                |
+| Nairobi | Africa/Nairobi   | 121    | 8      | 8                |
+| Nairobi | America/New_York | 121    | 8      | 8                |
+
+Ten tests in all failed on Nairobi time and passed on UTC. No check and no product code was changed.
+The ten are on `engine/e2e/forms-browser/known-on-nairobi.json`, each with the browser zones it failed
+with; the Nairobi command leaves those out, names them, and exits 2.
+
+**How they were sorted.** A test stops at its first failed line. So a throwaway copy of each of the
+ten was run with only the expected day, hour or instant corrected for the zone, with each of the two
+browser zones. All ten passed whole, and the copies were deleted.
+
+### 1. The product is wrong
+
+**None found** by these runs.
+
+### 2. The check assumes UTC, or that the browser is on the server's zone; the product is right
+
+With the browser on Nairobi and with it on New York:
+
+| Test                     | Its message (expected, then what was got)                                                           | What the check assumes                                                                                  |
+| ------------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| `s8-browser-Hd`          | `toEqual`: `["2026-12-26"]`, got `["2026-12-25"]`                                                   | reads a result date's day in UTC; 00:00 in Nairobi is the evening before                                |
+| `s8-browser-Zd-UTC`      | `toEqual`: `1797292800000` (15 Dec 00:00 UTC), got `1797282000000` (3 h earlier)                    | the day is held at 00:00 UTC; it is held at 00:00 by the server's clock, as the backend suite now holds |
+| `s8-browser-Zd-Nairobi`  | the same                                                                                            | the same                                                                                                |
+| `s8-browser-Zd-New-York` | the same                                                                                            | the same                                                                                                |
+| `s9-browser-Ka`          | `toContainText`: "this visit was ended at 22:49", got "… at 01:49" (New York run: 23:04, got 18:04) | the screen says the hour in UTC; it says it by the browser's clock                                      |
+| `s9-browser-Kc`          | `toContainText`: "This visit was ended at 22:49", got "… at 01:49" (New York run: 23:04, got 18:04) | the same                                                                                                |
+
+With the browser on Nairobi only:
+
+| Test            | Its message                                                                                                      | What the check assumes                                               |
+| --------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `s9-browser-Ea` | `toContainText`: "Last value: 64, from Adult return visit (AMPATH test data), 29 Sep 2026", got "…, 30 Sep 2026" | an earlier value's day is its UTC day; the screen says the browser's |
+| `s9-browser-Eb` | `toContainText`: "Last value: 64, 29 Sep 2026", got "Last value: 64, 30 Sep 2026"                                | the same                                                             |
+
+With the browser on New York only:
+
+| Test             | Its message                                                   | What the check assumes                                           |
+| ---------------- | ------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `s10-browser-Aa` | `toBe`: `"2026-12-28"`, got `"2026-12-29"`                    | the day as the server writes the saved time is the browser's day |
+| `s6-browser-Wa`  | `toEqual`: the pulse dated `"2026-12-28"`, got `"2026-12-29"` | the same                                                         |
+
+### 3. Cannot tell
+
+**None.**
+
+### A laptop set to the wrong zone
+
+No failure, and what the checks ask for, but worth knowing. With the server on Nairobi and the
+browser on New York, the screen speaks by the laptop's clock. In the New York run a visit ended at
+02:04 on the clinic's clock was said to have ended "at 18:04". `s10-browser-Aa`'s form said it would
+be dated 28 December, and the server then held the saved time as 29 December, Nairobi's day. The
+instant saved was right. Whether the screen should warn of such a laptop, or speak by the server's
+clock, is a design question that nothing here decides.
+
+### What these two runs do not show
+
+- **Only one hour of the day.** What fails depends on whether it is the same day in the two zones.
+  `s9-browser-Ea` and `-Eb` passed the New York run, made while New York and UTC had the same day;
+  from 00:00 to 05:00 UTC they do not, and these two may then be red there. They are listed only for
+  the browser they were seen to fail with. No run was made in Nairobi's working hours.
+- The eight pending tests were not run.
+- A browser on UTC against the Nairobi server was not run as a whole (three tests name their own
+  zone, UTC among them).
+- A passing test is not proof that nothing depends on the zone.
