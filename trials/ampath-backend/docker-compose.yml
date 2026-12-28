@@ -1,0 +1,59 @@
+# TRIAL ONLY (docs/trials/ampath-backend-image.md). AMPATH's public backend image on an empty
+# database, thrown away afterwards. Modelled on the public compose files of AMPATH/O3-amrs at
+# e31bdab (docker-compose.yml and docker-compose-db.yml), written afresh. Made-up data only.
+#
+# What differs from AMPATH's:
+#   - each image is named by its digest, because `latest` moves;
+#   - one port, open to this computer only (AMPATH's opens 80 and 9200 to the network);
+#   - no search service (OpenMRS uses its built-in search), no Odoo, no gateway, no frontend;
+#   - the FHIR proxy's settings file is our own, switched off (the server does not start without one);
+#   - the containers cannot reach the internet: outside names do not resolve and traffic going out
+#     is not translated. So the backend cannot contact any AMPATH server, whatever its settings say.
+# The passwords are this repository's own well-known test passwords, not AMPATH's.
+name: ampath-backend-trial
+
+services:
+  backend:
+    # Tag `latest` on 28 Dec 2026.
+    image: ghcr.io/ampath/o3-amrs-backend@sha256:1c92bf26113fa532e53711224f875e79b37aad46ed188ccb14cd74423b5d0967
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      OMRS_CONFIG_MODULE_WEB_ADMIN: 'true'
+      OMRS_CONFIG_AUTO_UPDATE_DATABASE: 'true'
+      OMRS_CONFIG_CREATE_TABLES: 'true'
+      OMRS_CONFIG_CONNECTION_SERVER: db
+      OMRS_CONFIG_CONNECTION_DATABASE: openmrs
+      OMRS_CONFIG_CONNECTION_USERNAME: openmrs
+      OMRS_CONFIG_CONNECTION_PASSWORD: openmrs
+      OMRS_CONFIG_ADMIN_USER_PASSWORD: Admin123
+      OMRS_SEARCH: lucene
+      TZ: Africa/Nairobi
+    ports: ['127.0.0.1:${TRIAL_PORT:-8090}:8080']
+    dns: ['127.0.0.1']
+    volumes:
+      - openmrs-data:/openmrs/data
+      - ./fhirproxy-off.properties:/openmrs/data/fhirproxy/config.properties:ro
+  db:
+    # Tag `10.11.7`, the version AMPATH's docker-compose-db.yml names.
+    image: mariadb@sha256:27292753bb759cd22be72e3c8192f1259ef47010c8634b5da0bc886845efe9fd
+    command: 'mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_general_ci'
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 3s
+      timeout: 5s
+      retries: 40
+    environment:
+      MYSQL_DATABASE: openmrs
+      MYSQL_USER: openmrs
+      MYSQL_PASSWORD: openmrs
+      MYSQL_ROOT_PASSWORD: openmrs
+    dns: ['127.0.0.1']
+    volumes: [db-data:/var/lib/mysql]
+networks:
+  default:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+volumes:
+  openmrs-data:
+  db-data:
