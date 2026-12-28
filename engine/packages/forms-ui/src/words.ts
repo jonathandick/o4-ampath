@@ -298,10 +298,10 @@ export const WORDS = {
   /** No answer came to them, or they were taken and could not be read. Approved, 28 December 2026. */
   restNotKnown:
     'Your answers were saved. It is not known whether the diagnoses and tests were recorded. Press Save changes to check.',
-  /** They were refused, and the form could not then be read. NOT APPROVED: IT WAITS. */
+  /** They were refused, and the form could not then be read. Approved, 28 December 2026. */
   restRefusedNotRead:
     "Your answers were saved. The server refused the diagnoses and tests, and O4 could not then read the form to see what was recorded. It is not known whether the diagnoses and tests were recorded. Your answers are still here. When you press 'Save changes', O4 will read the form first and send nothing twice.",
-  /** They were saved too, and it cannot be told what became of the date or the place, sent last. NOT APPROVED: IT WAITS. */
+  /** They were saved too, and it cannot be told what became of the date or the place, sent last. Approved, 28 December 2026. */
   restSavedFieldNotKnown: (what: 'date' | 'place' | 'date and the place'): string =>
     `Your answers were saved. The diagnoses and tests were saved too. It is not known whether the ${what} ${what === 'date and the place' ? 'were' : 'was'} changed. Your new ${what === 'date and the place' ? 'date and place are' : `${what} is`} still here. When you press 'Save changes', O4 will read the form first and send nothing twice.`,
   /** The server took the last save, it could not be read, and the form is now found changed. */

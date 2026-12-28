@@ -42,6 +42,25 @@ urgent: a request that changes the form's date or place and names a member of a 
 answered as saved while the record is damaged (`docs/forms/date-rejudges-trial.md`). The date
 sent last and alone avoids it.
 
+### Later the same day (about 14:30 UTC)
+
+The project owner's answers, in the chat, to three more cards. Each follows the recommendation on
+its card.
+
+- **Six read-back checks may change to the new order of sending:** `refused-16-ordinary-400`,
+  `refused-16-ordinary-500`, `refused-9-changed`, `refused-10-late`, `refused-18-visit-400` and
+  `refused-18-visit-500`. What each holds stays: after a refused change the form is read and the
+  user is told truthfully what was and was not saved. Only the order of requests they expect
+  changes: answers and provider first, diagnoses and tests next, the date or place last and alone.
+- **The sentences for the answers-first order are approved as worded** in
+  `engine/packages/forms-ui/src/words.ts`, the two that waited among them (the diagnoses and tests
+  refused and the form not then read; the diagnoses and tests saved and the date or place not
+  known), with the line "Your new date has not been sent yet." So answers-first sending and the
+  warning before a date or place change that the server will judge a number again go on main.
+- **The two checks `s4-15f-date-and-answer` and `s4-15f-location-and-answer` may change,** and the
+  saving function is to refuse a request that changes the date or place and names an observation
+  in one. Each of the two is to hold that the shape is refused and that every reading is held once.
+
 ## 27 December 2026
 
 The owner's answers to the questions that the design and checks pages had left open. Each page
