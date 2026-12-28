@@ -1441,3 +1441,172 @@ Of the screen:
 On the Docker backend, once, in the engine's own suite: the edit of check 1 on a group of numbers
 with every held member struck out, which the single request never passed, ends saved and read
 back as entered.
+
+## 17. A ruling after the second trial: what a refusal proves, and the date sent apart
+
+The further trial section 16 asked for was made (`docs/forms/two-request-trial.md` and its script,
+on the branch `two-request-trial`). Its verdict: section 16's two requests do not pass their own
+item 2, and, apart from that and graver, **a refusal answered 400 can record part of an edit**.
+This sitting read the trial, the data layer's `send`, `createEncounter` and `editEncounter`
+(`engine/packages/core/src/data/encounters.ts`), the panel's `refusedSend`, `sendPlan` and
+`saveEdit` (`engine/packages/forms-ui/src/panel.ts`), `readAnswers`
+(`engine/packages/forms/src/save/edit.ts`) and the form files on the site's list. It tried nothing
+and changed no code and no check.
+
+### (1) What a refusal proves: nothing, until the encounter is read
+
+#### What happens today
+
+An edit that changes the provider and strikes out a held diagnosis is answered 400, every time.
+When the same request also adds a test order, the server keeps part of it all the same: a held
+test order the edit struck out is struck out, and where the request also changed the date, the
+date is changed. The new order, the provider change and the answers are not recorded.
+
+`send` marks every POST answered 400 as `nothingRecorded`. For an edit, `saveEdit` hands that to
+`refusedSend` with no plan, which ends in the words: "Not saved. Nothing was recorded. The server
+refused the form, and the server did not say which answer. Your answers are still here." **In the
+case above that sentence is false.** The encounter is not read after the refusal, so the panel
+goes on holding the encounter as it was opened, and the next "Save changes" plans against a record
+the server no longer holds.
+
+#### The rule
+
+**After every refusal of an edit that the server itself answered, whatever the status, the panel
+reads the encounter and says only what the read shows. No status is taken as "nothing was
+recorded" for an edit.** This replaces "a 400 is already known as nothing recorded" in section
+16, part b, and widens that part's rule from "an error other than 400" to every answered refusal.
+
+Why. The mark rests on trials of a create, and was carried to edits on no trial of its own. One
+shape is now known where it is false, and the trial's last line says that which other 400s record
+part was not tried. A rule that names the known shape would be right until the next one is met.
+The read costs one request, on a path that is already a failure; a false "nothing was recorded"
+costs a clinician acting on a record that is not what the screen says.
+
+What the panel does, for a refused `editEncounter` (the two requests of a date change are each
+treated so):
+
+1. **No answer came at all** (`reached` is false: the connection failed, or a 502, 503 or 504):
+   as section 16, part b. It is not known; a read made straight after proves nothing, because the
+   request may still be at work. The "not known" words, and the next "Save changes" reads before
+   it sends.
+2. **The server answered with a refusal:** check the session and the visit as `refusedSend` does
+   today (a session that has ended, or a visit that has ended, is still said first, but **without
+   the words "Nothing was recorded"** unless step 3 has shown it). Then read the encounter.
+3. **The read equals the encounter as opened** (section 16's "equals": date, location, providers
+   in force, and the observations, diagnoses and orders not struck out, by identity and value):
+   nothing was recorded, and the screen says so. This is the only way those words are reached for
+   an edit.
+4. **The read differs from the encounter as opened:** part was recorded. The screen says so, with
+   two named lists (below), and the panel takes the read as the saved encounter from then on.
+5. **The read cannot be made:** not known; section 16's second message.
+
+`nothingRecorded` stays in the data layer for a create (see below) and is **not read by the panel
+for an edit**. The three places where `editEncounter` sets it to true by hand (a refused GET
+before anything is sent: the providers, the diagnoses, the patient) are true and stay, but the
+panel still reads the encounter: one rule, no exceptions to remember.
+
+The read-back must be able to see everything the server may have changed. Today's `READ_BACK` asks
+for no `obsDatetime` on group members, so a member's own date is invisible to it. The builder adds
+it at both depths; that is a change to what is asked of the backend, not to the backend.
+
+#### The two lists: feasible from what the panel has
+
+`saveEdit` already holds three sets of answers by address: `before` (the encounter as opened),
+`wanted` (the screen), and, after a read, `after`. Its `changes` function turns a pair into words
+("label, old to new"), and its `differences` loop compares `wanted` with `after`. A partial record
+is told from the same three, address by address:
+
+- `after` equals `wanted`, and `before` did not: **recorded**.
+- `after` equals `before`, and `wanted` does not: **not recorded**.
+- `after` is neither: **held as something else**, said with all three values.
+
+Diagnoses and tests are answers in these sets already (list values, compared without order). The
+date, the location and the provider are left out of them (`isField`), so the builder compares
+those three directly, held against opened against meant, and puts them in the same lists. An
+order is named by its test, as `testNames` does. So a named list is feasible with no new compare:
+the builder writes one function that sorts each address into one of the three and uses it here,
+for section 16's "answers saved, date not" and for the plain "not confirmed".
+
+**A struck order with no new one in its place leads the list.** It is the change with a
+consequence outside the form: the laboratory no longer has the test.
+
+#### What the user does next, and what "Save changes" sends
+
+The answers stay on the screen as the user left them. The panel now holds the read as the saved
+encounter, so the next "Save changes" plans against what the server holds and sends **only what
+is still not recorded**, by identities read after the refusal. Nothing is sent twice. Where the
+rest is an edit the engine refuses by name (part 2 makes the known shape one), the stop says so
+before anything is sent. The screen does not say "Do not save again": the difference is
+understood and listed, which is what separates this from "not confirmed".
+
+#### A refused create
+
+**The rule for a new form is not changed in this sitting, and it must be tried before it is
+trusted further.** "A create answered 400 records nothing" rests on the amendment's trials 1 and 2. The part recorded above needs rows the encounter already holds (a held order to strike, a held
+date to change), which a create has not. But those trials were made before the engine sent
+diagnoses and orders with a create, and the edit shows that this server's "whole or not at all"
+has a hole where orders are concerned.
+
+What must be tried, Docker backend, made-up data: a create refused with 400 by each cause the
+engine knows (a number outside the server's limits; a concept the server lacks; a coded answer
+that is not one of the concept's), carrying in turn observations alone, a diagnosis, a test
+order, and both; and a create carrying a diagnosis and an order refused for the diagnosis or the
+order itself. After each: the search at the plan's instant that the panel's look makes
+(`findAt`), **and the patient's orders and diagnoses asked for directly**, since an order might
+be kept with no encounter to find it by. If every one leaves nothing, the create's rule stands
+and the page says on what it now rests. If any leaves anything, a refused create comes back to an
+architect with that row; the likely rule is the look after every answered refusal.
+
+#### Which forms on the site's list can plan such an edit today
+
+The edit needs a form with a diagnosis question and a test-order question (every form has the
+provider), and a saved encounter that holds a diagnosis. Read from the form files on the list
+(`forms/forms.json`) against `site/forms-here.json`; this was read, not run through `planEdit`:
+
+- **Open and save here, and can plan it:** adult initial v1.8, adult return v2.1, paediatric
+  initial v2.0, paediatric return v2.1, youth AHD v1.3, youth return v2.2.
+- **Have both questions but cannot save here today:** paediatric AHD v1.3 and youth initial v2.1
+  (the engine refuses the save for a required answer), HIV exposed infant follow-up v1.4 (the
+  test server lacks its concepts). On a server where they save, they can plan it too.
+- **The rest of the list** has no test-order question beside a diagnosis question, so it can meet
+  the 400 (provider changed, diagnosis struck) but not, as far as the trial shows, the part
+  recorded. The lab order form has orders and no diagnosis question.
+
+The false message needs all of this in one "Save changes": the provider changed, a held diagnosis
+removed, a test added, **and** either a held test removed or the form's date changed.
+
+#### Whether anything must be shut meanwhile
+
+**No form is taken off the list, on one condition: the stop of part 2 is built first, alone,
+before anything else in this section.** That stop refuses, before anything is sent, every edit
+that changes the provider and strikes out a diagnosis. Every row of the trial that recorded part
+is such an edit, and the server never took one (it was refused in every try of every row), so the
+stop takes nothing from the user that the server would have given. It is one condition in the
+plan's stops and one sentence; it waits for no trial. With it in, no known edit reaches the false
+message. The read after every refusal then follows as the general cure, for the shapes nobody has
+met yet.
+
+If the stop cannot be built at once, the choice is the project owner's, between leaving the six
+forms listed with the fault written here and taking them off. Taking them off removes most of the
+site's clinical forms for an edit that needs four things changed at once; the recommendation is
+to build the stop at once instead.
+
+#### For the project owner
+
+> **O4 can today tell a clinician "Nothing was recorded" when something was.** It happens when a
+> saved form is edited and, in one press of "Save changes", the clinician changes the provider,
+> removes a diagnosis, adds a test, and also either removes a test or changes the form's date.
+> The server refuses the whole change, but keeps part of it: the removed test stays removed, and
+> the date stays changed. The new test, the new provider and the answers are not saved. O4 then
+> says "Not saved. Nothing was recorded." So a patient can be left with a test cancelled and its
+> replacement never ordered, under a date that was changed, while the screen says nothing
+> happened. Six forms on the site's list can do this: adult initial, adult return, paediatric
+> initial, paediatric return, youth AHD and youth return. It was found on the test server with
+> made-up data, by trying; it has not been seen in use, and it needs an unusual combination of
+> changes. The fault that keeps part of a refused change is the server's; the false sentence is
+> O4's. The cure is in two steps. First, at once: O4 refuses that combination before sending
+> anything and tells the clinician to make the provider change in a separate save; this closes
+> every case that is known. Second: after any refused change, O4 reads the form on the server
+> and says exactly what was and was not saved, so that no case not yet met can produce the false
+> sentence. The recommendation is to keep the forms listed and build the first step now. If you
+> would rather take the six forms off the list until it is built, that is yours to decide.
