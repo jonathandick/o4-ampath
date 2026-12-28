@@ -66,7 +66,7 @@ contact no server but that one.
 | Suite        | Failed            | Exit code | Passed, when last run                             |
 | ------------ | ----------------- | --------- | ------------------------------------------------- |
 | Core         | `s5-4f-…`, below  | 1         | 914, 6 pending                                    |
-| Backend      | none              | 2         | 148, 1 pending                                    |
+| Backend      | none              | 2         | 157, 3 pending                                    |
 | Screen       | none              | 2         | 375, 7 pending                                    |
 | Browser      | none              | 2         | 129, 8 pending                                    |
 | Count        | none off its list | 2         | 42 of 62 forms in use filled, saved and read back |
@@ -76,8 +76,8 @@ contact no server but that one.
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. A red check that is not named here is a finding, not a thing to adjust a
 check for. How many passed moves whenever a check is added or retired, and judges nothing. The
-pending figures are the lists' of 28 December 2026. The core suite and the count were run that day;
-the backend, screen and browser suites' figures of what passed are from before.
+pending figures are the lists' of 28 December 2026. The core suite, the backend suite and the count were run
+that day; the screen and browser suites' figures of what passed are from before.
 
 **How many forms open, and which, is no check.** Neither is how many faults a tool lists. By the project
 owner's decision of 27 Dec 2026 such figures are printed and kept, and a changed one is explained in a

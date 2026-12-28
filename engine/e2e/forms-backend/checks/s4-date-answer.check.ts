@@ -1,13 +1,16 @@
-// Sprint 4, row S4-15f (specs/o4-forms-s4-amendment.md, part 2, scenario 15; part 0a, Q1): the
-// date, or the location, changed together with an answer, through the engine (planEdit) and the
-// data layer (editEncounter), on the Docker backend. Written by session 4E from what the backend
-// must hold afterwards (item 3), by the read-back alone, not from the request's shape: the count
-// held equals the count planned; the changed answer once, with its new value and never its old;
-// every other answer with its value unchanged; every observation new and pointing back to the one
-// it replaced; none dated other than the encounter's date; the encounter at the new date (or
-// location). Case 2, with its two rows of complaints and its tick-boxes, made-up patient, removed.
+// Row S4-15f (specs/o4-forms-s4-amendment.md, part 2, scenario 15): the date, or the location, changed
+// together with an answer, on the Docker backend. In one request the server answers it as saved and
+// damages the record: each member of a group that the request names is held twice, each it does not name
+// is lost (docs/forms/date-rejudges-trial.md, at the top of the repository, "Found beside the brief").
+// So the saving function refuses that shape before anything is sent (docs/forms/shape-refused.md, the
+// interface; written before it was built), and the engine's own edit path sends the date last and alone.
+// Case 2, with its two rows of complaints, made-up patient, removed.
 import { describe, expect, test } from 'vitest';
+// First of the support files: it must stand in front of `fetch` before the data layer is loaded.
+import { recorded } from '../../forms/support/requests.js';
+import { inRequests } from '../../forms/support/changed-answer.js';
 import { marks } from '../../forms/support/forms.js';
+import type { Edit6, Held6 } from '../../forms/support/s6.js';
 import { triage } from '../../forms/support/state.js';
 import {
   CASE_DAY,
@@ -17,6 +20,7 @@ import {
   planned,
   save,
   type EncounterAnswers,
+  type SavePlan,
 } from '../../forms/support/save.js';
 import {
   BACKEND,
@@ -24,6 +28,7 @@ import {
   dataNamed,
   fixtures,
   nowForBackend,
+  obsOf,
   read,
   restOk,
   withPatient,
@@ -46,10 +51,10 @@ interface Wire {
 const REP =
   'custom:(encounterDatetime,location:(uuid),obs:(uuid,value,obsDatetime,location:(uuid),formFieldPath,' +
   'previousVersion:(uuid),groupMembers:(uuid,value,obsDatetime,location:(uuid),formFieldPath,previousVersion:(uuid))))';
-async function wire(uuid: string): Promise<WireObs[] & { enc: Wire }> {
+/** The encounter as REST gives it, and its observations in one list, members and groups. */
+async function wire(uuid: string): Promise<{ enc: Wire; flat: WireObs[] }> {
   const enc = await restOk<Wire>('GET', `/encounter/${uuid}?v=${REP}`);
-  const flat = enc.obs.flatMap((o) => [o, ...(o.groupMembers ?? [])]);
-  return Object.assign(flat, { enc });
+  return { enc, flat: enc.obs.flatMap((o) => [o, ...(o.groupMembers ?? [])]) };
 }
 const valueOf = (v: unknown): unknown =>
   v && typeof v === 'object' ? (v as { uuid: string }).uuid : v;
@@ -68,99 +73,152 @@ async function anotherLocation(than: string): Promise<string> {
 }
 
 const NEW_DAY = '2026-12-20';
-describe('S4-15f: the date or location changed together with an answer (item 3; Q1)', () => {
+
+/** Case 2 saved for a made-up patient: what was planned, and what the server then holds. */
+async function savedCase2(patient: string): Promise<{
+  uuid: string;
+  plan: SavePlan;
+  before: { enc: Wire; flat: WireObs[] };
+  planEdit: (changes: Record<string, string | number>) => Promise<{ edit: Edit6; held: Held6 }>;
+}> {
+  const f = await fixtures();
+  const enc: EncounterAnswers = {
+    encDate: CASE_DAY,
+    encLocation: f.location.uuid,
+    encProvider: f.provider.uuid,
+  };
+  const h = hold('2', afterSave('2', []), enc);
+  const fields = { patient, form: f.form, providerRole: f.role.uuid };
+  const plan = planned(save.planSave(triage, h.state, h.answers, fields, nowForBackend()));
+  const created = await data.createEncounter(plan, BACKEND);
+  if (!created.ok) throw new Error(`the save was refused: ${JSON.stringify(created)}`);
+  const { uuid } = created;
+  /** The form opened again and changed: the engine's own plan of the edit. */
+  const planEdit = async (changes: Record<string, string | number>) => {
+    const held = await read(uuid);
+    const answers = { ...named('readAnswers')(triage, held), ...enc };
+    const steps = [
+      { name: 'read back', set: answers },
+      { name: 'changed', set: changes },
+    ];
+    const now = hold('2', steps, enc);
+    const result = named('planEdit')(triage, now.state, now.answers, held, nowForBackend());
+    if (!('planned' in result) || !result.planned) throw new Error(JSON.stringify(result));
+    return { edit: result.edit as Edit6, held: held as unknown as Held6 };
+  };
+  return { uuid, plan, before: await wire(uuid), planEdit };
+}
+
+const uuids = (list: { uuid: string }[]): string[] => list.map((o) => o.uuid).sort();
+/** Every observation by its place on the form, with its value. */
+const readings = (list: WireObs[]): [string, unknown][] =>
+  list
+    .map((o): [string, unknown] => [at(o), valueOf(o.value)])
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+/**
+ * Every reading held once: no place on the form twice, and nothing in force for the patient that the
+ * encounter does not list. The second is what sees a reading left live under a struck-out group.
+ */
+async function heldOnce(patient: string, after: WireObs[]): Promise<void> {
+  const places = after.map(at);
+  expect(places.length, 'two observations at one place').toBe(new Set(places).size);
+  expect(uuids(await obsOf(patient)), 'in force for the patient, by identity').toEqual(
+    uuids(after),
+  );
+}
+
+describe('S4-15f: the date or location changed together with an answer (scenario 15)', () => {
   for (const [id, which] of [
     ['s4-15f-date-and-answer', 'date'],
     ['s4-15f-location-and-answer', 'location'],
   ] as const) {
     test(
-      `${id}: case 2 saved, then the ${which} and the pulse (96 to 104) changed in one edit: afterwards, by the read-back alone, the count held is the count planned; the pulse once, 104, never 96; every other answer unchanged; every observation new and pointing back; none dated other than the encounter's date; the encounter at the new ${which}`,
+      `${id}: case 2 saved, then one request that changes the ${which} and names an observation (the pulse changed, as the engine plans it; one answer changed, one struck out, one added): the saving function refuses each, says so as it says any refusal, and sends nothing; the encounter is read back as it was, the same ${which} and the same observations by identity, and every reading is held once. The fault: it is sent, the server answers 200, and the members of groups are held twice or lost`,
       marks(id),
       async () => {
         await withPatient('2', async (patient) => {
-          const f = await fixtures();
-          const enc: EncounterAnswers = {
-            encDate: CASE_DAY,
-            encLocation: f.location.uuid,
-            encProvider: f.provider.uuid,
-          };
-          const steps = afterSave('2', []);
-          const h = hold('2', steps, enc);
-          const plan = planned(
-            save.planSave(
-              triage,
-              h.state,
-              h.answers,
-              { patient, form: f.form, providerRole: f.role.uuid },
-              nowForBackend(),
-            ),
-          );
-          const created = await data.createEncounter(plan, BACKEND);
-          if (!created.ok) throw new Error(`the save was refused: ${JSON.stringify(created)}`);
-          const before = await wire(created.uuid);
-          const held = await read(created.uuid);
-          const newLocation = which === 'location' ? await anotherLocation(f.location.uuid) : '';
-          const changes =
+          const { uuid, plan, before, planEdit } = await savedCase2(patient);
+          const place = before.enc.location?.uuid ?? '';
+          const { edit } = await planEdit(
             which === 'date'
               ? { encDate: NEW_DAY, pulseRate: 104 }
-              : { encLocation: newLocation, pulseRate: 104 };
-          const answers0 = { ...named('readAnswers')(triage, held), ...enc };
-          const h2 = hold(
-            '2',
-            [
-              { name: 'read back', set: answers0 },
-              { name: 'changed', set: changes },
-            ],
-            enc,
+              : { encLocation: await anotherLocation(place), pulseRate: 104 },
           );
-          const result = named('planEdit')(triage, h2.state, h2.answers, held, nowForBackend());
-          expect('planned' in result && result.planned, JSON.stringify(result)).toBe(true);
-          if (!('planned' in result) || !result.planned) return;
-          const sent = await dataNamed('editEncounter')(created.uuid, result.edit, BACKEND);
-          expect(sent).toEqual({ ok: true });
-          const after = await wire(created.uuid);
-          // Scenario 15 as approved: a changed answer carries what the form's rules work out from
-          // it. An answer the form calculates (tewsScore, from the pulse) is held to what the
-          // engine's own working-out gives for the edited answers; every other answer keeps its
-          // value exactly. (Decided without asking, sprint 4 session 4H; the decisions record.)
-          const workedOut = new Map(
-            h2.state.questions.filter((q) => q.calculation).map((q) => [q.address, q.value]),
-          );
+          // The shape is the damaging one: the new date or location, and nothing else of the
+          // encounter's own, with observations beside it.
+          expect(Object.keys(edit.encounter ?? {})).toEqual([which]);
+          expect(edit.replace.length, 'observations named').toBeGreaterThan(0);
 
-          expect(after.length, 'the count held is the count planned').toBe(before.length);
-          const pulses = after.filter((o) => at(o) === 'pulseRate');
-          expect(pulses.map((o) => o.value)).toEqual([104]);
-          // The early-warning score itself, worked by hand from the form's scoring table and not
-          // taken from the engine (section 17, item 3(b); session 5A): breathing 18 (15 to 20) 1,
-          // pulse 104 (101 to 110) 1, systolic 120 (101 to 199) 0, temperature 38.6 (over 38.4) 2,
-          // reacts to voice 1, walks with help 1, no injury 0: 6. It was 5 at pulse 96 (0).
-          const scores = (list: WireObs[]) =>
-            list.filter((o) => at(o) === 'tewsScore').map((o) => o.value);
-          expect(scores(before), 'the score before the edit').toEqual([5]);
-          expect(scores(after), 'the score at pulse 104').toEqual([6]);
-          for (const o of after) {
-            const was = before.find((b) => b.uuid === o.previousVersion?.uuid);
-            expect(
-              before.some((b) => b.uuid === o.uuid),
-              `${at(o)} kept its old identity`,
-            ).toBe(false);
-            expect(was, `${at(o)} does not point back`).toBeDefined();
-            if (workedOut.has(at(o)))
-              expect(valueOf(o.value), `${at(o)}'s value, as worked out`).toEqual(
-                workedOut.get(at(o)),
-              );
-            else if (at(o) !== 'pulseRate')
-              expect(valueOf(o.value), `${at(o)}'s value`).toEqual(valueOf(was?.value));
-            expect(Date.parse(o.obsDatetime), `${at(o)}'s date`).toBe(
-              Date.parse(after.enc.encounterDatetime),
+          const none: Edit6 = { ...edit, void: [], replace: [], add: [], keep: [] };
+          const pulse = before.flat.find((o) => at(o) === 'pulseRate');
+          const added = plan.observations.find((o) => o.path === pulse?.formFieldPath);
+          if (!pulse || !added) throw new Error('case 2 holds no pulse');
+          const shapes: [string, Edit6][] = [
+            ['as the engine plans it', edit],
+            ['one changed', { ...none, replace: edit.replace.slice(0, 1) }],
+            ['one struck out', { ...none, void: [{ uuid: pulse.uuid, group: null }] }],
+            ['one added', { ...none, add: [added] }],
+          ];
+          for (const [shape, each] of shapes) {
+            const { value, all } = await recorded(() =>
+              dataNamed('editEncounter')(uuid, each, BACKEND),
             );
-            if (which === 'location')
-              expect(o.location?.uuid, `${at(o)}'s location`).toBe(newLocation);
+            // No status: no server answered. The words are the builder's.
+            expect(value, `${shape}: refused`).toEqual({
+              ok: false,
+              reached: false,
+              message: expect.stringMatching(/\S/) as string,
+              nothingRecorded: true,
+            });
+            expect(all, `${shape}: nothing sent`).toEqual([]);
           }
-          if (which === 'date') expect(after.enc.encounterDatetime.slice(0, 10)).toBe(NEW_DAY);
-          else expect(after.enc.location?.uuid).toBe(newLocation);
+
+          const after = await wire(uuid);
+          expect(after.enc.encounterDatetime).toBe(before.enc.encounterDatetime);
+          expect(after.enc.location?.uuid).toBe(place);
+          expect(uuids(after.flat), 'the same observations').toEqual(uuids(before.flat));
+          expect(readings(after.flat)).toEqual(readings(before.flat));
+          await heldOnce(patient, after.flat);
         });
       },
     );
   }
+
+  test(
+    's4-15f-edit-path-grouped: case 2 saved, then the date and an answer in a group (the "specify" text of the second complaint) changed in one edit and sent as the engine parts it, one press: each request is taken, the date last and alone; afterwards the encounter is at the new date, that answer has its new value in its own row, every other answer its own, and every reading is held once. The faults: the date goes beside the answer, and members of groups are left in force twice or lost; or the refusal of that shape stops the engine’s own requests too',
+    marks('s4-15f-edit-path-grouped'),
+    async () => {
+      await withPatient('2', async (patient) => {
+        const { uuid, before, planEdit } = await savedCase2(patient);
+        const [member, text] = ['OtherSpecificComplaints#1', 'Lower back pain'];
+        const { edit, held } = await planEdit({ encDate: NEW_DAY, [member]: text });
+        const bodies: unknown[] = [];
+        for (const each of inRequests(edit, held)) {
+          const { value, writes } = await recorded(() =>
+            dataNamed('editEncounter')(uuid, each, BACKEND),
+          );
+          expect(value).toEqual({ ok: true });
+          bodies.push(...writes.map((w) => w.body));
+        }
+        expect(bodies).toHaveLength(2);
+        expect(Object.keys(bodies[0] as object)).toEqual(['obs']);
+        expect(bodies[1]).toEqual({ encounterDatetime: NEW_DAY });
+
+        const after = await wire(uuid);
+        expect(after.enc.encounterDatetime.slice(0, 10)).toBe(NEW_DAY);
+        const path = member.replace('#', '-');
+        const meant = readings(before.flat).map(([place, value]) => [
+          place,
+          place === path ? text : value,
+        ]);
+        expect(meant).toContainEqual([path, text]);
+        expect(readings(after.flat)).toEqual(meant);
+        const rowOf = (enc: Wire): string[] =>
+          enc.obs.filter((o) => (o.groupMembers ?? []).some((m) => at(m) === path)).map(at);
+        expect(rowOf(before.enc), 'the answer is in a group').toHaveLength(1);
+        expect(rowOf(after.enc), 'in its own row').toEqual(rowOf(before.enc));
+        await heldOnce(patient, after.flat);
+      });
+    },
+  );
 });
