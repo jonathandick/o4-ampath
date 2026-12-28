@@ -98,6 +98,8 @@ export interface Setup {
   loseCreate?: 'before' | 'after';
   /** A time of day comes back as the server gives it: `1970-01-01T10:30:00.000+0000`. */
   serverTimes?: boolean;
+  /** The encounter's instant as the made-up server gives it back, whatever day was sent. */
+  heldInstant?: string;
   /** Ids the form writes that the made-up server does not have. */
   lacks?: string[];
   // Sprint 10 (section 22i, item 4). Each is absent by default, and the page is then what it was. The

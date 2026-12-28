@@ -112,7 +112,10 @@ function heldFrom(plan: Record<string, unknown>, uuid: string) {
   return {
     uuid,
     instant:
-      date.kind === 'instant' ? date.sent.replace(/Z$/, '+0000') : `${date.sent}T00:00:00.000+0000`,
+      setup.heldInstant ??
+      (date.kind === 'instant'
+        ? date.sent.replace(/Z$/, '+0000')
+        : `${date.sent}T00:00:00.000+0000`),
     encounterType: plan['encounterType'],
     form: plan['form'],
     location: plan['location'],
