@@ -69,11 +69,6 @@
     {
       "id": "time-edit-never-silent",
       "needs": "the hold for a date with a time (docs/forms/nested-groups-finding.md, section 7, \"The ruling\"), in the same builder's sitting as the hold of section 5; it holds after the build too. Red: the edit carries no time, and no stop names the question."
-    },
-    {
-      "id": "refused-server-member-date",
-      "needs": "piece 2 of the refused edit, as refused-20-read-back, on the Docker backend. Red: the read-back opens a member's date as the form's day, and the save is told as held otherwise.",
-      "backend": true
     }
   ],
   "dropped": [
