@@ -6,12 +6,17 @@
 // harness/add-concepts.mjs is not touched, and harness/reset.sh does not call this.
 //
 // **It never stops on a concept.** One the backend refuses, or one with no kind of answer in our
-// dictionary file, is left out, printed by name, and written to e2e/forms-count/.results/left-out.json,
+// dictionary file and none that the forms show, is left out, printed by name, and written to e2e/forms-count/.results/left-out.json,
 // where the count reads it. A question that lists an answer left out is loaded without that answer.
-// What is already there is skipped and not changed, so a second run loads nothing.
+// What is already there is skipped, so a second run loads nothing. One thing there is changed: a
+// yes/no concept held as true/false, where a form gives it answers, is made a list (as below).
 // - A yes/no concept that a form gives answers to is loaded as a list, as sprint 5 ruled for the
 //   concepts of harness/data/concepts ("datatypeInSource" there).
 // - Our dictionary file calls one kind "Number"; the backend's name for it is "Numeric".
+// - Where our file gives no kind and the forms ask for the concept in text boxes only, it is Text.
+// - The backend refuses a list that holds a concept of numbers among its answers (a fault of its
+//   REST service). Such a list is loaded without them, and that is printed; the forms tick them all
+//   the same, and the server takes the tick.
 //
 // Against the Docker backend in harness/ only (OPENMRS_URL, default http://localhost:8080/openmrs);
 // never the public dev3 server. Dictionary definitions with AMPATH's own ids; no person.
@@ -96,6 +101,7 @@ async function loadConcepts(open, dictionary) {
   const wanted = new Set();
   const answeredWith = new Map();
   const namedBy = new Map();
+  const askedAs = new Map();
   for (const { file, text, model } of open) {
     for (const id of forms.conceptsNamed(text)) {
       if (dictionary[id]) wanted.add(id);
@@ -103,13 +109,20 @@ async function loadConcepts(open, dictionary) {
     }
     for (const q of everyQuestion(
       model.pages.flatMap((p) => p.sections).flatMap((s) => s.questions),
-    ))
-      if (q.concept && q.answers.length > 0) {
+    )) {
+      if (!q.concept) continue;
+      askedAs.set(q.concept, (askedAs.get(q.concept) ?? new Set()).add(q.kind));
+      if (q.answers.length > 0) {
         const given = answeredWith.get(q.concept) ?? new Set();
         for (const a of q.answers) given.add(a.concept);
         answeredWith.set(q.concept, given);
       }
+    }
   }
+  const textOnly = (id) => {
+    const kinds = [...(askedAs.get(id) ?? [])];
+    return kinds.length > 0 && kinds.every((k) => k === 'text' || k === 'textarea');
+  };
   const datatypes = await byName('/conceptdatatype');
   const classes = await byName('/conceptclass');
   // What is there already, asked a hundred at a time.
@@ -133,6 +146,7 @@ async function loadConcepts(open, dictionary) {
   const before = ids.filter((id) => there.has(id.toLowerCase())).length;
   const leftOut = [];
   const begun = new Set();
+  const shortened = [];
   let added = 0;
   const add = async (id) => {
     const key = id.toLowerCase();
@@ -147,7 +161,8 @@ async function loadConcepts(open, dictionary) {
     const name = (entry.names?.fullySpecified ?? id).trim();
     const leave = (why) =>
       leftOut.push({ uuid: id, name, why, forms: [...new Set(namedBy.get(id) ?? [])] });
-    const kind = entry.datatype === 'Number' ? 'Numeric' : entry.datatype;
+    const stated = entry.datatype ?? (textOnly(id) ? 'Text' : undefined);
+    const kind = stated === 'Number' ? 'Numeric' : stated;
     if (!kind) return leave('our dictionary file gives no kind of answer for it');
     const asList = kind === 'Boolean' && answeredWith.has(id);
     const datatype = datatypes.get((asList ? 'Coded' : kind).toLowerCase());
@@ -173,9 +188,21 @@ async function loadConcepts(open, dictionary) {
           }
         : {}),
     });
-    let r = await call('POST', '/concept', body(name));
-    if (r.status >= 400 && /duplicate|already/i.test(r.text))
-      r = await call('POST', '/concept', body(`${name} [${id.slice(0, 8)}] (AMPATH test data)`));
+    const create = async (of) => {
+      const first = await call('POST', '/concept', of(name));
+      return first.status >= 400 && /duplicate|already/i.test(first.text)
+        ? call('POST', '/concept', of(`${name} [${id.slice(0, 8)}] (AMPATH test data)`))
+        : first;
+    };
+    let r = await create(body);
+    if (r.status >= 400 && /ConceptNumeric cannot be cast/.test(r.text)) {
+      const numbers = answers.filter((a) => /^Num(ber|eric)$/.test(dictionary[a]?.datatype));
+      r = await create((called) => ({
+        ...body(called),
+        answers: body(called).answers.filter((a) => !numbers.includes(a)),
+      }));
+      if (r.status < 300) shortened.push({ name, without: numbers });
+    }
     if (r.status >= 300)
       return leave(
         `the backend refused it (${r.status}): ${(r.json?.error?.message ?? r.text).replace(/\s+/g, ' ').slice(0, 200)}`,
@@ -184,8 +211,21 @@ async function loadConcepts(open, dictionary) {
     added += 1;
   };
   for (const id of ids) await add(id);
+  const madeLists = [];
+  for (const [id, given] of answeredWith) {
+    if (!there.has(id.toLowerCase())) continue;
+    const path = `/concept/${encodeURIComponent(id)}`;
+    const held = await call('GET', `${path}?v=custom:(display,datatype:(name))`);
+    if (held.json?.datatype?.name !== 'Boolean') continue;
+    const r = await call('POST', path, {
+      datatype: datatypes.get('coded'),
+      answers: [...given].filter((a) => there.has(a.toLowerCase())),
+    });
+    // Refused where something is already recorded under it: said, and the count meets it as it is.
+    madeLists.push({ name: held.json.display, refused: r.status >= 300 ? r.status : null });
+  }
   const notInFile = [...namedBy.entries()].filter(([id]) => !dictionary[id]);
-  return { asked: ids.length, before, added, leftOut, notInFile };
+  return { asked: ids.length, before, added, leftOut, notInFile, shortened, madeLists };
 }
 
 async function loadRecords(open) {
@@ -248,6 +288,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   );
   for (const c of concepts.leftOut)
     console.log(`  left out: "${c.name}" (${c.uuid}): ${c.why}; ${c.forms.join('; ')}`);
+  for (const c of concepts.shortened)
+    console.log(
+      `  loaded without its answers that are numbers: "${c.name}": ${c.without.join(', ')}`,
+    );
+  for (const c of concepts.madeLists)
+    console.log(
+      `  held as true/false, ${c.refused ? `and could not be made a list (${c.refused})` : 'made a list of the forms’ answers'}: "${c.name}"`,
+    );
   for (const [id, by] of concepts.notInFile)
     console.log(
       `  not in our dictionary file, so not loaded: ${id}, named by ${[...new Set(by)].join('; ')}`,
