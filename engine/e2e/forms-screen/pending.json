@@ -40,6 +40,72 @@
     {
       "id": "refused-15-replaced",
       "needs": "piece 1 of the refused edit, the stop, as refused-15-stop. Red: the edit is sent, the server keeps part of it, and the screen says \"Nothing was recorded\"."
+    },
+    {
+      "id": "changed-24-screen",
+      "needs": "the answers sent apart from the diagnoses and tests (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, parts 1 and 3, piece 5): `requestsOf`, and the panel's loop over it with the read between. Red: the server refuses the one request, and the screen says that nothing was recorded."
+    },
+    {
+      "id": "changed-26-refused",
+      "needs": "the same loop, as changed-24-screen (check 26). Red: there is one request, and the first refusal says that nothing was recorded."
+    },
+    {
+      "id": "changed-26-refused-added",
+      "needs": "the same loop, as changed-26-refused."
+    },
+    {
+      "id": "changed-26-date",
+      "needs": "the same loop, as changed-26-refused, with the date as a third request. Red: the first of two requests holds the answers with the diagnosis and the test, and is refused."
+    },
+    {
+      "id": "changed-26-no-answer",
+      "needs": "the same loop, as changed-26-refused, and the words of section 20, part 3, for a second request that got no answer: the answers saved, the rest not known. The sentence is the owner's. Red: the one request is refused."
+    },
+    {
+      "id": "changed-26-late",
+      "needs": "the same loop and words, as changed-26-no-answer."
+    },
+    {
+      "id": "refused-16-ordinary-400",
+      "needs": "re-shaped by section 20, part 2, of docs/forms/nested-groups-finding.md, at the top of the repository, for the two requests of section 19 (`requestsOf`, and the panel's loop over it), and off this list with them. In its shape before, one request, it was green. Red: one request, which the made-up server's guard refuses."
+    },
+    {
+      "id": "refused-16-ordinary-500",
+      "needs": "as refused-16-ordinary-400."
+    },
+    {
+      "id": "refused-22-partly",
+      "needs": "as refused-16-ordinary-400. Its line on the hint is as it was, and waits for the project owner's answer to section 19, part 4: green while the hint is in, and with the owner's yes that line is turned."
+    },
+    {
+      "id": "refused-9-changed",
+      "needs": "as refused-16-ordinary-400, and words for a second request refused where the form could not then be read: today's sentence says that nothing is known of any of it. They are the project owner's."
+    },
+    {
+      "id": "refused-10-late",
+      "needs": "as refused-16-ordinary-400, and the words of section 20, part 3, for a second request that got no answer."
+    },
+    {
+      "id": "refused-10-late-first",
+      "needs": "as refused-16-ordinary-400 (new, the twin of refused-10-late). And after no answer, where the read shows that what was sent has come through, the same press sends what is missing: today the panel says that the form has changed, and sends nothing."
+    },
+    {
+      "id": "refused-18-visit-400",
+      "needs": "as refused-16-ordinary-400."
+    },
+    {
+      "id": "refused-18-visit-500",
+      "needs": "as refused-16-ordinary-400."
+    },
+    {
+      "id": "changed-24-screen-no-hint",
+      "group": "no-hint",
+      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the edit is refused and the hint is given. It is green as soon as changed-24-screen is, for a save that is taken gives no hint; it stays here with its group."
+    },
+    {
+      "id": "changed-22-no-hint",
+      "group": "no-hint",
+      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the hint is given. It asks for the opposite of refused-22-test, refused-22-diagnosis and refused-22-partly, which stop asserting the hint in the same commit."
     }
   ],
   "dropped": [
