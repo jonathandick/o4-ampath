@@ -34,7 +34,7 @@ const RESULT = rawIn(fourJson, 'genexpertResult').questionOptions?.concept ?? ''
 /** FOUR's dated question under another id and label: its rules name the id. */
 const dated = (id: string, label: string): Json =>
   JSON.parse(JSON.stringify(lifted('genexpertResult', { id, label })).replaceAll('genexpertResult', id)) as Json; // prettier-ignore
-const group = (rendering: string, id: string, label: string, concept: string, questions: Json[]) => ({ label, type: 'obsGroup', id, questionOptions: { rendering, concept }, questions }); // prettier-ignore
+export const group = (rendering: string, id: string, label: string, concept: string, questions: Json[]) => ({ label, type: 'obsGroup', id, questionOptions: { rendering, concept }, questions }); // prettier-ignore
 
 export const LABEL = {
   pulse: 'Pulse (made up)',
@@ -69,7 +69,7 @@ export const FORM = onePage('a refused edit', [
 
 // ---- The encounter as it was saved.
 
-const obs = (path: string, concept: string, value: unknown, more: Json = {}): Json => ({
+export const obs = (path: string, concept: string, value: unknown, more: Json = {}): Json => ({
   uuid: `held ${path}`,
   namespace: 'o4-forms',
   path: `o4-forms-${path}`,
@@ -79,7 +79,7 @@ const obs = (path: string, concept: string, value: unknown, more: Json = {}): Js
   ...more,
 });
 const tick = (concept: string): Json => obs('ticks', C.complaints, concept, { uuid: `held tick ${concept}` }); // prettier-ignore
-const within = (path: string, concept: string, members: Json[]): Json[] => [
+export const within = (path: string, concept: string, members: Json[]): Json[] => [
   obs(path, concept, null, { members: members.map((m) => m['uuid']) }),
   ...members.map((m) => ({ ...m, group: `held ${path}` })),
 ];

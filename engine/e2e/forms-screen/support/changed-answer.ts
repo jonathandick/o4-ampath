@@ -2,8 +2,8 @@
 // at the top of the repository, sections 19 and 20): a number changed, a diagnosis replaced and a test swapped.
 import { expect, type Page } from '@playwright/test';
 import { HYPERTENSION } from '../../forms/support/s6.js';
-import { CD4, DIAGNOSED, HELD, MALARIA, ORDERED, TEST, VIRAL_LOAD, carries, openEdit, said, saved, sentEdits, sinceFirstEdit } from './refused.js'; // prettier-ignore
-import { FRAGMENT, PARTLY } from './refused-words.js';
+import { CD4, DIAGNOSED, HELD, MALARIA, ORDERED, VIRAL_LOAD, carries, openEdit, said, saved, sentEdits, sinceFirstEdit } from './refused.js'; // prettier-ignore
+import { FRAGMENT, PARTLY, WORDS } from './refused-words.js';
 import { action, addTest, pick, removeOf } from './s6.js';
 import { typeInto } from './screen.js';
 import type { KeepingServer } from './types.js';
@@ -50,18 +50,13 @@ export async function answersThen(page: Page, rest: string[]): Promise<void> {
   expect(await sinceFirstEdit(page)).toEqual(calls);
 }
 /**
- * After a second request that got no answer (section 20, part (3)): the answers are told as saved first,
- * then of the tests that it is not known whether they were recorded; never "Not saved:", for no answer
- * proves nothing, and never "Nothing was recorded". Gives what is said from "It is not known" on.
+ * After a second request that got no answer (section 20, part (3)): the answers are told as saved, and of
+ * the rest that it is not known; never "Not saved:", for no answer proves nothing, and never "Nothing was
+ * recorded".
  */
-export async function answersSavedRestNotKnown(page: Page): Promise<string> {
-  await expect.poll(() => said(page), { timeout: 10_000 }).toContain(FRAGMENT.notKnown);
+export async function answersSavedRestNotKnown(page: Page): Promise<void> {
+  await expect.poll(() => said(page), { timeout: 10_000 }).toContain(WORDS.restNotKnown);
   const words = await said(page);
-  const from = words.indexOf(FRAGMENT.notKnown);
-  expect(words.slice(0, from)).toMatch(new RegExp(`${FRAGMENT.answersSaved}|${PULSE_90.source}`));
   expect(words).not.toContain(PARTLY.notSaved);
   expect(words).not.toContain(FRAGMENT.nothingRecorded);
-  const rest = words.slice(from);
-  expect(rest).toMatch(new RegExp(`\\btests?\\b|${TEST.viralLoad}`, 'i'));
-  return rest;
 }

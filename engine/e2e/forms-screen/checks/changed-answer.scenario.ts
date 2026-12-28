@@ -184,9 +184,7 @@ test(
   PIECE,
   async ({ page }) => {
     await correctAndSave(page, { guards: true, answers: [{}, { noAnswer: 'lost' }] });
-    expect(await answersSavedRestNotKnown(page)).toMatch(
-      new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'),
-    );
+    await answersSavedRestNotKnown(page);
     await halfHeld(page);
     await saveAgain(page);
     await allHeld(page);

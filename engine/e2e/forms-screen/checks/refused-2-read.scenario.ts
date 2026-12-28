@@ -45,7 +45,7 @@ import {
 } from '../support/changed-answer.js';
 import { FRAGMENT, PARTLY, WORDS } from '../support/refused-words.js';
 import { action, addTest, chosen, pick, removeOf } from '../support/s6.js';
-import { PIECE, input, titled, typeInto } from '../support/screen.js';
+import { PIECE, input, isPending, titled, typeInto } from '../support/screen.js';
 import type { EditAnswer } from '../support/types.js';
 
 /** One check, by its id, declared here so that the runner names this file. */
@@ -235,6 +235,14 @@ check(
 
 // ---- The hint, while a changed answer beside a diagnosis or a test may be refused (section 18, 2a).
 
+/**
+ * The hint goes when the answers are sent apart from the diagnoses and tests, by the project owner's yes of
+ * 28 December 2026 (section 19, part (4)). True until that build takes the entry of
+ * changed-22-no-hint off ../pending.json: refused-22-test and refused-22-diagnosis hold the hint, exactly as
+ * before, while it is true, and that there is none from then on. The builder edits neither.
+ */
+const hintStands = isPending('changed-22-no-hint');
+
 const changedPulse = (page: Page): Promise<void> => typeInto(page, 'pulse', '90');
 const swap = async (page: Page): Promise<void> => {
   await removeOf(page, 'order1', CD4).click();
@@ -248,7 +256,7 @@ const HINTED: [string, string, (page: Page) => Promise<void>, boolean][] = [
       await changedPulse(page);
       await addTest(page, VIRAL_LOAD);
     },
-    true,
+    hintStands,
   ],
   [
     'diagnosis',
@@ -257,7 +265,7 @@ const HINTED: [string, string, (page: Page) => Promise<void>, boolean][] = [
       await changedPulse(page);
       await pick(page, 'finalDiagnosisId', MALARIA);
     },
-    true,
+    hintStands,
   ],
   ['not-beside', 'a number changed, and no diagnosis and no test', changedPulse, false],
   [
@@ -287,7 +295,7 @@ for (const [id, what, change, hinted] of HINTED)
   );
 check(
   'refused-22-partly',
-  'section 18, part (2) a, the hint where part was kept: a number changed and one test taken off for another; the number taken, the tests after it refused, the test taken off kept so: the two lists, and the hint, whose line here is as section 18 had it and waits for the project owner (section 19, part (4)). The fault: the hint is given only where nothing was recorded',
+  'section 18, part (2) a, as section 20, part (2), and the project owner’s yes have it: a number changed and one test taken off for another; the number taken, the tests after it refused, the test taken off kept so: the two lists, and no hint to save the answers first, for they are saved; the next "Save changes" sends the new test alone. The fault: the hint is left behind where part was kept',
   async ({ page }) => {
     await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
       guards: true,
@@ -297,8 +305,14 @@ check(
     await swap(page);
     await action(page, 'save').click();
     await says(page, PARTLY.opening);
-    await says(page, WORDS.answersFirst);
+    await saysNot(page, WORDS.answersFirst);
     await answersThen(page, ['orders']);
+    await saveAgain(page);
+    await stateIs(page, 'editSaved');
+    const [, , third, ...more] = await sentEdits(page);
+    expect(more).toEqual([]);
+    expect(carries(third)).toEqual(['orders']);
+    expect(third?.orders).toMatchObject({ void: [], add: [{ concept: VIRAL_LOAD }] });
   },
 );
 

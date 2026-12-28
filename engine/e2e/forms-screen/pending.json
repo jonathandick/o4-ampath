@@ -59,7 +59,7 @@
     },
     {
       "id": "changed-26-no-answer",
-      "needs": "the same loop, as changed-26-refused, and the words of section 20, part 3, for a second request that got no answer: the answers saved, the rest not known. The sentence is the owner's. Red: the one request is refused."
+      "needs": "the same loop, as changed-26-refused, and the sentence of section 20, part 3, which the project owner approved on 28 December 2026, for a second request that got no answer. Red: the one request is refused."
     },
     {
       "id": "changed-26-late",
@@ -75,7 +75,7 @@
     },
     {
       "id": "refused-22-partly",
-      "needs": "as refused-16-ordinary-400. Its line on the hint is as it was, and waits for the project owner's answer to section 19, part 4: green while the hint is in, and with the owner's yes that line is turned."
+      "needs": "as refused-16-ordinary-400, and the hint out in the same commit, by the project owner's yes of 28 December 2026."
     },
     {
       "id": "refused-9-changed",
@@ -83,7 +83,7 @@
     },
     {
       "id": "refused-10-late",
-      "needs": "as refused-16-ordinary-400, and the words of section 20, part 3, for a second request that got no answer."
+      "needs": "as refused-16-ordinary-400, and the approved sentence of section 20, part 3, for a second request that got no answer."
     },
     {
       "id": "refused-10-late-first",
@@ -100,12 +100,24 @@
     {
       "id": "changed-24-screen-no-hint",
       "group": "no-hint",
-      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the edit is refused and the hint is given. It is green as soon as changed-24-screen is, for a save that is taken gives no hint; it stays here with its group."
+      "needs": "the hint taken out in the commit that sends the answers apart, by the project owner's yes of 28 December 2026. Red: the edit is refused and the hint is given."
     },
     {
       "id": "changed-22-no-hint",
       "group": "no-hint",
-      "needs": "THE PROJECT OWNER'S YES to taking the hint out (docs/forms/nested-groups-finding.md, at the top of the repository, section 19, part 4), and then the hint taken out; not needed for the entries above. Red: the hint is given. It asks for the opposite of refused-22-test, refused-22-diagnosis and refused-22-partly, which stop asserting the hint in the same commit."
+      "needs": "the hint taken out in the commit that sends the answers apart, by the project owner's yes of 28 December 2026. Red: the hint is given. When this entry goes, refused-22-test and refused-22-diagnosis stop asking for the hint and ask that there is none, of themselves: the builder edits neither."
+    },
+    {
+      "id": "judged-again-date",
+      "needs": "the warning of docs/forms/nested-groups-finding.md, at the top of the repository, section 20 (part 1, way c, and part 4, piece 7), by the project owner's decision of 28 December 2026. Red: the confirmation says nothing of the numbers in groups."
+    },
+    {
+      "id": "judged-again-place",
+      "needs": "the warning, as judged-again-date, for a changed place."
+    },
+    {
+      "id": "judged-again-changed",
+      "needs": "the warning, as judged-again-date, with a number changed, one taken away and one new in the same save."
     }
   ],
   "dropped": [
