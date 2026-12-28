@@ -93,6 +93,11 @@ recommendation on its card.
 
 Each is the owner's to overturn.
 
+- **The count's list of failing forms takes one kind of newcomer.** `answer.check.ts` held that
+  `failing.json` only shrinks. A form that did not open at the first count and opens now may be added,
+  if it is named with its reason in `engine/e2e/forms-count/opened-since.json`. Why: reading `Time`
+  as a time opens the WHO labour care guide v1.0, which still cannot be saved, its file asking for the
+  provider twice; without this the count is red for a form that was shut before.
 - **A question drawn as a date and marked `timer`, on a concept that holds a time of day, asks the
   time.** It is not a date, and not a fault of the form's file. On a date, or a date and time, the
   mark changes nothing.
