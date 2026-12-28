@@ -15,11 +15,19 @@
 - An entry of that shape with any other key, such as `hide`, is not read as a holder and holds the
   form as before. No file has one. `isExpanded` is allowed and does nothing.
 
-**Red checks, left as they are**
+**Checks**
 
-- `fc5-telecare`, `fc18-right-question` (form checker): they ask that telecare's three holders be
-  certain faults (no id; cause H2). There are none now.
+- `fc5-telecare` and `fc18-right-question` (form checker) asked that telecare's three holders be
+  certain faults (no id; cause H2). By the project owner's decision of 28 December 2026 they now ask
+  for one warning (P3, shelf D) with a place for each holder, and for no fault. No other check changed.
 - `s5-4f-date-rules-of-open-forms` (core): red before this work and expected by the harness.
+
+**The figures**, kept anew (`npm run figures`); each change is the holder's reading
+
+- Forms that open 91 to 93, in use 61 to 62: Ebola screening v1.0 and post exposure prophylaxis
+  follow up v1.0.
+- Certain faults 737 to 726: five of no id and six of no kind, for the six holders of three files,
+  are gone. Warnings 732 to 735: one for each of the three files, six places in all.
 
 **What now opens in `engine/`**
 
