@@ -440,7 +440,7 @@ const calls = {
   findAt: (...args: unknown[]) =>
     need('findAt', args, () => ({
       ok: true as const,
-      encounters: setup.loseCreate && created ? [created] : [],
+      encounters: setup.loseCreate && created && heldAt(String(args[2])) ? [created] : [],
     })),
   editEncounter: (...args: unknown[]) =>
     need('editEncounter', args, () => {
@@ -488,6 +488,19 @@ const calls = {
   // A server that carries out the edits handed to it, for the checks of a refused edit.
   ...(setup.server ? keepingCalls({ ...setup, server: setup.server }, log) : {}),
 };
+
+/**
+ * Whether a search at exactly this instant finds the encounter. A server with a `heldInstant` reads
+ * a time written with no zone by its own clock; without one, the instant is not looked at.
+ */
+function heldAt(searched: string): boolean {
+  const held = setup.heldInstant;
+  if (held === undefined) return true;
+  const at = (written: string): number =>
+    Date.parse(written.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
+  const zoned = /(Z|[+-]\d{2}:?\d{2})$/.test(searched);
+  return at(zoned ? searched : `${searched}${held.slice(-5)}`) === at(held);
+}
 
 const slot =
   (name: string) =>

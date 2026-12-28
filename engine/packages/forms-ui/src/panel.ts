@@ -1431,8 +1431,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     if (!opened || plan === null) return;
     setState('looking');
     setMessage({ words: WORDS.looking, details: [] });
+    // A day alone is held at 00:00 by the server's clock: written with no zone, it is read by it.
     const instant =
-      plan.date.sent.length === 10 ? `${plan.date.sent}T00:00:00.000+0000` : plan.date.sent;
+      plan.date.sent.length === 10 ? `${plan.date.sent}T00:00:00.000` : plan.date.sent;
     const found = await calls.findAt(handed.patientUuid, plan.encounterType, instant);
     if (!found.ok) {
       setState('noAnswer');
