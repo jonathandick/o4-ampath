@@ -24,8 +24,8 @@ OpenMRS app shell each time (`openmrs@latest` unless told otherwise).
 
 Of the 57, our site has 34: 33 OpenMRS modules and `@ampath/esm-clinical-reminders-app`. It also
 has OpenMRS's standard login, which is not on AMPATH's list. The other 23 are left out. The
-reasons are from `site/LEFT-OUT.md`. (That page still says 33 taken and 24 left out, which was so
-before the reminders module was added.)
+reasons are from `site/LEFT-OUT.md`. (That page said 33 taken and 24 left out, which was so
+before the reminders module was added, until it was mended on 28 December 2026.)
 
 | Module                                          | AMPATH asks for | In our site       | Why not                                                                                                       |
 | ----------------------------------------------- | --------------- | ----------------- | ------------------------------------------------------------------------------------------------------------- |

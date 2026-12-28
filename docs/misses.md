@@ -11,6 +11,61 @@ A check that is not on main is said to be so.
   whose pin was last moved before them. Entry 3 was tried on both sites; the others on neither.
 - Everything was found on the Docker test backend, on made-up patients. None was seen in use.
 
+## 28 December 2026: three about a server whose clock is not on UTC
+
+AMPATH's servers are on Africa/Nairobi (UTC+3); every test server of ours ran on UTC. All three came to
+light through a server on +03:00, AMPATH's public image in a trial (`docs/trials/ampath-backend-image.md`)
+and then our own test backend set to Nairobi time (`docs/forms/backend-on-nairobi-time.md`). None was met
+by a person at the screen.
+
+### 5. A form saved for an earlier day was told as not saved as sent
+
+**What was wrong.** For a form dated by day alone, the engine compared what the server held with
+midnight UTC. A server on +03:00 holds that day at its own midnight, so a right save was called wrong.
+
+**How it was found.** By the trial of AMPATH's image: its backend suite and forms count showed it. That
+the screen would say the same was read in the code and not tried.
+
+**What cured it.** A day sent with no time is compared as a day in the zone the server writes
+(`7f1f5ac`).
+
+**Which checks hold it.** `day-zone-same`, `day-zone-other-day` and `day-zone-time` in the core suite;
+`day-zone-screen-same` and `day-zone-screen-other-day` on the screen.
+
+**Not covered.** The screen checks use a made-up server. No screen was tried on a real +03:00 server.
+
+### 6. A form of an earlier day was sent twice after a save that got no answer
+
+**What was wrong.** Before sending again, the form looks for the encounter. For an earlier day it looked
+at 00:00 UTC, found nothing on a server ahead of UTC, and sent the form a second time.
+
+**How it was found.** It is the assumption of entry 5 again, in the look: a fault that came of the same
+finding, and not of anyone using the screen.
+
+**What cured it.** The time looked for is written with no zone, which the server reads by its own clock
+(`00b393e`).
+
+**Which checks hold it.** `look-zone-screen-held` and `look-zone-screen-none` on the screen.
+
+**Not covered.** Both use a made-up server. No check loses an answer from a real +03:00 server.
+
+### 7. A day on a date-and-time concept was held three hours off
+
+**What was wrong.** A day answered on a concept that holds a date with a time was sent as 00:00 UTC, so a
+server on +03:00 held 03:00. The form read back the right day; the record held a time nobody entered.
+
+**How it was found.** By the backend suite's first run on Nairobi time (`s7-date-on-time`).
+
+**What cured it.** The day is sent as 00:00 with no zone (`4556332`).
+
+**Which checks hold it.** `s8-Zd-core` and `s8-Zd` hold that the day is sent with no zone;
+`s7-date-on-time` holds what the server keeps, and sees the fault only in
+`npm run check:forms-backend:nairobi`; `older-day-instant` holds that a record saved the old way still
+opens as its day.
+
+**Not covered.** Records already saved keep their 03:00. `./check engine` does not run the Nairobi
+command.
+
 ## 28 December 2026: four about the correction of a saved form
 
 The rulings are in `docs/forms/nested-groups-finding.md`, sections 16 to 20, and the project owner's

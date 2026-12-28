@@ -81,6 +81,9 @@ check for. How many passed moves whenever a check is added or retired, and judge
 pending figures are the lists' of 28 December 2026. The core suite, the backend suite and the count were run
 that day; the screen and browser suites' figures of what passed are from before.
 
+**`s2-20-speed` of the core suite has wavered once under load** (28 December 2026): 143 ms against its
+100 on a busy computer, and green 3 of 3 alone.
+
 **How many forms open, and which, is no check.** Neither is how many faults a tool lists. By the project
 owner's decision of 27 Dec 2026 such figures are printed and kept, and a changed one is explained in a
 line:

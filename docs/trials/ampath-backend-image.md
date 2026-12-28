@@ -30,6 +30,10 @@ complaint for 30 of the 62 forms. The form's screen uses the same comparison aft
 clinician entering a form for an earlier day would probably be told, wrongly, that it was not saved
 as sent. This was read in the code and not tried on the screen.
 
+**Note, 28 December 2026.** This fault, and two related ones found after it, are since mended:
+[the backend suite on Nairobi time](../forms/backend-on-nairobi-time.md). The finding and the figures
+here are as the trial saw them.
+
 **On this server, many saved forms could not be corrected.** 18 checks that change a saved form
 ended in a server error. The server's log shows, each time, AMPATH's eMAR module (0.2.0) failing to
 rebuild its list of locked records in the middle of the save, and the save being undone. The module
@@ -171,6 +175,9 @@ So the image puts something new behind **three** modules, and fills in settings 
 **Dispensing, laboratory and procedures already have most of what they call on our present
 backend**, so `site/LEFT-OUT.md` is too strict about them. Several modules also call AMPATH's report
 server or registry for queues and billing, and that part would stay empty.
+
+**Note, 28 December 2026.** A later trial of those three modules in a browser found that their screens
+cannot finish their work. Its report is on the branch `three-ampath-modules` and is not on main.
 
 ### 7. Removing it: done
 

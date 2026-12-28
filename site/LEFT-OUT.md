@@ -1,9 +1,10 @@
 # What is left out of the site, and why
 
 AMPATH's public module list (`ampath-spa-assemble-config.json`, 57 modules) asks for most
-modules by a moving tag ("latest", "next"). This site takes the 33 OpenMRS modules of that list
-that O4 builds, at the exact versions the pinned foundation has checked (`modules.json`), and
-adds OpenMRS's standard login. The other 24 are left out:
+modules by a moving tag ("latest", "next"). This site takes 34 modules of that list, at exact
+versions (`modules.json`): the 33 OpenMRS modules that O4 builds, at the versions the pinned
+foundation has checked, and `@ampath/esm-clinical-reminders-app`. It adds OpenMRS's standard login.
+The other 23 are left out:
 
 | Module | AMPATH asks for | Why it is left out |
 | --- | --- | --- |

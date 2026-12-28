@@ -13,6 +13,13 @@
 | S10-Ca | Inpatient discharge v1.0, sent to another facility, "Name of facility" answered                                                                              | The form opens, the question is asked and can be answered, and nothing is said at it before Save. Save sends nothing. The question is named (words 3), and at it are words 4 and nothing else. The answers are kept. Not answered, the form is as before: held as required if it is asked, saved if it is not asked |
 | S10-Cb | Post-mortem v1.0, "Signed by" answered                                                                                                                       | The same, with "provider" for "place" (words 5). Not answered, the form saves as before, with the provider at the top                                                                                                                                                                                               |
 
+**Note, 28 December 2026, on S10-Ga and words 1.** For an edit of a saved encounter the save is not one
+request. The answers go first and a new date or place goes last and alone, and the saving function
+refuses a request that holds both (`docs/forms/shape-refused.md`, at the top of the repository). So
+where the server refuses an answer on an edit, the screen reads the encounter and says what it shows;
+it does not take for granted that nothing was recorded (`docs/misses.md`, entry 1, there too). No check
+here opens a saved form to hold S10-Ga on an edit.
+
 - **No way round is told, anywhere on the panel, before Save or after:** not to clear, empty or leave out the answer, not to save the rest, not to write it in the notes or on paper, not to choose another.
 - **An answer that is taken away is an ordinary empty question.** The form then saves, if nothing requires that question. The engine does nothing special there and does not suggest it (section 22k, item 3, which keeps it as no way round).
 - **Refused at Save, not at opening.** A patient who is not sent elsewhere is discharged on inpatient discharge v1.0 as before.

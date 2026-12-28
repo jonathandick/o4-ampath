@@ -1,6 +1,6 @@
 # The form checker: a tool that reads a form's file and lists its faults
 
-Status: **amended and approved by the forms engine's architect, 24 Dec 2026. Nothing is built from it yet.** It was drafted earlier the same day in the workshop where the engine was first written, and is brought here because work on the forms engine now belongs to this repository. Part 9 holds what the project owner decided; part 10 holds what the architect decided in the owner's place, each with its reason, the owner's to overturn. The tool is built after the engine's first version and after the engine's move into `engine/` has reached `main`, not before.
+Status: **amended and approved by the forms engine's architect, 24 Dec 2026.** It has since been built (`specs/form-checker-how.md` says what of it); the sentences here that say otherwise are as written that day. It was drafted earlier the same day in the workshop where the engine was first written, and is brought here because work on the forms engine now belongs to this repository. Part 9 holds what the project owner decided; part 10 holds what the architect decided in the owner's place, each with its reason, the owner's to overturn. The tool is built after the engine's first version and after the engine's move into `engine/` has reached `main`, not before.
 
 Nothing here is on a screen. The tool prints a list. So there is no mockup; part 3 shows the list as it would print.
 
