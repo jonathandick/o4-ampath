@@ -5,11 +5,14 @@
 // Run by itself and first: it throws away whatever was entered on this test backend, and leaves the
 // other scenarios the starting state they need.
 import { expect, test } from '@playwright/test';
-import { ask, clinicId, haveVisit, must, patientsNamed, SITE, SPA } from '../lib/backend.ts';
+import { TPT } from '../chart-alerts/ampath.ts';
+import { expectNoNotice, goToChart, LINES, written } from '../chart-alerts/screen.ts';
+import { ask, clinicId, haveVisit, must, patient, patientsNamed, SITE, SPA } from '../lib/backend.ts';
 import { run } from '../lib/docker.ts';
 import { once } from '../lib/once.ts';
 import { differences, notAsStated, PEOPLE } from '../lib/people.ts';
 import { visitKind } from '../lib/saved.ts';
+import { logIn, SLOW } from '../lib/site.ts';
 
 const T = { tag: '@s13' };
 /** Entered by the check before the command, as a person might; made up, and gone afterwards. */
@@ -103,3 +106,20 @@ for (const { name } of PEOPLE)
     expect(await differences(name)).toEqual([]);
     expect(await notAsStated(name), 'against test-backend/patients.json').toEqual([]);
   });
+
+// The chart's alerts are worked out from a copy of the record, which the command throws away with
+// the rest (docs/reset-and-chart.md). Wanjiru Sample has one of AMPATH's alerts and is there after
+// every start: her chart is looked at with nothing else run after ./start-over.
+test(
+  '13e: after ./start-over, with no further command, Wanjiru Sample’s chart shows her alert',
+  T,
+  async ({ page, context }) => {
+    expect(ended.status, 'the command ended well').toBe(0);
+    await logIn(context);
+    await goToChart(page, (await patient('Wanjiru Sample')).uuid);
+    await expect
+      .poll(() => written(page, LINES), { message: 'the lines on her chart', timeout: SLOW })
+      .toContain(`${TPT.title}:${TPT.message}`);
+    await expectNoNotice(page);
+  },
+);
