@@ -48,12 +48,11 @@ turn green as they stand. With the two's asking for the refusal taken out, on ma
 parts is red by itself: the date or place is new, every identity is another, and three readings are held
 twice. With the whole edit of the new check sent in one request, it is red, for three readings held twice.
 
-## What stands in the builder's way: one more check sends the shape
+## One more check sent the shape
 
 **`s9-Fb-date-saved`** (`engine/e2e/forms-backend/checks/s9-slips.check.ts`) changes the date and a number in
-one edit, on a form with a repeating group, and sends the plan whole through this function
-(`sendEdit9`, `engine/e2e/forms/support/s9-forms-backend.ts`). It is green on main and **goes red with the
-refusal**. It was the only one of the backend suite that did. It is not among the checks that may change, so
-it was not touched. What it is there to hold, that each time is sent as the clock says it, can be held of the
-first of the engine's two requests; whether it may change is the project owner's to say, and the refusal
-cannot go on main with a green run before that.
+one edit, on a form with a repeating group, and sent the plan whole through this function. It was the only
+other check of the backend suite that went red with the refusal. It now sends the edit as the engine parts
+it, the answers and then the date last and alone, and still holds what it held: each time is sent as the
+clock says it, and the new date, the number and every time are read back. Nothing of the refusal waits for
+it any more.

@@ -5,7 +5,10 @@
 // is read with the check's own requests. The test data is made and removed; every patient is made up.
 import { describe, expect, test } from 'vitest';
 import { nowForBackend, restOk, withPatient } from '../../forms/support/backend.js';
+import { inRequests } from '../../forms/support/changed-answer.js';
 import { marks } from '../../forms/support/forms.js';
+import { recorded } from '../../forms/support/requests.js';
+import { BACKEND, data6 } from '../../forms/support/s6-backend.js';
 import { at7, fill7, groupOf, open21, question } from '../../forms/support/s7.js';
 import {
   encounterAnswers,
@@ -27,7 +30,6 @@ import {
 import {
   planEdit9,
   saved9,
-  sendEdit9,
   withTestData,
   type Wanted,
 } from '../../forms/support/s9-forms-backend.js';
@@ -45,7 +47,7 @@ const clock = (value: unknown): string => String(value).slice(11, 16);
 
 describe('a saved form that holds a time of day', () => {
   test(
-    's9-Fb-date-saved: its date changed to the day before, and its number: each time is sent as the clock says it, 10:30, and not as the server wrote it; read back, the form has the new date and every time is as it was, in its own row; opened again, nothing has changed',
+    's9-Fb-date-saved: its date changed to the day before, and its number, sent as the engine parts them, the answers and then the date alone: each time is sent as the clock says it, 10:30, and not as the server wrote it; read back, the form has the new date and every time is as it was, in its own row; opened again, nothing has changed',
     marks('s9-Fb-date-saved'),
     () =>
       withTestData(TIMES, async (keep) => {
@@ -63,8 +65,23 @@ describe('a saved form that holds a time of day', () => {
           const day = new Date(Date.parse(`${today}T00:00:00Z`) - 86_400_000)
             .toISOString()
             .slice(0, 10);
-          const { sent, raw } = await sendEdit9(v, uuid, [{ encDate: day, q0: 71 }], keep);
-          const body = JSON.stringify(sent.body);
+          const { held: before, result } = await planEdit9(v, uuid, [{ encDate: day, q0: 71 }]);
+          if (!('planned' in result) || !result.planned) throw new Error(JSON.stringify(result));
+          const bodies: unknown[] = [];
+          for (const edit of inRequests(result.edit, before)) {
+            const { value, writes } = await recorded(() =>
+              data6.editEncounter(uuid, edit, BACKEND),
+            );
+            await keep(uuid);
+            expect(value).toEqual({ ok: true });
+            bodies.push(...writes.map((write) => write.body));
+          }
+          expect(bodies, 'the answers, then the date last and alone').toEqual([
+            { obs: expect.any(Array) as unknown },
+            { encounterDatetime: day },
+          ]);
+          const raw = await keep(uuid);
+          const body = JSON.stringify(bodies[0]);
           for (const time of Object.values(times)) expect(body).toContain(`"${time}"`);
           expect(body, 'no time as the server writes it').not.toContain('1970');
           const read = await restOk<{ encounterDatetime: string }>(

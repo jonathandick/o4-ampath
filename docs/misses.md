@@ -98,14 +98,14 @@ waits for that.
 
 - **Records already damaged are not mended.** A reading held twice can be found through the server's
   REST calls; a lost one only by reading the database (`docs/forms/damaged-records-look.md`).
-- **Two green checks on main still send the damaging request, and pass:** `s4-15f-date-and-answer` and
-  `s4-15f-location-and-answer`. They do not go through the panel, and each leaves three readings held
-  twice until its patient is removed.
-- No check asks the server for a leftover live reading under a struck group. That is the thing that
-  went unseen, and it would still go unseen.
-- The two requests are made by the form's panel. The call that sends a change
-  (`editEncounter`) sends what it is given in one request, so another caller could do the damage
-  again.
+- **The checks that sent the damaging request no longer do** (28 December): `s4-15f-date-and-answer` and
+  `s4-15f-location-and-answer`, which passed while each left three readings held twice, now hold that the
+  request is refused; `s9-Fb-date-saved` sends the date last and alone.
+- The form as it is read back still does not list a leftover reading. `s4-15f-edit-path-grouped` and the
+  two above ask the server for one, on one form each time; a check that only reads the form back would
+  not see it.
+- The call that sends a change (`editEncounter`) now refuses the shape before anything is sent
+  (`docs/forms/shape-refused.md`), so another caller of it cannot do the damage again.
 - The server's fault stands, for any other program that writes to it.
 
 ### 4. A change of date or place has numbers in groups judged again by today's age. NOT CURED
