@@ -3,13 +3,6 @@
 Branch `slice-b`, made from `slice-b-design` (`e8b58fd`). The brief is section 13 of
 `nested-groups-finding.md`.
 
-## Do not merge before the screen is built
-
-The hold is lifted for this shape, and the screen (sitting 3) is not built. The screen keeps rows
-by a group's bare id and writes `key#row`, so what is typed into an inner group on these branches
-is not at an address the core reads, and would not be saved. No form of the four is on
-`forms/forms.json`.
-
 ## Done
 
 - **State** (sitting 1): an address is the key and one `#row` for each repeating group above,
@@ -47,9 +40,35 @@ is not at an address the core reads, and would not be saved. No form of the four
 A walk of the four forms and ANC encounter: nothing lost and nothing stopped. For a checks sitting:
 those two lists, and the kept list.
 
+## Sitting 3: the screen and the try on the backend
+
+- The store holds an inner group's rows under `id#<outer row>`; each outer row draws its own inner
+  rows and its own "Add"; a drawn question has its whole address; removing an outer row removes its
+  inner rows and their answers; after "Remove" the focus goes to that group's own "Add". Own tests:
+  `engine/packages/forms-ui/src/store.test.ts`. `check:forms-screen`: 372 passed, 8 pending.
+- Looked at in a browser with a made-up form and two outer rows (by a throwaway scenario): axe
+  found nothing; added, removed and saved. A saved encounter opened in the browser was not tried;
+  the store's test covers its rows.
+- **For the screen checks:** the test page's made-up server (`e2e/forms-screen/page/main.ts`,
+  `heldFrom`) holds members one level deep, so a save of rows in rows reads back "not the same".
+  With it made to hold two, in the throwaway run, the save compared the same. Not changed here.
+- Docker backend, made-up data, PNC initial v1.0, two outer rows (hypertension with two drug rows,
+  diabetes with one), by a throwaway run through the data layer. Each was taken:
+
+| Step | Edit sent | What the backend then held |
+| --- | --- | --- |
+| Saved | | Each inner group a member of its outer row's group, its answers its members. |
+| Inner answer changed | 1 replaced | `…-hyperdetailed-0-1` as before, with the new dose. |
+| Inner row added | 1 added (the group with its members) | `…-diabetesdetailed-1-1` in `…-illnessGroup-1`. |
+| Inner row removed | 3 voided | `…-hyperdetailed-0-0` gone with its two answers; the outer row kept. |
+| Outer row removed | 8 voided | `…-illnessGroup-1`, both its inner groups and their members gone. |
+
+Each compared the same as a new plan of the same answers. At the last step the comparison named one
+difference, the encounter's time: the throwaway run planned it anew a second later.
+
 ## Not done
 
-- The screen and its store; the try on the Docker backend; the count, backend and browser suites.
+- The count, backend and browser suites. Through the browser against the Docker backend.
 - `forms-count/support/one-form.ts` has an `addressOf` of its own that writes one row, used to
   name a refused answer when its path is not among the filled ones.
 - A rule's outcome (`FormState.rules`) says only the innermost `row`.

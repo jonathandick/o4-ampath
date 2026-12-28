@@ -98,9 +98,8 @@ repository).
 
 **Since slice B** (a group inside a repeating group is saved), H12 holds only a group three deep.
 ANC initial and return and PNC initial and return open again, so 61 forms in use open; ANC
-encounter opens too. None is on the site's list. **The screen does not yet draw an inner group for
-each outer row**, so these forms must not be filled through it until it does. The count and the
-backend and browser suites were not run.
+encounter opens too. None is on the site's list. The screen draws an inner group for each outer
+row. The count and the backend and browser suites were not run.
 
 The core suite's 25 skipped include the pending ones, which wait for slices A and B, the reading
 of holders, the hold and the build of a date with a time, and some sprint 11 rows
