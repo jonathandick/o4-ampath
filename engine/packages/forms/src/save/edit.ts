@@ -573,15 +573,12 @@ export function planEdit(
     .flat()
     .map((each) => ({ uuid: each.uuid, path: each.path, group: each.group }));
 
-  if (
-    fieldChanged &&
-    voided.length === 0 &&
-    replace.length === 0 &&
-    add.length === 0 &&
-    !keep.some((uuid) => keptAs.get(uuid)?.planned.date !== undefined)
-  )
+  if (fieldChanged && voided.length === 0 && replace.length === 0 && add.length === 0)
     // The server saves every answer again under the new date or location (trial 17), so nothing
     // is listed to void, replace or add; each old one is struck out and each new one points back.
+    // An answer's own date on another day is kept by the server, and one on the form's old day
+    // moves with the form's. No answer is named beside the date, one with its own date neither: a
+    // request that does both and names a member of a group loses or doubles readings (section 19).
     return {
       planned: true,
       edit: {
