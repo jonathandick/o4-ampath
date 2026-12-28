@@ -40,7 +40,7 @@ never on GitHub Actions. All of them, from the top of the repository:
 ```
 
 It takes about half an hour, and **it resets the backend: what was saved there is thrown
-away.** It exits 0 only when every suite does, which none does yet (the figures below say why),
+away.** It exits 0 only when every suite does, which none does yet (the table below says why),
 and prints each suite's exit code beside the one to expect. One at a time, from this folder:
 
 ```sh
@@ -54,28 +54,50 @@ npm run check:forms-browser    # after a reset; installs and builds the checks' 
 npm run check:forms-count      # last: its loader leaves data on the backend
 npm run check:form-checker     # the form checker's checks: no browser, no backend; not in ./check engine
 npm run check:form-dialects    # the O3 dialect experiment's checks: the same; not in ./check engine
+npm run figures -- --diff      # what has changed in the figures no check judges
 ```
 
 The backend's logins are well-known test passwords and its data is made up. The suites
 contact no server but that one.
 
-## The figures to expect
+## What to expect
 
-| Suite   | What it prints                                    | Exit code |
-| ------- | ------------------------------------------------- | --------- |
-| Core    | 879 passed, 0 failed, 25 skipped                  | 2         |
-| Backend | 146 passed, 1 pending                             | 2         |
-| Screen  | 372 passed, 8 pending                             | 2         |
-| Browser | 129 passed, 8 pending                             | 2         |
-| Count   | 41 of 56 forms in use filled, saved and read back | 2         |
+| Suite        | Failed                | Exit code | Passed, when last run                             |
+| ------------ | --------------------- | --------- | ------------------------------------------------- |
+| Core         | none                  | 2         | 873, 19 pending                                   |
+| Backend      | none                  | 2         | 146, 1 pending                                    |
+| Screen       | none                  | 2         | 372, 8 pending                                    |
+| Browser      | none                  | 2         | 129, 8 pending                                    |
+| Count        | none off its list     | 2         | 41 of 56 forms in use filled, saved and read back |
+| Form checker | one, `fc18-none-lost` | 1         | 105, 1 pending                                    |
+| O3 dialect   | none                  | 0         | 27                                                |
 
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
-known to fail, is not empty. Any other figure is a finding, not a thing to adjust a check for.
+known to fail, is not empty. A red check that is not named here is a finding, not a thing to adjust a
+check for. How many passed moves whenever a check is added or retired, and judges nothing.
 
-**No check of the core suite is expected red, and one is green for the wrong reason.**
-`s5-4f-date-rules-of-open-forms` is green because ANC return v1.0 is shut: the check looks only at
-forms that open. Its two date rules are **not mended**. An AMPATH rule of that form works out
-differences in weeks while one of its dates is empty:
+**How many forms open, and which, is no check.** Neither is how many faults a tool lists. By the project
+owner's decision of 27 Dec 2026 such figures are printed and kept, and a changed one is explained in a
+line:
+
+```sh
+npm run figures             # prints them, tells what differs from the kept ones, and keeps them
+npm run figures -- --diff   # tells only what differs, and writes nothing
+```
+
+They are kept in `figures.json` and, for reading, in `docs/figures.md` at the top of the repository.
+`docs/checks-retired-as-figures.md`, beside it, says which checks were retired or trimmed for this. What
+is still checked: no form is held for a cause it was not held for already, but for those on the closed
+list (`s8-Na-open`, `fc25-forms-open`).
+
+**One check of the form checker's suite is red, and waits for the project owner.** `fc18-none-lost`
+asks that everything the reader finds is in the checker's list with its place. A group inside a group
+that is held (H12, 18 places) is there as a note, whose place the check does not read. Whether it is a
+note or a fault is the owner's to say.
+
+**One check of the core suite is green for the wrong reason.** `s5-4f-date-rules-of-open-forms` is green
+because ANC return v1.0 is shut: the check looks only at forms that open. Its two date rules are **not
+mended**. An AMPATH rule of that form works out differences in weeks while one of its dates is empty:
 
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2`
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24`
@@ -83,32 +105,23 @@ differences in weeks while one of its dates is empty:
 When the form reopens the check goes red again, and this page and `harness/check-engine.sh` go
 back to expecting it. That is not a regression.
 
-**The hold for a group inside a group** (H12, 27 Dec 2026;
-`docs/forms/nested-groups-finding.md`) changed these figures. Six forms in use no longer open
-for this engine that did (ANC initial and return, PNC initial and return, paediatric return, and
-ANC encounter, which the survey does not count in use), so 61 forms in use open became 56.
-The five of them in use left `e2e/forms-count/failing.json` as forms that do not open. The
-count's 41 of 56 is worked out from the files and was not run on a backend after the hold, nor
-were the backend and browser suites. Paediatric return v2.1 left the site's list.
+**The hold for a group inside a group** (H12, 27 Dec 2026; `docs/forms/nested-groups-finding.md`)
+now holds only a group inside a repeating group, or three deep: a plain or repeating group inside a
+plain group is saved (`docs/forms/slice-a-progress.md`). The forms in use that it shut left
+`e2e/forms-count/failing.json` as forms that do not open. The count's 41 of 56 is worked out from the
+files and was not run on a backend after the hold, nor were the backend and browser suites. Paediatric
+return v2.1 opens again and is not back on the site's list.
 
-**Since slice A** (a plain or repeating group inside a plain group is saved), H12 holds only a group
-inside a repeating group, or three deep. Paediatric return v2.1 opens again, so 57 forms in use
-open; it is not back on the site's list. The figures above are the hold's. Checks written for the
-hold are red until they are changed (`docs/forms/slice-a-progress.md`, at the top of the
-repository).
+The core suite's pending checks (`e2e/forms/pending.json`) are slice B, the reading of holders, the hold
+of a date with a time, and some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
+date with a time is built. The core suite also prints what it did not go through: the questions that no
+answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json` for `sweep-…`),
+and the two limits of the sweep.
 
-The core suite's skipped ones are the pending ones (`e2e/forms/pending.json`): slice B, the
-reading of holders, the hold of a date with a time, and some sprint 11 rows.
-`docs/forms/datetime-build-progress.md` says what of a date with a time is built. The core suite also prints what it did not go through: the questions
-that no answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json`
-for `sweep-…`), and the two limits of the sweep.
-
-The form checker's checks (`npm run check:form-checker`, about 75 seconds) print 107 passed, 0
-failed and 1 pending, exit code 2. The one pending, `checks/form-checker/the-builds-line.test.ts`
-at the top of the repository, waits for the distribution's build.
-
-The O3 dialect experiment's checks (`npm run check:form-dialects`, about ten seconds) print 31
-passed and none pending, exit code 0 (`docs/one-engine/experiment-checks.md`).
+The form checker's checks (`npm run check:form-checker`) take about 75 seconds. The one pending,
+`checks/form-checker/the-builds-line.test.ts` at the top of the repository, waits for the distribution's
+build. The O3 dialect experiment's checks (`npm run check:form-dialects`) take about ten seconds
+(`docs/one-engine/experiment-checks.md`).
 
 Run the screen suite with nothing beside it: `s7-screen-Zb` holds the screen to 200 milliseconds
 and goes red on a busy computer (`docs/engine-move.md`).

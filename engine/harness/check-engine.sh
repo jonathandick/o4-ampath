@@ -16,6 +16,9 @@
 # suite exited 0, so today it exits 1: the line "as README.md says" is there to be read, and
 # marks nothing as allowed to fail.
 #
+# HOW MANY FORMS OPEN, AND WHICH, IS JUDGED BY NOTHING HERE. The last lines tell what differs from
+# the kept figures (npm run figures -- --diff); they do not touch the exit code. Explain each.
+#
 # NO CHECK IS EXPECTED RED, and one is green for the wrong reason: s5-4f-date-rules-of-open-forms
 # looks only at forms that open, and ANC return v1.0 is shut (a group inside a group, H12). Its
 # two date rules are NOT mended:
@@ -58,4 +61,7 @@ for i in "${!names[@]}"; do
   [ "${codes[$i]}" = 0 ] || red=1
   echo "  ${names[$i]}: exit ${codes[$i]}: $note"
 done
+echo
+echo "== The figures no check judges"
+npm run --silent figures -- --diff || echo "  could not be taken"
 exit "$red"

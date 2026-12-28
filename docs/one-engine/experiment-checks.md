@@ -2,6 +2,8 @@
 
 **27 Dec 2026, after the build: all 14 pending checks went green; `npm run check:form-dialects` prints 31 passed and none pending, exit code 0. The figures below are those of the day before anything was built.**
 
+**The same day, later: four of the 31 are retired as checks and are figures now** (`fd-open-four`, `fd-held-twelve`, `fd-ampath-census`, `fd-ampath-findings`), and two are trimmed (`fd-never-guessed`, `fd-no-leak`), so 27 pass. `docs/checks-retired-as-figures.md` says what each said and what is kept; `npm run figures` prints the figures. This page is as it was written before that.
+
 27 Dec 2026. Written by a checks sitting from the words of `docs/design/one-engine-many-schemas.md`, part 5, before anything of the experiment is built. The reader's and the model's code were not read; three lines of the generated key table were, to plant a fault. No existing check was edited, and nothing of the engine was changed.
 
 **The measure today, printed by the command: 2 of the 5 demo forms would open whole, 88 entries held (64 keys, 21 kinds, 3 rules), none named "not carried"; AMPATH's census 8, 83, 34, no finding moved.**

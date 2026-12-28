@@ -32,6 +32,8 @@ They are scenario 31 (the fold, ids `fc31-…`) and scenario 32 (the shelves and
 
 ## The checks
 
+_Since 27 Dec 2026 the totals over AMPATH's files are figures and no check (`docs/checks-retired-as-figures.md`): `fc31-totals` is retired, and `fc31-every-form`, `fc32-table` and `fc32-counts-every-form` no longer ask for the numbers below._
+
 | Check                     | In plain words                                                                                                                                                                       |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `fc31-fold`               | One thing said five times in a form is one warning, with a count of five and all five places in the file's order, each with its own rule                                             |

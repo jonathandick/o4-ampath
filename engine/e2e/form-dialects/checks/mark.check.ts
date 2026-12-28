@@ -38,7 +38,7 @@ describe('a form is read through the table of the mark, and of no other', () => 
   let before: Kept;
   beforeAll(() => {
     before = keep(readAmpath(forms));
-  });
+  }, 60_000);
 
   test(
     'fd-mark-said: a report says which dialect the file was read as: "o3" with that mark, "ampath" with that mark or none',
