@@ -32,18 +32,6 @@
     {
       "id": "holder-screen-heading",
       "needs": "the holder's reading and its heading (docs/forms/nested-groups-finding.md, sections 3 and 6, question 2, answered by the project owner on 27 Dec 2026: the heading is shown). Red: the form is held for H2, an entry with no kind."
-    },
-    {
-      "id": "rows-in-rows-screen-drawn",
-      "needs": "the build of slice B's screen, sitting 3 (docs/forms/nested-groups-finding.md, section 13, \"What the screen draws\"). Red: an inner row added in the second outer row is not drawn."
-    },
-    {
-      "id": "rows-in-rows-screen-removed",
-      "needs": "the build of slice B's screen, sitting 3 (docs/forms/nested-groups-finding.md, section 13, \"What the screen draws\"). Red: no inner row can be added, so none can be removed."
-    },
-    {
-      "id": "rows-in-rows-screen-saved",
-      "needs": "the build of slice B's screen, sitting 3 (docs/forms/nested-groups-finding.md, section 13, \"What the screen draws\"). Red: a saved encounter's inner rows are not drawn."
     }
   ],
   "dropped": [
