@@ -55,8 +55,7 @@ own servers cannot be told from here.
 ### 2. First look: done. No patients
 
 Counted before anything of ours was loaded, once AMPATH's own settings were in: patients 0, visits 0, encounters 0,
-observations 0, orders 0. Users 2 and persons 2, which are OpenMRS's built-in accounts and its
-"unknown provider". The failed first attempt was counted too, with no patients either.
+observations 0, orders 0. Users 2 and persons 2: OpenMRS's built-in administrator, and one care provider whose first name is a placeholder, with no login. The failed first attempt was counted too, with no patients either.
 
 ### 3. What is in it: done
 
@@ -111,12 +110,12 @@ checks make their own patients and remove them.
 ### 5. The engine's checks: done
 
 **Backend suite** (`npm run check:forms-backend`): **75 passed, 84 failed**, 1 pending. On our present
-backend, on the same computer an hour earlier: 159 passed, none failed, 1 pending. Sorted by message; a
+backend, on the same computer and the same day: 159 passed, none failed, 1 pending. Sorted by message; a
 check is counted once, and the causes are read from the messages, not proved one by one:
 
 | Failed | What the messages say                                                     |
 | -----: | ------------------------------------------------------------------------- |
-|     35 | A CIEL concept is not there (pulse, temperature, answers of groups)       |
+|     35 | A CIEL concept is not there (pulse, temperature and others)               |
 |     18 | The server undid the change to a saved form (the eMAR finding above)      |
 |     11 | The date reads back as Nairobi's midnight (the clock finding above)       |
 |      5 | "Not the same" on reading back, with no more said; probably the clock too |
@@ -144,8 +143,7 @@ our present backend 42, by the last count. Why the other 59 failed:
 - 30: only the date, by the clock finding;
 - 16: a drug question had no drug to choose;
 - 5: the server refused the form. Four are concepts whose kind or answers differ from ours. The
-  fifth, the clinical encounter form, was refused by the eMAR module, which takes one of its
-  answers for a record of a medicine given;
+  fifth, the clinical encounter form, was refused by the eMAR module, which apparently takes it for a record of a medicine given;
 - 4: a concept the form names could not be loaded;
 - 4: other reasons.
 
@@ -190,6 +188,8 @@ trials/ampath-backend/inventory.sh
 OPENMRS_URL=http://localhost:8090/openmrs node engine/harness/add-concepts.mjs
 node trials/ampath-backend/prepare.mjs
 node trials/ampath-backend/endpoints.mjs
+(cd engine && OPENMRS_URL=http://localhost:8090/openmrs \
+  OPENMRS_COMPOSE_FILE=../trials/ampath-backend/docker-compose.yml npm run check:forms-backend)
 docker compose -f trials/ampath-backend/docker-compose.yml down --volumes
 ```
 
