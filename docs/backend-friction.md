@@ -20,9 +20,12 @@ One line for each place where the backend made a screen or a script harder than 
   if it lacks one of them. The forms engine then says that the form did not open. The distribution
   works round it: for a form it has counted as not opening here (`site/forms-here.json`), its form
   module says so and why, and does not ask the engine to open it.
-- An edit that in one request changes an encounter's date, voids every member a group holds and
-  adds another member to that group is answered 500, "possible non-threadsafe access to session",
-  with nothing changed. Met on the Docker backend with made-up data, on a group one level deep and
-  on a group inside a group. The forms engine is to refuse that combination by name before sending
-  it, and not to send it as two requests (`docs/forms/nested-groups-finding.md`, section 14). Not
-  yet built: until then the user sees the server's refusal.
+- An edit that in one request changes an encounter's date or location and adds a number inside a
+  group the encounter already holds is answered 500, "possible non-threadsafe access to session",
+  in part of the tries, and in every try when it also voids every member the group holds. Nothing
+  is changed. Met on the Docker backend with made-up data (`docs/forms/refused-edit-trial.md`, on
+  the branch `backend-tries`). The date or location alone, and the answers alone, are taken. The
+  forms engine is to send such an edit as two requests, the answers first and then the date and
+  location, and to say plainly when a refusal recorded nothing
+  (`docs/forms/nested-groups-finding.md`, section 16). Not yet built: until then the screen says
+  that it is not known whether the form was recorded.
