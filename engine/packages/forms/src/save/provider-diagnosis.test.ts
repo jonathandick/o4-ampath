@@ -1,13 +1,7 @@
-// The builder's own small tests of the two stops on an edit the server would refuse and might keep
-// part of. These are NOT the locked checks. Everything here is made up.
+// The builder's own small tests of the stop on an edit that changes the provider and strikes out a
+// diagnosis. These are NOT the locked checks. Everything here is made up.
 import { describe, expect, it } from 'vitest';
-import {
-  planEdit,
-  PROVIDER_WITH_STRUCK_DIAGNOSIS,
-  readAnswers,
-  TEST_ADDED_WITH_REMOVAL_OR_DATE,
-  workOut,
-} from '../index.js';
+import { planEdit, PROVIDER_WITH_STRUCK_DIAGNOSIS, readAnswers, workOut } from '../index.js';
 import type { HeldEncounter } from './compare.js';
 import type { FormModel, Question } from '../model/model.js';
 import type { Value } from '../rules/evaluate.js';
@@ -123,7 +117,6 @@ describe('a change of provider with a diagnosis struck out', () => {
     expect(planned({ who: 'another', problems: ['problem-b'] })).toEqual(STOPPED);
   });
 
-  // The date changed and a test swapped also meet the other stop; both are said.
   it('is stopped with the date, the answers and the orders changed too', () => {
     expect(
       planned({
@@ -133,13 +126,7 @@ describe('a change of provider with a diagnosis struck out', () => {
         note: 'other words',
         tests: ['test-b'],
       }),
-    ).toEqual({
-      planned: false,
-      stops: [
-        ...STOPPED.stops,
-        { kind: 'encounterField', message: TEST_ADDED_WITH_REMOVAL_OR_DATE },
-      ],
-    });
+    ).toEqual(STOPPED);
   });
 
   it('is not stopped for the provider alone, or with a diagnosis only added', () => {
@@ -157,35 +144,8 @@ describe('a change of provider with a diagnosis struck out', () => {
       planned: true,
       edit: { diagnoses: { void: [{ uuid: 'dx-1' }] } },
     });
-    expect(planned({ problems: ['problem-b'], tests: [] })).toMatchObject({
-      planned: true,
-      edit: { orders: { void: [{ uuid: 'order-a' }] } },
-    });
-  });
-});
-
-describe('a test added with a test struck out or the date changed', () => {
-  const stopped = {
-    planned: false,
-    stops: [{ kind: 'encounterField', message: TEST_ADDED_WITH_REMOVAL_OR_DATE }],
-  };
-
-  it('is stopped for a test added and one struck out', () => {
-    expect(planned({ tests: ['test-b'] })).toEqual(stopped);
-  });
-
-  it('is stopped for a test added with the date changed', () => {
-    expect(planned({ tests: ['test-a', 'test-b'], when: '2026-12-20' })).toEqual(stopped);
-  });
-
-  it('is stopped for all three', () => {
-    expect(planned({ tests: ['test-b'], when: '2026-12-20' })).toEqual(stopped);
-  });
-
-  it('is not stopped for any one of them alone, or a test struck out with the date', () => {
-    expect(planned({ tests: ['test-a', 'test-b'] })).toMatchObject({ planned: true });
-    expect(planned({ tests: [] })).toMatchObject({ planned: true });
-    expect(planned({ when: '2026-12-20' })).toMatchObject({ planned: true });
-    expect(planned({ tests: [], when: '2026-12-20' })).toMatchObject({ planned: true });
+    expect(
+      planned({ problems: ['problem-b'], when: '2026-12-20', tests: ['test-b'] }),
+    ).toMatchObject({ planned: true, edit: { orders: { void: [{ uuid: 'order-a' }] } } });
   });
 });
