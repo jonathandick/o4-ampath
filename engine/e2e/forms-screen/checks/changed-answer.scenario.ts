@@ -13,6 +13,7 @@ import {
   NEW_DAY,
   TEST,
   VIRAL_LOAD,
+  WARD,
   at,
   canSaveAgain,
   carries,
@@ -184,9 +185,7 @@ test(
   PIECE,
   async ({ page }) => {
     await correctAndSave(page, { guards: true, answers: [{}, { noAnswer: 'lost' }] });
-    expect(await answersSavedRestNotKnown(page)).toMatch(
-      new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'),
-    );
+    await answersSavedRestNotKnown(page);
     await halfHeld(page);
     await saveAgain(page);
     await allHeld(page);
@@ -215,3 +214,70 @@ test(
     await holdsTests(page, CD4, VIRAL_LOAD);
   },
 );
+
+// ---- Section 20, part (3): the third request, the date or the place, not answered.
+
+const THIRD = [
+  ['date', 'date', { instant: at(NEW_DAY) }, (page: Page): Promise<unknown> => setDate(page)],
+  ['place', 'location', { location: WARD }, (page: Page): Promise<unknown> => input(page, 'encLocation').selectOption(WARD)], // prettier-ignore
+] as const;
+/** The answers, the diagnosis and the test told as saved, and of the date or place that it is not known. */
+async function onlyFieldNotKnown(page: Page, field: 'date' | 'place'): Promise<string> {
+  await expect.poll(() => said(page), { timeout: 10_000 }).toContain(FRAGMENT.notKnown);
+  const words = await said(page);
+  // No page gives the sentence: a few words only. What is saved is said first, by name or by kind.
+  const [known = '', ...rest] = words.split(FRAGMENT.notKnown);
+  expect(known).toMatch(new RegExp(`\\banswers\\b|${PULSE_90.source}`, 'i'));
+  expect(known).toMatch(new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'));
+  expect(known).toMatch(new RegExp(`\\btests?\\b|${TEST.viralLoad}`, 'i'));
+  expect(rest.join(' ')).toMatch(new RegExp(`\\b${field}\\b`));
+  expect(rest.join(' ')).not.toMatch(/diagnos|\btests?\b/i);
+  expect(words).not.toContain(PARTLY.notSaved);
+  expect(words).not.toContain(FRAGMENT.nothingRecorded);
+  return words;
+}
+for (const [what, field, held, change] of THIRD) {
+  test(
+    titled(
+      `changed-26-${what}-no-answer`,
+      `section 20, part (3), one step on: a number, a diagnosis, a test and the ${what} changed; the first two requests taken, and no answer to the ${what}: the answers, the diagnosis and the test are told as saved, and of the ${what} alone that it is not known, never "Not saved:" and never "Nothing was recorded"; the next "Save changes" reads the form first and sends the ${what} alone. The faults: the diagnosis and the test, known to be held, are not told as saved, or are told as not known; the ${what} is told as not saved; or they are sent again`,
+    ),
+    PIECE,
+    async ({ page }) => {
+      await correct(page, { guards: true, answers: [{}, {}, { noAnswer: 'lost' }] });
+      await change(page);
+      await saveConfirmed(page);
+      await onlyFieldNotKnown(page, what);
+      expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, [field]]);
+      const before = (await sinceFirstEdit(page)).length;
+      await saveAgain(page);
+      await allHeld(page);
+      expect((await sinceFirstEdit(page))[before]).toBe('readEncounter');
+      expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, [field], [field]]);
+      expect(await heldNow(page)).toMatchObject(held);
+    },
+  );
+  test(
+    titled(
+      `changed-26-${what}-late`,
+      `section 20, part (3), the same, and the ${what} comes through afterwards: the next "Save changes" reads, finds the ${what} changed, and sends nothing. The fault: the next press sends without a read`,
+    ),
+    PIECE,
+    async ({ page }) => {
+      await correct(page, { guards: true, answers: [{}, {}, { noAnswer: 'late' }] });
+      await change(page);
+      await saveConfirmed(page);
+      const words = await onlyFieldNotKnown(page, what);
+      await page.evaluate(() => {
+        window.__o4Server.arrive();
+      });
+      const before = (await sinceFirstEdit(page)).length;
+      await saveAgain(page);
+      await expect.poll(async () => (await sinceFirstEdit(page))[before]).toBe('readEncounter');
+      await expect.poll(async () => ['', words].includes(await said(page))).toBe(false);
+      await saysNot(page, FRAGMENT.nothingRecorded);
+      expect((await sentEdits(page)).map(carries)).toEqual([['answers'], REST, [field]]);
+      expect(await heldNow(page)).toMatchObject(held);
+    },
+  );
+}

@@ -123,6 +123,22 @@ async function judged(uuid: string): Promise<Judged> {
     previous: o.previousVersion?.uuid ?? null,
   };
 }
+type Range = Record<string, unknown>;
+const sidesOf = (range: Range | undefined): unknown[] =>
+  ['lowCritical', 'lowNormal', 'hiNormal', 'hiCritical'].map((side) => range?.[side]);
+/** The mark a range gives a value, by the server's own limits (s5-5e-stamp-by-age). */
+function markBy(range: Range | undefined, value: number): string {
+  const [lowCritical, lowNormal, hiNormal, hiCritical] = sidesOf(range) as [number, number, number, number]; // prettier-ignore
+  if (value <= lowCritical) return 'CRITICALLY_LOW';
+  if (value >= hiCritical) return 'CRITICALLY_HIGH';
+  return value < lowNormal ? 'LOW' : value > hiNormal ? 'HIGH' : 'NORMAL';
+}
+/** The ranges the data layer fetches today for the patient, for the pulse. */
+const rangesToday = async (v: Visit7): Promise<Range[]> =>
+  unwrap(await dataNamed('referenceRanges')(v.patient, [PULSE], BACKEND), 'ranges') as Range[];
+/** O4's alert for a number, as the state has it. */
+const alertAt = (state: Parameters<typeof q>[0], address: string): string | null =>
+  (q(state, address) as unknown as { alert?: { kind: string } | null }).alert?.kind ?? null;
 /** The identities an observation points back to, the nearest first. */
 async function leadsBackTo(uuid: string): Promise<string[]> {
   const { previous } = await judged(uuid);
@@ -248,7 +264,7 @@ describe('check 24: a changed answer on the server', () => {
       }),
   );
   test(
-    'changed-24-date-beside: the date, a number alone and one in a group changed, a diagnosis replaced and a test swapped: three requests, the answers, then the diagnoses and tests, then the date alone, all taken, and all is held as meant under the new date, each changed number leading back to the old one, and the one outside any group with its range (for the one in a group, see changed-24-date-member-range). The faults: the first is refused, as it is today, and may keep the struck test; or the date goes before the diagnoses and tests, or beside them',
+    'changed-24-date-beside: the date, a number alone and one in a group changed, a diagnosis replaced and a test swapped: three requests, the answers, then the diagnoses and tests, then the date alone, all taken, and all is held as meant under the new date, each changed number leading back to the old one, and the one outside any group with its range (the one in a group is judged again, see changed-24-date-member-range). The faults: the first is refused, as it is today, and may keep the struck test; or the date goes before the diagnoses and tests, or beside them',
     marks('changed-24-date-beside'),
     () =>
       changedAndHeld(
@@ -258,15 +274,51 @@ describe('check 24: a changed answer on the server', () => {
         { pointBack: ['pulse', 'deep'], keepRange: ['pulse'] },
       ),
   );
-  // Section 19 asks this of changed-24-date-beside with no word of groups. Found while these were written:
-  // when the date is changed, alone or after an answer, the server judges every number in a group again by
-  // the age of today, changed or not, and leaves those outside a group as they were. The trial could not
-  // see it, for no patient's age moved in its rows with a date. Nothing the engine sends has been found to
-  // prevent it, so it is kept apart, for a ruling, and holds up no builder.
+  // Section 19 had a number keep its range here too. It does not: section 20 found that when the date is
+  // changed the server judges every number in a group again by the age of today, and that no request gets
+  // past it (docs/forms/date-rejudges-trial.md). So the date's confirmation names the numbers whose mark
+  // will be another (the project owner, 28 December 2026). That it names them is the screen suite's
+  // (e2e/forms-screen/checks/date-judged-again.scenario.ts); that what it can say is true is held here.
   test(
-    'changed-24-date-member-range: the date and a number in a group changed: the number keeps the range and the mark it was judged by. The fault, which is the server’s: the date’s own request has it judged again by the age of today, NORMAL on the form as it was and HIGH after',
+    'changed-24-date-member-range: section 20, part (4), piece 7: the date and a number in a group changed, the child now 6: the range fetched for today foretells the mark that the server then gives to every number in a group, changed or not, in a group inside it and in a row, and foretells which will have another than they had; afterwards the alert on the screen is by the range the server holds; and a number outside any group keeps its range and mark. The faults: a warning by the fetched range names the wrong numbers, or the wrong marks; or the screen and the record do not agree after the save',
     marks('changed-24-date-member-range'),
-    () => changedAndHeld({ deep: 116, encDate: NEW_DAY }, ['deep'], [ANSWERS, DATE], both('deep')),
+    () =>
+      withChild(model, FORM_DAY, async (five, turnsSix) => {
+        // `two` and `beside` cross from normal to high unchanged; `one` is low at five and normal at six.
+        const answers = { ...SAVED, one: 78, two: 113, beside: 114, 'days#1': 115 };
+        const { uuid, held: before } = await saveAndTake(await planOf7(five, [answers]));
+        const six = await turnsSix();
+        const ranges = await rangesToday(six);
+        const change = { deep: 116, encDate: NEW_DAY };
+        expect(await press(six, uuid, change, before)).toEqual([ANSWERS, DATE]);
+        const held = await readBack(uuid);
+        const after: Answers = { ...answers, deep: 116 };
+        const others: string[] = [];
+        for (const address of [
+          'one',
+          'two',
+          'deep',
+          'beside',
+          'tablets#0',
+          'days#0',
+          'tablets#1',
+          'days#1',
+        ]) {
+          const was = await judged(heldAt(before, address)[0]?.uuid ?? '');
+          const now = await judged(heldAt(held, address)[0]?.uuid ?? '');
+          const foretold = markBy(ranges[0], after[address] as number);
+          expect([address, now.mark]).toEqual([address, foretold]);
+          expect([address, now.range]).toEqual([address, sidesOf(ranges[0])]);
+          if (was.mark !== foretold) others.push(address);
+        }
+        // What the confirmation has to name, and nothing else: something is there to be warned of.
+        expect(others).toEqual(['one', 'two', 'deep', 'beside', 'days#1']);
+        const { state } = fill7(model, [{ ...six.enc, ...after }], { ...six.how, facts: { ranges, saved: held } }); // prettier-ignore
+        const alerts = ['one', 'two', 'deep', 'pulse'].map((address) => alertAt(state, address));
+        expect(alerts, 'the screen, as the record').toEqual([null, 'normal', 'normal', null]);
+        const alone = await judged(heldAt(held, 'pulse')[0]?.uuid ?? '');
+        expect(alone).toMatchObject({ mark: 'NORMAL', range: AT_FIVE_RANGE });
+      }),
   );
 });
 
@@ -284,16 +336,12 @@ describe('check 25: a corrected number keeps the mark of the visit', () => {
         expect(first).toMatchObject({ mark: 'NORMAL', range: AT_FIVE_RANGE });
 
         const six = await turnsSix();
-        const ranges = unwrap(
-          await dataNamed('referenceRanges')(six.patient, [PULSE], BACKEND),
-          'ranges',
-        );
+        const ranges = await rangesToday(six);
         /** O4's alert for the pulse, with the form as the server holds it, or with none held. */
         const alert = (pulse: number, held?: Held6): string | null => {
           const facts = { ranges, ...(held === undefined ? {} : { saved: held }) };
           const { state } = fill7(form, [{ ...six.enc, pulse }], { ...six.how, facts });
-          const { alert: given } = q(state, 'pulse') as unknown as { alert?: { kind: string } | null }; // prettier-ignore
-          return given?.kind ?? null;
+          return alertAt(state, 'pulse');
         };
         // What makes this check see the fault: by the range for today, 114 is high.
         expect(alert(114), 'by the range fetched today').toBe('normal');

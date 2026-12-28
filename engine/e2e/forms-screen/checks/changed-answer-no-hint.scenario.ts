@@ -1,9 +1,8 @@
 // That the hint to save the changed answers first is given no more (docs/forms/nested-groups-finding.md, at
-// the top of the repository, section 19, parts (1) and (4)). THESE WAIT FOR THE PROJECT OWNER'S YES, and are
-// kept apart from the rest for that: taking the hint out ends refused-22-test, refused-22-diagnosis and
-// refused-22-partly (refused-2-read.scenario.ts), which assert it, and only the owner allows that. All
-// else of section 19 can be built, and its checks be green, with these two still on the pending list.
-// Each has "no-hint" in its id, and "group": "no-hint" in ../pending.json. To run them alone:
+// the top of the repository, section 19, parts (1) and (4)). The project owner said yes to that on
+// 28 December 2026: the hint comes out when the answers are sent apart from the
+// diagnoses and tests. When the builder takes changed-22-no-hint off ../pending.json, refused-22-test and
+// refused-22-diagnosis (refused-2-read.scenario.ts) turn of themselves, and ask that there is no hint.
 //   npx playwright test -c e2e/forms-screen/playwright.config.ts --trace off --grep no-hint
 import { expect, test } from '@playwright/test';
 import { said, says, saysNot, stateIs } from '../support/refused.js';

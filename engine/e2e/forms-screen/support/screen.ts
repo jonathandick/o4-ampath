@@ -25,6 +25,8 @@ const pendingIds = new Set(
 export function titled(id: string, words: string): string {
   return `${id}: ${words}${pendingIds.has(id) ? ' @forms-screen-pending' : ''}`;
 }
+/** Whether what a check waits for is not built yet: its id is still on pending.json. */
+export const isPending = (id: string): boolean => pendingIds.has(id);
 export const PIECE = { tag: '@piece' };
 
 /** The boy of 5 (case 1), the woman of 27 (case 2), the girl of 12 (case 3). Made up. */
