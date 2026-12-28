@@ -1029,8 +1029,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     return { at: got.stopped === null ? null : clockOf(got.stopped) };
   };
 
-  /** A refusal of a sending that was not read back: what it was, said as the screen says it. */
-  const refusedSend = async (answer: CallRefused, plan: SavePlan | null): Promise<void> => {
+  /** A refusal of a new form's sending: what it was, said as the screen says it. An edit's is not
+   *  told here: nothing but a read of the encounter says what a refused edit left. */
+  const refusedSend = async (answer: CallRefused, plan: SavePlan): Promise<void> => {
     if (!opened) return;
     // Not known whether the form arrived: the answers stay, and the look comes before another sending.
     if (!answer.reached || !answer.nothingRecorded) {
@@ -1038,7 +1039,7 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       setState('noAnswer');
       setMessage({
         words: WORDS.noAnswer,
-        details: plan === null ? [] : [WORDS.noAnswerLook],
+        details: [WORDS.noAnswerLook],
       });
       return;
     }
@@ -1059,9 +1060,9 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
       setMessage({ words: WORDS.visitEndedSave(stopped), details: [] });
       return;
     }
-    const named = plan === null ? [] : nameRefused(opened.model, plan);
+    const named = nameRefused(opened.model, plan);
     // The answers the server cannot take, by what it says of their concepts (S10-Ga).
-    const cannot = plan === null ? [] : cannotTake(plan, opened.datatypes);
+    const cannot = cannotTake(plan, opened.datatypes);
     // A question whose answer the server cannot take: named by its label above the buttons,
     // and told at the question what she can do (S9 107, S10 117).
     const unanswerable = new Set([
