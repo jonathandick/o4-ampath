@@ -28,7 +28,8 @@ held for H12, and stays shut for H2, H8 and H9. `forms/forms.json` is not change
 ## The red checks
 
 No check was edited by this slice. _Since the project owner's decision of the same evening, the first
-eight below are retired or trimmed (`docs/checks-retired-as-figures.md`); `fc18-none-lost` is still red._
+eight below are retired or trimmed (`docs/checks-retired-as-figures.md`); `fc18-none-lost` reads the note's places,
+by his answer of 23:06, and is green._
 
 | Check | Why it is red |
 | --- | --- |

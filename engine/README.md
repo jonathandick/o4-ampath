@@ -62,15 +62,15 @@ contact no server but that one.
 
 ## What to expect
 
-| Suite        | Failed                | Exit code | Passed, when last run                             |
-| ------------ | --------------------- | --------- | ------------------------------------------------- |
-| Core         | none                  | 2         | 873, 19 pending                                   |
-| Backend      | none                  | 2         | 146, 1 pending                                    |
-| Screen       | none                  | 2         | 372, 8 pending                                    |
-| Browser      | none                  | 2         | 129, 8 pending                                    |
-| Count        | none off its list     | 2         | 41 of 56 forms in use filled, saved and read back |
-| Form checker | one, `fc18-none-lost` | 1         | 105, 1 pending                                    |
-| O3 dialect   | none                  | 0         | 27                                                |
+| Suite        | Failed            | Exit code | Passed, when last run                             |
+| ------------ | ----------------- | --------- | ------------------------------------------------- |
+| Core         | none              | 2         | 873, 19 pending                                   |
+| Backend      | none              | 2         | 146, 1 pending                                    |
+| Screen       | none              | 2         | 372, 8 pending                                    |
+| Browser      | none              | 2         | 129, 8 pending                                    |
+| Count        | none off its list | 2         | 41 of 56 forms in use filled, saved and read back |
+| Form checker | none              | 2         | 106, 1 pending                                    |
+| O3 dialect   | none              | 0         | 27                                                |
 
 An exit code of 2 means that everything that ran passed and a list of pending checks, or of forms
 known to fail, is not empty. A red check that is not named here is a finding, not a thing to adjust a
@@ -90,10 +90,9 @@ They are kept in `figures.json` and, for reading, in `docs/figures.md` at the to
 is still checked: no form is held for a cause it was not held for already, but for those on the closed
 list (`s8-Na-open`, `fc25-forms-open`).
 
-**One check of the form checker's suite is red, and waits for the project owner.** `fc18-none-lost`
-asks that everything the reader finds is in the checker's list with its place. A group inside a group
-that is held (H12, 18 places) is there as a note, whose place the check does not read. Whether it is a
-note or a fault is the owner's to say.
+**A shape this engine has not built is a note of the form checker's, not a fault in the form** (the project
+owner, 27 Dec 2026): a group inside a group that is held is told as one note that names each place, and
+`fc18-none-lost` holds that none of the places is missing.
 
 **One check of the core suite is green for the wrong reason.** `s5-4f-date-rules-of-open-forms` is green
 because ANC return v1.0 is shut: the check looks only at forms that open. Its two date rules are **not

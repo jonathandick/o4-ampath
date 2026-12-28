@@ -84,8 +84,11 @@ which no decision moves.
 | `s5-L16-readonly`, `s5-most-recent-shown`, `s5-20d-disabled-encounter`, `s5-23-list-of-3c`, `s9-Fg-stand-in` | Each ends by saying that a named form opens, after what the form does. A new hold would move them; a form reopening would not     |
 | `nested-count`, `s13-…`, `s2-amendment-table`, `s2-code-table`, `s7-Kf-forms`, `s8-Da-all`, `fc13-16-files`  | Counts, but of AMPATH's pinned files or of the list of keys: they move when AMPATH's files or the list do                         |
 
-Not touched, as decided: `fc18-none-lost`, red for 18 places of H12 until the owner says whether a group
-inside a group is a note or a fault; and `s5-4f-date-rules-of-open-forms`. In `check:forms-screen` no
+Not touched, as decided: `s5-4f-date-rules-of-open-forms`. `fc18-none-lost` is changed too, but on another
+answer of the owner's (27 December, 23:06): what this engine has not built is a note and not a fault. For a
+note whose cause is H12 or H13, each place in the note is read as a fault's place is; every other cause as
+before. It still goes red for a place left out, a place that is another question's, and a note with no
+places. In `check:forms-screen` no
 check was a headcount, and none was changed.
 
 ## What is lost

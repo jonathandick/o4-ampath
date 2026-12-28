@@ -190,6 +190,12 @@ const carriedBy = (faults: Fault[]): Carried[] =>
   faults.flatMap((f) =>
     f.where.map((place) => ({ cause: f.readerCause ?? '', kind: f.kind, place })),
   );
+/** What this engine has not built is carried as a note, and nothing is wrong in the form: a group inside
+ *  a group, a date with a time (the project owner, 27 Dec 2026; docs/forms/nested-groups-finding.md). */
+const NOT_BUILT = ['H12', 'H13'];
+/** The places a note is read with: for those two causes its own, as a fault's are; for any other, none. */
+const placesOfNote = (note: FormCheck['notes'][number]): FaultPlace[] =>
+  NOT_BUILT.includes(note.readerCause ?? '') ? (note.where ?? []) : [{ pointer: '' }];
 const placeOf = ({ cause, where }: Finding): string =>
   JSON.stringify([cause, where.page, where.section, where.question]);
 /** The findings with no fault of their own among those carried: as many as the reader has of one
@@ -239,11 +245,13 @@ describe('18: the reader’s findings are all there', () => {
         const { faults, notes } = checkOf(file);
         const carried = [
           ...carriedBy(faults),
-          ...notes.map((n) => ({
-            cause: n.readerCause ?? '',
-            kind: 'reader',
-            place: { pointer: '' },
-          })),
+          ...notes.flatMap((n) =>
+            placesOfNote(n).map((place) => ({
+              cause: n.readerCause ?? '',
+              kind: 'reader',
+              place,
+            })),
+          ),
         ];
         const findings = [...report.held, ...report.reported];
         lost.push(
