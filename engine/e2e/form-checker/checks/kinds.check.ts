@@ -17,6 +17,7 @@ import {
   pointerTo,
   question,
 } from '../support/made-up.js';
+import { shelfOf, type SortedFault } from '../support/shelves.js';
 import { EXPORT_NAME, FROM_FILE, checker, ofKind, only, pointers, said } from '../support/tool.js';
 
 const NEWBORN = 'poc newborn admission form v1.0.json';
@@ -221,30 +222,41 @@ describe('4: the visit’s date, place or provider drawn as something else', () 
 });
 
 describe('5: a question with no id', () => {
-  // Catches a tool that folds the three into one repeated empty id, or loses a label or a place.
+  // Telecare's three entries with no id have no kind either: each is a holder, a heading over its
+  // questions (the project owner, 28 Dec 2026). Catches a tool that calls one a fault, says it
+  // more than once, folds the three into one repeated empty id, or loses a label or a place.
   test(
-    'fc5-telecare: telecare v1.4: three faults, certain, each with its question’s label and a pointer to it; none says the id "" is repeated',
+    'fc5-telecare: telecare v1.4: its three holders are one warning (P3, shelf D), with each one’s label and a pointer to it, and no fault; none says the id "" is repeated',
     marks('fc5-telecare'),
     () => {
       const form = parsed(TELECARE);
       const result = ampath(TELECARE);
-      const found = ofKind(result, 'no-id');
-      expect(found.map((fault) => only(fault.where, 'its places').label)).toEqual([
+      expect(ofKind(result, 'no-id')).toEqual([]);
+      const fault = only(
+        ofKind(result, 'reader').filter((f) => f.where.some((place) => !('id' in place))),
+        'the warning of the holders',
+      );
+      expect(fault.where.map((place) => place.label)).toEqual([
         'Reproductive and Breastfeeding History',
         'Child Breastfeeding History',
         'Next appointment',
       ]);
-      for (const fault of found) {
-        expect(fault).toMatchObject({
-          certainty: 'certain',
-          against: FROM_FILE,
-          meets: 'does not open',
-        });
-        const place = fault.where[0]!;
+      expect(fault).toMatchObject({
+        certainty: 'warning',
+        against: FROM_FILE,
+        meets: 'nothing a user sees',
+        readerCause: 'P3',
+      });
+      expect(shelfOf(fault as SortedFault)).toBe('D');
+      for (const place of fault.where) {
         const asked = at(form, place.pointer) as Json;
         expect(asked['label']).toBe(place.label);
         expect(asked['id']).toBeUndefined();
         expect('id' in place).toBe(false);
+        expect(fault.what).toContain(`"${String(place.label)}": this entry has no id and no kind`);
+        // Nothing else is said of it.
+        const here = result.faults.filter((f) => f.where.some((p) => p.pointer === place.pointer));
+        expect(here).toEqual([fault]);
       }
       expect(
         ofKind(result, 'repeated-id').flatMap((f) => f.where.map((p) => p.id ?? '')),

@@ -10,7 +10,7 @@ import type {
   Question,
   Rule,
 } from '../model/model.js';
-import { readForm } from '../reader/read.js';
+import { holderWords, isHolder, readForm } from '../reader/read.js';
 import { findConcept } from '../rules/type.js';
 import { cannotTake, type CannotTake } from '../save/edit.js';
 import type { PlannedKind, PlannedObservation, SavePlan } from '../save/plan.js';
@@ -171,6 +171,8 @@ interface Places {
   sections: Map<string, { place: FaultPlace; order: number }>;
   /** Every page and section, in the file's order, with its heading. */
   headings: { label: string; place: FaultPlace; order: number }[];
+  /** Every holder: a heading over questions, and no question itself. */
+  holders: { label: string; place: FaultPlace; order: number }[];
 }
 
 const token = (index: number): string => String(index);
@@ -180,12 +182,33 @@ const token = (index: number): string => String(index);
  * the two are walked together; where they do not line up the place falls back to the part above.
  */
 function placesOf(file: Json, model: FormModel): Places {
-  const out: Places = { questions: [], pages: new Map(), sections: new Map(), headings: [] };
+  const out: Places = {
+    questions: [],
+    pages: new Map(),
+    sections: new Map(),
+    headings: [],
+    holders: [],
+  };
   let order = 0;
   const objects = (value: Json | undefined): { item: { [key: string]: Json }; index: number }[] =>
     Array.isArray(value)
       ? value.flatMap((item, index) => (isObject(item) ? [{ item, index }] : []))
       : [];
+  interface Raw {
+    item: { [key: string]: Json };
+    own: string;
+    /** The holders that start at this question, outermost first. */
+    starts: { label: string; pointer: string }[];
+  }
+  /** The entries that are questions, a holder's among them in the holder's place, as the reader has them. */
+  const entries = (raws: Json | undefined, pointer: string): Raw[] =>
+    objects(raws).flatMap(({ item, index }) => {
+      const own = `${pointer}/${token(index)}`;
+      if (!isHolder(item)) return [{ item, own, starts: [] }];
+      const inner = entries(item['questions'] as Json, `${own}/questions`);
+      inner[0]?.starts.unshift({ label: item.label, pointer: own });
+      return inner;
+    });
   const walk = (
     raws: Json | undefined,
     questions: Question[],
@@ -194,11 +217,21 @@ function placesOf(file: Json, model: FormModel): Places {
     holders: Rule[],
     group: number,
   ): void => {
-    const found = objects(raws);
+    const found = entries(raws, pointer);
     const aligned = found.length === questions.length;
     questions.forEach((question, at) => {
       const raw = aligned ? found[at] : undefined;
-      const own = raw ? `${pointer}/${token(raw.index)}` : base.pointer;
+      const own = raw ? raw.own : base.pointer;
+      for (const holder of raw?.starts ?? []) {
+        const at = {
+          ...(base.page !== undefined ? { page: base.page } : {}),
+          ...(base.section !== undefined ? { section: base.section } : {}),
+          label: holder.label,
+          pointer: holder.pointer,
+        };
+        out.holders.push({ label: holder.label, place: at, order });
+        out.headings.push({ label: holder.label, place: at, order });
+      }
       const place: FaultPlace = {
         ...(base.page !== undefined ? { page: base.page } : {}),
         ...(base.section !== undefined ? { section: base.section } : {}),
@@ -383,6 +416,18 @@ function locate(findings: readonly Finding[], places: Places): Map<Finding, Loca
   const out = new Map<Finding, Located>();
   for (const run of runs.values())
     run.forEach((finding, turn) => {
+      // A holder is no question: its own place is told by the words that name it.
+      const holders = places.holders.filter(
+        ({ label, place }) =>
+          finding.what === holderWords(label) &&
+          place.page === finding.where.page &&
+          place.section === finding.where.section,
+      );
+      const holder = holders[Math.min(turn, holders.length - 1)];
+      if (holder) {
+        out.set(finding, { spots: [holder] });
+        return;
+      }
       const alike = alikeQuestions(finding.where, places);
       if (alike.length <= 1) {
         out.set(finding, { spots: [placeOfFinding(finding.where, places)] });
@@ -917,7 +962,7 @@ export function checkForm(
   }
   const places: Places = model
     ? placesOf(file, model)
-    : { questions: [], pages: new Map(), sections: new Map(), headings: [] };
+    : { questions: [], pages: new Map(), sections: new Map(), headings: [], holders: [] };
   const found: Ordered[] = [];
   const notes: Note[] = [];
 

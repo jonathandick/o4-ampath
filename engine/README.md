@@ -115,8 +115,8 @@ ANC initial and return and PNC initial and return open again, and ANC
 encounter opens too. None is on the site's list. The screen draws an inner group for each outer
 row. The backend suite has been run since; the count and the browser suite have not.
 
-The core suite's pending checks (`e2e/forms/pending.json`) are the reading of holders, the hold of
-a date with a time, and some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
+The core suite's pending checks (`e2e/forms/pending.json`) are the hold of a date with a time and
+some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
 date with a time is built. The core suite also prints what it did not go through: the questions that no
 answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json` for `sweep-…`),
 and the two limits of the sweep.

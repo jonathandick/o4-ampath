@@ -247,6 +247,14 @@ export function nurseMayAnswer(question: Question): boolean {
 /** A number as it may be written: digits, a sign, a decimal point, an exponent. */
 export const NUMBER_WRITTEN = /^\s*[-+]?(\d+(\.\d*)?|\.\d+)([eE][-+]?\d+)?\s*$/;
 
+/**
+ * A holder: an entry that has a label and questions and nothing else. It is no question: it has no
+ * answer and nothing is saved for it. Its questions stand where it stands, under its label.
+ */
+export interface Holder {
+  label: string;
+}
+
 export interface Question {
   /** Exactly as written; never tidied. */
   id: string;
@@ -336,6 +344,11 @@ export interface Question {
   hasDatePart?: boolean;
   /** The questions inside a group or a repeating group. */
   questions: Question[];
+  /**
+   * The holders this question is written inside, within its section or group, outermost first. One
+   * object for each holder, so questions of one holder share it.
+   */
+  holders?: Holder[];
 }
 
 export interface Section {

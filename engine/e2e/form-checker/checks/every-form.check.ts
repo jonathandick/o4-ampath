@@ -305,16 +305,24 @@ describe('18: the reader’s findings are all there', () => {
     },
   );
 
-  // Catches a finding put at the first of two questions it could be about. Three questions of
-  // telecare v1.4 have no kind; two of them lie in one section and neither has an id.
+  // Catches a finding put at the first of two questions it could be about. Three entries of
+  // telecare v1.4 have no kind; two of them lie in one section and neither has an id. They are
+  // holders, so the three findings are one warning (the project owner, 28 Dec 2026), with a place
+  // for each.
   test(
-    'fc18-right-question: telecare v1.4: each question with no kind has its own finding, at its own place in the file',
+    'fc18-right-question: telecare v1.4: each entry with no kind has its own place in the one warning of the holders, and that is its own place in the file',
     marks('fc18-right-question'),
     () => {
       const file = 'poc telecare form v1.4.json';
       const without = rawQuestions(parsed(file)).filter((q) => q.rendering === undefined);
-      const found = checkOf(file).faults.filter((f) => f.readerCause === 'H2');
+      const { faults } = checkOf(file);
+      const found = faults.filter(
+        (f) => f.readerCause === 'P3' && /has no id and no kind/.test(f.what),
+      );
+      expect(faults.filter((f) => f.readerCause === 'H2')).toEqual([]);
       expect(without).toHaveLength(3);
+      expect(found.map((f) => f.certainty)).toEqual(['warning']);
+      expect(shelved(checkOf(file)).D).toContain(found[0]);
       expect(pointers(found)).toEqual(without.map((q) => q.pointer));
     },
   );

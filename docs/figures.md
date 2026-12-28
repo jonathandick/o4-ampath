@@ -12,13 +12,13 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | What                                                                      | Figure |
 | ------------------------------------------------------------------------- | ------ |
 | forms                                                                     | 125    |
-| forms that open                                                           | 91     |
+| forms that open                                                           | 93     |
 | forms that open with nothing reported                                     | 8      |
-| forms that open with things reported                                      | 83     |
-| forms held                                                                | 34     |
+| forms that open with things reported                                      | 85     |
+| forms held                                                                | 32     |
 | forms in use                                                              | 72     |
-| forms in use that open                                                    | 61     |
-| forms in use that the screen would open, with every concept on the server | 61     |
+| forms in use that open                                                    | 62     |
+| forms in use that the screen would open, with every concept on the server | 62     |
 | distinct rules                                                            | 3049   |
 | distinct rules held for type                                              | 12     |
 
@@ -29,9 +29,9 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | forms held for H1        | 8      |
 | entries held for H1      | 22     |
 | forms held for H1 alone  | 2      |
-| forms held for H2        | 10     |
-| entries held for H2      | 13     |
-| forms held for H2 alone  | 3      |
+| forms held for H2        | 7      |
+| entries held for H2      | 7      |
+| forms held for H2 alone  | 2      |
 | forms held for H3        | 1      |
 | entries held for H3      | 1      |
 | forms held for H3 alone  | 0      |
@@ -44,12 +44,12 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | forms held for H7        | 9      |
 | entries held for H7      | 15     |
 | forms held for H7 alone  | 0      |
-| forms held for H8        | 7      |
-| entries held for H8      | 7      |
+| forms held for H8        | 5      |
+| entries held for H8      | 5      |
 | forms held for H8 alone  | 4      |
 | forms held for H9        | 3      |
 | entries held for H9      | 3      |
-| forms held for H9 alone  | 1      |
+| forms held for H9 alone  | 2      |
 | forms held for H11       | 1      |
 | entries held for H11     | 1      |
 | forms held for H11 alone | 0      |
@@ -62,8 +62,8 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | entries of P1 reported  | 370    |
 | forms with P2 reported  | 10     |
 | entries of P2 reported  | 20     |
-| forms with P3 reported  | 76     |
-| entries of P3 reported  | 321    |
+| forms with P3 reported  | 78     |
+| entries of P3 reported  | 327    |
 | forms with P4 reported  | 35     |
 | entries of P4 reported  | 57     |
 | forms with P5 reported  | 12     |
@@ -83,14 +83,14 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 
 | What                                                  | Figure |
 | ----------------------------------------------------- | ------ |
-| certain faults                                        | 737    |
-| places of the certain faults                          | 1043   |
+| certain faults                                        | 726    |
+| places of the certain faults                          | 1032   |
 | faults against the 2020 export                        | 50     |
 | places of the faults against the 2020 export          | 50     |
-| warnings                                              | 732    |
-| places of the warnings                                | 2702   |
-| warnings that are the reader's, folded                | 314    |
-| places of the reader's warnings                       | 1626   |
+| warnings                                              | 735    |
+| places of the warnings                                | 2708   |
+| warnings that are the reader's, folded                | 317    |
+| places of the reader's warnings                       | 1632   |
 | notes                                                 | 157    |
 | forms with the result "certain faults"                | 100    |
 | forms with the result "faults against the dictionary" | 2      |
@@ -104,8 +104,8 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | certain faults of the kind answer-twice                | 63     |
 | certain faults of the kind concept-id-malformed        | 12     |
 | certain faults of the kind list-without-source         | 3      |
-| certain faults of the kind no-id                       | 28     |
-| certain faults of the kind reader                      | 132    |
+| certain faults of the kind no-id                       | 23     |
+| certain faults of the kind reader                      | 126    |
 | certain faults of the kind repeated-id                 | 69     |
 | certain faults of the kind rule-names-missing          | 230    |
 | certain faults of the kind second-visit-field          | 5      |
@@ -116,7 +116,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | warnings of the kind answer-kind                       | 6      |
 | warnings of the kind code-as-number                    | 2      |
 | warnings of the kind label-is-identifier               | 16     |
-| warnings of the kind reader                            | 314    |
+| warnings of the kind reader                            | 317    |
 | warnings of the kind shared-concept                    | 388    |
 | warnings of the kind visit-field-not-asked             | 6      |
 
@@ -127,7 +127,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | places on shelf A                                                                                                    | 366    |
 | places on shelf B                                                                                                    | 75     |
 | places on shelf C                                                                                                    | 42     |
-| places on shelf D                                                                                                    | 1143   |
+| places on shelf D                                                                                                    | 1149   |
 | P2: The rule's text is empty: no rule.                                                                               | 20     |
 | P3: "…": `…` does nothing; a detail of the person is sent as typed.                                                  | 4      |
 | P3: "…": its list is not kept on this server, so it takes no answer and the place is not recorded.                   | 8      |
@@ -135,6 +135,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | P3: "…": the button is read and not acted on; it is done from the patient's chart.                                   | 16     |
 | P3: "…": the button is read and not acted on; it is done from the patient's chart. Also: "…": the button is read a…  | 2      |
 | P3: "…": the form's unit "…" is shown after the label and is not sent. Also: "…": the form's unit "…" is shown aft…  | 8      |
+| P3: "…": this entry has no id and no kind. It is read as a holder: a heading over its questions, which are asked i…  | 6      |
 | P3: `…` is not read: a section is known by its label. It does nothing today.                                         | 5      |
 | P3: `…` is not read: read as meant it would accept a date in the future. It does nothing today.                      | 7      |
 | P3: `…` is not read: the question has its own `…`, and a second one is not used. It does nothing today.              | 32     |
@@ -213,7 +214,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | death reporting form v1.1                             | yes    | opens |                         | P1 1, P11 1                                               |
 | defaulter tracing form v1.2                           | yes    | held  | H9 1                    | P4 1, P7 1, P10 2, P11 1                                  |
 | dental clinical form v1.0                             | yes    | opens |                         | P1 1, P2 1, P3 2, P9 2, P10 12, P11 1                     |
-| ebola screening form v1.0                             | yes    | held  | H2 2, H8 1              | P9 1, P10 10, P11 1                                       |
+| ebola screening form v1.0                             | yes    | opens |                         | P3 2, P9 1, P10 10, P11 1                                 |
 | enhanced adherence encounter form v1.1                | yes    | opens |                         | P11 1                                                     |
 | facility internal movement form v1.1                  | no     | held  | H1 1                    | P11 1                                                     |
 | family planning encounter form v1.1                   | yes    | opens |                         | P1 2, P3 1, P7 1, P9 1, P10 1, P11 1                      |
@@ -274,7 +275,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | pnc return visit form v1.1                            | yes    | opens |                         | P1 3, P3 6, P4 1, P7 4, P8 1, P9 3, P10 16, P11 1         |
 | post anaesthesia care unit notes v1.0                 | no     | held  | H8 1                    | P1 1, P11 1                                               |
 | post exposure prophylaxis encounter form v1.0         | yes    | opens |                         | P3 1, P10 1, P11 1                                        |
-| post exposure prophylaxis follow up form v1.0         | no     | held  | H2 1                    | P3 1, P9 1, P10 2, P11 1                                  |
+| post exposure prophylaxis follow up form v1.0         | no     | opens |                         | P3 2, P9 1, P10 2, P11 1                                  |
 | post exposure prophylaxis initial encounter form v1.0 | no     | opens |                         | P1 1, P3 1, P9 1, P10 2, P11 1                            |
 | post moterm form v1.0                                 | yes    | opens |                         | P3 1, P9 1, P11 1                                         |
 | postnatal mother review 0-48hrs form v1.2             | no     | held  | H5 1, H9 1              | P1 17, P3 4, P7 2, P9 1, P11 1                            |
@@ -291,7 +292,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | tb screening form v1.0                                | yes    | opens |                         |                                                           |
 | tb treatment form v1.0                                | no     | held  | H5 1                    | P3 2, P8 1, P9 2, P11 1                                   |
 | tb treatment form v1.1                                | yes    | held  | H5 1                    | P3 9, P8 1, P11 1                                         |
-| telecare form v1.4                                    | yes    | held  | H2 3, H8 1, H9 1        | P1 14, P10 1                                              |
+| telecare form v1.4                                    | yes    | held  | H9 1                    | P1 14, P3 3, P10 1                                        |
 | theatre notes form v1.0                               | yes    | opens |                         | P1 1, P2 3, P9 2                                          |
 | theatre nursing notes v1.0                            | yes    | held  | H1 1, H2 1              |                                                           |
 | treatment sheet v1.0                                  | no     | opens |                         | P9 1, P11 1                                               |
@@ -309,10 +310,10 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 
 ## The forms the site corrects, read with its corrections
 
-| Form                        | State | Held for   | Reported                 |
-| --------------------------- | ----- | ---------- | ------------------------ |
-| defaulter tracing form v1.2 | opens |            | P4 1, P7 1, P10 2, P11 1 |
-| telecare form v1.4          | held  | H2 3, H8 1 | P1 14, P10 1             |
+| Form                        | State | Held for | Reported                 |
+| --------------------------- | ----- | -------- | ------------------------ |
+| defaulter tracing form v1.2 | opens |          | P4 1, P7 1, P10 2, P11 1 |
+| telecare form v1.4          | opens |          | P1 14, P3 3, P10 1       |
 
 ## The O3 dialect's five demo forms, read with the mark
 

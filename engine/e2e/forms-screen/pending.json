@@ -30,18 +30,6 @@
       "needs": "row falls to sprint 11 (section 22j): S10-Kc. No builder of sprint 10 touches it. Red: it is not closed."
     },
     {
-      "id": "holder-screen-heading",
-      "needs": "the holder's reading and its heading (docs/forms/nested-groups-finding.md, sections 3 and 6, question 2, answered by the project owner on 27 Dec 2026: the heading is shown). Red: the form is held for H2, an entry with no kind."
-    },
-    {
-      "id": "refused-15-stop",
-      "needs": "piece 1 of the refused edit, the stop (docs/forms/nested-groups-finding.md, at the top of the repository, section 17, part 2). Its words wait for the project owner's yes (support/refused-words.ts). Red: the edit is sent, and after the 400 the screen says \"Nothing was recorded\" without reading the form."
-    },
-    {
-      "id": "refused-15-replaced",
-      "needs": "piece 1 of the refused edit, the stop, as refused-15-stop. Red: the edit is sent, the server keeps part of it, and the screen says \"Nothing was recorded\"."
-    },
-    {
       "id": "refused-1-date",
       "needs": "piece 3 of the refused edit, the date and the place sent apart (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part a, and section 17, part 3). Red: one request carries both."
     },
