@@ -5,7 +5,7 @@
 // docs/forms/damaged-records-look.md.
 //
 //   node scripts/find-doubled-readings.mjs               every patient the search lists
-//   node scripts/find-doubled-readings.mjs <id> [...]    these patients, the struck ones too
+//   node scripts/find-doubled-readings.mjs <id> [...]    these patients, by their ids
 //   node scripts/find-doubled-readings.mjs -             the same, the ids read from the input
 //
 // For the Docker test backend and its made-up patients; never a real server. OPENMRS_URL (default
@@ -20,11 +20,15 @@
 //                          file has questions for. Where the form's file is not known, two members
 //                          of one concept at the same place in the form are told apart, "to look at"
 //
+// A patient who was removed has every observation struck, the leftovers too, so nothing can be seen of
+// what was wrong with the record: such a patient is counted apart, and is not a clean one.
+//
 // Exit code 0: looked, nothing found. 2: looked, something found. 1: it could not look.
 import console from "node:console";
 import process from "node:process";
 import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
+import { text } from "node:stream/consumers";
 import { URL } from "node:url";
 
 const { fetch, AbortSignal } = globalThis;
@@ -156,10 +160,11 @@ function look(patient, listed) {
 const asked = process.argv.slice(2);
 const wanted =
   asked[0] === "-"
-    ? readFileSync(0, "utf8").split(/\s+/).filter(Boolean)
+    ? (await text(process.stdin)).split(/\s+/).filter(Boolean)
     : asked;
 let read = 0;
 let voided = 0;
+let removed = 0;
 const encounters = new Set();
 const found = [];
 try {
@@ -168,9 +173,13 @@ try {
   const queue = [...patients];
   const worker = async () => {
     for (let patient = queue.shift(); patient; patient = queue.shift()) {
-      const listed = await every(
-        `/obs?patient=${encodeURIComponent(patient)}&v=${OBS}`,
-      );
+      const id = encodeURIComponent(patient);
+      // An id the server does not know is an error, and not a patient with nothing wrong.
+      if ((await get(`/patient/${id}?v=custom:(uuid,voided)`)).voided) {
+        removed += 1;
+        continue;
+      }
+      const listed = await every(`/obs?patient=${id}&v=${OBS}`);
       read += listed.length;
       voided += listed.filter((o) => o.voided).length;
       for (const o of listed) if (o.encounter) encounters.add(o.encounter.uuid);
@@ -178,6 +187,10 @@ try {
     }
   };
   await Promise.all(Array.from({ length: 4 }, worker));
+  if (removed > 0)
+    console.log(
+      `${removed} of the patients were removed: nothing can be seen of them here.`,
+    );
   console.log(`${patients.length} patients, ${encounters.size} encounters with observations, ${read} observations read (${voided} of them voided).`); // prettier-ignore
 } catch (e) {
   console.error(`It could not look: ${e.message}`);

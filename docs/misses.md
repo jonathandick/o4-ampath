@@ -96,8 +96,11 @@ waits for that.
 
 **Not covered.**
 
-- **Records already damaged are not mended, and only half of them can be found**
-  (`docs/forms/damaged-records-look.md`).
+- **Records already damaged are not mended.** A reading held twice can be found through the server's
+  REST calls; a lost one only by reading the database (`docs/forms/damaged-records-look.md`).
+- **Two green checks on main still send the damaging request, and pass:** `s4-15f-date-and-answer` and
+  `s4-15f-location-and-answer`. They do not go through the panel, and each leaves three readings held
+  twice until its patient is removed.
 - No check asks the server for a leftover live reading under a struck group. That is the thing that
   went unseen, and it would still go unseen.
 - The two requests are made by the form's panel. The call that sends a change
