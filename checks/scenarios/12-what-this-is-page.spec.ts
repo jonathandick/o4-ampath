@@ -6,7 +6,7 @@
 // the commit and date the site was built from.
 //
 // Each fact is compared with its source, not with a number written here: the module list files, the
-// forms engine's census at the pinned commit, the concepts on the test backend, the built site.
+// forms engine's census in engine/, the concepts on the test backend, the built site.
 import { expect, test } from '@playwright/test';
 import { missing } from '../lib/concepts.ts';
 import { version } from '../lib/docker.ts';

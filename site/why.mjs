@@ -24,8 +24,8 @@ const CAUSES = {
 
 /** The engine's reasons for refusing each file it refuses, asked of the engine itself. */
 async function engineCauses(files) {
-  const { forms } = await import(new URL('foundation/packages/forms/bin/_load.mjs', root).href);
-  const dictionary = JSON.parse(read('foundation/harness/forms-dictionary/ampath-dictionary.json'));
+  const { forms } = await import(new URL('engine/packages/forms/bin/_load.mjs', root).href);
+  const dictionary = JSON.parse(read('engine/harness/forms-dictionary/ampath-dictionary.json'));
   const out = new Map();
   for (const file of files) {
     const { report } = forms.readForm(read(`forms/files/${file}`), dictionary);

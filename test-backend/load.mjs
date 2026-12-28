@@ -27,10 +27,10 @@ const { forms, providerRole } = json('../forms/forms.json');
 const say = (words) => console.log(`load: ${words}`);
 
 // 1. The test dictionary (about a minute and a half the first time).
-const foundation = new URL('../foundation/', import.meta.url);
+const engineFolder = new URL('../engine/', import.meta.url);
 const concepts = spawnSync(
   process.execPath,
-  [fileURLToPath(new URL('harness/add-concepts.mjs', foundation))],
+  [fileURLToPath(new URL('harness/add-concepts.mjs', engineFolder))],
   { stdio: ['ignore', 'pipe', 'inherit'], env: process.env, encoding: 'utf8' },
 );
 if (concepts.status !== 0) {
@@ -46,7 +46,7 @@ await plainNames();
  * already: the made-up concept then keeps it with a small "·" after. */
 async function plainNames() {
   const MARK = / \((AMPATH test data|stand-in, test data)\)$/;
-  const folder = new URL('harness/data/concepts/', foundation);
+  const folder = new URL('harness/data/concepts/', engineFolder);
   const uuids = new Set();
   for (const file of readdirSync(folder).filter((f) => f.endsWith('.json')))
     for (const { uuid } of JSON.parse(readFileSync(new URL(file, folder), 'utf8')).concepts)
@@ -72,7 +72,7 @@ async function plainNames() {
 }
 
 // 2. The kinds of visit and the encounter types, under this distribution's names; then what else
-//    the forms need, from the foundation's own fixtures, which leave alone what is already there.
+//    the forms need, from the engine's own fixtures, which leave alone what is already there.
 //    The chart lists the kinds of visit in the order they were made, five to a page, so they are
 //    made one after another, the HIV return visit first.
 const each = (list, does) => Promise.all(Object.entries(list).map(([uuid, name]) => does(uuid, name)));
@@ -82,7 +82,7 @@ await each(encounterTypes, (uuid, name) =>
   named('encountertype', uuid, name, { description: 'An encounter type of AMPATH’s forms' }),
 );
 const { sprint6Fixtures, sprint7Fixtures } = await import(
-  new URL('harness/forms-fixtures.mjs', foundation).href
+  new URL('harness/forms-fixtures.mjs', engineFolder).href
 );
 await sprint6Fixtures();
 const found = await sprint7Fixtures();

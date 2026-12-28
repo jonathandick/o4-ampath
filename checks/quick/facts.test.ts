@@ -51,7 +51,7 @@ test('Q4: every module of the site is held to one exact version', () => {
   assert.deepEqual(loose, []);
 });
 
-test('Q5: the forms engine at the pinned commit reads all 125 form files, and opens the adult return form', () => {
+test('Q5: the forms engine in engine/ reads all 125 form files, and opens the adult return form', () => {
   const forms = census();
   assert.equal(forms.length, 125);
   const refused = forms.filter((f) => f.refused).length;

@@ -70,8 +70,9 @@ saved, or AMPATH's file gives up the three holders and keeps the questions insid
 The engine in `engine/` now reads such an entry as a holder: a heading over its questions, with
 nothing saved for it (`docs/forms/holder-build-progress.md`). The groups inside a group are saved
 there too. So in `engine/`, with the correction above, the form opens. The site's forms are made
-from `engine/` since 28 December 2026, but the chart still refuses this form, going by the list of
-what opens that the pinned copy made (`docs/site-from-engine.md`).
+from `engine/` since 28 December 2026, but the chart still refuses this form: the count of what opens
+reads each file without the corrections (`site/forms-here.json`), and this test server lacks 14 of the
+form's concepts.
 
 The second gap named here before is closed in `engine/`: "Chronic illness, detailed" and "Problem
 taking medication detailed:", groups inside a group, are saved (`docs/forms/holder-build-progress.md`).

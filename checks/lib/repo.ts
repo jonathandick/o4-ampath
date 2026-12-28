@@ -70,7 +70,7 @@ export function offeredForms(): { record: string; file: string; name: string }[]
   return Object.entries(map.forms).map(([record, f]) => ({ record, ...f }));
 }
 
-/** What the forms engine at the pinned commit says of one form file. */
+/** What the forms engine in engine/ says of one form file. */
 export interface Census {
   /** The file's name in forms/files/, without `.json`. */
   file: string;
@@ -78,25 +78,25 @@ export interface Census {
   /** Refused: the engine does not open it. */
   refused: boolean;
 }
-/** The foundation's own packages, needed to ask the engine; installed once. */
+/** The engine's own packages, needed to ask the engine; installed once. */
 export function haveEngine(): void {
-  if (!existsSync(path.join(root, 'foundation/package.json')))
-    throw new Error('foundation/ is empty: run ./start, or git submodule update --init foundation');
-  if (!existsSync(path.join(root, 'foundation/node_modules/@o4')))
+  if (!existsSync(path.join(root, 'engine/package.json')))
+    throw new Error('engine/package.json is not there: this copy of the repository is incomplete');
+  if (!existsSync(path.join(root, 'engine/node_modules/@o4')))
     execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund'], {
-      cwd: path.join(root, 'foundation'),
+      cwd: path.join(root, 'engine'),
       stdio: 'ignore',
     });
 }
 let asked: Census[] | undefined;
-/** The engine's census (the foundation's `npm run forms:census`) over this repository's files. */
+/** The engine's census (`npm run forms:census` in engine/) over this repository's files. */
 export function census(): Census[] {
   if (asked) return asked;
   haveEngine();
   const printed = execFileSync(
     process.execPath,
     ['packages/forms/bin/census.mjs', path.join(root, 'forms/files')],
-    { cwd: path.join(root, 'foundation'), encoding: 'utf8', maxBuffer: 1 << 26 },
+    { cwd: path.join(root, 'engine'), encoding: 'utf8', maxBuffer: 1 << 26 },
   );
   const files = new Set(
     readdirSync(path.join(root, 'forms/files')).map((f) => f.replace(/\.json$/, '')),
