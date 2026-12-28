@@ -181,9 +181,13 @@ function sameValue(planned: PlannedObservation, held: number | string | null): b
   }
 }
 
-/** The instant a bare day stands for on the test backend (D5): that day at 00:00 UTC. */
-function midnightUtc(day: string): number {
-  return Date.parse(`${day}T00:00:00.000Z`);
+/**
+ * Whether the held instant is the bare day sent (D5): that day at 00:00 by the clock the server
+ * writes its times on, whatever its offset from UTC. Another time of the day is not.
+ */
+function isDayAlone(held: string, day: string): boolean {
+  const found = /^(\d{4}-\d{2}-\d{2})(?:T00:00:00(?:\.0+)?(?:Z|[+-]\d{2}:?\d{2}))?$/.exec(held);
+  return found?.[1] === day;
 }
 /** The backend writes `+0000`; `Date.parse` wants `+00:00`. */
 function instantOf(written: string): number {
@@ -226,10 +230,12 @@ export function compareSaved(
       held.providers.map((each) => `${each.provider} as ${each.role ?? 'no role'}`).join('; ') ||
         null,
     );
-  const expected =
-    plan.date.kind === 'instant' ? instantOf(plan.date.sent) : midnightUtc(plan.date.sent);
-  if (Number.isNaN(expected) || instantOf(held.instant) !== expected)
-    fieldDiffers('date', plan.date.sent, held.instant);
+  // An instant is compared as an instant (never equal where either cannot be read); a day as a day.
+  const sameDate =
+    plan.date.kind === 'instant'
+      ? instantOf(held.instant) === instantOf(plan.date.sent)
+      : isDayAlone(held.instant, plan.date.sent);
+  if (!sameDate) fieldDiffers('date', plan.date.sent, held.instant);
 
   // Every planned observation, members too, each with the path of its group.
   const plannedItems: PlannedItem[] = [];
