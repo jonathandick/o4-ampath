@@ -62,6 +62,14 @@
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: as refused-16-partly."
     },
     {
+      "id": "refused-16-ordinary-400",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1, and section 18, part 4). Red: \"Nothing was recorded\", of an edit kept in part."
+    },
+    {
+      "id": "refused-16-ordinary-500",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1, and section 18, part 4). Red: \"No answer came from the server\", though it answered and kept part."
+    },
+    {
       "id": "refused-16-otherwise",
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"Nothing was recorded\", of an answer the server holds otherwise."
     },
@@ -86,12 +94,20 @@
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: the first edit is sent a second time, on what the form no longer holds."
     },
     {
-      "id": "refused-18-session",
+      "id": "refused-18-session-400",
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"Nothing was recorded. You are no longer logged in\", and the form was not read."
     },
     {
-      "id": "refused-18-visit",
+      "id": "refused-18-session-500",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"No answer came from the server\", though it answered."
+    },
+    {
+      "id": "refused-18-visit-400",
       "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"Nothing was recorded. This visit was ended\", of an edit kept in part."
+    },
+    {
+      "id": "refused-18-visit-500",
+      "needs": "piece 2 of the refused edit, the read after every refusal (docs/forms/nested-groups-finding.md, at the top of the repository, section 16, part b, and section 17, part 1). Red: \"No answer came from the server\", though it answered."
     },
     {
       "id": "refused-1-date",

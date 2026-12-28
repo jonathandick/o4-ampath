@@ -1,7 +1,7 @@
 // A refused edit, piece 2, the read after every refusal: the form is read again whatever the refusal's
 // status, and the screen says only what the read shows (docs/forms/nested-groups-finding.md, at the top
 // of the repository: section 16, part (b) and checks 7, 9 and 10; section 17, part (1) and checks 16, 17,
-// 18 and 20). Written from that page before the piece was built; the screen's code is not read. The words
+// 18 and 20; section 18, part (4), what it adds to 16 and 18). Written from that page before the piece was built; the screen's code is not read. The words
 // are in ../support/refused-words.ts. Each check names the fault it is there to catch.
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -9,7 +9,7 @@ import {
   CD4,
   CLINICIAN,
   HELD,
-  HELD_DAY,
+  LABEL,
   NEW_DAY,
   NURSE,
   ORDERED,
@@ -80,14 +80,18 @@ for (const [id, status] of [
 
 // ---- The read shows that part was kept.
 
-/** Section 17's own case: the date, the provider, a test off and a test on, in one save. */
+/**
+ * Section 17's own case: the date, the provider, a test off and a test on, in one save. The answer beside
+ * them is a new one and not a changed one: this server refuses a changed answer beside a test, until the
+ * engine sends it otherwise (section 18, part (1)), and the save of the rest must be one it takes.
+ */
 async function partlyKept(page: Page): Promise<void> {
   await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
     answers: [{ refused: 400, keeping: { struckOrders: true, date: NEW_DAY } }],
   });
   await setDate(page);
   await input(page, 'encProvider').selectOption(CLINICIAN.uuid);
-  await typeInto(page, 'pulse', '90');
+  await typeInto(page, 'three', '55');
   await removeOf(page, 'order1', CD4).click();
   await addTest(page, VIRAL_LOAD);
   await saveConfirmed(page);
@@ -110,9 +114,10 @@ check(
     expect(notSaved).toContain(PARTLY.testNotOrdered(TEST.viralLoad));
     expect(notSaved).toContain(PARTLY.providerStill(NURSE));
     // The page gives no words for an answer that was not saved: its label and what was entered.
-    expect(notSaved).toMatch(/Pulse \(made up\).*\b90\b/);
+    expect(notSaved).toMatch(/Score three.*\b55\b/);
     expect(words).not.toContain(FRAGMENT.nothingRecorded);
-    await answersKept(page);
+    await canSaveAgain(page);
+    await expect(input(page, 'three')).toHaveValue('55');
     await expect(input(page, 'encDate')).toHaveValue(NEW_DAY);
     await expect(input(page, 'encProvider')).toHaveValue(CLINICIAN.uuid);
     await expect(chosen(page, 'order1', VIRAL_LOAD)).toHaveCount(1);
@@ -124,7 +129,7 @@ check(
   async ({ page }) => {
     await partlyKept(page);
     await says(page, PARTLY.opening);
-    const pulse = (await heldNow(page)).observations.find((o) => o['path'] === 'o4-forms-pulse');
+    const group = (await heldNow(page)).observations.find((o) => o['path'] === 'o4-forms-scores');
     await action(page, 'save').click();
     await stateIs(page, 'editSaved');
     const [, second, ...more] = await sentEdits(page);
@@ -132,7 +137,8 @@ check(
     expect(carries(second)).toEqual(['answers', 'orders', 'provider']);
     expect(second?.orders?.void).toEqual([]);
     expect(second?.orders?.add).toMatchObject([{ concept: VIRAL_LOAD }]);
-    expect(second?.replace).toMatchObject([{ uuid: pulse?.['uuid'], value: 90 }]);
+    expect(second?.replace).toEqual([]);
+    expect(second?.add).toMatchObject([{ inGroup: group?.['uuid'], value: 55 }]);
     const held = await heldNow(page);
     expect(held).toMatchObject({
       instant: at(NEW_DAY),
@@ -163,6 +169,45 @@ check(
     expect((await heldNow(page))['instant']).toBe(at(NEW_DAY));
   },
 );
+// Section 18: an ordinary change, of a number and of the tests, with no change of provider. The page's own
+// row takes one test off and puts another on; the test put on is left out here, since the stop of section
+// 18, part (2) b, would not let such a save through where it stands, and these two are about the words.
+for (const [status, dateToo] of [
+  [400, false],
+  [500, true],
+] as const)
+  check(
+    `refused-16-ordinary-${String(status)}`,
+    `check 16, as section 18 adds to it: a number changed and a test removed${dateToo ? ', and the date changed' : ''}, refused with a ${String(status)}, and the form read and found with the test struck out${dateToo ? ' and the date changed' : ''}: the two lists, the struck test first, the number as not saved, never "Nothing was recorded" and not "it is not known". The fault: ${status === 400 ? 'a refusal is looked into only where the provider was changed' : 'a 500 is taken for no answer'}`,
+    async ({ page }) => {
+      await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
+        answers: [
+          {
+            refused: status,
+            keeping: { struckOrders: true, ...(dateToo ? { date: NEW_DAY } : {}) },
+          },
+        ],
+      });
+      await typeInto(page, 'pulse', '90');
+      await removeOf(page, 'order1', CD4).click();
+      if (dateToo) {
+        await setDate(page);
+        await saveConfirmed(page);
+      } else await action(page, 'save').click();
+      await says(page, PARTLY.opening);
+      const words = await said(page);
+      inOrder(words, [
+        `${PARTLY.saved} ${PARTLY.testStruck(TEST.cd4)}`,
+        ...(dateToo ? [PARTLY.dateNow(NEW_DAY)] : []),
+        PARTLY.notSaved,
+        LABEL.pulse,
+        '90',
+      ]);
+      expect(words).not.toContain(FRAGMENT.nothingRecorded);
+      expect(words).not.toContain(FRAGMENT.notKnown);
+      await answersKept(page);
+    },
+  );
 check(
   'refused-16-otherwise',
   'section 17, part (1), the third of the lists: an answer that the refused edit left as neither what was there nor what was entered is told with all three values, and not as saved. The fault: whatever has changed is told as saved',
@@ -263,39 +308,43 @@ check(
 
 // ---- The session or the visit ended: said first, and nothing said of what was recorded.
 
-check(
-  'refused-18-session',
-  'check 18: an edit refused and the session ended, so that the form cannot be read: the screen says that she is no longer logged in, and does not say "Nothing was recorded". The fault: today’s sentence for an ended session says both',
-  async ({ page }) => {
-    await openEdit(page, saved(HELD.scores), { answers: [{ refused: 400, thenReadsFail: true }] });
-    await typeInto(page, 'pulse', '90');
-    await page.evaluate(() => {
-      window.__o4.setup.session = { authenticated: false, provider: null, location: null };
-    });
-    await action(page, 'save').click();
-    await says(page, FRAGMENT.loggedOut);
-    await saysNot(page, FRAGMENT.nothingRecorded);
-    await expect(input(page, 'pulse')).toHaveValue('90');
-  },
-);
-check(
-  'refused-18-visit',
-  'check 18 for a visit that has ended (section 17, part (1), step 2): the edit refused and kept in part: the screen says that the visit was ended, and does not say "Nothing was recorded". The fault: today’s sentence for an ended visit says both',
-  async ({ page }) => {
-    await openEdit(
-      page,
-      saved(HELD.scores, { orders: [ORDERED] }),
-      { answers: [{ refused: 400, keeping: { struckOrders: true } }] },
-      { visitStopped: '2026-12-22T09:00:00.000+0000' },
-    );
-    await removeOf(page, 'order1', CD4).click();
-    await typeInto(page, 'pulse', '90');
-    await action(page, 'save').click();
-    await says(page, FRAGMENT.visitEnded);
-    await saysNot(page, FRAGMENT.nothingRecorded);
-    await expect(input(page, 'pulse')).toHaveValue('90');
-  },
-);
+for (const status of [400, 500]) {
+  check(
+    `refused-18-session-${String(status)}`,
+    `check 18, a ${String(status)}: an edit refused and the session ended, so that the form cannot be read: the screen says that she is no longer logged in, and does not say "Nothing was recorded". The fault: today’s sentence for an ended session says both, or a 500 is taken for no answer`,
+    async ({ page }) => {
+      await openEdit(page, saved(HELD.scores), {
+        answers: [{ refused: status, thenReadsFail: true }],
+      });
+      await typeInto(page, 'pulse', '90');
+      await page.evaluate(() => {
+        window.__o4.setup.session = { authenticated: false, provider: null, location: null };
+      });
+      await action(page, 'save').click();
+      await says(page, FRAGMENT.loggedOut);
+      await saysNot(page, FRAGMENT.nothingRecorded);
+      await expect(input(page, 'pulse')).toHaveValue('90');
+    },
+  );
+  check(
+    `refused-18-visit-${String(status)}`,
+    `check 18, a ${String(status)}, for a visit that has ended (section 17, part (1), step 2): the edit refused and kept in part: the screen says that the visit was ended, and does not say "Nothing was recorded". The fault: today’s sentence for an ended visit says both, or a 500 is taken for no answer`,
+    async ({ page }) => {
+      await openEdit(
+        page,
+        saved(HELD.scores, { orders: [ORDERED] }),
+        { answers: [{ refused: status, keeping: { struckOrders: true } }] },
+        { visitStopped: '2026-12-22T09:00:00.000+0000' },
+      );
+      await removeOf(page, 'order1', CD4).click();
+      await typeInto(page, 'pulse', '90');
+      await action(page, 'save').click();
+      await says(page, FRAGMENT.visitEnded);
+      await saysNot(page, FRAGMENT.nothingRecorded);
+      await expect(input(page, 'pulse')).toHaveValue('90');
+    },
+  );
+}
 
 // ---- The read sees a group member's own date.
 
