@@ -59,11 +59,43 @@
     },
     {
       "id": "changed-26-no-answer",
-      "needs": "the same loop, as changed-26-refused, and words for a second request that was not answered; section 19 rules none, and any new sentence is the owner's. Red: the one request is refused."
+      "needs": "the same loop, as changed-26-refused, and the words of section 20, part 3, for a second request that got no answer: the answers saved, the rest not known. The sentence is the owner's. Red: the one request is refused."
     },
     {
       "id": "changed-26-late",
       "needs": "the same loop and words, as changed-26-no-answer."
+    },
+    {
+      "id": "refused-16-ordinary-400",
+      "needs": "re-shaped by section 20, part 2, of docs/forms/nested-groups-finding.md, at the top of the repository, for the two requests of section 19 (`requestsOf`, and the panel's loop over it), and off this list with them. In its shape before, one request, it was green. Red: one request, which the made-up server's guard refuses."
+    },
+    {
+      "id": "refused-16-ordinary-500",
+      "needs": "as refused-16-ordinary-400."
+    },
+    {
+      "id": "refused-22-partly",
+      "needs": "as refused-16-ordinary-400. Its line on the hint is as it was, and waits for the project owner's answer to section 19, part 4: green while the hint is in, and with the owner's yes that line is turned."
+    },
+    {
+      "id": "refused-9-changed",
+      "needs": "as refused-16-ordinary-400, and words for a second request refused where the form could not then be read: today's sentence says that nothing is known of any of it. They are the project owner's."
+    },
+    {
+      "id": "refused-10-late",
+      "needs": "as refused-16-ordinary-400, and the words of section 20, part 3, for a second request that got no answer."
+    },
+    {
+      "id": "refused-10-late-first",
+      "needs": "as refused-16-ordinary-400 (new, the twin of refused-10-late). And after no answer, where the read shows that what was sent has come through, the same press sends what is missing: today the panel says that the form has changed, and sends nothing."
+    },
+    {
+      "id": "refused-18-visit-400",
+      "needs": "as refused-16-ordinary-400."
+    },
+    {
+      "id": "refused-18-visit-500",
+      "needs": "as refused-16-ordinary-400."
     },
     {
       "id": "changed-24-screen-no-hint",

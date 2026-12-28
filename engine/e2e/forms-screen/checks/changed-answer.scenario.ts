@@ -1,6 +1,6 @@
 // A changed answer beside a diagnosis and a test, on the screen, once one press sends the answers first and
 // the diagnoses and tests after them (docs/forms/nested-groups-finding.md, at the top of the repository,
-// section 19, parts (1) and (3), checks 24 and 26). Written from that page before it was built; the
+// section 19, parts (1) and (3), checks 24 and 26, and section 20, part (3)). Written from that page before it was built; the
 // screen's code decides nothing here. What the server refuses is the request the data layer makes of the
 // panel's edit (../page/guard.ts). Each check names the fault it is there to catch. Nothing here speaks of
 // the hint to save the answers first: that is changed-answer-no-hint.scenario.ts's, which waits.
@@ -28,14 +28,21 @@ import {
   sinceFirstEdit,
   stateIs,
 } from '../support/refused.js';
-import { DIAGNOSIS, correct, correctAndAdd, correctAndSave } from '../support/changed-answer.js';
+import {
+  DIAGNOSIS,
+  PULSE_90,
+  answersSavedRestNotKnown,
+  answersThen,
+  correct,
+  correctAndAdd,
+  correctAndSave,
+} from '../support/changed-answer.js';
 import { FRAGMENT, PARTLY, WORDS } from '../support/refused-words.js';
 import { HYPERTENSION } from '../../forms/support/s6.js';
 import { NAMES, chosen } from '../support/s6.js';
 import { PIECE, input, titled } from '../support/screen.js';
 
 const REST = ['diagnoses', 'orders'];
-const PULSE_SAVED = /Pulse \(made up\)[^;.]*\b90\b/;
 const NEW_DIAGNOSIS = NAMES[HYPERTENSION] ?? 'no name';
 
 test(
@@ -92,11 +99,13 @@ async function listsBoth(page: Page): Promise<{ held: string; not: string }> {
   const words = await said(page);
   inOrder(words, [PARTLY.saved, PARTLY.notSaved]);
   const [held = '', not = ''] = words.slice(words.indexOf(PARTLY.saved)).split(PARTLY.notSaved);
-  expect(held).toMatch(PULSE_SAVED);
+  expect(held).toMatch(PULSE_90);
   expect(held).not.toContain(TEST.viralLoad);
   expect(not).toContain(PARTLY.testNotOrdered(TEST.viralLoad));
-  expect(not).not.toMatch(PULSE_SAVED);
+  expect(not).not.toMatch(PULSE_90);
   expect(words).not.toContain(FRAGMENT.nothingRecorded);
+  // The refusal was answered and the form read: what is held is known.
+  expect(words).not.toContain(FRAGMENT.notKnown);
   return { held, not };
 }
 /** The same, with the diagnosis replaced among what is not saved, and the held test not told as gone. */
@@ -107,7 +116,6 @@ async function listsAll(page: Page): Promise<string> {
   expect(not).toContain(NEW_DIAGNOSIS);
   return not;
 }
-const TWICE = ['editEncounter', 'readEncounter', 'editEncounter', 'readEncounter'];
 test(
   titled(
     'changed-26-refused',
@@ -117,7 +125,7 @@ test(
   async ({ page }) => {
     await correctAndSave(page, { guards: true, answers: [{}, { refused: 400 }] });
     await listsAll(page);
-    expect(await sinceFirstEdit(page)).toEqual(TWICE);
+    await answersThen(page, REST);
     await halfHeld(page);
     await saveAgain(page);
     await allHeld(page);
@@ -139,7 +147,7 @@ test(
   async ({ page }) => {
     await correctAndAdd(page, { guards: true, answers: [{}, { refused: 500 }] });
     await listsBoth(page);
-    expect(await sinceFirstEdit(page)).toEqual(TWICE);
+    await answersThen(page, ['orders']);
     await holdsTests(page, CD4);
     await canSaveAgain(page);
     await saveAgain(page);
@@ -168,32 +176,17 @@ test(
     expect((await heldNow(page))['instant']).toBe(at(NEW_DAY));
   },
 );
-/**
- * Section 19 has the diagnoses and tests told as not saved after no answer too; section 17, part (1), has
- * it that after no answer they are not known to be. The page does not say which words stand, so either
- * does here: what comes after them must name the diagnosis and the test, by name or by kind.
- */
-const NOT_KNOWN_OR_NOT = new RegExp(`${FRAGMENT.notKnown}|${PARTLY.notSaved}`);
-/** The answer told as saved, before the words for the rest; gives what follows them. */
-async function answerSavedRestNot(page: Page): Promise<string> {
-  await expect.poll(() => said(page), { timeout: 10_000 }).toMatch(NOT_KNOWN_OR_NOT);
-  const words = await said(page);
-  const from = words.search(NOT_KNOWN_OR_NOT);
-  expect(words.slice(0, from)).toMatch(new RegExp(`${FRAGMENT.answersSaved}|${PULSE_SAVED.source}`)); // prettier-ignore
-  expect(words).not.toContain(FRAGMENT.nothingRecorded);
-  const rest = words.slice(from);
-  expect(rest).toMatch(new RegExp(`\\btests?\\b|${TEST.viralLoad}`, 'i'));
-  return rest;
-}
 test(
   titled(
     'changed-26-no-answer',
-    'check 26, the other half: the answer taken, and no answer to the diagnosis and the test after it: the answer is told as saved, the diagnosis and the test as not, or as not known to be, and never "Nothing was recorded"; the next "Save changes" sends the diagnosis and the test alone. The faults: today’s words for no answer, which leave the whole save unknown, though the answer is known to be held; or the next save finds the answer held and takes it for somebody else’s change',
+    'check 26, the other half: the answer taken, and no answer to the diagnosis and the test after it: the answer is told as saved, and of the diagnosis and the test that it is not known whether they were recorded, never "Not saved:" and never "Nothing was recorded"; the next "Save changes" sends the diagnosis and the test alone. The faults: a read made straight after no answer is taken as proof, and they are told as not saved; today’s words for no answer, which leave the whole save unknown, though the answer is known to be held; or the next save finds the answer held and takes it for somebody else’s change',
   ),
   PIECE,
   async ({ page }) => {
     await correctAndSave(page, { guards: true, answers: [{}, { noAnswer: 'lost' }] });
-    expect(await answerSavedRestNot(page)).toMatch(new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'));
+    expect(await answersSavedRestNotKnown(page)).toMatch(
+      new RegExp(`diagnos|${NEW_DIAGNOSIS}`, 'i'),
+    );
     await halfHeld(page);
     await saveAgain(page);
     await allHeld(page);
@@ -208,7 +201,7 @@ test(
   PIECE,
   async ({ page }) => {
     await correctAndAdd(page, { guards: true, answers: [{}, { noAnswer: 'late' }] });
-    await answerSavedRestNot(page);
+    await answersSavedRestNotKnown(page);
     await page.evaluate(() => {
       window.__o4Server.arrive();
     });

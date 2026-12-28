@@ -1,7 +1,11 @@
 // A refused edit, piece 2, the read after every refusal: the form is read again whatever the refusal's
 // status, and the screen says only what the read shows (docs/forms/nested-groups-finding.md, at the top
 // of the repository: section 16, part (b) and checks 7, 9 and 10; section 17, part (1) and checks 16, 17,
-// 18 and 20; section 18, part (4), checks 16, 18 and 22). Written from that page before the piece was built; the screen's code is not read. The words
+// 18 and 20; section 18, part (4), checks 16, 18 and 22). Written from that page before the piece was built; the screen's code is not read.
+// Seven of them change an answer and a test in one press, which section 19 has sent as two requests, the
+// answers first. They were re-shaped for that by section 20, part (2): what the made-up server refuses,
+// loses or keeps is of the request that carries the tests, the second, with the first taken. What each is
+// there to catch is as it was. They are on ../pending.json until the two requests are built. The words
 // are in ../support/refused-words.ts. Each check names the fault it is there to catch.
 import { expect, test, type Page } from '@playwright/test';
 import {
@@ -33,6 +37,12 @@ import {
   sinceFirstEdit,
   stateIs,
 } from '../support/refused.js';
+import {
+  PULSE_90,
+  answersSavedRestNotKnown,
+  answersThen,
+  correctAndAdd,
+} from '../support/changed-answer.js';
 import { FRAGMENT, PARTLY, WORDS } from '../support/refused-words.js';
 import { action, addTest, chosen, pick, removeOf } from '../support/s6.js';
 import { PIECE, input, titled, typeInto } from '../support/screen.js';
@@ -177,15 +187,11 @@ for (const [status, dateToo] of [
 ] as const)
   check(
     `refused-16-ordinary-${String(status)}`,
-    `check 16, as section 18 adds to it: a number changed and one test removed for another${dateToo ? ', and the date changed' : ''}, refused with a ${String(status)}, and the form read and found with the test struck out${dateToo ? ' and the date changed' : ''}: the two lists, the struck test first, the new test and the number as not saved, never "Nothing was recorded" and not "it is not known". The fault: ${status === 400 ? 'a refusal is looked into only where the provider was changed' : 'a 500 is taken for no answer'}`,
+    `check 16, as sections 18 and 20 have it: a number changed and one test removed for another${dateToo ? ', and the date changed' : ''}; the number taken, the tests after it refused with a ${String(status)}, and the form read and found with the test struck out: the two lists, the struck test first and the number as saved, the new test${dateToo ? ' and the date, which was not sent,' : ''} as not, never "Nothing was recorded" and not "it is not known". The fault: ${status === 400 ? 'a refusal is looked into only where the provider was changed' : 'a 500 is taken for no answer'}`,
     async ({ page }) => {
       await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
-        answers: [
-          {
-            refused: status,
-            keeping: { struckOrders: true, ...(dateToo ? { date: NEW_DAY } : {}) },
-          },
-        ],
+        guards: true,
+        answers: [{}, { refused: status, keeping: { struckOrders: true } }],
       });
       await typeInto(page, 'pulse', '90');
       await removeOf(page, 'order1', CD4).click();
@@ -196,16 +202,20 @@ for (const [status, dateToo] of [
       } else await action(page, 'save').click();
       await says(page, PARTLY.opening);
       const words = await said(page);
-      inOrder(words, [
-        `${PARTLY.saved} ${PARTLY.testStruck(TEST.cd4)}`,
-        ...(dateToo ? [PARTLY.dateNow(NEW_DAY)] : []),
-        PARTLY.notSaved,
-      ]);
-      const [, notSaved = ''] = words.split(PARTLY.notSaved);
+      inOrder(words, [`${PARTLY.saved} ${PARTLY.testStruck(TEST.cd4)}`, PARTLY.notSaved]);
+      const [held = '', notSaved = ''] = words.split(PARTLY.notSaved);
+      expect(held).toMatch(PULSE_90);
+      expect(notSaved).not.toMatch(PULSE_90);
       expect(notSaved).toContain(PARTLY.testNotOrdered(TEST.viralLoad));
-      expect(notSaved).toMatch(/Pulse \(made up\).*\b90\b/);
+      if (dateToo) {
+        expect(notSaved).toMatch(/\bdate\b/);
+        expect(held).not.toContain(PARTLY.dateNow(NEW_DAY));
+        await expect(input(page, 'encDate')).toHaveValue(NEW_DAY);
+      }
       expect(words).not.toContain(FRAGMENT.nothingRecorded);
       expect(words).not.toContain(FRAGMENT.notKnown);
+      // And the date is not sent after the refusal.
+      await answersThen(page, ['orders']);
       await answersKept(page);
     },
   );
@@ -277,16 +287,18 @@ for (const [id, what, change, hinted] of HINTED)
   );
 check(
   'refused-22-partly',
-  'section 18, part (2) a, the hint where part was kept: a number changed and one test taken off for another, refused, the test taken off kept so: the two lists and the hint, since the rest, sent as it is, would be refused again. The fault: the hint is given only where nothing was recorded',
+  'section 18, part (2) a, the hint where part was kept: a number changed and one test taken off for another; the number taken, the tests after it refused, the test taken off kept so: the two lists, and the hint, whose line here is as section 18 had it and waits for the project owner (section 19, part (4)). The fault: the hint is given only where nothing was recorded',
   async ({ page }) => {
     await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
-      answers: [{ refused: 400, keeping: { struckOrders: true } }],
+      guards: true,
+      answers: [{}, { refused: 400, keeping: { struckOrders: true } }],
     });
     await changedPulse(page);
     await swap(page);
     await action(page, 'save').click();
     await says(page, PARTLY.opening);
     await says(page, WORDS.answersFirst);
+    await answersThen(page, ['orders']);
   },
 );
 
@@ -310,24 +322,38 @@ check(
 );
 check(
   'refused-9-changed',
-  'check 9, its other end, and the same for a 400: the refused edit was kept in part, and that could not be read: the next "Save changes" reads, finds the form changed, sends nothing and says something else than before. The fault: a 400 needs no read, or a changed form is written over',
+  'check 9, its other end, and the same for a 400, as section 20 has it: a number changed and a test removed; the number taken and read as held, the test after it refused and kept struck out, and that could not be read, while somebody else has corrected another answer: the answers are told as saved, of the test that the form could not be read, never "Nothing was recorded"; the next "Save changes" reads, finds the form changed, sends nothing and says something else than before. The fault: a 400 needs no read, or a changed form is written over; or what is known of the answers is not said',
   async ({ page }) => {
+    // The other answer is what a save sent without a read would write over: of this change nothing is left.
+    const keeping = { struckOrders: true, values: { two: 38 } };
     await openEdit(page, saved(HELD.scores, { orders: [ORDERED] }), {
-      answers: [{ refused: 400, keeping: { struckOrders: true }, thenReadsFail: true }],
+      guards: true,
+      answers: [{}, { refused: 400, keeping, thenReadsFail: true }],
     });
     await typeInto(page, 'pulse', '90');
     await removeOf(page, 'order1', CD4).click();
     await action(page, 'save').click();
-    await says(page, WORDS.notRead);
-    await saysNot(page, FRAGMENT.nothingRecorded);
+    // The page gives no whole sentence: the answers as saved, then the test, and that the form was not read.
+    await expect
+      .poll(() => said(page), { timeout: 10_000 })
+      .toMatch(/could not (then )?(be )?read/);
+    const words = await said(page);
+    const from = words.search(new RegExp(`${FRAGMENT.answersSaved}|${PULSE_90.source}`));
+    expect(from, `the answers told as saved in: ${words}`).toBeGreaterThanOrEqual(0);
+    expect(words.slice(0, from)).not.toContain(FRAGMENT.notKnown);
+    expect(words.slice(from)).toMatch(new RegExp(`\\btests?\\b|${TEST.cd4}`, 'i'));
+    // Today's sentence says it of all the changes, the answers too.
+    expect(words).not.toContain('whether your changes were saved');
+    expect(words).not.toContain(FRAGMENT.nothingRecorded);
+    await answersThen(page, ['orders']);
     await readsAgain(page);
     const before = (await sinceFirstEdit(page)).length;
     await saveAgain(page);
     await expect.poll(async () => (await sinceFirstEdit(page)).length).toBeGreaterThan(before);
-    await expect.poll(() => said(page)).not.toContain(WORDS.notRead);
-    await expect.poll(() => said(page)).not.toBe('');
+    await expect.poll(async () => ['', words].includes(await said(page))).toBe(false);
     await saysNot(page, FRAGMENT.nothingRecorded);
-    expect(await sentEdits(page)).toHaveLength(1);
+    expect(await sentEdits(page)).toHaveLength(2);
+    expect(await heldFor(page, 'two')).toEqual([38]);
     await expect(input(page, 'pulse')).toHaveValue('90');
   },
 );
@@ -352,25 +378,43 @@ for (const [id, answer] of [
       expect((await sinceFirstEdit(page)).slice(before)).toEqual(['readEncounter', 'editEncounter', 'readEncounter']); // prettier-ignore
     },
   );
+/** The test ordered once, and the number held once. */
+async function onceEach(page: Page): Promise<void> {
+  expect((await heldNow(page))['orders']).toMatchObject([{ concept: VIRAL_LOAD }]);
+  expect(await heldFor(page, 'pulse')).toEqual([90]);
+}
 check(
   'refused-10-late',
-  'check 10, why a read straight after proves nothing: the edit that got no answer comes through afterwards: the next "Save changes" reads, finds the form changed, and sends nothing: the test is ordered once. The fault: the edit is sent a second time',
+  'check 10, why a read straight after proves nothing, as section 20 has it: a number changed and a test added; the number taken, no answer to the test, which comes through afterwards: the number is told as saved, and of the test it is not known; the next "Save changes" reads, finds the form changed, and sends nothing: the test is ordered once. The fault: the edit is sent a second time',
   async ({ page }) => {
-    await openEdit(page, saved(HELD.scores), { answers: [{ noAnswer: 'late' }] });
-    await typeInto(page, 'pulse', '90');
-    await addTest(page, VIRAL_LOAD);
-    await action(page, 'save').click();
+    await correctAndAdd(page, { guards: true, answers: [{}, { noAnswer: 'late' }] }, []);
+    await answersSavedRestNotKnown(page);
+    await arrive(page);
+    const [words, before] = [await said(page), (await sinceFirstEdit(page)).length];
+    await saveAgain(page);
+    await expect.poll(async () => (await sinceFirstEdit(page))[before]).toBe('readEncounter');
+    await expect.poll(async () => ['', words].includes(await said(page))).toBe(false);
+    await saysNot(page, FRAGMENT.nothingRecorded);
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers'], ['orders']]);
+    await onceEach(page);
+  },
+);
+check(
+  'refused-10-late-first',
+  'section 20, part (2), the twin of refused-10-late: the same change, and it is the first request, the number, that gets no answer and comes through afterwards: the test is not sent after it, "it is not known" is said, and never "Nothing was recorded"; the next "Save changes" reads, finds the number held, and sends the test alone, in that one press: the number is held once and the test ordered once. The faults: the test is sent though it is not known what came of the number; the number is sent a second time; or the press sends nothing, and the test is left out',
+  async ({ page }) => {
+    await correctAndAdd(page, { guards: true, answers: [{ noAnswer: 'late' }] }, []);
     await says(page, FRAGMENT.notKnown);
+    await saysNot(page, FRAGMENT.nothingRecorded);
+    await saysNot(page, FRAGMENT.answersSaved);
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers']]);
     await arrive(page);
     const before = (await sinceFirstEdit(page)).length;
     await saveAgain(page);
-    await expect.poll(async () => (await sinceFirstEdit(page)).length).toBeGreaterThan(before);
-    await expect.poll(() => said(page)).not.toContain(FRAGMENT.notKnown);
-    await expect.poll(() => said(page)).not.toBe('');
-    await saysNot(page, FRAGMENT.nothingRecorded);
-    expect(await sentEdits(page)).toHaveLength(1);
-    expect((await heldNow(page))['orders']).toHaveLength(1);
-    expect(await heldFor(page, 'pulse')).toEqual([90]);
+    await stateIs(page, 'editSaved');
+    expect((await sinceFirstEdit(page))[before]).toBe('readEncounter');
+    expect((await sentEdits(page)).map(carries)).toEqual([['answers'], ['orders']]);
+    await onceEach(page);
   },
 );
 
@@ -396,12 +440,12 @@ for (const status of [400, 500]) {
   );
   check(
     `refused-18-visit-${String(status)}`,
-    `check 18, a ${String(status)}, for a visit that has ended (section 17, part (1), step 2): the edit refused and kept in part: the screen says that the visit was ended, and does not say "Nothing was recorded". The fault: today’s sentence for an ended visit says both, or a 500 is taken for no answer`,
+    `check 18, a ${String(status)}, for a visit that has ended (section 17, part (1), step 2): a test removed and a number changed; the number taken, the test after it refused and kept struck out (section 20, part (2)): the screen says that the visit was ended, and does not say "Nothing was recorded". The fault: today’s sentence for an ended visit says both, or a 500 is taken for no answer`,
     async ({ page }) => {
       await openEdit(
         page,
         saved(HELD.scores, { orders: [ORDERED] }),
-        { answers: [{ refused: status, keeping: { struckOrders: true } }] },
+        { guards: true, answers: [{}, { refused: status, keeping: { struckOrders: true } }] },
         { visitStopped: '2026-12-22T09:00:00.000+0000' },
       );
       await removeOf(page, 'order1', CD4).click();
@@ -409,6 +453,7 @@ for (const status of [400, 500]) {
       await action(page, 'save').click();
       await says(page, FRAGMENT.visitEnded);
       await saysNot(page, FRAGMENT.nothingRecorded);
+      await answersThen(page, ['orders']);
       await expect(input(page, 'pulse')).toHaveValue('90');
     },
   );
