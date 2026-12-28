@@ -31,8 +31,7 @@ One line for each place where the backend made a screen or a script harder than 
 - A refused edit does not mean nothing was recorded. When the refused request adds a test order,
   a held order it struck out stays struck out, and a date it changed stays changed; the rest is
   not held. Any refusal does it (400 or 500), with no change of provider: a test can be cancelled
-  and its replacement never ordered. The forms engine today says "Nothing was recorded" after a
-  400. It is to stop a save that adds a test and also strikes a test or changes the date, and to
+  and its replacement never ordered. The forms engine today says "Nothing was recorded" after a 400. It is to stop a save that adds a test and also strikes a test or changes the date, and to
   read the encounter after every refused edit and say what the read shows
   (`docs/forms/nested-groups-finding.md`, section 17 part 1 and section 18). Not yet built.
 - An edit that changes a held answer's value in the same request as a diagnosis or a test order is
