@@ -267,6 +267,12 @@ Each is checkable by a script, with no browser. "AMPATH's files" are the 125 for
 | 25  | The entry screen's package and the engine's path from opening a form to saving it       | Neither imports the checker. Newborn admission v1.0 still opens. The count of forms that open is what it was before the checker                                                                                   | The reader shuts a form for a kind added here    |
 | 26  | A made-up form with no fault, and a dictionary that holds all its concepts              | `result` is "no faults found", with no fault and no note. With a stand-in concept: a note, and the result is still "no faults found" with the note printed                                                        | A form with something not judged is called clean |
 
+**Note on scenario 5, 28 December 2026.** Its words above stand as written and are no longer what the tool does.
+The engine now reads telecare v1.4's three entries with no id and no kind as holders: a heading over
+its questions, with nothing saved for it. The form checker says them as **one warning** with a place for
+each holder, and as no fault. This was decided by the project owner on 28 December 2026, and the check
+`fc5-telecare` asks for it (`docs/forms/holder-build-progress.md`).
+
 **Added with the owner's answers**
 
 | #   | Given                                                                                                                                                                                                                              | Then                                                                                                                                                                                                                                                                                                         | Fault to plant                                                    |

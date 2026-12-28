@@ -322,6 +322,15 @@ Not judged for kind 1: a stand-in concept (its kind was made from how the form d
 - **`answer-kind`,** in 31 files. Against the 2020 export: a list on a concept that takes no answer 24, text on a list 15, text on a number 4, a date on a time of day 2, a number on a list 1, a number on no answer 1, text on no answer 1. Warnings: a list on text 4, a list on a number 1, a date on text 1.
 - **`visit-field-kind`:** the nine files that write the visit's date as a list with no entries (consent v1.2, maternal and perinatal death notification v1.0, mental health review v1.1, newborn admission v1.0, the three OTZ forms v1.1, pre-anaesthesia checklist v1.0, telecare v1.4), and no other. No form draws the visit's place or provider as anything but a list.
 - **`no-id`:** 28 questions in seven files: cancer screening and early diagnosis v1.0 (8), clinical summary v1.0 (8), post-anaesthesia care unit notes v1.0 (5), telecare v1.4 (3), Ebola screening v1.0 (2), counselling v1.0 (1), cervical cancer screening v1.0 (1).
+
+  **Note, 28 December 2026.** The line above is the run of 27 December. Since the engine reads an entry with
+  a label and questions and nothing else as a holder, the same run finds **23 questions in five files**:
+  telecare v1.4's three and Ebola screening v1.0's two are no longer faults. A holder is a warning, one a
+  form, with a place for each. In all, certain faults are 726 and not 737: the five `no-id` and six of the
+  reader's, for six holders in three files. Each of those three files gains one warning. Decided by the
+  project owner on 28 December 2026 (`docs/forms/holder-build-progress.md`). The third
+  of the examples below is from before and is no longer printed.
+
 - **`repeated-id`** is in 30 files, all from the reader's `P9`; **`answer-twice`** in 35; **`second-visit-field`** in five; **`visit-field-not-asked`:** five a place or a date, and ophthalmology's place and provider (six in five files).
 - **With `--owners-own`:** 787 certain, 2,044 warnings.
 - **`label-is-identifier`** is `tbMedPickupSite`, in 16 files.

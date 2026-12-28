@@ -25,32 +25,34 @@ One line for each place where the backend made a screen or a script harder than 
   in part of the tries, and in every try when it also voids every member the group holds. Nothing
   is changed. Met on the Docker backend with made-up data (`docs/forms/refused-edit-trial.md`, and
   `docs/forms/two-request-trial.md` on the branch `two-request-trial`). The date or location alone,
-  and the answers alone, are taken. The forms engine is to send every edit that changes the date
-  or location and anything else as two requests, the answers first
-  (`docs/forms/nested-groups-finding.md`, sections 16 and 17). Not yet built.
+  and the answers alone, are taken. The forms engine sends every edit that changes the date or
+  location and anything else as two requests, the date and location last
+  (`docs/forms/nested-groups-finding.md`, sections 16 and 17).
 - A refused edit does not mean nothing was recorded. When the refused request adds a test order,
   a held order it struck out stays struck out, and a date it changed stays changed; the rest is
   not held. Any refusal does it (400 or 500), with no change of provider: a test can be cancelled
-  and its replacement never ordered. The forms engine today says "Nothing was recorded" after a 400. It is to stop a save that adds a test and also strikes a test or changes the date, and to
-  read the encounter after every refused edit and say what the read shows
-  (`docs/forms/nested-groups-finding.md`, section 17 part 1 and section 18). Not yet built.
+  and its replacement never ordered. The forms engine reads the encounter after every refused edit
+  and says what the read shows (`docs/forms/nested-groups-finding.md`, section 17, part 1). A
+  further stop, for a save that adds a test and also strikes one or changes the date, was ruled
+  (section 18) and then left out (section 19); it is not built.
 - An edit that changes a held answer's value in the same request as a diagnosis or a test order is
   refused, "Editing the fields [valueNumeric] on Obs is not allowed"; the value alone, or with the
-  date, is taken. So a number and a diagnosis cannot be corrected in one save. The server's REST
+  date, is taken. So a number and a diagnosis cannot be corrected in one request. The server's REST
   layer edits the held observation in place and its guard against that fires before its own
-  repair. The forms engine is to send a changed answer as the held one struck out and a new one
-  added, after a short trial (section 18, part 1). The new one then does not point back to the
-  old. Not yet built.
+  repair. Sending a changed answer as the held one struck out and a new one added was ruled
+  (section 18) and then withdrawn (section 19): a changed answer stays an edit in place, to be sent
+  before the diagnoses and tests, in a request of its own, with the date and location last. That
+  order of the first two is not yet built; until it is, the screen hints at saving in two steps.
 - An edit that replaces the provider and strikes out a held diagnosis in one request is answered
   400 every time; each alone is taken, in either order. The forms engine is to stop such an edit
-  before sending it and ask for two saves (section 17, part 2). Built on its branch.
+  before sending it and ask for two saves (section 17, part 2). Built.
 - A coded answer that is not one of its concept's answers is taken by the server (201).
 - An edit that changes the date and adds a test order in one request is answered 200 and leaves
   the observations the encounter already held under the old date. Without the order they move to
   the new date. Two requests avoid it.
 - An observation's own date equal to the encounter's date is not told from no date of its own:
-  when the encounter's date is changed, it moves too. The forms engine is to say so before the
-  date is changed (section 17, part 3).
+  when the encounter's date is changed, it moves too. The forms engine says so before the date is
+  changed (section 17, part 3).
 - After a change of date the server lists the rows of a repeating group, their members and the
   ticks of a list in another order, each under a new identity. The place each holds in the form
   is kept.
@@ -61,5 +63,16 @@ One line for each place where the backend made a screen or a script harder than 
   observations, where the validator sets a fresh range; a place changed should do the same (not
   tried). The REST API takes no range, and overwrites a mark that is sent. Met on the Docker
   backend with made-up data (`changed-24-date-member-range`). The forms engine cannot prevent it;
-  it is to name such numbers before the date is changed, or hold the change, as the owner decides
-  (`docs/forms/nested-groups-finding.md`, section 20). Not yet built.
+  by the owner's decision it is to name such numbers before the date is changed
+  (`docs/forms/nested-groups-finding.md`, section 20). Not yet on main.
+- A request that changes the encounter's date or location and also names a member of a group is
+  answered 200 and damages the record: each member named is held twice (the old one stays live
+  under the struck group), and each member not named is struck out and not made anew. The
+  encounter as REST reads it does not list the old ones; `GET /obs?patient=` does. The date or
+  location alone does not do it, nor a member named with the date unchanged
+  (`docs/forms/date-rejudges-trial.md`, `docs/misses.md`). The forms engine sends the date and
+  location last, naming no observation; records already damaged are not mended.
+- The encounter read gives the reference range of a number inside a group only where
+  `referenceRange` is asked for at each level of `groupMembers`, not only on the top observations.
+  The forms engine on main asks for it on the top ones alone, so it holds no range for a number in
+  a group. Not yet on main.

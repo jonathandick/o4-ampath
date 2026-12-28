@@ -1,8 +1,8 @@
 # The checks for the chart's alerts, first slice
 
-27 Dec 2026. **48 checks. 45 are green on a started site (the builder's run) and off the pending list; 3 are pending.** 7 more need no site and pass.
+27 Dec 2026. **48 checks. All 48 are off the pending list, which is empty.** 7 more need no site and pass.
 
-- **Pending:** `ca5-the-rest` and `ca10-may-only-read`, which were wrong and are corrected ([below](#two-checks-corrected-after-the-build)), and `ca3-above`, which was pushed after the slice's branch was made. None of the three has met the real site as it now stands.
+- **On a started site,** the builder's runs: 45 green first; then the last three seen green twice and taken off (`ca5-the-rest` and `ca10-may-only-read`, which had been wrong and were corrected, [below](#two-checks-corrected-after-the-build), and `ca3-above`). What is said further down of what was not run on the real site is of the checks' own sittings, before that.
 
 The checks were written from [the design](../design/chart-from-the-replica.md) (part 8's ten scenarios as corrected, part 2's interface, part 3's list and guard, the mockups) and from [the reminders page](../reports/ampath-predefined-reminders.md), before anything was built. No code of ours was there to read, and AMPATH's report server repository was not opened. Every patient is made up.
 
