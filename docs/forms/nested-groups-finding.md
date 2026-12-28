@@ -1000,6 +1000,9 @@ one place to change. Green and staying so: the three never-silent and hold check
 
 ## 14. A ruling: the date changed, a group emptied and filled, in one edit
 
+**Withdrawn in part by section 16.** Its trial was made and found another condition; the stop
+described here is not built.
+
 Slice A's builder met it on the Docker backend (`slice-a-progress.md`). An edit that in one request
 changes the encounter's date, voids every member a group holds, and adds another member to that
 group is answered 500, "possible non-threadsafe access to session". Nothing is changed on the
@@ -1183,3 +1186,258 @@ is his question, asked apart. Under either answer the later change is one file a
 **The order.** If slice B is built before the list is made, the nine are first changed as the table
 says, and slice B's reopenings change them again by hand. If the list is made first, the table's
 changes are made inside that one sitting and are not made twice. The second is recommended.
+
+## 16. A ruling after the trial: the refusal that comes and goes
+
+Section 14's trial was made (`docs/forms/refused-edit-trial.md`, on the branch `backend-tries`).
+What it found is not what section 14 expected, so section 14's stop is **not built**, and this
+section takes its place. This sitting read the trial, the data layer's `send` and `editEncounter`
+(`engine/packages/core/src/data/encounters.ts`) and the panel's `saveEdit` and `refusedSend`
+(`engine/packages/forms-ui/src/panel.ts`). It tried nothing and changed no code and no check.
+
+### What the trial found, as far as this ruling rests on it
+
+- The 500 "possible non-threadsafe access to session" is met when one request changes the
+  encounter's date or location **and** adds an answer inside a group the encounter already holds,
+  and the added answer is a number. No member need be struck out.
+- It is not certain. With every held member struck out it came every time; with some or none it
+  came in part of the tries; with location alone changed it came in part of the tries.
+- Text added in the group was never refused. Other kinds of answer were not tried.
+- The date or location changed alone was never refused. Answers changed with the date and location
+  unchanged were never refused.
+- A change of date or location gives every observation a new identity.
+- Every refused edit that was read back had changed nothing on the server.
+
+### (a) What the engine does: two requests, answers first
+
+**An edit that meets the condition is sent as two requests: first everything but the date and
+location, then the date and location alone.** Section 14's refusal by name is withdrawn.
+
+**The condition**, read from the plan and nothing else: `edit.encounter.date` or
+`edit.encounter.location` is set, and some entry of `edit.add` has `inGroup`. The kind of answer
+is not part of it. Every other edit is sent in one request, as today.
+
+Why not the refusal by name. A stop that follows the trial's table stops an ordinary edit: a
+corrected date and one more number in a group. It would stop edits the server would have taken. On
+paediatric return v2.1 the group's numbers are required, so the user could not save the date first
+as section 14's words would tell them to. A stop this wide is a part of editing taken away, and
+that is not what a refusal by name is for.
+
+Why not a retry. With every held member struck out the server refused every time, so no number of
+tries passes. For the other rows, the cause is not known, and sending again and again is a wager on
+something not understood. The engine sends nothing a second time by itself. A second try is the
+user's, after the screen has told them that nothing was recorded (part b).
+
+Why the kind of answer is left out of the condition. Only numbers and text were tried as the added
+answer. A condition that named numbers would send a date, a time or a coded answer in one request
+on no evidence. The cost of leaving the kind out is that some edits the server would take whole
+(text added in a group, with the date) go in two requests. That cost is bounded by what follows.
+
+**The order, and why the trial's finding on identities settles it.** Section 14 turned two requests
+down on two grounds. One was that the date change may rewrite identities, so the second request
+would go by identities read before the first. The trial shows it does rewrite them. That fixes the
+order and removes the ground:
+
+1. **First request:** the voids, replacements and additions, the provider, the diagnoses and the
+   orders. No date, no location. It goes by the identities read when the form was opened, and
+   nothing has rewritten them.
+2. **Read back and compare**, exactly as a single edit is compared today.
+3. **Second request:** `encounterDatetime` and `location` as planned, and nothing else. It names
+   no observation, so no identity is used after the server has rewritten it.
+4. **Read back and compare again.** The answers must still be what is on the screen (they now have
+   new identities, and the comparison is by answer, not identity), and the encounter's date and
+   location as held must be those sent. Today's comparison leaves the date and location out
+   (`isField`); the builder adds them for this path.
+
+Nothing is matched across the date change, so no matching rule is needed. The other order (date
+first) would need the second request planned again from a fresh read. That can be done, but it is
+more to get wrong for no gain.
+
+**The other ground: a save in part.** It stands, and it is met by saying what happened, each time:
+
+- The first request is refused, or its read-back differs or cannot be made: the edit stops there,
+  as a single edit does today. The second request is not sent. Nothing of the date or location has
+  changed.
+- The first is confirmed and the second is refused: the encounter is read back. The screen then
+  says that the answers were saved and the date (or location) was not, with the date the form
+  still holds (words in the question below). The panel takes the read-back as the saved encounter.
+  The date the user chose stays on the screen. "Save changes" then plans against what is now held,
+  finds only the date, and sends the date alone.
+- The first is confirmed and the outcome of the second is not known (no answer, or the read-back
+  cannot be made): the screen says the answers were saved and that it is not known whether the
+  date was changed, and the rule of part b for "not known" holds.
+
+The state between the two is one the user could have made with two saves: the answers corrected,
+under the old date. The user has already agreed to the date change and seen the list of changed
+answers, in the confirmation the panel shows today, before anything is sent. So the engine is not
+cutting a save in two unseen: it tells where it stopped, in words that say which half is held.
+
+**A short further trial is needed before the builder starts.** Docker backend, made-up data, short
+scripts that are not kept, the trial page's own method. It must show:
+
+1. For each row of the trial's tables that was refused at all: the same edit sent as the two
+   requests above, both taken, every time.
+2. That what is then held equals what the single request holds when it is taken: the same answers,
+   and the same date on each observation. An observation with no date of its own, added in the
+   first request, must end under the new encounter date. An observation with a date of its own
+   must keep it.
+3. The second request with the date and the location both changed.
+4. The first request carrying a provider change, a diagnosis and a test order beside the answers.
+5. The second request sent straight after the first, with no pause beyond the read-back.
+
+If any second request is refused, or item 2 differs in any observation, the builder does not
+start and this comes back to an architect. Then one builder's sitting: the condition, the two
+requests, the two read-backs, the three messages, and part b with it.
+
+### (b) What the screen says after the server answers with an error
+
+**Where a read-back shows the encounter unchanged, the screen says plainly that nothing was
+recorded and that the answers are kept.** This holds for an edit of a saved encounter only. A new
+form has no identity to read back; its "Look and save" stays as it is.
+
+The rule, for a refused `editEncounter`:
+
+- **The server itself answered with an error other than 400** (`reached` is true; a 400 is already
+  known as nothing recorded): read the encounter. If it equals the encounter as read when the form
+  was opened, nothing was recorded. "Equals" means the same date, location, providers in force,
+  and the same observations, diagnoses and orders not struck out, by identity and value. Any
+  change the server makes adds, strikes out or re-identifies something, so equality is enough. The
+  screen says so, the answers stay, and "Save changes" stays open: a second try is safe, because
+  it starts from what is known to be held.
+- **The read shows something else:** the server holds something that is neither the form as
+  opened nor confirmed as the edit. This is today's "not confirmed" case and keeps its words.
+- **The read cannot be made**, or **no answer came from the server at all** (the connection
+  failed, or a 502, 503 or 504 came from something in front of the server): it is not known. A
+  request that got no answer may still be at work on the server, so a read made straight after
+  proves nothing. The screen says it is not known. The next press of "Save changes" **reads the
+  encounter before it sends anything**: unchanged, it sends; changed, it tells the user so and
+  sends nothing. Today a second press sends the first plan again on identities that may be stale.
+
+This is built in the panel (`saveEdit`, where it calls `refusedSend`), not in `send`: `send`
+cannot know what the encounter held. `nothingRecorded` keeps its meaning.
+
+**For the project owner: the words.** These are what a clinician reads. The recommendation is
+given; the choice is the owner's.
+
+> When the server refuses a change to a saved form, and O4 has then read the form on the server
+> and found it exactly as it was, may the screen say this?
+>
+> **"Not saved. Nothing was recorded: the server refused the change, and the form on the server
+> is as it was before. Your answers are still here. You can press 'Save changes' again."**
+>
+> Example: a nurse opens a saved paediatric return form, corrects the date and adds the adherence
+> numbers, and saves. The server refuses. Today the screen says: "No answer came from the server.
+> It is not known whether the form was recorded. Your answers are still here." That says less than
+> is known: the server did answer, and nothing was recorded.
+>
+> And when the read cannot be made, may it say this?
+>
+> **"The server refused the change, and O4 could not then read the form to see what was
+> recorded. It is not known whether your changes were saved. Your answers are still here. When
+> you press 'Save changes', O4 will read the form first and send nothing twice."**
+>
+> And when the answers were saved and the date was refused?
+>
+> **"Your answers were saved. The date was not changed: the server refused it. The form is still
+> dated 12 March 2026. Your new date is still here. Press 'Save changes' to send the date
+> again."**
+>
+> Recommended: yes to all three, as worded. The first is the one that matters most: it replaces
+> "not known" with what is known, and only when O4 has checked.
+
+### (c) The false "Not confirmed as saved" on a tick list
+
+**In `saveEdit`, the `same` comparison treats every list answer as the same list whatever its
+order.** Today it does so only for diagnoses and tests. The change is to drop that condition: a
+value that is a list is sorted before it is compared, for every question.
+
+What still matters, and stays compared:
+
+- **Which answers are in the list.** One more, one fewer or one different is a difference.
+- **How many times each is there.** The lists are sorted, not made into sets, so an answer the
+  server holds twice and the screen once is still a difference.
+
+Why this is correct and not a loosening. A list answer is a set of ticks, each saved as its own
+observation. The server does not keep an order among them and may list them in any. The order on
+the screen is the form's order of choices, not something the user entered. The same function
+feeds the list of changes the user confirms, so a re-ordering is no longer told as a change
+either. If the builder finds a list answer whose order is entered by the user, that one is not
+changed and comes back to an architect.
+
+Not ruled, and to be tried with the trial of part a: whether the rows of a repeating group come
+back in another order after a date change, since each gets a new identity. If they do, the same
+false message would come from that, and it needs a ruling of its own.
+
+### (d) The site's list meanwhile
+
+**Paediatric return v2.1 may stay on the list. The decision is the project owner's**, as section
+14 says for any part of item 4 that fails, and one part did.
+
+The grounds for the recommendation:
+
+- Nothing is lost, nothing is saved in part, and nothing is silent.
+- The message is wrong on the side of caution. It says less than is known and never more. It does
+  not tell the user that something was saved when it was not.
+- It is not particular to this form. Every form on the list with a group that takes a number can
+  meet it. Taking this one form off would not be even-handed, and taking all of them off would
+  remove far more than the message costs.
+- What the user loses is a kind of edit, most of the time, on this form: the date corrected and
+  the group's numbers added in one save. The date alone, and answers alone, are taken.
+
+The condition: parts a and b are built next, before other forms work, so that the understated
+message does not stand for long.
+
+**The four ANC and PNC forms** are not held back by this finding, on the same grounds. Whatever
+else each one waits for is unchanged. It would be better that part b is in before they are listed,
+since it is the smaller piece and mends the message for every form; that is a preference and not
+a hold.
+
+### (e) The backend, and what may one day be reported
+
+The line in `docs/backend-friction.md` is rewritten with this section.
+
+What could be reported to the backend's maintainers, and **only the project owner reports
+anything to anyone**:
+
+- The request: one `POST /encounter/{uuid}` that changes `encounterDatetime` or `location` and
+  carries a held group with a new numeric member.
+- The answer: 500, "possible non-threadsafe access to session", in part of the tries; every try
+  when the same request also strikes out every held member. Nothing is changed.
+- What was expected: the edit taken, or a 4xx that says what is wrong with it.
+- The backend's version and the modules of the Docker test backend, and a script of plain REST
+  requests that shows it on made-up data. The trial's scripts were not kept; the further trial of
+  part a should keep one, with no patient data in it, for this purpose.
+
+### (f) The checks to write first
+
+Behaviour only. No check counts tries or forms; counts are in `npm run figures`.
+
+Of the plan and the sending, with a stand-in backend:
+
+1. An edit that changes the date and adds an answer in a held group is sent as two requests; the
+   first has no date and no location; the second has only those.
+2. The same with the location in place of the date, and with both.
+3. An edit that changes the date and changes a value, with nothing added in a held group, is sent
+   as one request. So is an addition in a held group with the date unchanged.
+4. The second request is not sent when the first is refused, when its read-back differs, and when
+   its read-back cannot be made.
+5. After both are taken, the edit is told as saved only if the answers held are those on the
+   screen and the date and location held are those sent.
+
+Of the screen:
+
+6. First taken, second refused: the screen says the answers were saved and the date was not, and
+   names the date still held; "Save changes" then sends the date alone.
+7. An edit refused with a 500, the read-back equal to the form as opened: the screen says nothing
+   was recorded, the answers are still on the screen, and "Save changes" is open.
+8. The same, the read-back not equal: the "not confirmed" words, and not "nothing was recorded".
+9. The same, the read-back not made: the "not known" words; the next "Save changes" reads before
+   it sends, and sends nothing when what it reads has changed.
+10. No answer at all to the edit: "not known", even when a read made straight after is equal.
+11. An edit taken, the server listing a question's two ticks in the other order: told as saved,
+    and the re-ordering is not in the list of changes.
+12. An edit taken, the server holding one tick fewer, or one tick twice: "not confirmed".
+
+On the Docker backend, once, in the engine's own suite: the edit of check 1 on a group of numbers
+with every held member struck out, which the single request never passed, ends saved and read
+back as entered.
