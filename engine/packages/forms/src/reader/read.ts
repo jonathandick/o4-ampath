@@ -1194,6 +1194,16 @@ function readNaming(
         what: `"${question.label}": the question asks a time of day and its concept holds a number.`,
         toDo: `${AUTHOR} name a concept that holds a time, or ask the question as a number.`,
       });
+    // AMPATH writes some questions of a time of day as a date marked `timer`. On a concept that
+    // holds a time they are asked as a time; on a date, or a date and time, the mark changes nothing.
+    if (
+      question.kind === 'date' &&
+      raw['datePickerFormat'] === 'timer' &&
+      timed?.datatype === 'Time'
+    ) {
+      question.kind = 'time';
+      question.valueType = KIND_TYPES[question.kind];
+    }
     // The facility picker: an observation whose list is the server's places. AMPATH writes it with
     // the rendering `encounterLocation`, read above (21a, A3); the encounter's own place is another.
     if (
