@@ -66,6 +66,12 @@ its card.
   saving function now refuses. It sends the answers first and the date last and alone, as the
   engine does, and holds what it held: the new date, the number and every time are read back as
   sent. With it the saving function's refusal goes on main.
+- **Four forms whose own file is defective come off the site's list** (the project owner, in the
+  chat, following the recommendation): cancer screening v1.1, mental health screening v1.5, PrEP
+  initial v1.4 and PrEP follow-up v1.4. Each has a question whose answer the server refuses, judged
+  against the test dictionary (`docs/forms/in-use-forms-triage.md`, rows 1 to 4). AMPATH's files
+  are not changed, and the faults are listed in `forms/SOURCE.md`. This replaces, for PrEP initial
+  v1.4, the answer of 27 December that it stays and keeps its error.
 
 ## 27 December 2026
 

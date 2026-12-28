@@ -17,10 +17,6 @@
       "file": "poc age friendly encounter form v1.1.json",
       "name": "POC Age Friendly Prioritization Tool v1.1"
     },
-    "5a3b1e00-0000-4000-8000-000000000205": {
-      "file": "poc cancer screening form v1.1.json",
-      "name": "POC Cancer Screening Form v1.1"
-    },
     "5a3b1e00-0000-4000-8000-000000000206": {
       "file": "poc interfacility referral form v1.1.json",
       "name": "POC Clinical Interfacility Referral Form v1.1"
@@ -57,10 +53,6 @@
       "file": "poc mental health review form v1.1.json",
       "name": "POC Mental Health Review Form v1.1"
     },
-    "5a3b1e00-0000-4000-8000-000000000215": {
-      "file": "poc mental health screening form v1.5.json",
-      "name": "POC Mental Health Screening Form v1.4"
-    },
     "5a3b1e00-0000-4000-8000-000000000216": {
       "file": "poc otz activity form v1.1.json",
       "name": "POC OTZ Activity Form v1.1"
@@ -84,14 +76,6 @@
     "5a3b1e00-0000-4000-8000-000000000221": {
       "file": "poc post exposure prophylaxis encounter form v1.0.json",
       "name": "POC Post Exposure Prophylaxis Encounter Form v1.0"
-    },
-    "5a3b1e00-0000-4000-8000-000000000222": {
-      "file": "POC pre exposure prophylaxis follow up form v1.4.json",
-      "name": "POC Pre Exposure Prophylaxis Follow Up Form v1.4"
-    },
-    "5a3b1e00-0000-4000-8000-000000000223": {
-      "file": "poc pre exposure prophylaxis initial encounter form v1.4.json",
-      "name": "POC Pre Exposure Prophylaxis Initial Form v1.4"
     },
     "5a3b1e00-0000-4000-8000-000000000224": {
       "file": "poc telecare form v1.4.json",
