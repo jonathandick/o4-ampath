@@ -112,6 +112,15 @@ repository `o4-openmrs`)
   while this stands. No other check is covered.
 - **20:45, in the chat. The chart's first slice goes on main,** after its fresh second run
   (`checks/second-runs.txt`); the owner looks at it running afterwards.
+- **23:06, on the question board.** (1) The form checker carries "this engine has not built
+  this shape" (a group inside a group; a date with a time) as a note, not as a fault in the
+  form; `fc18-none-lost` is changed as section 12 (b) of `docs/forms/nested-groups-finding.md`
+  says, and only so: for a note of those two causes, each place in the note is read as a
+  fault's place is. (2) Yes to the one line of `s10-Ra-again` (section 12 (a)) and to
+  `fd-never-guessed` (section 12 (c)); both were then overtaken, the first by the build of the
+  shape, the second by building the date with a time in place of its hold. (3) In the check of
+  modules in O3 (the `o4-openmrs` repository), a chart page whose module does not declare what
+  the page shows fails, until the module declares it.
 - **23:45, in the chat. No more headcount checks.** A check that only restates a count or a
   list that follows from a decision (how many forms open, how many are held, that a named form
   is shut, how many faults or warnings a tool lists) no longer decides pass or fail. Such
