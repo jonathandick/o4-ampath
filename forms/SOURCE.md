@@ -25,7 +25,7 @@ cmp "amrs/configuration/backend_configuration/ampathforms/poc triage encounter f
 ## The map (`forms/forms.json`) and the corrections (`forms/corrections.json`)
 
 Written for this distribution. The map names, for each form record on the test backend, the
-file O4's forms engine draws for it, and is the list of forms the chart offers: 23 of the 27 HIV forms.
+file O4's forms engine draws for it, and is the list of forms the chart offers: 22 of the 27 HIV forms.
 An HIV form here is a published form that AMPATH's public files show in use, whose encounter type
 AMPATH's public programme settings allow at a visit of one of its HIV programmes. Where two files
 carry one name and version (mental health screening), the later file is taken.
@@ -34,6 +34,9 @@ carry one name and version (mental health screening), the later file is taken.
 PrEP follow-up v1.4.** The project owner decided it on 28 Dec 2026. Each file has a question whose
 answer the server refuses (listed below). They return when AMPATH's file, or the dictionary it is
 read against, no longer has the fault. AMPATH's files are not changed.
+
+**Taken off the list too: telecare v1.4,** by the project owner's decision of 28 Dec 2026. Its hide
+rules name a question that the file does not have (listed below).
 
 The corrections list holds two corrections, each to one question. A correction is put into the form
 as it is read, never into the file: it gives the question as AMPATH's file writes it and what stands
@@ -70,9 +73,8 @@ saved, or AMPATH's file gives up the three holders and keeps the questions insid
 The engine in `engine/` now reads such an entry as a holder: a heading over its questions, with
 nothing saved for it (`docs/forms/holder-build-progress.md`). The groups inside a group are saved
 there too. So in `engine/`, with the correction above, the form opens. The site's forms are made
-from `engine/` since 28 December 2026, but the chart still refuses this form: the count of what opens
-reads each file without the corrections (`site/forms-here.json`), and this test server lacks 14 of the
-form's concepts.
+from `engine/` since 28 December 2026, but the chart does not offer this form (above), and the count of
+what opens reads each file without the corrections (`site/forms-here.json`).
 
 The second gap named here before is closed in `engine/`: "Chronic illness, detailed" and "Problem
 taking medication detailed:", groups inside a group, are saved (`docs/forms/holder-build-progress.md`).

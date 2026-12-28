@@ -179,16 +179,18 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 
 ## What does not work yet
 
-- The chart's forms list offers 25 forms. Twelve open and can be saved here: the adult initial
+- The chart's forms list offers 24 forms. Twelve open and can be saved here: the adult initial
   form v1.8, the adult return form v2.1, the age-friendly tool v1.1, the lab order form v1.3, the
   medication refill form v1.6, the newborn and infant review form v1.0, the paediatric initial and
   return forms, the post-exposure prophylaxis form v1.0, the triage form v1.2, the youth return
   form v2.2 and the youth AHD visit form v1.3. Two more open and could not be saved by the count
-  (the paediatric AHD visit and youth initial forms). The other 11 say "This form cannot be opened
+  (the paediatric AHD visit and youth initial forms). The other 10 say "This form cannot be opened
   yet" and why: the forms engine refuses them, or the test server lacks concepts they use.
 - Four HIV forms are not on that list, because each has a question in AMPATH's own file whose
   answer the server refuses: cancer screening v1.1, mental health screening v1.5, PrEP initial v1.4
   and PrEP follow-up v1.4 (`forms/SOURCE.md`).
+- Telecare v1.4 is not on that list either: its own file's rules name a question that the file does
+  not have.
 - The triage form's "MUAC (cm)" box refuses anything under 60. AMPATH's form file asks for
   centimetres (0 to 80), and AMPATH's published dictionary (the 2020 export the test concepts are
   copied from) holds that measurement in millimetres (60 to 450). The two disagree at the source.

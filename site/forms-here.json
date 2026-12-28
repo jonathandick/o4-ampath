@@ -4,7 +4,7 @@
     "engineOpens": 93,
     "opensHere": 25,
     "savesHere": 16,
-    "inTheList": 25,
+    "inTheList": 24,
     "inTheListOpensHere": 14,
     "inTheListSavesHere": 12
   },
@@ -402,7 +402,7 @@
       "opensHere": true,
       "savesHere": false,
       "conceptsMissing": 0,
-      "whyNot": "encounter 54a754e9-6c60-4c48-8dc2-59e794ddaa65 is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
+      "whyNot": "encounter d389a752-5601-4447-b4de-f542ce26aaff is not as it was sent: held with another value: o4-forms-lotNumber-0 (concept e6c14692), planned 20, held \"20\""
     },
     {
       "file": "poc inpatient discharge form v1.0.json",
@@ -1100,7 +1100,7 @@
     {
       "file": "poc telecare form v1.4.json",
       "name": "POC Telecare Form v1.4",
-      "inTheList": true,
+      "inTheList": false,
       "engineOpens": false,
       "opensHere": false,
       "savesHere": false,
