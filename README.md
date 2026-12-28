@@ -158,13 +158,13 @@ To throw away what you entered and begin again from the made-up patients:
 
 Search for "Sample". The days are counted back from the day the data was loaded.
 
-| Patient | Why they are there | Earlier visits |
-| --- | --- | --- |
-| Wanjiru Sample, F, 34 | Stable on treatment | Three: 270, 180 and 90 days ago; viral load 120, then 40; CD4 488, then 612 |
-| Otieno Sample, M, 41 | A man, treatment failing | Two: 150 and 60 days ago; viral load 760, then 18,400; CD4 352, then 271 |
-| Achieng Sample, F, 27 | Pregnant | One: 28 days ago, fourteen weeks pregnant that day |
-| Kiprop Sample, M, 52 | Hypertension with HIV | Two: 120 and 30 days ago; blood pressure 158/98, then 138/86 |
-| Njeri Sample, F, 19 | An empty chart | None |
+| Patient               | Why they are there       | Earlier visits                                                              |
+| --------------------- | ------------------------ | --------------------------------------------------------------------------- |
+| Wanjiru Sample, F, 34 | Stable on treatment      | Three: 270, 180 and 90 days ago; viral load 120, then 40; CD4 488, then 612 |
+| Otieno Sample, M, 41  | A man, treatment failing | Two: 150 and 60 days ago; viral load 760, then 18,400; CD4 352, then 271    |
+| Achieng Sample, F, 27 | Pregnant                 | One: 28 days ago, fourteen weeks pregnant that day                          |
+| Kiprop Sample, M, 52  | Hypertension with HIV    | Two: 120 and 30 days ago; blood pressure 158/98, then 138/86                |
+| Njeri Sample, F, 19   | An empty chart           | None                                                                        |
 
 The earlier visits' forms were filled and saved by the forms engine itself. No clinician has
 checked the answers. `test-backend/patients.json` holds every one of them.
@@ -202,18 +202,18 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 
 ## The layout
 
-| Folder | What is in it |
-| --- | --- |
-| `start`, `stop`, `start-over`, `check` | The four commands |
-| `foundation/` | The pinned copy of the foundation (a git submodule). Never edited here |
-| `site/` | The module list at exact versions, the settings, the image recipe, what is left out. `site/pages/`: the line and the "What this is" page, plain files of the site, because a module can draw neither on the login screen nor before login |
-| `forms/` | AMPATH's form files, unchanged; the map from a form record to its file; `SOURCE.md` |
-| `forms/extensions/` | A distribution's own additions to the engine. Empty |
-| `test-backend/` | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved |
-| `modules/` | O4 modules written for this distribution: `form/`, `what-this-is/` (the app menu's link) |
-| `engine/` | The forms engine's home, being moved in slices; the site does not use it yet (`engine/README.md`) |
-| `checks/` | The guard, and the distribution's checks (`checks/README.md`) |
-| `docs/` | Notes on the backend, and what production would need |
+| Folder                                 | What is in it                                                                                                                                                                                                                             |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `start`, `stop`, `start-over`, `check` | The four commands                                                                                                                                                                                                                         |
+| `foundation/`                          | The pinned copy of the foundation (a git submodule). Never edited here                                                                                                                                                                    |
+| `site/`                                | The module list at exact versions, the settings, the image recipe, what is left out. `site/pages/`: the line and the "What this is" page, plain files of the site, because a module can draw neither on the login screen nor before login |
+| `forms/`                               | AMPATH's form files, unchanged; the map from a form record to its file; `SOURCE.md`                                                                                                                                                       |
+| `forms/extensions/`                    | A distribution's own additions to the engine. Empty                                                                                                                                                                                       |
+| `test-backend/`                        | The test backend's pin, the made-up data, and the scripts that load it and count which forms can be saved                                                                                                                                 |
+| `modules/`                             | O4 modules written for this distribution: `form/`, `what-this-is/` (the app menu's link)                                                                                                                                                  |
+| `engine/`                              | The forms engine's home, being moved in slices; the site does not use it yet (`engine/README.md`)                                                                                                                                         |
+| `checks/`                              | The guard, and the distribution's checks (`checks/README.md`)                                                                                                                                                                             |
+| `docs/`                                | Notes on the backend, and what production would need                                                                                                                                                                                      |
 
 ## Rules of this repository
 
