@@ -7,9 +7,10 @@ files or run, unless it says otherwise.
 **In short.** The site's forms code is bundled from the private foundation at `e73a357`, the same commit that
 `engine/` was copied from on 24 December. Every cure since then was made in `engine/` only, so none is
 in the site. Moving the pin would not bring them: the private repository has changed no engine code
-since. The smallest change is to point the site's one bundling step at `engine/`.
+since. The smallest change is to point the site's one bundling step at `engine/`. **That is done on this
+branch** (last section).
 
-## What the site is built from today
+## What the site was built from, before this branch
 
 | What                       | Where it is written                                                         | Today                                              |
 | -------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------- |
@@ -87,8 +88,7 @@ the engine would have two homes. **Ruled out.**
 
 ### 2. Bundle the forms code from `engine/`; leave the rest
 
-- **What changes:** `site/Dockerfile` (copy `engine/`, install its packages, bundle from it) and
-  `.dockerignore`. The build tool still comes from the foundation, where it is the same.
+- **What changes:** `site/Dockerfile` (copy `engine/`'s packages, install them, bundle from there). The build tool still comes from the foundation, where it is the same.
 - **What could break:** a form that opened and now does not (none on the list, above); a form saved by
   the old copy and corrected by the new one (the made-up history is such a case).
 - **What stays behind, and is then not quite true:** the "What this is" page and the telecare form's
@@ -123,3 +123,42 @@ the engine would have two homes. **Ruled out.**
 **Way 2 now**, because it alone puts the cures before the person who fills the form, in one small commit that touches no
 check. It takes nothing away from ways 3 and 4, which build on it. **Way 3 next**, soon, because of the page's three lines; it
 needs a yes, since it changes a file of the checks. Way 4 after that, as a piece of work of its own.
+
+## Done: way 2, on the branch `site-from-engine`
+
+One file of the build changed, `site/Dockerfile`: it copies `engine/`'s packages, installs them from
+`engine/package-lock.json`, and bundles from there. No engine code and no check changed.
+`README.md`, `engine/README.md`, `docs/engine-move.md` and `docs/misses.md` had lines that this made untrue; they are put right.
+
+**The two sites, compared file by file.** They differ in the piece that holds the forms module, the
+start script and page that name it, and the build's report. Nothing else in the site changed.
+
+**A saved form corrected on the running site,** by `docs/site-from-engine.mjs`, on the Docker backend with
+a made-up patient. A triage form dated 24 December, with one complaint (a group: the complaint and its
+onset), was opened again; its date was changed to the 25th and the onset to "Sudden", in one press of Save.
+
+| What was looked at                    | The site of `c19874e`                                  | The site of this branch                       |
+| ------------------------------------- | ------------------------------------------------------ | --------------------------------------------- |
+| Requests sent                         | one: the date and the answers together, answered 200   | two: the answers, then the date alone, both 200 |
+| Readings held (`GET /obs`)            | 12, where 10 were entered                              | 10                                            |
+| Held twice, live under a struck group | the complaint, and the onset with its old answer       | none                                          |
+
+**So the site as it was did the damage of entry 3 of `docs/misses.md`,** in an ordinary correction, and
+the screen gave no sign. A server that such a site was used on can hold records damaged this way;
+`docs/forms/damaged-records-look.md` says how to look.
+
+**A form saved by the old copy, corrected by the new:** the second visit of the made-up patient Kiprop
+Sample. Every answer read back as saved. A dose in a group was changed: one request, 74 readings before and
+74 after, and only that one differed.
+
+**The checks:** on the site built from `589d67e`, no check changed. `./check`: 53 of 53. `./check chart-alerts`: 48 of 48, after
+`reports/chart.sh`; run once before it, 3 of 48, because the reset of `./check` had thrown away the copy of the
+record that those checks need. The checks of the "What this is" page are green although the page is not quite true (way 2,
+above): they ask the pinned copy, as the page does.
+
+**Not tried:** the other three cures on the running site (the read after a refusal, the provider stop, a
+date changed alone); a Mac; `./check clean-start`; `./check engine`, since nothing in the engine's code changed.
+
+**Seen on the way, on the old site, and not looked into:** a form opened for editing straight after a new one was saved, with
+no reload between, was filled in while its panel stood hidden behind the page, so that Save could not be pressed. The script loads the
+chart again first, as scenario 9 does.
