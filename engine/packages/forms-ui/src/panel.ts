@@ -1319,12 +1319,11 @@ export function FormPanel(props: FormPanelProps): React.ReactElement {
     const leavesOf = (each: SavePlan['observations'][number]): SavePlan['observations'] =>
       each.members?.flatMap(leavesOf) ?? [each];
     const leaves = plan.observations.flatMap(leavesOf);
-    const calculated = leaves.filter(
-      (each) =>
-        opened.store.question(
-          each.row === undefined ? each.question : `${each.question}#${String(each.row)}`,
-        )?.calculation?.outcome === 'value',
-    ).length;
+    const calculated = leaves.filter((each) => {
+      const rows = [...(each.outerRows ?? []), ...(each.row === undefined ? [] : [each.row])];
+      const address = [each.question, ...rows.map(String)].join('#');
+      return opened.store.question(address)?.calculation?.outcome === 'value';
+    }).length;
     const when = `${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}, ${pad(at.getHours())}:${pad(at.getMinutes())}`;
     const title = WORDS.savedAt(opened.what, when);
     const [name] = handed.patient?.name ?? [];

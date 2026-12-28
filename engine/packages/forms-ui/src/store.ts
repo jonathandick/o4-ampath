@@ -85,12 +85,15 @@ export interface FormStore {
   filled(): { address: string; date: string }[];
   /** True while this question's answer has been emptied because a rule disabled it. */
   wasEmptied(address: string): boolean;
-  /** The rows a repeating group has now, in the order shown (numbers need not run on). */
-  rows(group: string): number[];
+  /**
+   * The rows a repeating group has now, in the order shown (numbers need not run on). For a group
+   * inside a row, `outerRows` says which: each outer row has its own.
+   */
+  rows(group: string, outerRows?: readonly number[]): number[];
   /** A new empty row at the end of the group; its number. */
-  addRow(group: string): number;
-  /** The row and every answer in it are gone. */
-  removeRow(group: string, row: number): void;
+  addRow(group: string, outerRows?: readonly number[]): number;
+  /** The row and every answer in it, in its inner rows too, are gone. */
+  removeRow(group: string, row: number, outerRows?: readonly number[]): void;
   /** More was fetched: the form is worked out again with it. */
   fetchedMore(more: Fetched): void;
 }
@@ -104,15 +107,28 @@ export function dayOf(text: unknown): CalendarDay | null {
 
 const SEPARATOR = '#';
 
-function groupsOf(model: FormModel): Question[] {
-  const found: Question[] = [];
-  const visit = (question: Question): void => {
-    if (question.kind === 'repeating') found.push(question);
-    question.questions.forEach(visit);
+/** Every question, with the repeating groups it is inside, outermost first. */
+function insideRows(model: FormModel): [Question, string[]][] {
+  const found: [Question, string[]][] = [];
+  const visit = (question: Question, groups: string[]): void => {
+    found.push([question, groups]);
+    const within = question.kind === 'repeating' ? [...groups, question.id] : groups;
+    for (const child of question.questions) visit(child, within);
   };
   for (const page of model.pages)
-    for (const section of page.sections) section.questions.forEach(visit);
+    for (const section of page.sections)
+      for (const question of section.questions) visit(question, []);
   return found;
+}
+
+/** A group's rows are held under its id, with `#<outer row>` for one inside a row. */
+const rowsKey = (group: string, outerRows: readonly number[] = []): string =>
+  [group, ...outerRows.map(String)].join(SEPARATOR);
+
+/** An address as the question's key and its rows, outermost first. */
+function parted(address: string): { key: string; rows: number[] } {
+  const [key = '', ...rows] = address.split(SEPARATOR);
+  return { key, rows: rows.map(Number) };
 }
 
 export function createFormStore(start: StoreStart): FormStore {
@@ -131,23 +147,28 @@ export function createFormStore(start: StoreStart): FormStore {
   const listeners = new Map<string, Set<() => void>>();
   const all = new Set<() => void>();
 
-  // Each repeating group's rows: those the start answers hold; a new form has none until Add.
+  // Each repeating group's rows: those the start answers hold; a new form has none until Add. A
+  // group inside a row has its own for each outer row, and no entry until a row is there.
   const rowsOfGroup = new Map<string, number[]>();
-  const groups = groupsOf(start.model);
+  const questions = insideRows(start.model);
   const keys = questionKeys(start.model);
   const keyOf = (question: Question): string => keys.get(question) ?? question.id;
-  for (const group of groups) {
-    const held = new Set<number>();
-    for (const key of Object.keys(start.answers ?? {})) {
-      const at = key.lastIndexOf(SEPARATOR);
-      const row = Number(key.slice(at + 1));
-      if (at > 0 && group.questions.some((child) => keyOf(child) === key.slice(0, at)))
-        if (Number.isInteger(row) && row >= 0) held.add(row);
-    }
-    rowsOfGroup.set(
-      group.id,
-      [...held].sort((a, b) => a - b),
-    );
+  const above = new Map(questions.map(([question, groups]) => [keyOf(question), groups]));
+  for (const [question, groups] of questions)
+    if (question.kind === 'repeating' && groups.length === 0) rowsOfGroup.set(question.id, []);
+  for (const address of Object.keys(start.answers ?? {})) {
+    const { key, rows } = parted(address);
+    const groups = above.get(key);
+    if (groups?.length !== rows.length || !rows.every((row) => Number.isInteger(row) && row >= 0))
+      continue;
+    groups.forEach((group, depth) => {
+      const at = rowsKey(group, rows.slice(0, depth));
+      const held = new Set(rowsOfGroup.get(at)).add(rows[depth] as number);
+      rowsOfGroup.set(
+        at,
+        [...held].sort((a, b) => a - b),
+      );
+    });
   }
   const nextRow = new Map<string, number>(
     [...rowsOfGroup].map(([group, rows]) => [group, rows.length === 0 ? 0 : Math.max(...rows) + 1]),
@@ -291,30 +312,33 @@ export function createFormStore(start: StoreStart): FormStore {
         return put ? [{ address: each.address, date: put.date }] : [];
       }),
     wasEmptied: (address) => emptied.has(address),
-    rows: (group) => [...(rowsOfGroup.get(group) ?? [])],
-    addRow(group) {
-      const row = nextRow.get(group) ?? 0;
-      nextRow.set(group, row + 1);
-      rowsOfGroup.set(group, [...(rowsOfGroup.get(group) ?? []), row]);
+    rows: (group, outerRows) => [...(rowsOfGroup.get(rowsKey(group, outerRows)) ?? [])],
+    addRow(group, outerRows) {
+      const at = rowsKey(group, outerRows);
+      const row = nextRow.get(at) ?? 0;
+      nextRow.set(at, row + 1);
+      rowsOfGroup.set(at, [...(rowsOfGroup.get(at) ?? []), row]);
       sets += 1;
       take({ ...answers });
       tell();
       return row;
     },
-    removeRow(group, row) {
+    removeRow(group, row, outerRows = []) {
+      const at = rowsKey(group, outerRows);
       rowsOfGroup.set(
-        group,
-        (rowsOfGroup.get(group) ?? []).filter((each) => each !== row),
+        at,
+        (rowsOfGroup.get(at) ?? []).filter((each) => each !== row),
       );
-      const members = groups.find((each) => each.id === group)?.questions.map(keyOf) ?? [];
+      // Every question under the group, at any depth, in this row of it.
+      const removed = [...outerRows, row];
+      const under = questions.filter(([, groups]) => groups[outerRows.length] === group);
+      const members = new Set(under.map(([question]) => keyOf(question)));
+      for (const [question] of under)
+        if (question.kind === 'repeating') rowsOfGroup.delete(rowsKey(question.id, removed));
       const kept = Object.fromEntries(
         Object.entries(answers).filter(([address]) => {
-          const at = address.lastIndexOf(SEPARATOR);
-          return !(
-            at > 0 &&
-            members.includes(address.slice(0, at)) &&
-            Number(address.slice(at + 1)) === row
-          );
+          const { key, rows } = parted(address.replace(/^date_/, ''));
+          return !(members.has(key) && removed.every((each, depth) => rows[depth] === each));
         }),
       );
       sets += 1;
