@@ -488,8 +488,6 @@ const SHELF_TABLE: readonly { cause: string; says: RegExp; meets: Meets; read?: 
   },
   { cause: 'P4', says: /is listed twice; it is offered once/, meets: 'shown badly' },
   { cause: 'P3', says: /its list is not kept on this server/, meets: 'wrong or lost record' },
-  // A slip in the file, and so not the engine's own reading: it says what the author may mend.
-  { cause: 'P3', says: /It is read as a holder: /, meets: 'nothing a user sees' },
   { cause: 'P3', says: /./, meets: 'nothing a user sees', read: true },
   { cause: 'P2', says: /^The rule's text is empty/, meets: 'nothing a user sees' },
 ];
