@@ -38,20 +38,21 @@ import {
 
 interface Located {
   question: Question;
-  /** True when the question is inside a repeating group. */
-  inRepeat: boolean;
+  /** How many rows its place names: the repeating groups it is inside, itself among them. */
+  depth: number;
 }
 
 function everyQuestion(model: FormModel): Located[] {
   const out: Located[] = [];
-  const walk = (questions: Question[], inRepeat: boolean): void => {
+  const walk = (questions: Question[], above: number): void => {
     for (const question of questions) {
-      out.push({ question, inRepeat });
-      walk(question.questions, inRepeat || question.kind === 'repeating');
+      // A tick-box list may be written as repeating; only a group has rows.
+      const depth = above + (question.kind === 'repeating' && question.save === 'obsGroup' ? 1 : 0);
+      out.push({ question, depth });
+      walk(question.questions, depth);
     }
   };
-  for (const page of model.pages)
-    for (const section of page.sections) walk(section.questions, false);
+  for (const page of model.pages) for (const section of page.sections) walk(section.questions, 0);
   return out;
 }
 
@@ -90,23 +91,38 @@ function isCalculated(question: Question): boolean {
   return question.rules.some((rule) => rule.acts && rule.site === 'R6');
 }
 
-/** The question and row a path belongs to, or null for a path no question has. */
+/**
+ * The question and rows a path belongs to, or null for a path no question has. A path ends in one
+ * number for each row; the fewest are tried first, and a reading stands only when the question is
+ * that many repeats deep.
+ */
 function questionAt(
   byId: Map<string, Located>,
   path: string,
-): { question: Question; row?: number } | null {
+): { question: Question; rows: number[] } | null {
   const prefix = `${FORM_FIELD_NAMESPACE}-`;
   if (!path.startsWith(prefix)) return null;
-  const rest = path.slice(prefix.length);
-  const exact = byId.get(rest);
-  if (exact && !exact.inRepeat) return { question: exact.question };
-  const match = /^(.*)-(\d+)$/.exec(rest);
-  if (match) {
-    const inside = byId.get(match[1] ?? '');
-    if (inside?.inRepeat) return { question: inside.question, row: Number(match[2]) };
+  let rest = path.slice(prefix.length);
+  const rows: number[] = [];
+  for (;;) {
+    const found = byId.get(rest);
+    if (found && found.depth === rows.length) return { question: found.question, rows };
+    const match = /^(.*)-(\d+)$/.exec(rest);
+    if (!match) return null;
+    rest = match[1] ?? '';
+    rows.unshift(Number(match[2]));
   }
-  return null;
 }
+
+/** A question's key, or id, with a `#row` for each row, outermost first. */
+const addressAt = (key: string, rows: readonly number[]): string =>
+  [key, ...rows.map(String)].join('#');
+
+/** The rows a planned observation is in, outermost first. */
+const rowsOfPlanned = (each: PlannedObservation): number[] => [
+  ...(each.outerRows ?? []),
+  ...(each.row === undefined ? [] : [each.row]),
+];
 
 function answerFor(question: Question, held: HeldObservation[]): Value {
   const values = held.map((each) => each.value).filter((value) => value !== null);
@@ -136,7 +152,7 @@ function answerFor(question: Question, held: HeldObservation[]): Value {
 }
 
 /**
- * A held encounter as answers, by address (`id`, or `id#row`): each entered question's answer from
+ * A held encounter as answers, by address (`id`, with `#row` for each row): each entered question's answer from
  * the observations at its path, numbers as numbers, a date as its day, a tick-box as its list of
  * ticks in the order held. Calculated and read-only questions are not answers; the three
  * encounter answers (date, location, provider) are not observations and are not here.
@@ -159,7 +175,7 @@ export function readAnswers(
     // A calculated answer is not read, but the date beside it is the person's.
     if (!isEntered(found.question) && found.question.hasDatePart !== true) continue;
     const key = keyFor(found.question);
-    const address = found.row === undefined ? key : `${key}#${String(found.row)}`;
+    const address = addressAt(key, found.rows);
     const entry = grouped.get(address) ?? { question: found.question, address, at: [] };
     entry.at.push(each);
     grouped.set(address, entry);
@@ -183,7 +199,7 @@ export function readAnswers(
     const found = questionAt(byId, each.path);
     if (!found || found.question.save !== 'diagnosis') continue;
     const key = keyFor(found.question);
-    const address = found.row === undefined ? key : `${key}#${String(found.row)}`;
+    const address = addressAt(key, found.rows);
     const entry = beside.get(address) ?? { question: found.question, at: [] };
     entry.at.push(each);
     beside.set(address, entry);
@@ -198,8 +214,8 @@ export function readAnswers(
   }
   // The orders of the tests a question lists (the first one that does).
   const taken = new Set<string>();
-  for (const { question, inRepeat } of questions) {
-    if (question.save !== 'testOrder' || inRepeat) continue;
+  for (const { question, depth } of questions) {
+    if (question.save !== 'testOrder' || depth > 0) continue;
     const found = (held.orders ?? [])
       .filter(
         (each) =>
@@ -470,6 +486,10 @@ export function planEdit(
       above.unshift(at);
     return above.length === 0 ? {} : { above };
   };
+  // A held observation is one wanted only in the group it is planned in, told by that group's path.
+  const pathOfHeld = new Map(saved.observations.map((each) => [each.uuid, each.path]));
+  const tied = (item: Wanted, held: HeldObservation): boolean =>
+    (held.group === null ? null : pathOfHeld.get(held.group)) === item.group;
   const left = new Map<string, HeldObservation[]>();
   for (const each of saved.observations) {
     if (each.namespace !== FORM_FIELD_NAMESPACE || each.path === null) continue;
@@ -485,7 +505,10 @@ export function planEdit(
   for (const item of wanted) {
     const candidates = left.get(keyOf(item.planned.path, item.planned.concept)) ?? [];
     const at = candidates.findIndex(
-      (each) => sameValue(item.planned, each.value) && sameDay(item.planned, each, saved.instant),
+      (each) =>
+        tied(item, each) &&
+        sameValue(item.planned, each.value) &&
+        sameDay(item.planned, each, saved.instant),
     );
     if (at < 0) {
       unmatched.push(item);
@@ -502,7 +525,9 @@ export function planEdit(
   const addedGroups = new Set<string>();
   for (const item of unmatched) {
     const { path, concept, value, kind } = item.planned;
-    const other = (left.get(keyOf(path, concept)) ?? []).shift();
+    const others = left.get(keyOf(path, concept)) ?? [];
+    const at = others.findIndex((each) => tied(item, each));
+    const [other] = at < 0 ? [] : others.splice(at, 1);
     if (other === undefined) {
       // A member of a group that is itself new is added with its group, a group among them too.
       const within = item.group !== null && addedGroups.has(item.group);
@@ -636,12 +661,12 @@ export function nameRefused(model: FormModel, plan: SavePlan): SaveStop[] {
     for (const member of observation.members ?? []) look(member);
     const answered = byId.get(observation.question);
     if (observation.kind === 'coded' && answered?.dictionary?.noAnswers === true) {
-      const { row } = observation;
+      const { row, outerRows } = observation;
       stops.push({
         question: observation.question,
         ...(row === undefined ? {} : { row }),
-        address:
-          row === undefined ? observation.question : `${observation.question}#${String(row)}`,
+        ...(outerRows === undefined ? {} : { outerRows }),
+        address: addressAt(observation.question, rowsOfPlanned(observation)),
         kind: 'check',
         message: `${answered.label || answered.id}: the server does not take an answer to this question`,
       });
@@ -650,13 +675,11 @@ export function nameRefused(model: FormModel, plan: SavePlan): SaveStop[] {
     const question = byId.get(observation.question);
     const dictionary = question?.dictionary;
     if (!question || !dictionary) return;
-    const address =
-      observation.row === undefined
-        ? observation.question
-        : `${observation.question}#${String(observation.row)}`;
+    const address = addressAt(observation.question, rowsOfPlanned(observation));
     const base = {
       question: observation.question,
       ...(observation.row === undefined ? {} : { row: observation.row }),
+      ...(observation.outerRows === undefined ? {} : { outerRows: observation.outerRows }),
       address,
     };
     const label = question.label || question.id;
@@ -715,14 +738,13 @@ export function cannotTake(
     const found = why(observation);
     if (found === null) return;
     // The address the screen knows it by, from the place it is saved at.
-    const { row, path } = observation;
+    const { path } = observation;
+    const rows = rowsOfPlanned(observation);
+    const after = rows.map((row) => `-${String(row)}`).join('');
     const place = path
-      .slice(
-        FORM_FIELD_NAMESPACE.length + 1,
-        row === undefined ? undefined : -`-${String(row)}`.length,
-      )
+      .slice(FORM_FIELD_NAMESPACE.length + 1, path.length - after.length)
       .replace(new RegExp(`${TWIN_PLACE_MARK}(\\d+)$`), `${TWIN_MARK}$1`);
-    out.push({ address: row === undefined ? place : `${place}#${String(row)}`, why: found });
+    out.push({ address: addressAt(place, rows), why: found });
   };
   plan.observations.forEach(look);
   return out;

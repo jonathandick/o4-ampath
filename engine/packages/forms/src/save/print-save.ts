@@ -147,7 +147,7 @@ export function printSaved(
   const seen = new Set<string>();
   for (const each of state.questions) {
     const question = each.id;
-    const row = each.row;
+    const rowsAt = [...(each.outerRows ?? []), ...(each.row === undefined ? [] : [each.row])];
     const first = top.find((one) => one.id === question);
     if (first && first.save !== 'obs' && first.save !== 'obsGroup') continue;
     const isGroup = first?.save === 'obsGroup';
@@ -156,9 +156,11 @@ export function printSaved(
       ? [...new Set([...planned.keys(), ...heldAt.keys()])].filter(
           (path) => path === pathOf(question) || path.startsWith(`${pathOf(question)}-`),
         )
-      : [pathOf(question, row)];
+      : [pathOf(question, rowsAt)];
     if (isGroup && paths.length === 0) paths.push(pathOf(question));
     for (const path of paths) {
+      // A group inside a row has an address in the state for each outer row, and one line a row.
+      if (isGroup && seen.has(path)) continue;
       seen.add(path);
       const label = path.slice(FORM_FIELD_NAMESPACE.length + 1);
       const enteredCell = isGroup

@@ -94,15 +94,14 @@ list (`s8-Na-open`, `fc25-forms-open`).
 owner, 27 Dec 2026): a group inside a group that is held is told as one note that names each place, and
 `fc18-none-lost` holds that none of the places is missing.
 
-**One check of the core suite is green for the wrong reason.** `s5-4f-date-rules-of-open-forms` is green
-because ANC return v1.0 is shut: the check looks only at forms that open. Its two date rules are **not
-mended**. An AMPATH rule of that form works out differences in weeks while one of its dates is empty:
+**`s5-4f-date-rules-of-open-forms` is expected red** since ANC return v1.0 reopened (slice B). The
+check looks only at forms that open, and that form's two date rules are **not mended**. An AMPATH
+rule of the form works out differences in weeks while one of its dates is empty:
 
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') < 2`
 - `!isEmpty(medDate) && (new moment(myValue)).diff(new moment(medDate),'weeks') > 24`
 
-When the form reopens the check goes red again, and this page and `harness/check-engine.sh` go
-back to expecting it. That is not a regression.
+That is not a regression (`docs/forms/slice-b-progress.md`, at the top of the repository).
 
 **The hold for a group inside a group** (H12, 27 Dec 2026; `docs/forms/nested-groups-finding.md`)
 now holds only a group inside a repeating group, or three deep: a plain or repeating group inside a
@@ -111,8 +110,13 @@ plain group is saved (`docs/forms/slice-a-progress.md`). The forms in use that i
 files and was not run on a backend after the hold, nor were the backend and browser suites. Paediatric
 return v2.1 opens again and is not back on the site's list.
 
-The core suite's pending checks (`e2e/forms/pending.json`) are slice B, the reading of holders, the hold
-of a date with a time, and some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
+**Since slice B** (a group inside a repeating group is saved), H12 holds only a group three deep.
+ANC initial and return and PNC initial and return open again, and ANC
+encounter opens too. None is on the site's list. The screen draws an inner group for each outer
+row. The count and the backend and browser suites were not run.
+
+The core suite's pending checks (`e2e/forms/pending.json`) are the reading of holders, the hold of
+a date with a time, and some sprint 11 rows. `docs/forms/datetime-build-progress.md` says what of a
 date with a time is built. The core suite also prints what it did not go through: the questions that no
 answers tried show (`e2e/forms/not-shown.json` for `in-plan-…`, `e2e/forms/sweep.json` for `sweep-…`),
 and the two limits of the sweep.

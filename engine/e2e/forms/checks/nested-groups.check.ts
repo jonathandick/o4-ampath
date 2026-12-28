@@ -93,7 +93,7 @@ const heldIn = (w: Work, id: string): unknown[] => statesOf(w, id).map((x) => [x
  * row, in the outer rows' order. That a row is there is told as it is today, by the group's key
  * (`rows`): if slice B's design tells it otherwise, this is the one place to say so.
  */
-const BEGUN = { facts: { rows: { outer: [0, 1], inner: [0] } } };
+const BEGUN = { facts: { rows: { outer: [0, 1], inner: [0], 'inner#0': [0], 'inner#1': [0] } } };
 function twoOuterRows(model: FormModel): { begun: Answers; deep: [string, string] } {
   const begun = { ...ENC, 'direct#0': 20, 'direct#1': 21 };
   const state = fill7(model, [begun], BEGUN);

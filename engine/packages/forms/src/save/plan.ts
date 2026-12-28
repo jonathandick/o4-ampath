@@ -13,12 +13,22 @@ import { dropHidden } from './drop-hidden.js';
 export const FORM_FIELD_NAMESPACE = 'o4-forms';
 
 /**
- * The path of a question's observation: `o4-forms-<question key>`, with `-<row>` for a row. The
- * server keeps `^` for itself, so a twin's number is written after another mark.
+ * The path of a question's observation: `o4-forms-<question key>`, with `-<row>` for each row it is
+ * in, outermost first. The server keeps `^` for itself, so a twin's number is written after another
+ * mark.
  */
-export function pathOf(question: string, row?: number): string {
-  return `${FORM_FIELD_NAMESPACE}-${placeOfKey(question)}${row === undefined ? '' : `-${String(row)}`}`;
+export function pathOf(question: string, row?: number | readonly number[]): string {
+  const rows = row === undefined ? [] : [row].flat();
+  return `${FORM_FIELD_NAMESPACE}-${placeOfKey(question)}${rows.map((each) => `-${String(each)}`).join('')}`;
 }
+/** The row fields of a plan and of a stop: the innermost row, and the ones above it. */
+function rowFields(rows: readonly number[]): { row?: number; outerRows?: number[] } {
+  const row = rows.at(-1);
+  if (row === undefined) return {};
+  return { row, ...(rows.length > 1 ? { outerRows: rows.slice(0, -1) } : {}) };
+}
+const addressAt = (key: string, rows: readonly number[]): string =>
+  [key, ...rows.map(String)].join('#');
 /** A question's key as its place writes it, without the namespace. */
 export function placeOfKey(key: string): string {
   return key.replace(/\^(\d+)$/, `${TWIN_PLACE_MARK}$1`);
@@ -63,8 +73,10 @@ export type PlannedKind = 'number' | 'date' | 'datetime' | 'time' | 'text' | 'co
 export interface PlannedObservation {
   /** The question's id, exactly as the form writes it. */
   question: string;
-  /** The row of a repeating group, from 0; absent outside one. */
+  /** The row of a repeating group, from 0, the innermost; absent outside one. */
   row?: number;
+  /** The rows above that one, outermost first; absent where there is none. */
+  outerRows?: number[];
   path: string;
   concept: string;
   kind: PlannedKind;
@@ -178,6 +190,7 @@ export interface SaveStop {
   /** The question's id; absent for something no one question stops. */
   question?: string;
   row?: number;
+  outerRows?: number[];
   address?: string;
   kind:
     | 'required'
@@ -245,17 +258,19 @@ function daySent(walked: Walked, concept: string, day: string): string {
 /** One question at one address, as observations: none when hidden or empty, one for each tick. */
 function planOne(
   question: Question,
-  row: number | undefined,
+  rows: readonly number[],
   walked: Walked,
 ): PlannedObservation[] {
   const key = walked.keys.get(question) ?? question.id;
-  const address = row === undefined ? key : `${key}#${String(row)}`;
+  const address = addressAt(key, rows);
+  // A list of diagnoses numbers its own places; no file has one in a repeating group.
+  const row = rows.at(-1);
   const value = valueAt(walked, address);
   if (value === null) return [];
   const stop = (message: string): PlannedObservation[] => {
     walked.stops.push({
       question: question.id,
-      ...(row === undefined ? {} : { row }),
+      ...rowFields(rows),
       address,
       kind: 'notBuilt',
       message,
@@ -274,7 +289,7 @@ function planOne(
       walked.diagnoses.push({
         question: question.id,
         ...(row === undefined ? {} : { row }),
-        path: pathOf(key, row),
+        path: pathOf(key, rows),
         concept,
         rank,
         certainty: DIAGNOSIS_CERTAINTY,
@@ -311,8 +326,8 @@ function planOne(
   if (question.save !== 'obs')
     return stop(`${question.id}: saving as "${question.save}" is not built`);
   if (question.concept === undefined) return stop(`${question.id} has no concept to save to`);
-  const base = { question: question.id, ...(row === undefined ? {} : { row }) };
-  const path = pathOf(key, row);
+  const base = { question: question.id, ...rowFields(rows) };
+  const path = pathOf(key, rows);
   const concept = question.concept;
   const dated = question.hasDatePart ? valueAt(walked, `date_${address}`) : null;
   const one = (kind: PlannedKind, sent: number | string): PlannedObservation => ({
@@ -368,28 +383,31 @@ function planOne(
   }
 }
 
-function rowsIn(group: Question, walked: Walked): number {
-  let rows = 0;
-  for (const child of group.questions) {
-    const key = walked.keys.get(child) ?? child.id;
-    for (const state of walked.byAddress.values())
-      if (state.row !== undefined && state.address === `${key}#${String(state.row)}`)
-        rows = Math.max(rows, state.row + 1);
-  }
-  return rows;
-}
-
 function allWithin(questions: Question[]): Question[] {
   return questions.flatMap((each) => [each, ...allWithin(each.questions)]);
 }
 
+/** How many rows a group has in the state, `above` being the rows it sits in. */
+function rowsIn(group: Question, above: readonly number[], walked: Walked): number {
+  let rows = 0;
+  for (const child of allWithin(group.questions)) {
+    const under = `${addressAt(walked.keys.get(child) ?? child.id, above)}#`;
+    for (const address of walked.byAddress.keys()) {
+      if (!address.startsWith(under)) continue;
+      const row = Number(address.slice(under.length).split('#')[0]);
+      if (Number.isInteger(row) && row >= 0) rows = Math.max(rows, row + 1);
+    }
+  }
+  return rows;
+}
+
 /**
- * A group inside a repeating group is not built: its answers have no place in the plan. Every one
- * that holds a shown answer, at any depth and in any row, stops the save by name (H12 holds such a
- * form). `group` is the repeating one.
+ * A group with two groups above it is not built: its answers have no place in the plan. It and every
+ * group inside it that holds a shown answer, in any row, stops the save by name (H12 holds such a
+ * form).
  */
-function stopGroupsInRows(group: Question, walked: Walked): void {
-  for (const inner of allWithin(group.questions)) {
+function stopGroupsTooDeep(group: Question, walked: Walked): void {
+  for (const inner of allWithin([group])) {
     if (inner.save !== 'obsGroup') continue;
     const within = new Set(
       allWithin(inner.questions).map((each) => walked.keys.get(each) ?? each.id),
@@ -397,10 +415,11 @@ function stopGroupsInRows(group: Question, walked: Walked): void {
     const answered = [...walked.byAddress.keys()].some(
       (address) => within.has(address.split('#')[0] ?? '') && valueAt(walked, address) !== null,
     );
-    if (answered)
+    const address = walked.keys.get(inner) ?? inner.id;
+    if (answered && !walked.stops.some((stop) => stop.address === address))
       walked.stops.push({
         question: inner.id,
-        address: walked.keys.get(inner) ?? inner.id,
+        address,
         kind: 'notBuilt',
         message: `"${inner.label || inner.id}": a group inside a group is not built: its answers would not be saved.`,
       });
@@ -408,22 +427,33 @@ function stopGroupsInRows(group: Question, walked: Walked): void {
 }
 
 /**
- * A group as observations: one for each of its rows that has something in it, none when hidden.
- * A group inside a plain group is its member, at any depth.
+ * A group as observations: one for each of its rows that has something in it, none when hidden. A
+ * group inside a group is a member of the group, or of the group's row. `above` are the rows the
+ * group sits in, and `groupsAbove` how many groups.
  */
-function planGroup(group: Question, walked: Walked): PlannedObservation[] {
-  const repeating = group.kind === 'repeating';
-  if (repeating) stopGroupsInRows(group, walked);
-  if (walked.byAddress.get(walked.keys.get(group) ?? group.id)?.shown === false) return [];
-  const rows: (number | undefined)[] = repeating
-    ? Array.from({ length: rowsIn(group, walked) }, (_, row) => row)
-    : [undefined];
+function planGroup(
+  group: Question,
+  walked: Walked,
+  above: readonly number[] = [],
+  groupsAbove = 0,
+): PlannedObservation[] {
+  if (groupsAbove > 1) {
+    stopGroupsTooDeep(group, walked);
+    return [];
+  }
+  const key = walked.keys.get(group) ?? group.id;
+  if (walked.byAddress.get(addressAt(key, above))?.shown === false) return [];
+  const each: (readonly number[])[] =
+    group.kind === 'repeating'
+      ? Array.from({ length: rowsIn(group, above, walked) }, (_, row) => [...above, row])
+      : [above];
   const out: PlannedObservation[] = [];
-  for (const row of rows) {
-    const members = group.questions.flatMap((child) => {
-      if (child.save !== 'obsGroup') return planOne(child, row, walked);
-      return repeating ? [] : planGroup(child, walked);
-    });
+  for (const rows of each) {
+    const members = group.questions.flatMap((child) =>
+      child.save === 'obsGroup'
+        ? planGroup(child, walked, rows, groupsAbove + 1)
+        : planOne(child, rows, walked),
+    );
     // A group with nothing in it is not saved.
     if (members.length === 0) continue;
     if (group.concept === undefined) {
@@ -436,8 +466,8 @@ function planGroup(group: Question, walked: Walked): PlannedObservation[] {
     }
     out.push({
       question: group.id,
-      ...(row === undefined ? {} : { row }),
-      path: pathOf(walked.keys.get(group) ?? group.id, row),
+      ...rowFields(rows),
+      path: pathOf(key, rows),
       concept: group.concept,
       kind: 'group',
       value: null,
@@ -449,9 +479,7 @@ function planGroup(group: Question, walked: Walked): PlannedObservation[] {
 
 function planQuestions(questions: Question[], walked: Walked): PlannedObservation[] {
   return questions.flatMap((question) =>
-    question.save === 'obsGroup'
-      ? planGroup(question, walked)
-      : planOne(question, undefined, walked),
+    question.save === 'obsGroup' ? planGroup(question, walked) : planOne(question, [], walked),
   );
 }
 
@@ -578,6 +606,7 @@ export function planParts(
       walked.stops.push({
         question: each.id,
         ...(each.row === undefined ? {} : { row: each.row }),
+        ...(each.outerRows === undefined ? {} : { outerRows: each.outerRows }),
         address: each.address,
         kind: refusal.kind,
         message: refusal.message,
@@ -592,6 +621,7 @@ export function planParts(
     walked.stops.push({
       question: each.id,
       ...(each.row === undefined ? {} : { row: each.row }),
+      ...(each.outerRows === undefined ? {} : { outerRows: each.outerRows }),
       address: each.address,
       kind: 'notKept',
       message: `this form can keep one ${what} only, so the answer to "${question?.label || each.id}" cannot be kept`,

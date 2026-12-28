@@ -798,14 +798,21 @@ function PlainGroup(props: KindProps): React.ReactElement {
   );
 }
 
+/** The rows an address names, outermost first. */
+const rowsOf = (address: string): number[] => address.split('#').slice(1).map(Number);
+
 /** A repeating group: its rows, each a fieldset with its questions and a way to remove it, and a way to add one. */
 function RepeatingGroup(props: KindProps): React.ReactElement {
   const { question, state, context } = props;
   const { store } = context;
   const group = question.id;
+  // A group inside a row has rows of its own in each outer row, which its address names.
+  const at = state.address.indexOf('#');
+  const above = at < 0 ? '' : state.address.slice(at);
+  const outerRows = rowsOf(state.address);
   const rows = React.useSyncExternalStore(
     (listener) => store.subscribeAll(listener),
-    () => store.rows(group).join(','),
+    () => store.rows(group, outerRows).join(','),
   )
     .split(',')
     .filter((each) => each !== '')
@@ -830,10 +837,15 @@ function RepeatingGroup(props: KindProps): React.ReactElement {
           h(QuestionRow, {
             key: context.keyOf(child),
             question: child,
-            address: `${context.keyOf(child)}#${String(row)}`,
+            address: `${context.keyOf(child)}${above}#${String(row)}`,
             context,
             ...(at === 0
-              ? { removeGroup: group, removeRow: row, removeName: WORDS.rowOf(name, position + 1) }
+              ? {
+                  removeGroup: group,
+                  removeRow: row,
+                  removeFrom: state.address,
+                  removeName: WORDS.rowOf(name, position + 1),
+                }
               : {}),
           }),
         ),
@@ -848,7 +860,7 @@ function RepeatingGroup(props: KindProps): React.ReactElement {
         size: 'sm',
         'data-o4-action': 'addRow',
         onClick: () => {
-          store.addRow(group);
+          store.addRow(group, outerRows);
         },
       },
       WORDS.addRow,
@@ -938,6 +950,8 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
   /** Set on the first question of a repeating group's row: it carries that row's Remove. */
   removeGroup?: string;
   removeRow?: number;
+  /** With them: the address of the group the row is one of. */
+  removeFrom?: string;
   removeName?: string;
 }): React.ReactElement | null {
   const { question, address, context } = props;
@@ -1259,10 +1273,13 @@ export const QuestionRow = React.memo(function QuestionRow(props: {
           size: 'sm',
           'data-o4-action': 'removeRow',
           onClick: () => {
-            context.store.removeRow(props.removeGroup as string, props.removeRow as number);
+            const group = props.removeGroup as string;
+            const from = props.removeFrom as string;
+            context.store.removeRow(group, props.removeRow as number, rowsOf(from));
+            // That group's own Add: an inner group's is inside its outer row.
             document
               .querySelector<HTMLElement>(
-                `[data-o4-group="${props.removeGroup as string}"] [data-o4-action="addRow"]`,
+                `[data-o4-address="${from}"] [data-o4-group="${group}"] > [data-o4-action="addRow"]`,
               )
               ?.focus();
           },

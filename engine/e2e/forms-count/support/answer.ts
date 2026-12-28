@@ -170,7 +170,7 @@ export function byKey(model: FormModel, core: Core): Map<string, Question> {
 }
 /** The question an address stands for: itself, its row's, or the one whose own date it is. */
 export function questionAt(keys: Map<string, Question>, address: string): Question | undefined {
-  const key = address.replace(/#\d+$/, '');
+  const key = address.replace(/(?:#\d+)+$/, '');
   return keys.get(key) ?? keys.get(key.replace(/^date_/, ''));
 }
 export const isEmpty = (value: unknown): boolean =>
@@ -209,6 +209,16 @@ export function oneRowEach(model: FormModel, core: Core): Record<string, number[
   const rows: Record<string, number[]> = {};
   for (const [q, key] of core.questionKeys(model))
     if (q.kind === 'repeating' && q.save === 'obsGroup') rows[key] = rows[q.id] = [0];
+  // A repeating group inside a row is told by its id and that row (`inner#0`).
+  const within = (list: Question[], inRow: boolean): void => {
+    for (const q of list) {
+      const repeats = q.kind === 'repeating' && q.save === 'obsGroup';
+      if (repeats && inRow) rows[`${q.id}#0`] = [0];
+      within(q.questions, inRow || repeats);
+    }
+  };
+  for (const page of model.pages)
+    for (const section of page.sections) within(section.questions, false);
   return rows;
 }
 
