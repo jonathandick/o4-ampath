@@ -108,7 +108,7 @@ test(
 test(
   titled(
     's5-browser-P2-date',
-    "S5-P2: the provider changed with the date: state 21's words first; confirmed: one write; the new provider alone; every observation saved again with its value",
+    "S5-P2: the provider changed with the date: state 21's words first; confirmed: two writes, the provider first and the date after; the new provider alone; every observation saved again with its value",
   ),
   PIECE,
   async ({ page }) => {
@@ -123,6 +123,11 @@ test(
           .toISOString()
           .slice(0, 10);
         const writes = countWrites(page);
+        const sent: Record<string, unknown>[] = [];
+        page.on('request', (req) => {
+          if (req.method() === 'POST' && req.url().includes('/ws/rest/v1/encounter'))
+            sent.push(req.postDataJSON() as Record<string, unknown>);
+        });
         await setAnswer(page, 'encProvider', second);
         await setAnswer(page, 'encDate', past);
         await action(page, 'save').click();
@@ -130,7 +135,10 @@ test(
         expect(writes.writes).toBe(0);
         await action(page, 'confirm').click();
         await expectState(page, 'editSaved');
-        expect(writes.writes).toBe(1);
+        expect(writes.writes).toBe(2);
+        expect(sent[0]).toHaveProperty('encounterProviders');
+        expect(sent[0]).not.toHaveProperty('encounterDatetime');
+        expect(sent[1]).toEqual({ encounterDatetime: past });
         expect(await heldProviders(made.patient)).toEqual([second]);
         const after = await obsIds(made.patient);
         const said = (list: typeof after) =>
