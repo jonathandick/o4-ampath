@@ -143,6 +143,7 @@ ${list(
     '“Prescribe drug” in the adult return form is drawn and does nothing.',
     `Open the ${String(refused.length)} forms the engine refuses, or the ${String(noConcepts.length)} whose concepts this test server lacks.`,
     'Use AMPATH’s own modules listed above as left out.',
+    'Dispense a prescription, or work a laboratory or procedure order, on AMPATH’s own screens for them: they are here, and cannot open one.',
     'See AMPATH’s chart menu and clinic pages: this is OpenMRS’s standard chart menu.',
     'Log in with AMPATH’s one-time codes.',
     'See the HIV summary or reports, or any of AMPATH’s reminders but the two worked out here.',

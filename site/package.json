@@ -114,7 +114,10 @@
     "xlsx": "0.18.5",
     "yup": "0.29.3",
     "zod": "3.24.1",
-    "zustand": "4.5.5"
+    "zustand": "4.5.5",
+    "@ampath/esm-dispensing-app": "1.11.2-next.50",
+    "@ampath/esm-laboratory-app": "1.6.1",
+    "@ampath/esm-procedures-app": "4.1.0"
   },
   "overrides": {
     "@carbon/react": "1.92.1",

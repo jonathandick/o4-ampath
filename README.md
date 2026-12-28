@@ -13,9 +13,9 @@ cannot build it yet.
 
 ## What is in it
 
-- OpenMRS's home and chart pages, from the 33 OpenMRS modules of AMPATH's module list that O4
-  builds, with OpenMRS's standard login in the place of AMPATH's (34 modules in all).
-  `site/LEFT-OUT.md` lists what is left out and why.
+- OpenMRS's home and chart pages, from 37 of the modules of AMPATH's module list (33 of
+  OpenMRS's, four of AMPATH's own), with OpenMRS's standard login in the place of AMPATH's (38
+  modules in all). `site/LEFT-OUT.md` lists what is left out and why.
 - O4's forms engine in the place of AMPATH's form app, drawing AMPATH's own form files
   (`forms/`, unchanged; `forms/SOURCE.md` says where each came from).
 - A test backend with made-up data (`test-backend/`).
@@ -203,8 +203,10 @@ the made-up one has a small "·" after its name. Only the two made-up clinics ar
 - The adult return form does not ask for a viral load or CD4 result. The made-up results are saved
   beside it, as laboratory results.
 - "Prescribe drug" in the adult return form is greyed out here and does nothing.
-- AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and others)
-  are not in it.
+- AMPATH's pharmacy, laboratory and procedures screens are in, and cannot open a prescription or
+  an order (`docs/site/three-modules.md`).
+- Most of AMPATH's own modules (registry, queues, one-time-code login, HIV testing, billing and
+  others) are not in it.
 - The clinical content has not been checked by a clinician.
 - Open questions and known faults are listed in this repository's issues.
 - By the last count, 41 of the forms in use that open were filled, saved and read back. The count

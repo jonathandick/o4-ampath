@@ -35,7 +35,10 @@
     "@openmrs/esm-system-admin-app": "4.6.1",
     "@openmrs/esm-user-onboarding-app": "4.1.1",
     "@openmrs/esm-ward-app": "12.1.1",
-    "@ampath/esm-clinical-reminders-app": "4.0.0-next.7"
+    "@ampath/esm-clinical-reminders-app": "4.0.0-next.7",
+    "@ampath/esm-dispensing-app": "1.11.2-next.50",
+    "@ampath/esm-laboratory-app": "1.6.1",
+    "@ampath/esm-procedures-app": "4.1.0"
   },
   "excluded": {
     "@openmrs/esm-cohort-builder-app": {
@@ -413,6 +416,32 @@
         "version": "1.11.13",
         "reason": "Imported in src/ward-patient-card/row-elements/ward-patient-time-on-ward.component.tsx, src/ward-patient-card/row-elements/ward-patient-time-since-admission.component.tsx without being declared. Rule 1 (version rule for undeclared libraries): the app shell shares dayjs with all modules, so the site's one copy, 1.11.13."
       }
+    },
+    "@ampath/esm-dispensing-app": {
+      "lodash": {
+        "version": "4.17.21",
+        "reason": "Imported in src/utils.ts without being declared. No OpenMRS 3 lock file speaks of AMPATH's module, so the copy the site already holds, 4.17.21."
+      },
+      "react-router-dom": {
+        "version": "6.30.3",
+        "reason": "Imported in src/dashboard/dispensing-dashboard-link.component.tsx without being declared. Rule 1 (version rule for undeclared libraries): the app shell shares react-router-dom with all modules, so the site's one copy, 6.30.3."
+      }
+    },
+    "@ampath/esm-laboratory-app": {
+      "@openmrs/esm-patient-common-lib": {
+        "version": "13.0.1",
+        "reason": "Imported in src/components/lab-results without being declared. The site's one copy, pinned."
+      },
+      "classnames": {
+        "version": "2.5.1",
+        "reason": "Imported in src/components/lab-results/lab-results.component.tsx without being declared. No OpenMRS 3 lock file speaks of AMPATH's module, so the copy the site already holds, 2.5.1."
+      }
+    },
+    "@ampath/esm-procedures-app": {
+      "swr": {
+        "version": "2.5.1",
+        "reason": "Imported in src/bill/bill.resource.ts and src/forms/post-procedures without being declared. Rule 1 (version rule for undeclared libraries): the app shell shares swr with all modules, so the site's one copy, 2.5.1."
+      }
     }
   },
   "o3Repositories": {
@@ -740,6 +769,30 @@
         "react-waypoint": "10.3.0",
         "rxjs": "6.6.7"
       }
+    },
+    "@ampath/esm-dispensing-app": {
+      "reason": "AMPATH's own module, published on npm and not in any OpenMRS 3 repository, so no O3 lock file speaks of it. Compiled in unedited at this exact version. Each library it declares is given a copy the site already holds, within the range its package.json asks for.",
+      "libraries": {
+        "classnames": "2.5.1",
+        "lodash-es": "4.17.21",
+        "react-to-print": "2.14.13"
+      }
+    },
+    "@ampath/esm-laboratory-app": {
+      "reason": "AMPATH's own module, published on npm and not in any OpenMRS 3 repository, so no O3 lock file speaks of it. Compiled in unedited at this exact version. Each library it declares is given a copy the site already holds, within the range its package.json asks for.",
+      "libraries": {
+        "lodash-es": "4.17.21",
+        "react-hook-form": "7.52.2"
+      }
+    },
+    "@ampath/esm-procedures-app": {
+      "reason": "AMPATH's own module, published on npm and not in any OpenMRS 3 repository, so no O3 lock file speaks of it. Compiled in unedited at this exact version. Each library it declares is given a copy the site already holds, within the range its package.json asks for.",
+      "libraries": {
+        "@hookform/resolvers": "3.6.0",
+        "lodash-es": "4.17.21",
+        "react-hook-form": "7.52.2",
+        "zod": "3.23.8"
+      }
     }
   },
   "pinned": {
@@ -802,6 +855,18 @@
     "react-joyride": {
       "version": "2.8.2",
       "reason": "The user onboarding module declares ^2.8.2 and its own repository locked 2.8.2 at this release, which is the copy in O3's own build. Without the pin the date rule installs 2.9.3 (published before 20 Oct 2026), and all 7 of the module's tests fail on the site while they pass on O3: the tutorial's Next button is never found."
+    },
+    "@ampath/esm-dispensing-app": {
+      "version": "1.11.2-next.50",
+      "reason": "The highest version published on npm on 28 Dec 2026, which is also what the tag AMPATH's list asks for (\"next\") pointed to that day. Published after librariesAsOf, so it is added in the lock's second pass."
+    },
+    "@ampath/esm-laboratory-app": {
+      "version": "1.6.1",
+      "reason": "The highest version published on npm on 28 Dec 2026, which is also what the tag AMPATH's list asks for (\"latest\") pointed to that day. Published after librariesAsOf, so it is added in the lock's second pass."
+    },
+    "@ampath/esm-procedures-app": {
+      "version": "4.1.0",
+      "reason": "The highest version published on npm on 28 Dec 2026, which is also what the tag AMPATH's list asks for (\"latest\") pointed to that day. Published after librariesAsOf, so it is added in the lock's second pass."
     }
   },
   "librariesAsOf": "2026-10-20T18:38:44Z",
