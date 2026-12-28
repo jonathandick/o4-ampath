@@ -2162,3 +2162,506 @@ For each: the Docker test backend's versions and modules, and the kept script. T
 rows of this section were sent through the engine and have no kept script yet; the trial of
 part 1 leaves one. No patient data is in any of it. Whether to report, where and when is the
 owner's.
+
+## 19. A ruling after the mend's trial: the mark a corrected number carries, and the date alone
+
+Since section 18: the mend was tried (`docs/forms/changed-answer-trial.md`, on the branch
+`changed-answer-mend`); the two requests of section 17 part 3 were built (the branch
+`two-requests`, not yet on main); and the checks sitting wrote checks 23 and 24 and the screen's
+two, ten pending checks in all (the branch `changed-answer-checks`), and on the way tried two
+things on the Docker backend that section 18 did not know. This sitting read those, sprint 5's
+amendment (`engine/specs/o4-forms-s5-amendment.md`, Q1 and the row `stampLater`) and the check
+`s5-5g-held-range`. It tried nothing and changed no code and no check.
+
+**The two facts.**
+
+- **A. The mark.** The server marks a number (NORMAL, HIGH and so on) and keeps the range it
+  judged by, once, when the observation is first made. A number changed in place keeps the mark and the range it was first saved with. A number struck out and added is a new observation, and the
+  server judges it afresh **by the patient's age on the day of the save, not on the day of the
+  visit**. Tried: a pulse on a form 200 days old, the child 5 then and 6 now, comes back marked by
+  the range of age 6.
+- **B. The date alone.** On a form where one answer has a date of its own, a change of the form's
+  date and nothing else is planned today as one request that carries the date and every answer
+  again, each by its identity with its value. `dateApart` gives `null` for it, so it is not split.
+
+### (1) The mend is withdrawn. The engine sends the answers apart from the diagnoses and tests
+
+#### What A does to the mend
+
+Sprint 5 settled, as Q1, that **a held answer is judged by the range held with it, before and
+after it is changed**, so that the alert on the screen and the mark in the record agree and both
+are the visit's. `s5-5g-held-range` holds it on the Docker backend and is green. The mend breaks
+it at the root: every corrected number becomes a new observation, so every correction to a
+child's old form is judged by today's age. Where the child has crossed into another age band and
+the value lies between the two bands' limits, the record's mark turns (NORMAL to HIGH, or the
+other way), the screen shows no alert before the save (it judges by the held range) and one
+after. The mark is then wrong in the record: it says what the value would mean for the child
+today, on a form that says what was found then.
+
+The mend also gives up the pointer from the new observation to the old (`previousVersion`), which
+section 18 accepted. With A beside it, the mend costs two things the record has today.
+
+It is worth saying what A is not. A new answer added to an old form, and an old form entered
+late, are already marked by today's age, with or without the mend: that is the server's rule for
+every new observation, and Q1 says so ("a new answer is judged by the range fetched for the
+patient"). The mend would widen that rule from answers that are new to answers that are
+corrected. The rule itself goes in the friction page (part 3).
+
+#### The four ways weighed
+
+| The way                                                                                           | A clinician                                                                                                                  | The record                                                                                                                                                 | Reports that read the mark                                    | The twelve checks                                                            |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **a. The mend, the new observation sent with the mark and range the engine held**                 | One save. Right alert before and after, if the server keeps what is sent                                                     | Right only if the server takes a sent mark and range and does not judge again; not known. No pointer to the old. The engine becomes the author of the mark | Right if the server keeps it; otherwise as the plain mend     | Eleven change, and `s5-5i-edit-requests` with them (it forbids a sent mark)  |
+| **b. Struck and added only beside a diagnosis or test; in place otherwise**                       | One save. The mark of a corrected number depends on what else was in the save, which no clinician can foresee                | Two kinds of corrected answer: some keep range and pointer, some lose both                                                                                 | Wrong for the second kind, and no way to tell the kinds apart | Most stand; `s5-5g-held-range` stands only because it changes a number alone |
+| **c. No mend: the refusal, the read and the hint**                                                | A number and a diagnosis corrected together are refused every time; two saves by hand. A refused swap of tests still cancels | Always right                                                                                                                                               | Right                                                         | None changes                                                                 |
+| **d. No mend: the engine does the two saves itself, answers first, then the diagnoses and tests** | One save. If the second request is refused, told which half is held                                                          | Always right: range, mark and pointer as today                                                                                                             | Right                                                         | None changes                                                                 |
+
+The plain mend of section 18 is the first row without its condition: one save, the mark by
+today's age, no pointer, and all twelve checks changed.
+
+#### The ruling
+
+**Way d. A changed answer is still sent as the held observation's identity with its new value,
+and never in a request that also carries a diagnosis or a test order.** Where a plan holds both,
+the engine sends the observations first and the diagnoses and orders second.
+
+The reasons, in order of weight:
+
+1. **The record stays the visit's.** In place, the server's own repair copies the held
+   observation, range and all, and points the copy at the old one. That is Q1, and it is what
+   `s5-5g-held-range` and the six `previousVersion` checks hold today.
+2. **It is the server's own way of correcting a value.** Section 18 called the in-place edit a
+   breach the server mends in passing. Read again with A: the REST module's edit of a value is the
+   server's own road for amending an observation (section 18, part 1, item 3), and the repair is
+   what gives the amendment its history.
+   What is unreliable is only its place in one request beside a new order or a diagnosis (section
+   18, part 1, items 3 and 4). The cure for a fault of ordering inside one request is not to share
+   the request.
+3. **The evidence is already there for each half.** A changed answer alone is taken (section 18;
+   ten rows of today's sending as two requests, 20 of 20). A
+   diagnosis replaced and a test swapped alone are taken (the approved scenario S6-Of; the hint's
+   second save). The hint of section 18 part 2a tells the clinician to do exactly this by hand,
+   and was true on every row tried. Way d is the hint, done by the engine.
+4. **Nothing atomic is lost that was had.** One request is not all-or-nothing on this server: a
+   refused one keeps a struck test. The engine already reads after each request and says what is
+   held (the read after a refusal; the two requests of the date), so a stop between requests is
+   told truly with what is built.
+5. **No settled rule and no green check is given up**, so nothing here waits on a permission
+   except the hint's three checks (part 4).
+
+Why not the others. **a** rests on a server behaviour nobody has seen, makes the engine the
+author of a clinical mark the server is meant to derive, and still loses the pointer. **b** has
+two behaviours where a clinician sees one act, and keeps A for the commonest combined correction.
+**c** is honest and safe for the record but leaves an ordinary correction refused every time,
+and each refusal that swaps a test cancels one.
+
+What way d costs: a second request (a third when the date or place changes too), a read between
+each, and a half-saved state when a later request is refused. That state is one the clinician
+could have made with two saves, and it is told.
+
+#### What is sent
+
+`requestsOf(edit, held)` takes the place of `dateApart` and gives one, two or three plans, sent
+in this order, each only after the one before is taken and the read after it holds it as meant:
+
+1. **The observations:** `void`, `replace`, `add`, and the provider, as `dateApart`'s first plan
+   holds them today.
+2. **The diagnoses and orders**, and nothing else. A request of its own **only when** the plan
+   has an entry of `replace` that truly changes a value or an own date (the test `dateApart`
+   already makes) **and** anything in `diagnoses` or `orders`. Otherwise they ride in request 1,
+   as today: an answer added or struck beside a test is taken in one request and stays one.
+3. **The date and the place alone**, whenever either changed and anything else did (section 17
+   part 3, as built).
+
+`editEncounter` is not changed in what it sends for a replacement. The first request stays as
+the `two-requests` branch builds it, the unchanged answers sent again with their own values where
+the date changed: it was taken 20 of 20, and `s9-Fb-date-saved` holds how the times in it are
+written. The stop for a provider changed with a diagnosis struck (section 17) stands and is
+judged on the whole plan, before anything is sent. Piece 1b stays out.
+
+**What is said when a later request is refused or not answered:** the two lists the read after a
+refusal already gives (what is held, what is not), and the next "Save changes" sends the rest
+alone. No new sentence is ruled here; if the builder finds one is needed, its wording is the
+owner's. The hint of section 18 part 2a is taken out: no request can now meet that refusal.
+
+#### The trials
+
+**Needed before the builder starts (short; a trial sitting; Docker backend, made-up patients,
+plain REST calls shaped as the data layer shapes them, the script kept beside its page, 20 tries
+a row, a new patient each time, the database's rows read before and after):**
+
+1. On the trial's five encounters: a number; a member of a group, of a group inside a row, of a
+   row; a text, a coded answer, a date answer, a tick and an answer with its own date; each
+   changed beside a diagnosis replaced and a test swapped, sent as request 1 then request 2. Then
+   the same with the date changed, as three requests. **Each taken every time and held as meant**
+   by the trial page's own list, and in addition: **each changed observation points back to the
+   old one, and a changed number carries the range of the one it replaced.**
+2. One row for A itself: a child's pulse on a form 200 days old, the birth date moved so that the
+   child has crossed a band, corrected beside a diagnosis replaced: the mark and range are the
+   held ones.
+3. Request 2 with a provider changed in request 1, and request 2 holding only a diagnosis added,
+   only a test added, only a test struck.
+
+If any row is refused or differs, the builder does not start and it comes back to an architect.
+
+**Not needed unless the owner chooses one request over way d** (30 minutes, same backend): add
+one new pulse observation to a child's old encounter with `interpretation` and a reference range
+in the request, where today's band would judge otherwise; read it back. It settles way a: whether
+the REST module takes the two fields on a new observation at all, and whether the server keeps
+them or judges again.
+
+### (2) B: a date or place changed alone is sent alone, whatever dates the answers have
+
+**The request is the date (or place) and names no observation**, also where an answer has a date
+of its own. In `planEdit`, the branch that returns the bare date no longer asks whether a kept
+answer has its own date.
+
+Why. The server moves with the form only the observations dated the form's old day; an own date
+on another day is kept, which the trial saw in the second request of every one of its 82 rows,
+on encounters holding such an answer. An own date equal to the old day moves, and section 17
+part 3 already rules that it is said before and after and not fought. So sending every answer
+again protects nothing; it is every answer's identity with a value in a request for one changed date, each a
+chance for the faults of section 17.
+
+`changed-23-date-alone` holds this and stands as written. If a green check holds today's sending
+of this shape, the builder does not edit it: it comes back with its name.
+
+### (3) The order of building, and the ten pending checks
+
+Each piece with its checks first, each its own commit:
+
+1. **The two requests onto main**, as built. Nothing in this section changes them.
+2. **B**, the date alone. Small, at once. `changed-23-date-alone` leaves the pending list.
+3. **The trial of part 1**, while 2 is built. It gates pieces 4 and 5.
+4. **The checks sitting turns its pending checks** (below) and writes 25 and 26.
+5. **Way d:** `requestsOf` in the forms package beside `dateApart` (which it then replaces); the
+   panel's loop over the plans with the read between, as it does for two; the hint out, with the
+   owner's yes for its three checks; the comment on `editEncounter` that a refusal changes
+   nothing corrected if it still stands.
+6. **Section 16, part c**, as before.
+7. **The friction page:** the line on a changed answer refused beside a diagnosis or order now
+   says how the engine avoids it; one line added, that every new observation is marked by the
+   patient's age on the day it is saved and not on the observation's day, so an answer added to
+   an old form, or a form entered late, can carry a mark that was not true at the visit. Whether
+   the ranges' own rule of age could be written against the observation's day is a question for
+   whoever keeps the dictionary; it was not read or tried. Reporting is the owner's alone.
+
+**The ten pending checks.** None is deleted; the rule they were written to hold (no identity
+with a value) is withdrawn, so six are turned and four stand.
+
+- `changed-23-alone`, `changed-23-member`: turned. Two requests: the first holds the changed
+  answers by identity with the new value, members inside their groups as today, and no diagnosis
+  or order; the second holds the diagnoses and orders and no observation. `noneChangedInPlace`
+  goes; in its place: no request holds both a truly changed replacement and a diagnosis or order.
+  `inRequests` asks `requestsOf`.
+- `changed-23-date`: turned. Three requests: observations, then diagnoses and orders, then the
+  date alone. It no longer asks that unchanged answers be absent from the first.
+- `changed-23-date-alone`: stands (part 2).
+- `changed-24-beside`, `changed-24-member`, `changed-24-date-beside`: what they ask of the
+  record stands. They gain: the new observation points back to the old, and a number keeps the
+  held range. Their words on how it is sent are turned as check 23's.
+- `changed-24-date`: loses its clause on an identity with a value, and is then green today.
+- `changed-24-screen`, `changed-22-no-hint`: stand as written.
+
+New:
+
+25. On the Docker backend, a child's pulse saved under one band and corrected under another,
+    beside a diagnosis replaced, in one press: saved; the mark and range are the held ones, and
+    the alert before and after agrees. `s5-5g-held-range` is not touched.
+26. Request 2 refused or not answered after request 1 was taken: the screen names the answers as
+    held and the diagnoses and tests as not, never "nothing was recorded"; the next save sends
+    the diagnoses and tests alone.
+
+### (4) For the project owner
+
+> **A choice about how O4 corrects a number on a saved form.** Section 18 planned to end the
+> refused corrections by having O4 strike out the old answer and add a new one. A trial showed
+> that works, and the checks sitting then found what it costs. The server decides whether a
+> number is normal or high once, when the answer is first made, by the patient's age on the day
+> it is saved. Take a child seen at age 5 with a pulse that should read 113: normal at 5. The
+> pulse was mistyped, and 200 days later, the child now 6, someone corrects it to 113. Struck
+> out and added, the server judges 113 by the limits for a child of 6 and the record says HIGH,
+> on a visit where it was normal. O4 would show no alert before the save and one after, and any
+> report that counts high pulses would count this one. Corrected the way O4 does it today, the
+> answer keeps the limits it was first judged by and stays normal, and it keeps its link to the
+> answer it replaced. So the recommendation is to drop the strike-and-add and cure the refusals
+> another way: when a save changes an answer and also a diagnosis or a test, O4 sends the
+> answers first and the diagnoses and tests straight after, as two requests in one press. This
+> is what the screen's hint tells a clinician to do by hand today. If the second half is
+> refused, O4 reads the form and says which half is saved. It needs one short trial before it is
+> built. **With the recommendation you are asked to allow one thing:** the hint "save the
+> changed answers first" is taken out, and with it the three checks that say it is given,
+> `refused-22-test`, `refused-22-diagnosis` and `refused-22-partly`; they stop asserting the
+> hint, and the true words after a refusal stay held by the other checks of the read. None of
+> the twelve checks below changes. **If you would rather have one request and accept the
+> cost**, you are asked to allow these twelve to change, by name. Six stop asserting that a
+> corrected answer points back to the one it replaced, and keep everything else (the old one
+> struck out, the new value once, in its place, nothing else touched): `s5-P2-provider-answer`,
+> `s3-12-changed`, `s3-14-two-edits`, `s3-12-member-changed`, `s4-15f-date-and-answer`,
+> `s4-15f-location-and-answer`. One stops asserting sprint 5's rule that a corrected number is
+> judged by the limits held with it, and would assert that it is judged by today's age; it
+> keeps the alert as the form is opened: `s5-5g-held-range`. Five stop asserting what the
+> request holds for the answers (the changed answer by its identity, or each unchanged time
+> sent again) and keep what is read back and shown: `s9-Fb-date-saved`, `s8-browser-Ha`,
+> `s8-browser-Hb`, `s8-browser-Hc`, `s8-browser-Hd` (this last group is described from the checks'
+> own titles; the checks sitting's report has the exact lines). One thing is true whichever you choose,
+> and is the server's: an answer newly added to an old form, or a form entered long after the
+> visit, is judged by the patient's age today. O4 shows its alert by the same limits, so screen
+> and record agree, but the mark may not be the visit's. Whether to report that is yours.
+
+## 20. A ruling after the checks: the date that has numbers in groups judged again
+
+Since section 19 the checks sitting wrote its checks for the answers sent first (the branch
+`requests-in-order-checks`) and, on the way, tried one thing on the Docker backend that no page
+knew. This sitting read that branch, section 19, sprint 5's amendment (Q1) and the backend's
+source. It tried nothing and changed no code and no check.
+
+**The fact (B).** A child's form saved when the child was 5, opened when the child is 6. The
+form's date is changed and nothing else. Every number **inside a group** is judged again by the
+server: its range becomes the range for a child of 6, and its mark follows (NORMAL becomes HIGH
+where the value lies between the two limits), whether the number was changed or not. Numbers
+outside any group keep their range and mark. It happens with the code on main today, and with
+the date sent alone. The three-requests trial could not see it: no patient's age moved in its
+rows that changed a date. `changed-24-date-member-range` holds it and is pending.
+
+### (1) Why it happens, and what the engine can do
+
+#### The cause, read in the source
+
+Read: `openmrs-core` at its main branch (commit 29ee09c) and at the heads of its branches 2.7.x
+(49b2bb1) and 2.8.x (8f2ff81), and the REST module at e3f39cc, as cloned from github.com. The
+three core branches agree in every line named here. **Not checked:** which core version the test
+backend's image runs; the behaviour seen on it fits the source exactly.
+
+1. **The date reaches every observation, whatever the request names.**
+   `EncounterServiceImpl.saveEncounter`, when the saved date differs from the new one, sets the
+   new date on every observation of the encounter whose own date equals the old one, members of
+   groups included. It does the same for the place. This is the core's own step, after the REST
+   module has finished: it does not depend on what the request holds.
+2. **An observation whose field was set is remade.** `ObsServiceImpl.saveObs` on a held
+   observation that was changed makes a copy (`Obs.newInstance`), saves the copy and strikes
+   the old one out. The copy carries the old one's range and mark, and points back to it.
+3. **The copy of a top-level observation is written straight to the database**
+   (`dao.saveObs(newObs)`), so nothing judges it again. Its range and mark are the copied ones.
+4. **The copy of a group is written with new copies of all its members**, changed or not
+   (`newInstance` copies every member), and those member copies are saved one by one **through
+   the observation service** (`saveObsGroup`). Every call to that service passes the validator,
+   and the validator (`ObsValidator.validateConceptReferenceRange`) tells a new observation
+   from a held one by one test: it has no identity yet. A member copy has none. So the
+   validator treats it as newly entered: it throws away the copied range, sets the range for
+   the patient as they are today, and sets the mark from that.
+
+So the server does not mean to judge members again. Its copy of a group passes through a door
+meant for new observations, and the copied range is overwritten there. A top-level copy does not
+pass that door. That is the whole difference.
+
+What follows from the same lines, **read and not tried**:
+
+- **A place changed does the same** as a date changed: it sets the place on each observation,
+  the group is remade, the members are judged again.
+- **Adding or striking a member does not** remake its group (neither marks the group as
+  changed), and a member changed in place is saved as itself and keeps its range. This fits
+  what `s5-5g-held-range` and check 25 hold.
+- **A date or place change can be refused outright.** The validator also holds every number,
+  in a group or not, against the absolute limits of the range for the patient today. A value
+  inside the limits at 5 and outside them at 6 would have the whole request refused.
+- **The old range is not lost from the database.** The member struck out keeps the range it
+  was judged by, and the new one points back to it. No screen reads it.
+
+#### The four things the engine could do
+
+| The way                                                      | By the source                                                                                                                                                                                                                            | A clinician                                                                                                                        | The record and reports                                                                                         |
+| ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **a. Send the held mark and range**                          | Cannot work. The REST module shows an observation's range and has no way to set one. It takes a mark, and the validator overwrites it from the range, on a new observation and on a changed one. There is no later request that mends it | Nothing changes                                                                                                                    | Nothing changes                                                                                                |
+| **b. A request that does not cascade**                       | Cannot work. The cascade is the core's (item 1), not the request's. Moving a group's own date first remakes the group the same way. Not sending members changes nothing: the date-alone request already names none                       | Nothing changes                                                                                                                    | Nothing changes                                                                                                |
+| **c. Say it before the date is changed, by name, and after** | The engine can know exactly: it holds each member's range and mark, and it already fetches the range for the patient today. A number is named when its value, judged by today's range, gets another mark than the one held               | The date can be corrected. The clinician is told which numbers will be marked otherwise, before confirming, and sees the new marks | The mark is today's, not the visit's, on the numbers named. A report that counts by mark counts them as marked |
+| **d. Hold such a date change, by name**                      | The same test as c                                                                                                                                                                                                                       | A wrong date on such a form cannot be corrected in O4 at all, and there is no second way through                                   | The marks stay the visit's. The date stays wrong, and every report that reads the date reads it wrong          |
+
+#### The ruling
+
+**Way c, on the confirmation the date change already has.** Ways a and b are closed by the
+source; the short trial below confirms that on the backend, and nothing is built on them.
+
+1. **The test.** When an edit changes the form's date (and, if the trial's row for it shows the
+   same, the place), the engine takes every number the form holds inside a group that will be
+   sent as held (not struck out by this edit), and judges its value, as it will be after the
+   edit, by the range fetched for the patient today. Where that mark differs from the mark held
+   with it, the number is named. A held number with no range of its own is not named (Q1's
+   added line already judges it by today's range).
+2. **Before.** The confirmation of a changed date names each such number with its value, the
+   mark it has and the mark it will get. With none to name, the confirmation is as today.
+3. **After.** The form is read as after any save; the screen's alert is then judged by the
+   range the server now holds, so screen and record agree, as Q1 asks. Nothing more is said.
+4. **A range that changed while the mark did not** is not said: nothing a clinician or a report
+   sees has changed. It is in the friction line.
+5. **Not a hold of every date change on a form with numbers in groups.** The fault needs a
+   patient who has crossed an age band since the form was saved and a value between the two
+   bands' limits. Most forms corrected are neither, and a hold would stop every one of them.
+   Until way c is built the fault stands as it has on main; it is not a reason to hold the two
+   requests, way d of section 19 or anything now being built.
+
+Why c and not d. Both leave something wrong in the record: c a mark, d a date. The date is what
+the clinician came to correct and what every report by period reads; the mark is derived, the
+value itself is untouched, and the range of the visit stays in the database on the struck
+observation. The project's holds (sections 8 to 10) stop a save that would lose something
+silently. Here nothing typed is lost and it is not silent. Section 17 part 3 ruled the same way
+for an answer's own date that moves with the form's: said before and after, not fought. But the
+record's mark is then knowingly not the visit's, so the choice between c and d is put to the
+owner (part 5), and **nothing of c is built before his answer**: its words are his too.
+
+**The mend is not the engine's.** The range's rule of age is written in the dictionary, against
+the patient's age today. If it were written against the day of the observation, a number
+judged again would be judged by the age on the form's new date, which is the right range for a
+corrected date. Whether the server's rule language can say that was not read to the end and not
+tried. And the server could keep the copied range when it remakes a group; that is the
+maintainers'. Neither is changed from here.
+
+#### The trial that settles it
+
+Short; a trial sitting; the Docker backend, made-up patients, plain REST calls, the script kept
+beside its page, a new patient each row, the database's rows read before and after. Ten tries a
+row are enough: nothing here has been seen to come and go.
+
+1. Way a: a new number added to a child's old group with a mark in the request; and a held
+   member sent with a mark. Expected by the source: the mark is overwritten each time.
+2. Way b: the group's own date moved first by a request to the observation, then the form's
+   date. Expected: the members are judged again at the first request.
+3. The place changed alone, the child across a band. Expected: as the date.
+4. The date changed where a number's value lies outside today's absolute limits, once in a
+   group and once outside. Expected: refused. If so it comes back to an architect: the read
+   after a refusal would say it truly, but no words tell the clinician why.
+5. A member added to and one struck from a group, date and place unchanged, the child across a
+   band: the other members keep range and mark.
+6. The remade member points back to the one struck out, and that one still carries the range
+   of the visit.
+
+If rows 1 or 2 show a way through, it comes back to an architect before anything is built.
+
+### (2) The seven screen checks: they may be re-shaped, by the checks sitting, without waiting
+
+The seven were written for the read after a refusal, on the branches `read-after-refusal` and
+`two-requests`, and have never been on main. Each changes a number and a test, and has the
+made-up server refuse or lose the **first** request and keep the struck test from it. Under
+section 19 the first request of such an edit carries the answers only, so the made-up server
+keeps a struck test from a request that named none: the fixture describes a server that cannot
+be, and the checks go red for that and not for any fault.
+
+**Ruling.** The checks sitting re-shapes them: the made-up server's answer (the refusal, the
+lost answer, what it keeps) is moved to the request that carries the tests, which is request 2,
+with request 1 taken. What each check is there to catch is kept, and each planted fault must
+still turn it red. **It does not wait for the owner:** his yes is for a check that is on main
+or that he approved, and for words; these were never on main, the rule they hold is not
+loosened, and no word of the screen changes except in `refused-22-partly`, whose hint he is
+already asked about in section 19 part 4. They are re-shaped in the same commit series that
+brings them to main, and the commit says so.
+
+What each must still assert, after the answers were taken by request 1:
+
+- **`refused-16-ordinary-400`** (a number changed, one test removed for another, a 400): the
+  two lists; under "Saved:" the number with its new value and the struck test; under "Not
+  saved:" the new test; never "Nothing was recorded", not "it is not known"; the answers on the
+  screen kept. The fault it catches stands: a refusal looked into only where the provider
+  changed. The number moves from the second list to the first, because it is now true.
+- **`refused-16-ordinary-500`** (the same with the date changed, a 500): the same lists. The
+  date goes in request 3, which is not sent after request 2 is refused, so the made-up server
+  no longer keeps a date and the date is under "Not saved:". Its fault stands: a 500 taken for
+  no answer. That a refusal can keep a changed date is still held by `refused-16-partly` and
+  its kin, which change no answer.
+- **`refused-22-partly`**: the two lists where request 2 is refused and keeps the struck test.
+  Its assertion of the hint follows the owner's answer to section 19 part 4: with his yes it
+  asserts that the hint is not given and the next save sends the rest alone; until then that
+  one line is left as written and the check stays pending under its name.
+- **`refused-9-changed`** (a number changed, a test struck, a 400, the struck test kept, the
+  read failing): "it is not known" is not said of the answers, which were read as saved after
+  request 1; of the tests the screen says that the form could not be read; never "Nothing was
+  recorded"; the next save reads, finds the test struck, sends nothing and says something
+  else than before; the pulse stays 90 on the screen. Its fault stands: a 400 needs no read,
+  or a changed form is written over.
+- **`refused-10-late`** (a number changed, a test added, no answer, the request coming through
+  afterwards): the lost answer is request 2's. "It is not known" of the tests; then the request
+  arrives; the next save reads, finds the test ordered, sends no edit; the test is ordered
+  once and the pulse is held once as 90. Its fault stands: the edit sent a second time. The
+  checks sitting adds a twin where request 1 is the one that comes through late: the next save
+  reads, finds the answers held, and sends the tests alone, the pulse held once.
+- **`refused-18-visit-400`, `refused-18-visit-500`** (the visit ended; a test struck and a
+  number changed): the screen says the visit was ended and never "Nothing was recorded"; the
+  pulse stays 90 on the screen. If the ended visit refuses request 1, nothing is kept and the
+  fixture keeps nothing; if the checks sitting keeps "kept in part", the refusal is request 2's.
+  Either shape holds the sentence; the sitting keeps one of each status in the second shape, so
+  that an ended visit met at request 2 is held once.
+
+For all seven: the count of edits sent and the order of calls are asserted as section 19 has
+them (answers, read, tests, read), so a builder who sends one request cannot pass.
+
+### (3) The words when request 2 gets no answer
+
+Section 19 said "refused or not answered: the two lists". For no answer that is wrong, and
+section 17 governs: **no answer proves nothing, and a read made straight after proves nothing
+either**, since the request may still come through. So:
+
+- **Request 2 refused (any status, an answer came):** the form is read; the two lists, as
+  section 19 says. "Not saved:" is true, because the read shows it.
+- **Request 2 not answered:** the answers are said as saved (the read after request 1 showed
+  them), and of the diagnoses and tests the screen says that it is not known whether they were
+  recorded. "Not saved:" is never said, and "Nothing was recorded" never. The next "Save
+  changes" reads before it sends, and sends only what the read shows missing; if the lost
+  request has come through, it sends nothing.
+- **Request 3 (the date or place) not answered:** the same rule, one step on: answers,
+  diagnoses and tests as saved; of the date, not known.
+
+The rule for the words: the two fragments the screen has ("Your answers were saved", "It is not
+known whether") are joined, the second naming the diagnoses and tests (or the date). If the
+sentence held today speaks of the whole form, it cannot stand beside "saved", and a narrowed
+sentence is needed; proposed, for the owner with part 5: "Your answers were saved. It is not
+known whether the diagnoses and tests were recorded. Press Save changes to check." Check 26 on
+`requests-in-order-checks` accepts either "not known" or "Not saved:" today; the checks
+sitting narrows it: "not known" where no answer came, "Not saved:" where a refusal was read.
+
+### (4) Section 19's order of building
+
+It stands, with three changes. Nothing built or being built is held by B.
+
+1. The two requests onto main, **with the seven checks re-shaped as part 2** in the same
+   series.
+2. B of section 19 (the date alone). Unchanged; it neither causes nor cures this section's B.
+3. The trial of section 19 part 1, **and this section's short trial beside it**.
+4. The checks sitting turns its pending checks; check 26 narrowed as part 3.
+5. Way d of section 19, with the words of part 3 for no answer.
+6. Section 16 part c.
+7. **New, after the owner's answer:** way c (or the hold), checks first. With way c,
+   `changed-24-date-member-range` is turned: it asserts that the number is named before the
+   save with the mark it will get, and that after the save screen and record agree. With the
+   hold it asserts that nothing is sent. Until then it stays pending as written and holds up
+   nobody.
+8. The friction page: this section's line, added now.
+
+### (5) For the project owner
+
+> **A fault of the server that O4 cannot prevent, and a choice about what O4 does beside it.**
+> When the date of a saved form is corrected, the server makes every number that sits inside a
+> group again, and in doing so judges it afresh by the patient's age today. Take a child seen
+> at 5, with a pulse of 113 in a group of vital signs: normal at 5. Months later, the child now
+> 6, someone notices the form carries the wrong day and corrects the date, touching nothing
+> else. The record now says the pulse is HIGH, by the limits for a child of 6, on a visit where
+> it was normal. A pulse outside any group on the same form stays normal. It happens with O4 as
+> it is on main today, and it would happen with any program that corrects a date through the
+> server. The cause was read in the server's source: its copy of a group passes a check meant
+> for newly entered numbers, which replaces the limits. O4 cannot send the old limits (the
+> server has no way to take them) and cannot change the date in a way that avoids it; a short
+> trial will confirm both. What O4 can do is know beforehand exactly which numbers will be
+> marked differently. **The recommendation:** when the date is changed, O4's confirmation
+> names them ("Pulse 113, normal, will be marked high: the server judges it again by the
+> patient's age today") and the clinician decides; the date can still be corrected.
+> **The other choice:** O4 refuses such a date change, naming the numbers. The marks then stay
+> right and a wrong date on that child's form cannot be corrected in O4 at all. **You are asked
+> to decide** between the two, and to approve the words: the line in the confirmation, and one
+> sentence for a save whose second half got no answer ("Your answers were saved. It is not
+> known whether the diagnoses and tests were recorded. Press Save changes to check.").
+> Nothing is asked of you for the seven screen checks the checks sitting re-shapes: they were
+> never on main, and they keep what they catch. It is rare: it needs a patient who has crossed
+> an age band since the visit and a value between the two bands' limits, so it is not a reason
+> to stop date corrections meanwhile. **Only you could report to the server's maintainers**
+> that a group remade on a change of date or place has its members' limits replaced while a
+> number outside a group keeps its own, and ask whoever keeps the dictionary whether the limits'
+> rule of age can be written against the day of the visit, which would make the fresh judging
+> harmless.
