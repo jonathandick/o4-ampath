@@ -148,8 +148,8 @@ const READ_BACK =
   'visit:(uuid),patient:(uuid),encounterProviders:(uuid,provider:(uuid),encounterRole:(uuid)),' +
   'obs:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
   // Members two levels down: a group may be a member of a group.
-  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,' +
-  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath))),' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange,' +
+  'groupMembers:(uuid,concept:(uuid),value,obsDatetime,voided,formFieldNamespace,formFieldPath,referenceRange))),' +
   'diagnoses:(uuid,diagnosis:(coded:(uuid,display),nonCoded),certainty,rank,voided,formFieldNamespace,' +
   'formFieldPath),' +
   'orders:(uuid,voided,action,concept:(uuid,display),orderNumber,orderer:(uuid),careSetting:(uuid),' +
