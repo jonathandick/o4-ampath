@@ -124,7 +124,7 @@
         "s9-screen-Fd"
       ],
       "faults": ["s9 10", "s9 10a", "s9 10b", "s9 10c", "s9 11", "s9 11a", "s9 12", "s9 12a"],
-      "held": "A time of day, written `time`: entered, refused, saved, read back, edited and compared. `datetime` (3 forms, 6 uses) has no check that asks about it, and `Time` with a capital (2 forms) holds its form shut."
+      "held": "A time of day, written `time`: entered, refused, saved, read back, edited and compared. `datetime` (3 forms, 6 uses) has no check that asks about it. `Time` with a capital (2 forms) is read as `time` on a concept that holds a time of day (time-spelled-read); on a concept that holds a number it holds its form shut."
     },
     {
       "id": "F009",

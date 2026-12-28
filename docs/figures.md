@@ -12,13 +12,13 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | What                                                                      | Figure |
 | ------------------------------------------------------------------------- | ------ |
 | forms                                                                     | 125    |
-| forms that open                                                           | 93     |
+| forms that open                                                           | 94     |
 | forms that open with nothing reported                                     | 8      |
-| forms that open with things reported                                      | 85     |
-| forms held                                                                | 32     |
+| forms that open with things reported                                      | 86     |
+| forms held                                                                | 31     |
 | forms in use                                                              | 72     |
-| forms in use that open                                                    | 62     |
-| forms in use that the screen would open, with every concept on the server | 62     |
+| forms in use that open                                                    | 63     |
+| forms in use that the screen would open, with every concept on the server | 63     |
 | distinct rules                                                            | 3049   |
 | distinct rules held for type                                              | 12     |
 
@@ -29,9 +29,9 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | forms held for H1        | 8      |
 | entries held for H1      | 22     |
 | forms held for H1 alone  | 2      |
-| forms held for H2        | 7      |
-| entries held for H2      | 7      |
-| forms held for H2 alone  | 2      |
+| forms held for H2        | 6      |
+| entries held for H2      | 6      |
+| forms held for H2 alone  | 1      |
 | forms held for H3        | 1      |
 | entries held for H3      | 1      |
 | forms held for H3 alone  | 0      |
@@ -83,8 +83,8 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 
 | What                                                  | Figure |
 | ----------------------------------------------------- | ------ |
-| certain faults                                        | 726    |
-| places of the certain faults                          | 1032   |
+| certain faults                                        | 725    |
+| places of the certain faults                          | 1031   |
 | faults against the 2020 export                        | 48     |
 | places of the faults against the 2020 export          | 48     |
 | warnings                                              | 735    |
@@ -105,7 +105,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | certain faults of the kind concept-id-malformed        | 12     |
 | certain faults of the kind list-without-source         | 3      |
 | certain faults of the kind no-id                       | 23     |
-| certain faults of the kind reader                      | 126    |
+| certain faults of the kind reader                      | 125    |
 | certain faults of the kind repeated-id                 | 69     |
 | certain faults of the kind rule-names-missing          | 230    |
 | certain faults of the kind second-visit-field          | 5      |
@@ -301,7 +301,7 @@ What each cause is (H1 to H12, P1 to P11) is in the census: `npm run forms:censu
 | triage encounter form v1.2                            | no     | opens |                         | P3 1, P8 2, P10 1, P11 1                                  |
 | ward admission form v1.0                              | no     | opens |                         | P3 2                                                      |
 | ward admission test form v10.0                        | no     | opens |                         | P3 1                                                      |
-| who labour care guide v1.0                            | yes    | held  | H2 1                    | P9 3                                                      |
+| who labour care guide v1.0                            | yes    | opens |                         | P9 3                                                      |
 | youth ahd visit form v1.3                             | yes    | opens |                         | P1 5, P3 5, P5 14, P7 5, P8 1, P9 4, P10 34, P11 1        |
 | youth initial encounter form v2.1                     | yes    | opens |                         | P1 7, P3 9, P5 14, P7 3, P8 2, P9 4, P10 26, P11 1        |
 | youth return encounter form v2.2                      | yes    | opens |                         | P1 6, P3 5, P5 14, P7 4, P8 1, P9 4, P10 37, P11 1        |
