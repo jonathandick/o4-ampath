@@ -4,6 +4,16 @@ What the project owner decided, in paraphrase, newest first. No name and no quot
 kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
 to overturn.
 
+## 29 December 2026
+
+### Decided in the owner's place, 29 December 2026
+
+- **Ten browser checks now work out the day, hour or instant they expect from the zones of the server and of the browser, read at the run** (the coordinating session): `s6-browser-Wa`, `s8-browser-Hd`, `s8-browser-Zd-UTC`, `s8-browser-Zd-Nairobi`, `s8-browser-Zd-New-York`, `s9-browser-Ea`, `s9-browser-Eb`, `s9-browser-Ka`, `s9-browser-Kc` and `s10-browser-Aa`; no product code changed, nothing else they assert changed, and the earlier values of `s9-browser-Ea` and `-Eb` are now made at 22:30 UTC whenever they are run.
+
+### Not decided: a laptop set to another zone
+
+The screen speaks by the laptop's own clock, so a laptop set to another zone shows other hours, and sometimes another day, than the clinic's clock, though the instant saved is right. For example, with the server on Nairobi time and a laptop on New York time, a visit that ended at 02:04 on 29 December by the clinic's clock is said to have ended "at 18:04". Whether the screen should warn of such a laptop, or speak by the server's clock, is left for the owner.
+
 ## 28 December 2026
 
 The project owner's answers, in the chat at about 06:00 UTC, to the cards then on the question

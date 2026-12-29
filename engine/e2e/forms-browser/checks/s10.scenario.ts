@@ -45,6 +45,7 @@ import {
   titled,
   withCase,
 } from '../support/site.js';
+import { serverDay } from '../support/zones.js';
 
 test.beforeEach(async ({ context }) => {
   await login(context);
@@ -87,7 +88,9 @@ test(
       await type(page, 'muac', '250');
       await action(page, 'save').click();
       await gone(page);
-      expect((await heldOf(await theOne(made.patient))).at.slice(0, 10)).toBe(today);
+      expect((await heldOf(await theOne(made.patient))).at.slice(0, 10)).toBe(
+        await serverDay(Date.now()),
+      );
     });
   },
 );

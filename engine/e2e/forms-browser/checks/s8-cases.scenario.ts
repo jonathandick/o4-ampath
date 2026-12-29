@@ -6,6 +6,7 @@
 // patient is made up, and removed.
 import { expect, test, type Page } from '@playwright/test';
 import { chosenIds } from '../../forms-screen/support/s6.js';
+import { serverMidnight } from '../../forms/support/backend.js';
 import {
   A,
   B,
@@ -27,6 +28,7 @@ import { dayFrom, openNewestEncounter } from '../support/s5.js';
 import { newest, restOk, writesOf } from '../support/s6.js';
 import { answersHeld, fixtures7, lines, openSeven, withPerson, type Held } from '../support/s7.js';
 import { gone, save, timed } from '../support/s8.js';
+import { serverDay } from '../support/zones.js';
 import {
   PIECE,
   action,
@@ -270,9 +272,11 @@ async function datesOf(encounter: string, concept: string): Promise<string[]> {
   const { obs } = await restOk<{
     obs: { voided?: boolean; concept: { uuid: string }; obsDatetime: string }[];
   }>('GET', `/encounter/${encounter}?v=custom:(obs:(voided,concept:(uuid),obsDatetime))`);
-  return obs
-    .filter((o) => o.voided !== true && o.concept.uuid === concept)
-    .map((o) => new Date(Date.parse(o.obsDatetime)).toISOString().slice(0, 10));
+  return Promise.all(
+    obs
+      .filter((o) => o.voided !== true && o.concept.uuid === concept)
+      .map((o) => serverDay(o.obsDatetime)),
+  );
 }
 
 test(
@@ -459,7 +463,9 @@ for (const [place, timezoneId] of [
           };
           const held = await instants();
           const before = await answersHeld(uuid);
-          expect(held.map(([, at]) => at)).toEqual(DATES.map(() => Date.UTC(2026, 11, 15)));
+          expect(held.map(([, at]) => at)).toEqual(
+            await Promise.all(DATES.map(() => serverMidnight(DAY))),
+          );
           await openNewestEncounter(page, made.patient);
           for (const id of DATES) await expect(input(page, id), id).toHaveValue(DAY);
           await setAnswer(page, 'muac', 250);

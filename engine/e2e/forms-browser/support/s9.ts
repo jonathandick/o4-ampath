@@ -4,30 +4,30 @@
 // code is not read. Every patient is made up, and removed by the check.
 import { expect, type Locator } from '@playwright/test';
 import { restOk } from '../../forms/support/s6-backend.js';
+import { daysAgo as dayAgo, inCity, written } from './s10.js';
 import { fixtures } from './site.js';
 
-const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-/** An instant of the server as the screen writes its day, the browser being in UTC: "24 Sep 2026". */
-export function dayOf(instant: string): string {
-  const d = new Date(instant);
-  return `${String(d.getUTCDate())} ${MONTHS[d.getUTCMonth()] ?? ''} ${String(d.getUTCFullYear())}`;
-}
 export const hourOf = (instant: string): string => new Date(instant).toISOString().slice(11, 16);
 
-/** An encounter of the kind, so many days ago, with one answer; and what the server calls its kind. */
+/**
+ * An encounter of the kind, so many days ago, with one answer; what the server calls its kind, and its
+ * day by the clock of the zone given. It is made at 22:30 UTC whenever the check is run, an hour at
+ * which that day is not the UTC day in a zone well ahead of UTC.
+ */
 export async function earlier(
   patient: string,
   encounterType: string,
   daysAgo: number,
   concept: string,
   value: number,
+  timeZone: string,
 ): Promise<{ from: string; day: string }> {
   const { location, provider, role } = await fixtures();
   const made = await restOk<{ uuid: string }>('POST', '/encounter', {
     patient,
     encounterType,
     location: location.uuid,
-    encounterDatetime: new Date(Date.now() - daysAgo * 86_400_000).toISOString(),
+    encounterDatetime: `${dayAgo(daysAgo)}T22:30:00.000+0000`,
     encounterProviders: [{ provider: provider.uuid, encounterRole: role.uuid }],
     obs: [{ concept, value }],
   });
@@ -35,7 +35,10 @@ export async function earlier(
     'GET',
     `/encounter/${made.uuid}?v=custom:(encounterDatetime,encounterType:(display))`,
   );
-  return { from: held.encounterType.display, day: dayOf(held.encounterDatetime) };
+  return {
+    from: held.encounterType.display,
+    day: written(inCity(held.encounterDatetime, timeZone).day),
+  };
 }
 
 /** When the server says the visit ended, or null. */

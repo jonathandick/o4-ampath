@@ -131,6 +131,28 @@ With the browser on New York only:
 
 **None.**
 
+### Since: the ten corrected (29 Dec 2026)
+
+Each of the ten now works out the day, hour or instant it expects from the zone the server says it
+is on and the zone the browser says it is on; nothing else they assert changed, and no product code.
+The earlier values of `s9-browser-Ea` and `-Eb` are made at 22:30 UTC whenever they are run, so
+they do not turn with the hour. `engine/e2e/forms-browser/known-on-nairobi.json` is empty. The
+tables and lists above are what the runs of 28 December found.
+
+Run on 29 Dec 2026 between 05:45 and 06:35 UTC, with made-up data only:
+
+| Server  | Browser          | Passed | Failed | Pending, not run |
+| ------- | ---------------- | ------ | ------ | ---------------- |
+| UTC     | UTC              | 129    | 0      | 8                |
+| Nairobi | Africa/Nairobi   | 129    | 0      | 8                |
+| Nairobi | America/New_York | 129    | 0      | 8                |
+
+One more run, with the browser on Pacific/Honolulu (ten hours behind UTC, still the 28th there):
+125 passed, 4 failed. The ten passed. The four are `s10-browser-Ab`, `s5-browser-19-filled-saved`,
+`s5-browser-19a-list` and `s5-browser-19d-too-old`: each makes a record at 09:00 or 09:10 UTC and
+expects the screen to say that day, and a browser more than nine hours behind UTC says the day
+before. They were not changed, and they are on no list.
+
 ### A laptop set to the wrong zone
 
 No failure, and what the checks ask for, but worth knowing. With the server on Nairobi and the
@@ -146,7 +168,8 @@ clock, is a design question that nothing here decides.
   `s9-browser-Ea` and `-Eb` passed the New York run, made while New York and UTC had the same day;
   from 00:00 to 05:00 UTC they do not, and these two may then be red there. They are listed only for
   the browser they were seen to fail with. No run was made in Nairobi's working hours.
-- The eight pending tests were not run.
+- The eight pending tests were not run. `s10-browser-Kb` and `-Kc`, two of them, still expect the
+  hour a visit ended in UTC.
 - A browser on UTC against the Nairobi server was not run as a whole (three tests name their own
   zone, UTC among them).
 - A passing test is not proof that nothing depends on the zone.

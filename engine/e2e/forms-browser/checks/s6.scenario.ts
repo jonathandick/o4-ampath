@@ -74,6 +74,7 @@ import {
   titled,
   withCase,
 } from '../support/site.js';
+import { serverDay } from '../support/zones.js';
 
 test.beforeEach(async ({ context }) => {
   await login(context);
@@ -295,7 +296,7 @@ test(
       );
       expect(obs.map((o) => [o.formFieldPath, o.obsDatetime.slice(0, 10)]).sort()).toEqual([
         [`o4-forms-${RESULT}`, dayFrom(today, -2)],
-        ['o4-forms-pulse', today],
+        ['o4-forms-pulse', await serverDay(Date.now())],
       ]);
     });
   },

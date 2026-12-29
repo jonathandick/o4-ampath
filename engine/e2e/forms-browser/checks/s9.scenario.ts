@@ -12,7 +12,9 @@ import { next, outcome, spoken } from '../../forms-screen/support/s9.js';
 import { fixtures6 } from '../../forms/support/s6-backend.js';
 import { answersHeld, fixtures7, openSeven, withPerson } from '../support/s7.js';
 import { gone, halves, listed, openEight } from '../support/s8.js';
-import { earlier, endedAgo, hourOf, plainlySeen, reopen, stopped } from '../support/s9.js';
+import { inCity } from '../support/s10.js';
+import { earlier, endedAgo, plainlySeen, reopen, stopped } from '../support/s9.js';
+import { browserZone } from '../support/zones.js';
 import {
   PIECE,
   action,
@@ -140,11 +142,12 @@ test(
 
 const line = (page: Page, id: string) => row(page, id).locator('[data-o4-last-value]');
 /** An earlier weight of 64 from a return visit, and an earlier height of 171 from triage. */
-async function twoKinds(patient: string) {
+async function twoKinds(page: Page, patient: string) {
+  const zone = await browserZone(page);
   const { returnEncounterType } = (await fixtures7()) as unknown as { returnEncounterType: string };
   const { encounterType } = await fixtures();
-  const height = await earlier(patient, encounterType, 180, conceptOf('height'), 171);
-  const weight = await earlier(patient, returnEncounterType, 90, conceptOf('weight'), 64);
+  const height = await earlier(patient, encounterType, 180, conceptOf('height'), 171, zone);
+  const weight = await earlier(patient, returnEncounterType, 90, conceptOf('weight'), 64, zone);
   expect(height.from).not.toBe(weight.from);
   return { weight, height };
 }
@@ -158,7 +161,7 @@ test(
   async ({ page }) => {
     const { unnamedKind } = await fixtures7();
     await withPerson({ ...MAN, kind: unnamedKind }, async (made) => {
-      const { weight, height } = await twoKinds(made.patient);
+      const { weight, height } = await twoKinds(page, made.patient);
       await openSeven(page, made.patient, 'return');
       await expect(line(page, 'weight')).toContainText(
         `Last value: 64, from ${weight.from}, ${weight.day}`,
@@ -181,7 +184,7 @@ test(
   async ({ page }) => {
     const { unnamedKind } = await fixtures7();
     await withPerson({ ...MAN, kind: unnamedKind }, async (made) => {
-      const { weight, height } = await twoKinds(made.patient);
+      const { weight, height } = await twoKinds(page, made.patient);
       await openSeven(page, made.patient, 'return');
       await expect(line(page, 'height')).toContainText(
         `Last value: 171, from ${height.from}, ${height.day}`,
@@ -202,7 +205,7 @@ test(
   async ({ page }) => {
     const { unnamedKind } = await fixtures7();
     await withPerson({ ...MAN, kind: unnamedKind }, async (made) => {
-      const { weight } = await twoKinds(made.patient);
+      const { weight } = await twoKinds(page, made.patient);
       await page.route(/\/ws\/rest\/v1\/(encounter|obs)\b/, async (route) => {
         if (route.request().method() !== 'GET') return route.continue();
         const answered = await route.fetch();
@@ -243,7 +246,7 @@ test(
       await input(page, 'muac').fill('250');
       await give(page, 'comorbidIllness', [answer('comorbidIllness', 'Hypertension')]);
       await endedAgo(made.visit);
-      const at = hourOf((await stopped(made.visit)) ?? '');
+      const at = inCity((await stopped(made.visit)) ?? '', await browserZone(page)).hour;
       const writes = countWrites(page);
       const looks: string[] = [];
       page.on('request', (r) => {
@@ -275,7 +278,7 @@ test(
       await openEight(page, made.patient, 'Clinical forms', SMALL);
       await input(page, 'muac').fill('250');
       await endedAgo(made.visit);
-      const at = hourOf((await stopped(made.visit)) ?? '');
+      const at = inCity((await stopped(made.visit)) ?? '', await browserZone(page)).hour;
       await action(page, 'save').click();
       await expect(outcome(page, 'notSaved')).toContainText(
         `Not saved. Nothing was recorded. This visit was ended at ${at}, while the form was open, so the server does not take a form dated after that. Your answers are still here. Ask for the visit to be opened again, then save.`,
