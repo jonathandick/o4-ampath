@@ -1,7 +1,7 @@
 {
   "totals": {
     "forms": 125,
-    "engineOpens": 93,
+    "engineOpens": 94,
     "opensHere": 25,
     "savesHere": 16,
     "inTheList": 24,
@@ -1192,11 +1192,11 @@
       "file": "poc who labour care guide v1.0.json",
       "name": "POC WHO Labour Care Guide v1.0",
       "inTheList": false,
-      "engineOpens": false,
+      "engineOpens": true,
       "opensHere": false,
       "savesHere": false,
       "conceptsMissing": 47,
-      "whyNot": "the forms engine does not open it yet"
+      "whyNot": "the test server lacks concepts the form needs"
     },
     {
       "file": "poc youth ahd visit form v1.3.json",
