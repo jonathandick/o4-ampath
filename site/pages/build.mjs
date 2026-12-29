@@ -61,8 +61,13 @@ const failing = new Set(
 for (const file of failing)
   if (!forms.some((f) => f.file === file))
     throw new Error(`engine/e2e/forms-count/failing.json names a form with no file: ${file}`);
-const fileFault = lacking.filter((f) => failing.has(f.file));
-const noConcepts = lacking.filter((f) => !failing.has(f.file));
+// The line under that heading was approved for nine forms. The WHO labour care guide fails the count
+// too (two identical required Provider questions) and stays where it was until the line is approved
+// for it.
+const notApproved = new Set(['poc who labour care guide v1.0.json']);
+const hasFault = (f) => failing.has(f.file) && !notApproved.has(f.file);
+const fileFault = lacking.filter(hasFault);
+const noConcepts = lacking.filter((f) => !hasFault(f));
 const refused = forms.filter((f) => !f.engineOpens);
 
 const item = (words) => `<li>${words}</li>`;
