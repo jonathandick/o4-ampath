@@ -16,6 +16,10 @@ import { lineOf, readThePage, type ThePage } from '../lib/the-page.ts';
 
 const T = { tag: '@s12' };
 const REFUSED = /refused|cannot be opened/i;
+// The line under "The form's own file has a fault" says a server would refuse an answer. That is not
+// the forms engine refusing the form, so 12d sets the sentence aside before it looks.
+const FILE_FAULT =
+  'A question in AMPATH’s file would have its answer refused by a server, or could not be kept.';
 const SAVED_HERE = /sav(e|ed) here/i;
 const NOT_SAVED_HERE = /(cannot|can ?not|can’t|can't|not) be saved|not on this test server/i;
 let page_: ThePage;
@@ -92,7 +96,7 @@ test(
     const wrong: string[] = [];
     for (const f of forms) {
       const line = lineOf(page_, ...namesOf(f));
-      const said = line !== undefined && REFUSED.test(line.under);
+      const said = line !== undefined && REFUSED.test(line.under.replaceAll(FILE_FAULT, ''));
       if (!line) wrong.push(`${f.file}: not on the page`);
       else if (f.refused && !said) wrong.push(`${f.file}: refused, and the page does not say so`);
       else if (!f.refused && said) wrong.push(`${f.file}: opens, and the page has it refused`);

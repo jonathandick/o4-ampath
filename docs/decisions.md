@@ -6,6 +6,11 @@ to overturn.
 
 ## 29 December 2026
 
+- **The "What this is" page puts the forms with a fault in their own file under a heading of their
+  own** (the project owner approved the heading and each form's line): "The form's own file has a
+  fault", then "A question in AMPATH's file would have its answer refused by a server, or could not
+  be kept. N of its concepts are not on this test server either."
+
 ### Decided in the owner's place, 29 December 2026
 
 - **Ten browser checks now work out the day, hour or instant they expect from the zones of the server and of the browser, read at the run** (the coordinating session): `s6-browser-Wa`, `s8-browser-Hd`, `s8-browser-Zd-UTC`, `s8-browser-Zd-Nairobi`, `s8-browser-Zd-New-York`, `s9-browser-Ea`, `s9-browser-Eb`, `s9-browser-Ka`, `s9-browser-Kc` and `s10-browser-Aa`; no product code changed, nothing else they assert changed, and the earlier values of `s9-browser-Ea` and `-Eb` are now made at 22:30 UTC whenever they are run.

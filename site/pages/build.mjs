@@ -51,7 +51,23 @@ const shared = new Set(forms.map((f) => f.name).filter((n, i, all) => all.indexO
 const named = (f) => (shared.has(f.name) ? `${f.name} (file ${f.file})` : f.name);
 const saves = forms.filter((f) => f.savesHere);
 const opensOnly = forms.filter((f) => f.opensHere && !f.savesHere);
-const noConcepts = forms.filter((f) => f.engineOpens && !f.opensHere);
+const lacking = forms.filter((f) => f.engineOpens && !f.opensHere);
+// Of those, the ones whose own file has a fault that stops a save: they are among the forms the
+// count records as failing (every one of which today is listed for AMPATH in forms/SOURCE.md).
+// A failing form that opens here, or that the engine refuses, stays under its own heading.
+const failing = new Set(
+  json('engine/e2e/forms-count/failing.json').failing.map((f) => `${f.form}.json`),
+);
+for (const file of failing)
+  if (!forms.some((f) => f.file === file))
+    throw new Error(`engine/e2e/forms-count/failing.json names a form with no file: ${file}`);
+// The line under that heading was approved for nine forms. The WHO labour care guide fails the count
+// too (two identical required Provider questions) and stays where it was until the line is approved
+// for it.
+const notApproved = new Set(['poc who labour care guide v1.0.json']);
+const hasFault = (f) => failing.has(f.file) && !notApproved.has(f.file);
+const fileFault = lacking.filter(hasFault);
+const noConcepts = lacking.filter((f) => !hasFault(f));
 const refused = forms.filter((f) => !f.engineOpens);
 
 const item = (words) => `<li>${words}</li>`;
@@ -113,6 +129,18 @@ ${part('Open here but cannot be saved', opensOnly.map((f) =>
 ))}
 <h3>The engine opens them, but their concepts are not on this test server</h3>
 ${part('Not on this test server', noConcepts.map((f) => formLine(f, `${String(f.conceptsMissing)} of its concepts are not on this test server`)))}
+<h3>The form’s own file has a fault</h3>
+<p>Each fault is given in full in the list kept for AMPATH, in <code>forms/SOURCE.md</code>. All of it was judged against the test dictionary, mostly AMPATH’s 2020 export, not their server of today.</p>
+${part('The form’s own file has a fault', fileFault.map((f) =>
+  formLine(
+    f,
+    `A question in AMPATH’s file would have its answer refused by a server, or could not be kept.${
+      f.conceptsMissing > 0
+        ? ` ${String(f.conceptsMissing)} of its concepts are not on this test server either.`
+        : ''
+    }`,
+  ),
+))}
 <h3>Refused by the forms engine</h3>
 ${part('Refused', refused.map((f) => formLine(f, f.reasons.join(' '))))}
 
@@ -141,7 +169,7 @@ ${list(
 ${list(
   [
     '“Prescribe drug” in the adult return form is drawn and does nothing.',
-    `Open the ${String(refused.length)} forms the engine refuses, or the ${String(noConcepts.length)} whose concepts this test server lacks.`,
+    `Open the ${String(refused.length)} forms the engine refuses, or the ${String(lacking.length)} whose concepts this test server lacks.`,
     'Use AMPATH’s own modules listed above as left out.',
     'See AMPATH’s chart menu and clinic pages: this is OpenMRS’s standard chart menu.',
     'Log in with AMPATH’s one-time codes.',
