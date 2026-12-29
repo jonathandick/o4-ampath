@@ -29,6 +29,8 @@ COPY engine/package.json engine/package-lock.json engine/tsconfig.base.json engi
 COPY engine/packages/ engine/packages/
 COPY engine/harness/ engine/harness/
 COPY engine/sites/forms-checks/o4-form/forms/ engine/sites/forms-checks/o4-form/forms/
+# The forms the count records as failing: the "What this is" page reads it.
+COPY engine/e2e/forms-count/failing.json engine/e2e/forms-count/
 RUN --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
     cd engine && npm ci --ignore-scripts --no-audit --no-fund

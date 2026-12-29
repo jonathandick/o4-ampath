@@ -4,6 +4,13 @@ What the project owner decided, in paraphrase, newest first. No name and no quot
 kept here. Decisions made by a session in the owner's place are marked so, and are the owner's
 to overturn.
 
+## 29 December 2026
+
+- **The "What this is" page puts the forms with a fault in their own file under a heading of their
+  own** (the project owner approved the heading and each form's line): "The form's own file has a
+  fault", then "A question in AMPATH's file would have its answer refused by a server, or could not
+  be kept. N of its concepts are not on this test server either."
+
 ## 28 December 2026
 
 The project owner's answers, in the chat at about 06:00 UTC, to the cards then on the question
